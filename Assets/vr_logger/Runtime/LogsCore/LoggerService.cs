@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using MongoDB.Driver;
 using MongoDB.Bson;
@@ -49,6 +50,10 @@ namespace VRLogger
         // 🔹 Propiedad para comprobar si está inicializado
         public static bool IsInitialized => _initialized;
 
+        // True only after the server answered a ping (set by VerifyConnectionAsync).
+        // IsInitialized only means "the client object was created": the MongoDB driver connects lazily.
+        public static bool IsConnected { get; private set; }
+
         // ==============================================================
         // 🔸 INIT
         // ==============================================================
@@ -64,13 +69,39 @@ namespace VRLogger
 
                 _userId = userId;
                 _initialized = true;
+                IsConnected = false;
 
-                UnityEngine.Debug.Log($"[LoggerService] ✅ Conectado a MongoDB → DB: {dbName}, Collection: {collectionName}, User: {_userId}");
+                UnityEngine.Debug.Log($"[LoggerService] 🟡 Cliente creado → DB: {dbName}, Collection: {collectionName}, User: {_userId}. Verificando conexión…");
+                VerifyConnectionAsync(database);
             }
             catch (Exception ex)
             {
                 _initialized = false;
+                IsConnected = false;
                 UnityEngine.Debug.LogError($"[LoggerService] ❌ Error de conexión a MongoDB: {ex.Message}");
+            }
+        }
+
+        // The MongoDB client does not connect until the first operation, so creating it proves nothing.
+        // Ping the server (5 s timeout, does not block the game) and report the real result.
+        private static async void VerifyConnectionAsync(IMongoDatabase database)
+        {
+            try
+            {
+                using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5)))
+                {
+                    await database.RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1), cancellationToken: cts.Token);
+                }
+
+                IsConnected = true;
+                UnityEngine.Debug.Log("[LoggerService] ✅ Conexión a MongoDB verificada.");
+            }
+            catch (Exception ex)
+            {
+                IsConnected = false;
+                UnityEngine.Debug.LogError(
+                    "[LoggerService] ❌ MongoDB NO responde (5 s). Revisa que el servidor esté en marcha y el connection string. " +
+                    $"Los eventos NO se guardarán hasta que haya conexión. ({ex.GetType().Name})");
             }
         }
 
