@@ -128,7 +128,7 @@ public class DesktopGrabber : MonoBehaviour
             // normal free drop
             if (rb != null && cam != null && dropForwardBoost > 0f)
             {
-                rb.velocity = cam.transform.forward * dropForwardBoost;
+                rb.linearVelocity = cam.transform.forward * dropForwardBoost;
             }
         }
 

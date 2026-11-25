@@ -149,7 +149,7 @@ public class HatStandTrigger : MonoBehaviour
             ? Quaternion.Euler(0f, 180f, 0f)                  // keep your fixed yaw with SnapPoint
             : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
 
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = true;
         rb.useGravity = false;

@@ -79,7 +79,7 @@ public class DesktopGrabberLongDistance : MonoBehaviour
             {
                 rb.isKinematic = true;
                 rb.useGravity = false;
-                rb.velocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
 
@@ -109,7 +109,7 @@ public class DesktopGrabberLongDistance : MonoBehaviour
         {
             rb.isKinematic = false;
             rb.useGravity = true;
-            rb.velocity = cam != null ? cam.transform.forward * dropForwardBoost : Vector3.zero;
+            rb.linearVelocity = cam != null ? cam.transform.forward * dropForwardBoost : Vector3.zero;
         }
 
         held.enabled = true;

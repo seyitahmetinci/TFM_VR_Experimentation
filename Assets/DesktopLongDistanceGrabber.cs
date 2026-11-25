@@ -140,7 +140,7 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
         {
             // Normal drop in world with optional forward boost
             if (rb != null && cam != null && dropForwardBoost > 0f)
-                rb.velocity = cam.transform.forward * dropForwardBoost;
+                rb.linearVelocity = cam.transform.forward * dropForwardBoost;
         }
 
         // Re-enable XR grab so VR/desktop can pick up later
