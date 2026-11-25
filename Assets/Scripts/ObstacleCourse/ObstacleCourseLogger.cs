@@ -15,6 +15,11 @@ public class ObstacleCourseLogger : MonoBehaviour
     private float tiempoInicio;
     private int numeroIntentos = 0;
     public int numeroReiniciosPorCaida = 0;
+
+    // The serialized 'path' field can hold a stale value from the scene (a directory), and Unity
+    // calls OnApplicationFocus/OnApplicationPause before Start(). Only write once CrearArchivoLog()
+    // has set a real file path.
+    private bool logReady = false;
     
     void Awake()
     {
@@ -48,6 +53,8 @@ public class ObstacleCourseLogger : MonoBehaviour
             {
                 Debug.Log("Log file ya existe en: " + path);
             }
+
+            logReady = true;
         }
         catch (Exception ex)
         {
@@ -100,6 +107,8 @@ public class ObstacleCourseLogger : MonoBehaviour
 
     private void AppendToLog(string content)
     {
+        if (!logReady) return;
+
         try
         {
             if (!string.IsNullOrEmpty(path))
