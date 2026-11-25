@@ -479,7 +479,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8130251333763967592}
   - component: {fileID: 3398070104006182432}
-  - component: {fileID: 3209612063408839737}
   - component: {fileID: 8608991221338118126}
   m_Layer: 7
   m_Name: CrossAimCamera
@@ -554,14 +553,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &3209612063408839737
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9117913561471097944}
-  m_Enabled: 1
 --- !u!114 &8608991221338118126
 MonoBehaviour:
   m_ObjectHideFlags: 0
