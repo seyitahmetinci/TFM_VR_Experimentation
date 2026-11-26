@@ -7,10 +7,8 @@ public class FuncionamientoPistola : Gun
     public bool disparo = false;
     public bool disparado = true;
 
-    protected override void Update()
+    private void Update()
     {
-        base.Update();
-
         float shoot = shootAction.action.ReadValue<float>();
         if (shoot == 1)
             disparo = true;

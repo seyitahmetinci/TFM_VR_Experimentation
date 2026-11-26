@@ -573,6 +573,7 @@ GameObject:
   - component: {fileID: 2642198407987302396}
   - component: {fileID: 7667937590485798813}
   - component: {fileID: 4888474426699775614}
+  - component: {fileID: 1811316151364524690}
   m_Layer: 0
   m_Name: Score_TMP
   m_TagString: Untagged
@@ -699,6 +700,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1811316151364524690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2550979796326086676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee1295623bdc5cd4f9f66f237abbe469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreDisplay
+  scoreLabel:
+    m_TableReference:
+      m_TableCollectionName: ScoreShooting
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: Score Shooting
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6476071409502452516
 GameObject:
   m_ObjectHideFlags: 0
