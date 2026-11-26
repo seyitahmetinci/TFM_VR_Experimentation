@@ -8,22 +8,28 @@ namespace TFM.Shooter.Tests
 {
     public class ShooterLoggerTests
     {
+
+        private static ShooterLogger CreateLogger(List<string> fileLines, List<string> sessionLines)
+        {
+            var logger = new ShooterLogger(
+                writeToFile: line => fileLines.Add(line),
+                writeToSession: sessionLine => sessionLines.Add(sessionLine));
+
+            return logger;
+        }
+
         [Test]
         public void TargetMissed_WritesManualDespawn_BlankLineOnlyToFile()
         {
             // Arrange
             var fileLines = new List<string>();
             var sessionLines = new List<string>();
-            var logger = new ShooterLogger(
-                writeToFile: line => fileLines.Add(line),
-                writeToSession: sessionLine => sessionLines.Add(sessionLine));
-
+            var logger = CreateLogger(fileLines, sessionLines);
+            
             // Act
             logger.TargetMissed();
 
             // Assert
-            // C: what should fileLines contain, in order?
-            // D: what should sessionLines contain?
             var expected = new List<string>()
             {
                 "Manual despawn",
@@ -39,9 +45,7 @@ namespace TFM.Shooter.Tests
             // Arrange
             var fileLines = new List<string>();
             var sessionLines = new List<string>();
-            var logger = new ShooterLogger(
-                writeToFile: line => fileLines.Add(line),
-                writeToSession: sessionLine => sessionLines.Add(sessionLine));
+            var logger = CreateLogger(fileLines, sessionLines);
 
             // Act: tell the logger about a hit after 1.5983 seconds
             logger.TargetHit(1.5983f);
@@ -53,6 +57,21 @@ namespace TFM.Shooter.Tests
             CollectionAssert.AreEqual(new[] { expectedLine }, sessionLines);
         }
 
+        [Test]
+        public void TargetSpawned_NumbersEachSpawnWithoutBlankLine()
+        {
+            // Arrange
+            var fileLines = new List<string>();
+            var sessionLines = new List<string>();
+            var logger = CreateLogger(fileLines, sessionLines);
 
+            // Act: the two calls from the table
+            logger.TargetSpawned("Red");
+            logger.TargetSpawned("Blue");
+
+            // Assert: what do the file and the session get?
+            CollectionAssert.AreEqual(new[] { "Spawned object 1: Red", "Spawned object 2: Blue" }, fileLines);
+            CollectionAssert.AreEqual(new[] { "Spawned object 1: Red", "Spawned object 2: Blue" }, sessionLines);
+        }
     }
 }

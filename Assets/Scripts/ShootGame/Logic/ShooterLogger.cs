@@ -8,6 +8,8 @@ namespace TFM.Shooter
         private readonly Action<string> writeToFile;
         private readonly Action<string> writeToSession;
 
+        private int spawnCount;
+
         public ShooterLogger(Action<string> writeToFile, Action<string> writeToSession)
         {
             this.writeToFile = writeToFile;
@@ -24,6 +26,12 @@ namespace TFM.Shooter
         {
             Write($"Reaction time: {secondsVisible:F3} seconds");
             Write("");
+        }
+
+        public void TargetSpawned(string targetName)
+        {
+            spawnCount++;
+            Write($"Spawned object {spawnCount}: {targetName}");
         }
 
         private void Write(string line)
