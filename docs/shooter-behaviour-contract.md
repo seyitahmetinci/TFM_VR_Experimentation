@@ -18,7 +18,7 @@ Code references are to the code as it was before the refactor.
 | 6 | After a hit no new target appears until the next 4 s tick. The timer is not reset. | follows from 2 and 4 |
 | 7 | If the tick arrives and the target was not hit, the log gets `Manual despawn` and a blank line. The text is a misnomer (it means a miss) but is part of past data. | `ObjetivosManager.Despawn()` |
 | 8 | If the target was already hit, the tick that follows writes nothing for the despawn. | `ObjetivosManager.Despawn()` |
-| 9 | Every log line is written to the local file (`reaction-time-<timestamp>.txt`) and to the `ParticipantSession` log. Blank lines are written to the local file only. | `ObjetivosManager.SafeAppendLog()` |
+| 9 | Spawn, reaction-time and miss lines are written to the local file (`reaction-time-<timestamp>.txt`) and to the `ParticipantSession` log; their blank lines go to the local file only. At the start, each log gets its own header. The end summary (rule 11) goes to the `ParticipantSession` log only. In the `ParticipantSession` log, the start header and the end summary include blank lines. | `ObjetivosManager.SafeAppendLog()`, `InitLogFile()`, `InitSessionLog()`, `OnDestroy()` |
 | 10 | When the 60 s countdown ends, `SceneTracker.PreviousScene` and `SceneTracker.shooterScore` are set and `GameOverScene` is loaded (only if `SceneTracker` exists; it lives in RoomScene). | `Countdown.EndShooterSession()` |
 | 11 | When the Shooter scene is torn down a summary is written to the `ParticipantSession` log: `=== Shooter Game Ended ===`, end time, `Final Score`, `Total Spawns` (= logged spawns). This comes before the GameOver lines. | `ObjetivosManager.OnDestroy()` |
 
