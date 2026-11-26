@@ -42,8 +42,19 @@ Notes:
 | 8 | A hit just happened | Time passes, before the tick | No new target spawns | 6 |
 | 9 | A hit already happened for the current target | The tick arrives | A new target spawns and no despawn is reported | 8 |
 | 10 | 15 spawns have been logged | The 16th spawn happens | It spawns but is not logged; the total stays 15 | 3, 11 |
+| 11 | A hit already happened for the current target | A second hit arrives | Nothing happens: no second despawn, so no extra point or log line | change 1 |
 
 Logger, score and end-summary cases are added when those parts are extracted.
+
+### Intentional changes from the old behaviour
+
+| # | Old behaviour | New behaviour | Reason | Decided |
+|---|---|---|---|---|
+| 1 | Nothing prevents a second hit on the same target before the next tick. If it happened, it would add another point and another `Reaction time` line. | Only the first hit on a target counts. | One target should give at most one point. | 2026-11-26 |
+
+For change 1: in the 56 reaction-time logs stored in `Assets/Logs`, no two `Reaction time` lines appear for the same
+logged spawn. After the 15th spawn the logs cannot show this, because later spawns are not logged. The case has not
+been reproduced in the game.
 
 ## 3. Golden master (captured from the old code)
 
