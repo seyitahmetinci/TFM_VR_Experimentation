@@ -1,7 +1,6 @@
 using System;
 using System.IO;
-using System.Collections;
-using System.Collections.Generic;
+using TFM.Shooter;
 using UnityEngine;
 
 public class ObjetivosManager : MonoBehaviour
@@ -20,16 +19,10 @@ public class ObjetivosManager : MonoBehaviour
     public string customLogDirectory;
 
     private GameObject[] objetivos;
-    private GameObject spawneado = null;
 
-    public bool smthSpawned = false;
-    public bool fuera = false;
-    public float tiempo = 0f;
-    public float momentodeSpawn;
-    public float momentodeDespawn;
-    public bool desdeF = false;
+    private TargetSpawner spawner;
+  
     public int puntos = 0;
-
     private string logPath;
     private int nlogs = 1;
 
@@ -48,8 +41,19 @@ public class ObjetivosManager : MonoBehaviour
 
         InitLogFile();   // <- prepare local log file
         InitSessionLog(); // <- also log to ParticipantSession
-        Spawn();
-        tiempo = Time.time + tiempoRespawn;
+
+        if (objetivos.Length > 0)
+        {
+            spawner = new TargetSpawner(targetCount: objetivos.Length, respawnSeconds: tiempoRespawn,
+                chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
+            spawner.Spawned += OnTargetSpawned;
+            spawner.Despawned += OnTargetDespawned;
+            spawner.Start(Time.time);
+        }
+        else
+        {
+            Debug.LogWarning("[ObjetivosManager] No objetivos found to spawn.");
+        }
     }
 
     /// <summary>
@@ -75,65 +79,46 @@ public class ObjetivosManager : MonoBehaviour
 
     void Update()
     {
-        if ((Time.time > tiempo) && !fuera)
-        {
-            Despawn();
-            Spawn();
-            tiempo = Time.time + tiempoRespawn;
-        }
+        spawner?.Update(Time.time);
+    }
+
+    public void HandleHit()
+    {
+        spawner?.HandleHit(Time.time);
     }
 
     // -------------------- SPAWN / DESPAWN --------------------
-
-    public void Spawn()
+    private void OnTargetSpawned(int index)
     {
-        if (objetivos == null || objetivos.Length == 0)
-        {
-            Debug.LogWarning("[ObjetivosManager] No objetivos found to spawn.");
-            return;
-        }
-
-        int indice = UnityEngine.Random.Range(0, objetivos.Length);
-        GameObject obj = objetivos[indice];
+        GameObject obj = objetivos[index];
         obj.SetActive(true);
-        momentodeSpawn = Time.time;
 
         if (nlogs < 16)
         {
             SafeAppendLog($"Spawned object {nlogs}: {obj.name}");
             nlogs++;
         }
-
-        smthSpawned = true;
-        desdeF = false;
         Debug.Log("Objeto activado: " + obj.name);
-        spawneado = obj;
     }
 
-    public void Despawn()
+    private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
     {
-        if (spawneado == null) return;
+        GameObject obj = objetivos[index];
+        obj.SetActive(false);
 
-        spawneado.SetActive(false);
-        momentodeDespawn = Time.time;
-        smthSpawned = false;
-
-        if (fuera)
+        if (reason == DespawnReason.Hit)
         {
-            SafeAppendLog($"Reaction time: {momentodeDespawn - momentodeSpawn:F3} seconds");
+            SafeAppendLog($"Reaction time: {secondsVisible:F3} seconds");
             SafeAppendLog("");   // blank line
-            desdeF = true;
+            puntos++;
         }
         else
         {
-            if (!desdeF)
-            {
-                SafeAppendLog("Manual despawn");
-                SafeAppendLog("");
-            }
+            SafeAppendLog("Manual despawn");
+            SafeAppendLog("");
         }
 
-        Debug.Log("Objeto desactivado: " + spawneado.name);
+        Debug.Log("Objeto desactivado: " + obj.name);
     }
 
     // -------------------- LOGGING --------------------
