@@ -77,6 +77,6 @@ public class FuncionamientoPistola : MonoBehaviour
         if (scoreText == null || ObjetivosManager.Instance == null)
             return;
 
-        scoreText.text = $"{_cachedScoreLabel} {ObjetivosManager.Instance.puntos}";
+        scoreText.text = $"{_cachedScoreLabel} {ObjetivosManager.Instance.Score}";
     }
 }

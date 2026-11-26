@@ -72,7 +72,7 @@ public class Countdown : MonoBehaviour
         if (SceneTracker.Instance != null)
         {
             SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
-            int score = ObjetivosManager.Instance != null ? ObjetivosManager.Instance.puntos : 0;
+            int score = ObjetivosManager.Instance != null ? ObjetivosManager.Instance.Score : 0;
             SceneTracker.Instance.SetShooterResults(score);
         }
 

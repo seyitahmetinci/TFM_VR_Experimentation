@@ -22,8 +22,9 @@ public class ObjetivosManager : MonoBehaviour
 
     private TargetSpawner spawner;
     private ShooterLogger logger;
-  
-    public int puntos = 0;
+
+    public int Score { get; private set; }
+
     private string logPath;
 
     void Awake()
@@ -55,8 +56,7 @@ public class ObjetivosManager : MonoBehaviour
         else
         {
             Debug.LogWarning("[ObjetivosManager] No objetivos found to spawn.");
-        }
-        
+        } 
     }
 
     private string GetGameModeName()
@@ -97,7 +97,7 @@ public class ObjetivosManager : MonoBehaviour
         if (reason == DespawnReason.Hit)
         {
             logger.TargetHit(secondsVisible);
-            puntos++;
+            Score++;
         }
         else
         {
@@ -205,6 +205,6 @@ public class ObjetivosManager : MonoBehaviour
     /// </summary>
     void OnDestroy()
     {
-        logger?.GameEnded(puntos, DateTime.Now);
+        logger?.GameEnded(Score, DateTime.Now);
     }
 }

@@ -21,7 +21,7 @@ public class FuncionamientoBalas : MonoBehaviour
             ObjetivosManager.Instance.HandleHit();
             gameObject.SetActive(false);
             Debug.Log("Bala destruida");
-            Debug.Log("Puntos: " + ObjetivosManager.Instance.puntos);
+            Debug.Log("Puntos: " + ObjetivosManager.Instance.Score);
         }
     }
 }
