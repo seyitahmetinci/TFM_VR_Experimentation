@@ -8,6 +8,7 @@ namespace TFM.Shooter
         private readonly Action<string> writeToFile;
         private readonly Action<string> writeToSession;
 
+        private const int MaxLoggedSpawns = 15;
         private int spawnCount;
 
         public ShooterLogger(Action<string> writeToFile, Action<string> writeToSession)
@@ -30,6 +31,7 @@ namespace TFM.Shooter
 
         public void TargetSpawned(string targetName)
         {
+            if (spawnCount >= MaxLoggedSpawns) return;
             spawnCount++;
             Write($"Spawned object {spawnCount}: {targetName}");
         }

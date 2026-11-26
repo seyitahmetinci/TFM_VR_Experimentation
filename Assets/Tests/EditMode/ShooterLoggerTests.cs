@@ -73,5 +73,26 @@ namespace TFM.Shooter.Tests
             CollectionAssert.AreEqual(new[] { "Spawned object 1: Red", "Spawned object 2: Blue" }, fileLines);
             CollectionAssert.AreEqual(new[] { "Spawned object 1: Red", "Spawned object 2: Blue" }, sessionLines);
         }
+
+        [Test]
+        public void TargetSpawned_AfterTheFifteenth_IsNotLogged()
+        {
+            // Arrange
+            var fileLines = new List<string>();
+            var sessionLines = new List<string>();
+            var logger = CreateLogger(fileLines, sessionLines);
+
+            // Act: announce 16 spawns
+            for (int i = 0; i < 16; i++)
+            {
+                logger.TargetSpawned("Red");
+            }
+
+            // Assert, for BOTH lists:
+            Assert.AreEqual(15, fileLines.Count);
+            Assert.AreEqual("Spawned object 15: Red", fileLines[fileLines.Count - 1]);
+            Assert.AreEqual(15, sessionLines.Count);
+            Assert.AreEqual("Spawned object 15: Red", sessionLines[sessionLines.Count - 1]);
+        }
     }
 }
