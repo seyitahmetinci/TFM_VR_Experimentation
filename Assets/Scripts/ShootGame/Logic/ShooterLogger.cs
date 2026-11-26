@@ -1,0 +1,32 @@
+using System;
+
+namespace TFM.Shooter
+{
+    /// <summary>Decides what the Shooter game writes to its logs.</summary>
+    public class ShooterLogger
+    {
+        private readonly Action<string> writeToFile;
+        private readonly Action<string> writeToSession;
+
+        public ShooterLogger(Action<string> writeToFile, Action<string> writeToSession)
+        {
+            this.writeToFile = writeToFile;
+            this.writeToSession = writeToSession;
+        }
+
+        public void TargetMissed()
+        {
+            Write("Manual despawn");
+            Write("");
+        }
+
+        private void Write(string line)
+        {
+            writeToFile?.Invoke(line);
+            if (!string.IsNullOrEmpty(line))
+            {
+                writeToSession?.Invoke(line);
+            }
+        }
+    }
+}
