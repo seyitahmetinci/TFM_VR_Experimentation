@@ -182,24 +182,6 @@ public class ObjetivosManager : MonoBehaviour
         }
     }
 
-    public void EnableAllTaggedObjects()
-    {
-        foreach (GameObject obj in objetivos)
-        {
-            obj.SetActive(true);
-        }
-    }
-
-    public bool IsAnyObjectActive()
-    {
-        foreach (GameObject obj in objetivos)
-        {
-            if (obj.activeSelf)
-                return true;
-        }
-        return false;
-    }
-
     /// <summary>
     /// Called when scene ends - write summary to session log
     /// </summary>
