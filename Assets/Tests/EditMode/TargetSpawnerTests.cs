@@ -152,6 +152,30 @@ namespace TFM.Shooter.Tests
             Assert.AreEqual(1.5f, secondsVisible, 0.001f);          // after 1.5 seconds
         }
 
+        [Test]
+        public void Update_AfterAHit_SpawnsNextWithoutSecondDespawn()
+        {
+            // Arrange: copy from the AfterTheTick test (queue, spawner, log, both listeners,Start)
+            var picks = new Queue<int>(new[] { 2, 5 });
+            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, chooseTargetIndex: count => picks.Dequeue());
+            var log = new List<string>();
+            spawner.Spawned += index => log.Add("spawn " + index);
+            spawner.Despawned += (index, reason, secondsVisible) => log.Add("despawn " + index + " " + reason);
+            spawner.Start(now: 0f);
+
+            // Act: first the hit, then the tick (use the clock times in the table)
+            spawner.HandleHit(1.5f);
+            spawner.Update(4.01f);
+
+            // Assert: the three entries in the "Announced" column
+            var expected = new List<string>()
+            {
+                "spawn 2",
+                "despawn 2 Hit",
+                "spawn 5"
+            };
+            CollectionAssert.AreEqual(expected, log);
+        }
 
     }
 }

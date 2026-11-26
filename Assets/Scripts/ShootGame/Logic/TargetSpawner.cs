@@ -21,6 +21,7 @@ namespace TFM.Shooter
         private int currentTarget;
         private float nextTick;
         private float spawnedAt;
+        private bool isTargetVisible;
 
         public TargetSpawner(int targetCount, float respawnSeconds, Func<int, int> chooseTargetIndex)
         {
@@ -38,9 +39,11 @@ namespace TFM.Shooter
         {
             if(now > nextTick)
             {
-                float secondsVisible = now - spawnedAt;
-                Despawned?.Invoke(currentTarget, DespawnReason.Timeout, secondsVisible);
-                Spawn(now);
+                if (isTargetVisible)  // only for the timeout announcement
+                {
+                    Despawn(now);
+                }
+                Spawn(now);  // always spawn after respawn timer expired
             }
         }
 
@@ -50,12 +53,21 @@ namespace TFM.Shooter
             Spawned?.Invoke(currentTarget);
             nextTick = now + respawnSeconds;
             spawnedAt = now;
+            isTargetVisible = true;
+        }
+
+        private void Despawn(float now)
+        {
+            float secondsVisible = now - spawnedAt;
+            Despawned?.Invoke(currentTarget, DespawnReason.Timeout, secondsVisible);
+            isTargetVisible = false;
         }
 
         public void HandleHit(float now)
         {
             float secondsVisible = now - spawnedAt;
             Despawned?.Invoke(currentTarget, DespawnReason.Hit, secondsVisible);
+            isTargetVisible = false;
         }
     }
 
