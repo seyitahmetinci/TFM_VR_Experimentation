@@ -24,4 +24,13 @@ public class ReconocimientoVoz : Gun
         wordsToActions[word.text].Invoke();
     }
 
+    private void OnDestroy()
+    {
+        if (keywordRecognizer == null) return;
+
+        keywordRecognizer.OnPhraseRecognized -= WordRecognizer;
+        keywordRecognizer.Stop();
+        keywordRecognizer.Dispose();
+    }
+
 }
