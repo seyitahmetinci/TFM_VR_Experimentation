@@ -20,6 +20,12 @@ namespace TFM.Shooter
             Write("");
         }
 
+        public void TargetHit(float secondsVisible)
+        {
+            Write($"Reaction time: {secondsVisible:F3} seconds");
+            Write("");
+        }
+
         private void Write(string line)
         {
             writeToFile?.Invoke(line);

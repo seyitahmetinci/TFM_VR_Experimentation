@@ -33,6 +33,26 @@ namespace TFM.Shooter.Tests
             CollectionAssert.AreEqual(new[] { "Manual despawn" }, sessionLines);
         }
 
+        [Test]
+        public void TargetHit_WritesReactionTimeWithThreeDecimals()
+        {
+            // Arrange
+            var fileLines = new List<string>();
+            var sessionLines = new List<string>();
+            var logger = new ShooterLogger(
+                writeToFile: line => fileLines.Add(line),
+                writeToSession: sessionLine => sessionLines.Add(sessionLine));
+
+            // Act: tell the logger about a hit after 1.5983 seconds
+            logger.TargetHit(1.5983f);
+
+            // Assert: what does the file get, and what does the session get?
+            // Assert: built with the same formatting, so it works with dot or comma decimals
+            string expectedLine = "Reaction time: " + 1.5983f.ToString("F3") + " seconds";
+            CollectionAssert.AreEqual(new[] { expectedLine, "" }, fileLines);
+            CollectionAssert.AreEqual(new[] { expectedLine }, sessionLines);
+        }
+
 
     }
 }
