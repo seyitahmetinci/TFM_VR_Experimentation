@@ -7,10 +7,8 @@ using TMPro;
 
 public class FuncionamientoPistola : Gun
 {
-    public Transform bulletSpawnPoint;
     public GameObject bulletPrefab;
     public InputActionProperty shootAction;
-    public float bulletSpeed = 10;
     public bool disparo = false;
     public bool disparado = true;
     public TMP_Text scoreText;
