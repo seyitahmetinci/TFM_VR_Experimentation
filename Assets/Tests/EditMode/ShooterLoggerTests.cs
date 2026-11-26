@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -93,6 +94,37 @@ namespace TFM.Shooter.Tests
             Assert.AreEqual("Spawned object 15: Red", fileLines[fileLines.Count - 1]);
             Assert.AreEqual(15, sessionLines.Count);
             Assert.AreEqual("Spawned object 15: Red", sessionLines[sessionLines.Count - 1]);
+        }
+
+        [Test]
+        public void GameEnded_WritesSummaryToSessionOnly()
+        {
+            // Arrange
+            var fileLines = new List<string>();
+            var sessionLines = new List<string>();
+            var logger = CreateLogger(fileLines, sessionLines);
+            var endTime = new DateTime(2026, 11, 26, 12, 27, 4);
+
+            // Act: two spawns, then end the game with a score of 1
+            logger.TargetSpawned("Red");
+            logger.TargetSpawned("Blue");
+            fileLines.Clear();
+            sessionLines.Clear();
+            logger.GameEnded(1, endTime);
+
+            // Assert: the six session lines, and nothing in the file
+            Assert.AreEqual(0, fileLines.Count);
+            var expected = new[]
+            {
+                  "",
+                  "=== Shooter Game Ended ===",
+                  $"End time: {endTime.ToString("G")}",
+                  $"Final Score: {1}",
+                  $"Total Spawns: {2}",
+                  ""
+              };
+            CollectionAssert.AreEqual(expected, sessionLines);
+
         }
     }
 }

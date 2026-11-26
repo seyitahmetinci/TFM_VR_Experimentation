@@ -1,4 +1,5 @@
 using System;
+using Unity.Android.Gradle;
 
 namespace TFM.Shooter
 {
@@ -36,13 +37,29 @@ namespace TFM.Shooter
             Write($"Spawned object {spawnCount}: {targetName}");
         }
 
+        public void GameEnded(int score, DateTime endTime)
+        {
+            WriteSessionOnly("");
+            WriteSessionOnly("=== Shooter Game Ended ===");
+            WriteSessionOnly($"End time: {endTime.ToString("G")}");
+            WriteSessionOnly($"Final Score: {score}");
+            WriteSessionOnly($"Total Spawns: {spawnCount}");
+            WriteSessionOnly("");
+        }
+
         private void Write(string line)
         {
             writeToFile?.Invoke(line);
+
             if (!string.IsNullOrEmpty(line))
             {
-                writeToSession?.Invoke(line);
+               WriteSessionOnly(line);
             }
+        }
+
+        private void WriteSessionOnly(string line)
+        {
+            writeToSession?.Invoke(line);
         }
     }
 }
