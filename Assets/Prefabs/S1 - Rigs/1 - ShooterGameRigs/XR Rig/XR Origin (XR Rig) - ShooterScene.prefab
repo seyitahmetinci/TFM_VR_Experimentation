@@ -2099,16 +2099,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
   bulletSpawnPoint: {fileID: 8381983527230422667}
   bulletSpeed: 30
-  scoreText: {fileID: 5353232089007272253}
-  scoreLabel:
-    m_TableReference:
-      m_TableCollectionName: ScoreShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Score Shooting
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   shootAction:
     m_UseReference: 1
     m_Action:
@@ -2123,9 +2113,6 @@ MonoBehaviour:
     m_Reference: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   disparo: 0
   disparado: 1
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &3064274029192963649
 GameObject:
   m_ObjectHideFlags: 0
@@ -2425,6 +2412,7 @@ GameObject:
   - component: {fileID: 8703279932073769724}
   - component: {fileID: 7484820740751205563}
   - component: {fileID: 690967858051549519}
+  - component: {fileID: 7001961405400315344}
   m_Layer: 0
   m_Name: Timer_TMP
   m_TagString: Untagged
@@ -2551,6 +2539,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7001961405400315344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3816228270712142882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34db86b7a63480478ba8378afe9a5b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerDisplay
+  timeLeftLabel:
+    m_TableReference:
+      m_TableCollectionName: TimeLEftShooting
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: Time Left
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4310539931919392738
 GameObject:
   m_ObjectHideFlags: 0
@@ -3437,16 +3449,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
   bulletSpawnPoint: {fileID: 3773415790421399530}
   bulletSpeed: 30
-  scoreText: {fileID: 5353232089007272253}
-  scoreLabel:
-    m_TableReference:
-      m_TableCollectionName: ScoreShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Score Shooting
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   shootAction:
     m_UseReference: 1
     m_Action:
@@ -3461,9 +3463,6 @@ MonoBehaviour:
     m_Reference: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   disparo: 0
   disparado: 1
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &4523207016637597134
 GameObject:
   m_ObjectHideFlags: 0
@@ -4805,16 +4804,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
   bulletSpawnPoint: {fileID: 6517877243256187720}
   bulletSpeed: 30
-  scoreText: {fileID: 5353232089007272253}
-  scoreLabel:
-    m_TableReference:
-      m_TableCollectionName: ScoreShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Score Shooting
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   shootAction:
     m_UseReference: 1
     m_Action:
@@ -4829,9 +4818,6 @@ MonoBehaviour:
     m_Reference: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   disparo: 0
   disparado: 1
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &7194216470003191766
 GameObject:
   m_ObjectHideFlags: 0
@@ -6036,19 +6022,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
   bulletSpawnPoint: {fileID: 4313029794808822521}
   bulletSpeed: 30
-  scoreText: {fileID: 5353232089007272253}
-  scoreLabel:
-    m_TableReference:
-      m_TableCollectionName: ScoreShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Score Shooting
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &8498583341906635037
 GameObject:
   m_ObjectHideFlags: 0

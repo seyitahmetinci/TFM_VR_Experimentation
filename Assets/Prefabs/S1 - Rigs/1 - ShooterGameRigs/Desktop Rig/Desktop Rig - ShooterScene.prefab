@@ -150,16 +150,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
   bulletSpawnPoint: {fileID: 633286139172713857}
   bulletSpeed: 30
-  scoreText: {fileID: 4888474426699775614}
-  scoreLabel:
-    m_TableReference:
-      m_TableCollectionName: ScoreShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Score Shooting
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   shootAction:
     m_UseReference: 1
     m_Action:
@@ -174,9 +164,6 @@ MonoBehaviour:
     m_Reference: {fileID: -8745878559240763396, guid: b14599109a100481582b81f39d36f356, type: 3}
   disparo: 0
   disparado: 1
-  references:
-    version: 2
-    RefIds: []
 --- !u!114 &7645641261419412010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -831,6 +818,7 @@ GameObject:
   - component: {fileID: 4122302416657853932}
   - component: {fileID: 4455944104671773804}
   - component: {fileID: 7881434539524077444}
+  - component: {fileID: 4728449443941623811}
   m_Layer: 0
   m_Name: Timer_TMP
   m_TagString: Untagged
@@ -994,6 +982,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &4728449443941623811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6476071409502452516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34db86b7a63480478ba8378afe9a5b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerDisplay
+  timeLeftLabel:
+    m_TableReference:
+      m_TableCollectionName: TimeLEftShooting
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: Time Left
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   references:
     version: 2
     RefIds: []

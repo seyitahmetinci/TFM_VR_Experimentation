@@ -57,9 +57,9 @@ public class TimerDisplay : MonoBehaviour
     }
 
 
-    private void OnSecondChanged(int score)
+    private void OnSecondChanged(int secondsLeft)
     {
-        _secondsLeft = score;
+        _secondsLeft = secondsLeft;
         Render();
     }
 

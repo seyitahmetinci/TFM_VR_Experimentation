@@ -1,72 +1,30 @@
-using UnityEngine;
-using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
-using UnityEngine.ResourceManagement.AsyncOperations;
-using UnityEngine.SceneManagement;
-using TMPro;
 using System;
+using TFM.Shooter;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Countdown : MonoBehaviour
 {
     public float tiempo = 60f;
-    public TMP_Text countDownText;
     public event Action<int> SecondChanged;
 
-    [SerializeField] LocalizedString timeLeftLabel = new LocalizedString("TimeLEftShooting", "Time Left");
-
-    string _cachedTimeLeftLabel = "Time Left";
-    float _remainingSeconds;
-    bool _sessionEnded;
+    private RoundTimer _timer;
 
     void OnEnable()
     {
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-        RefreshTimeLeftLabel();
-        _remainingSeconds = tiempo;
-        _sessionEnded = false;
-    }
-
-    void OnDisable()
-    {
-        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-    }
-
-    void OnLocaleChanged(Locale _) => RefreshTimeLeftLabel();
-
-    void RefreshTimeLeftLabel()
-    {
-        var handle = timeLeftLabel.GetLocalizedStringAsync();
-        handle.Completed += op =>
-        {
-            _cachedTimeLeftLabel = op.Status == AsyncOperationStatus.Succeeded && !string.IsNullOrEmpty(op.Result)
-                ? op.Result
-                : "Time Left";
-        };
+        _timer = new RoundTimer(tiempo);
+        _timer.SecondChanged += OnSecondChanged;
+        _timer.Finished += EndShooterSession;
     }
 
     void Update()
     {
-        if (_sessionEnded)
-            return;
+        _timer.Tick(Time.deltaTime);
+    }
 
-        if (countDownText == null)
-            return;
-
-        _remainingSeconds -= Time.deltaTime;
-        if (_remainingSeconds <= 0f)
-        {
-            _remainingSeconds = 0f;
-            countDownText.text = $"{_cachedTimeLeftLabel} 00:00";
-            _sessionEnded = true;
-            EndShooterSession();
-            return;
-        }
-
-        int total = Mathf.FloorToInt(_remainingSeconds);
-        int minutes = total / 60;
-        int seconds = total % 60;
-
-        countDownText.text = $"{_cachedTimeLeftLabel} {minutes:00}:{seconds:00}";
+    private void OnSecondChanged(int secondsLeft)
+    {
+        SecondChanged?.Invoke(secondsLeft);
     }
 
     void EndShooterSession()
