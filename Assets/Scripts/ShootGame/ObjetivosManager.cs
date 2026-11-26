@@ -42,8 +42,8 @@ public class ObjetivosManager : MonoBehaviour
             target.WasHit += HandleHit;
         }
 
-        PrintAllTaggedObjectNames();
-        DisableAllTaggedObjects();
+        LogTargetNames();
+        HideAllTargets();
 
         InitLogFile();   // <- prepare local log file
 
@@ -90,8 +90,8 @@ public class ObjetivosManager : MonoBehaviour
     {
         Target target = objetivos[index];
         target.gameObject.SetActive(true);
-        logger.TargetSpawned(target.name);
-        Debug.Log("Objeto activado: " + target.name);
+        logger.TargetSpawned(target.gameObject.name);
+        Debug.Log("Objeto activado: " + target.gameObject.name);
     }
 
     private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
@@ -111,7 +111,7 @@ public class ObjetivosManager : MonoBehaviour
             logger.TargetMissed();
         }
 
-        Debug.Log("Objeto desactivado: " + target.name);
+        Debug.Log("Objeto desactivado: " + target.gameObject.name);
     }
 
     // -------------------- LOGGING --------------------
@@ -173,7 +173,7 @@ public class ObjetivosManager : MonoBehaviour
 
     // -------------------- HELPERS --------------------
 
-    public void PrintAllTaggedObjectNames()
+    private void LogTargetNames()
     {
         foreach (var target in objetivos)
         {
@@ -181,7 +181,7 @@ public class ObjetivosManager : MonoBehaviour
         }
     }
 
-    void DisableAllTaggedObjects()
+    private void HideAllTargets()
     {
         foreach (var target in objetivos)
         {
