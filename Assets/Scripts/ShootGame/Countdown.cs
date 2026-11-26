@@ -4,11 +4,13 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System;
 
 public class Countdown : MonoBehaviour
 {
     public float tiempo = 60f;
     public TMP_Text countDownText;
+    public event Action<int> SecondChanged;
 
     [SerializeField] LocalizedString timeLeftLabel = new LocalizedString("TimeLEftShooting", "Time Left");
 
