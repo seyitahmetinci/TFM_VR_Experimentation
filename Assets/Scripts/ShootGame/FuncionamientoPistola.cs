@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class FuncionamientoPistola : Gun
 {
-    public GameObject bulletPrefab;
     public InputActionProperty shootAction;
     public bool disparo = false;
     public bool disparado = true;
