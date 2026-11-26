@@ -34,9 +34,9 @@
       "hash": "33135342e868201eb0d4cef821ecab90caca373e"
     },
     "com.thrashpanda.vr.simulator": {
-      "version": "file:../Assets/VRSimulator/com.thrashpanda.vr.simulator-2.1.0.tgz",
+      "version": "file:com.thrashpanda.vr.simulator",
       "depth": 0,
-      "source": "local-tarball",
+      "source": "embedded",
       "dependencies": {
         "com.unity.xr.management": "3.0.4"
       }
