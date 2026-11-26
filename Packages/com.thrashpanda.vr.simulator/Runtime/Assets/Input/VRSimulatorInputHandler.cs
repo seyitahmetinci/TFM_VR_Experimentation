@@ -23,8 +23,7 @@ public class VRSimulatorInputHandlerEditor : Editor
         if (GUILayout.Button("Edit Input Asset", EditorStyles.miniButton))
         {
             SerializedProperty property = serializedObject.FindProperty("inputActions");
-            int id = property.objectReferenceInstanceIDValue;
-            AssetDatabase.OpenAsset(id);
+            AssetDatabase.OpenAsset(property.objectReferenceValue);
         }
     }
 }
