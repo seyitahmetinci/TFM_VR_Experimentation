@@ -86,6 +86,49 @@ namespace TFM.Shooter.Tests
             CollectionAssert.AreEqual(expected, log);
         }
 
+        [Test]
+        public void Update_WhenSameIndexIsChosen_SpawnsItAgain()
+        {
+            // Arrange
+            var spawned = new List<int>();
+            var spawner = CreateSpawner(spawned);
+            spawner.Start(0f);
+
+            // Act 
+            spawner.Update(4.01f);
+
+            //Assert
+            CollectionAssert.AreEqual(new[] { 2, 2 }, spawned);
+        }
+
+        [Test]
+        public void Update_AfterALateTick_CountsFromWhenItWasProcessed()
+        {
+            // Arrange: create the spawner and start it at 0
+            var spawned = new List<int>();
+            var spawner = CreateSpawner(spawned);
+            spawner.Start(0f);
+
+            // Act 1: process the first tick late, at 4.02
+            spawner.Update(4.02f);
+
+            // The late tick spawned a second target. The next swap must be
+            // 4 s after the tick was processed (4.02 + 4 = 8.02),
+            // not 4 s after it was due (4.00 + 4 = 8.00).
+
+            // Act 2: 8.01 is past 8.00 but not yet past 8.02
+            spawner.Update(8.01f);
+
+            // Assert: still only the spawns from Start and from the late tick
+            Assert.AreEqual(2, spawned.Count);
+
+            // Act 3: 8.03 is past 8.02
+            spawner.Update(8.03f);
+
+            // Assert: now the third target has spawned
+            Assert.AreEqual(3, spawned.Count);
+        }
+
 
     }
 }
