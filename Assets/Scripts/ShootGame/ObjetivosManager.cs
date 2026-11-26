@@ -41,9 +41,9 @@ public class ObjetivosManager : MonoBehaviour
         DisableAllTaggedObjects();
 
         InitLogFile();   // <- prepare local log file
-        InitSessionLog(); // <- also log to ParticipantSession
 
         logger = new ShooterLogger(AppendLogToFile, AppendLogToSession);
+        logger.GameStarted(GetGameModeName(), DateTime.Now);
 
         if (objetivos.Length > 0)
         {
@@ -83,25 +83,15 @@ public class ObjetivosManager : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// Write a header to ParticipantSession log for shooter game details
-    /// </summary>
-    void InitSessionLog()
+    private string GetGameModeName()
     {
-        if (ParticipantSession.Instance == null) return;
-
         // Get current game mode
         string gameMode = "Unknown";
         if (GameSettings.Instance != null)
         {
             gameMode = GameSettings.Instance.CurrentMode == GameMode.VR ? "VR" : "Desktop";
         }
-
-        ParticipantSession.Instance.AppendLog("");
-        ParticipantSession.Instance.AppendLog("=== Shooter Game - Reaction Time Log ===");
-        ParticipantSession.Instance.AppendLog($"Mode: {gameMode}");
-        ParticipantSession.Instance.AppendLog($"Started: {DateTime.Now:G}");
-        ParticipantSession.Instance.AppendLog("");
+        return gameMode;
     }
 
     void Update()
@@ -173,10 +163,7 @@ public class ObjetivosManager : MonoBehaviour
             string fileName = $"{baseName}-{timestamp}.txt";
 
             logPath = Path.Combine(dir, fileName);
-
-            File.WriteAllText(logPath, "Reaction time Log Inmersive\n");
-            File.AppendAllText(logPath, $"Created: {DateTime.Now:G}\n");
-            File.AppendAllText(logPath, "=====================================\n\n");
+            File.WriteAllText(logPath, "");
 
             Debug.Log($"[ObjetivosManager] Log file created at: {logPath}");
         }
