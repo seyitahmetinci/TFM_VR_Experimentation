@@ -24,6 +24,7 @@ public class ObjetivosManager : MonoBehaviour
     private ShooterLogger logger;
 
     public int Score { get; private set; }
+    public event Action<int> ScoreChanged;
 
     private string logPath;
 
@@ -98,6 +99,7 @@ public class ObjetivosManager : MonoBehaviour
         {
             logger.TargetHit(secondsVisible);
             Score++;
+            ScoreChanged?.Invoke(Score);
         }
         else
         {
