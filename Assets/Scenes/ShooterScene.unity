@@ -264,9 +264,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 15557752}
-    - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 15557751}
   m_SourcePrefab: {fileID: 100100000, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
 --- !u!4 &15557747 stripped
 Transform:
@@ -288,18 +285,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3960417606770076774, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
   m_PrefabInstance: {fileID: 15557746}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &15557751
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 15557748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4029db354812af54583d341fe968284a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &15557752
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1769,9 +1754,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 628439048}
-    - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 628439047}
   m_SourcePrefab: {fileID: 100100000, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
 --- !u!4 &628439043 stripped
 Transform:
@@ -1793,18 +1775,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3960417606770076774, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
   m_PrefabInstance: {fileID: 628439042}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &628439047
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 628439044}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4029db354812af54583d341fe968284a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &628439048
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1972,9 +1942,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 629017189}
-    - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 629017188}
   m_SourcePrefab: {fileID: 100100000, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
 --- !u!4 &629017184 stripped
@@ -2094,18 +2061,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &629017189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 629017185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4029db354812af54583d341fe968284a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &642584164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2177,9 +2132,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 642584170}
-    - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 642584169}
   m_SourcePrefab: {fileID: 100100000, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
 --- !u!4 &642584165 stripped
 Transform:
@@ -2201,18 +2153,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3960417606770076774, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
   m_PrefabInstance: {fileID: 642584164}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &642584169
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 642584166}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4029db354812af54583d341fe968284a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &642584170
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4415,9 +4355,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1307062321}
-    - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1307062320}
   m_SourcePrefab: {fileID: 100100000, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
 --- !u!4 &1307062316 stripped
 Transform:
@@ -4439,18 +4376,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3960417606770076774, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
   m_PrefabInstance: {fileID: 1307062315}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1307062320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307062317}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4029db354812af54583d341fe968284a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &1307062321
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6438,9 +6363,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2064805258}
-    - targetCorrespondingSourceObject: {fileID: 4678215915214870116, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2064805257}
   m_SourcePrefab: {fileID: 100100000, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
 --- !u!4 &2064805253 stripped
 Transform:
@@ -6462,18 +6384,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3960417606770076774, guid: f9905a48bef3bf249be195dd800a034d, type: 3}
   m_PrefabInstance: {fileID: 2064805252}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2064805257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064805254}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4029db354812af54583d341fe968284a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &2064805258
 AudioSource:
   m_ObjectHideFlags: 0
