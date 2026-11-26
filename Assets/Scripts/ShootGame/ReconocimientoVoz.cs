@@ -18,11 +18,6 @@ public class ReconocimientoVoz : Gun
         keywordRecognizer.Start();
     }
 
-    void Update()
-    {
-        Puntaje();
-    }
-
     void WordRecognizer(PhraseRecognizedEventArgs word)
     {
         Debug.Log(word.text);

@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -24,6 +23,11 @@ public abstract class Gun : MonoBehaviour
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
 
+    protected virtual void Update()
+    {
+        Puntaje();
+    }
+
     void OnLocaleChanged(Locale _) => RefreshScoreLabel();
 
     void RefreshScoreLabel()
@@ -37,7 +41,7 @@ public abstract class Gun : MonoBehaviour
         };
     }
 
-    protected void Puntaje()
+    void Puntaje()
     {
         if (scoreText == null || ObjetivosManager.Instance == null)
             return;
