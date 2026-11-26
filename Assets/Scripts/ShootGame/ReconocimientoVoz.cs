@@ -11,8 +11,6 @@ using TMPro;
 
 public class ReconocimientoVoz : Gun
 {
-    public TMP_Text scoreText;
-
     [SerializeField] LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
 
     string _cachedScoreLabel = "Score";

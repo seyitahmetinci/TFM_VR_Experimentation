@@ -11,7 +11,6 @@ public class FuncionamientoPistola : Gun
     public InputActionProperty shootAction;
     public bool disparo = false;
     public bool disparado = true;
-    public TMP_Text scoreText;
 
     [SerializeField] LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
 
