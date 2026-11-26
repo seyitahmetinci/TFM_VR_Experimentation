@@ -11,7 +11,7 @@ Code references are to the code as it was before the refactor.
 | # | Rule | Where in the old code |
 |---|---|---|
 | 1 | At scene start all targets are hidden, a log file is created, one random target appears immediately, and the next swap is scheduled 4 s later. | `ObjetivosManager.Start()` |
-| 2 | Every 4 s the current target is hidden and a random one appears. The same target can appear again. The check is `Time.time > tiempo` (strictly greater) and the next tick is scheduled 4 s after the moment the tick was processed. | `ObjetivosManager.Update()` |
+| 2 | Every 4 s the current target is hidden and a random one appears. The same target can appear again (changed since, see change 2). The check is `Time.time > tiempo` (strictly greater) and the next tick is scheduled 4 s after the moment the tick was processed. | `ObjetivosManager.Update()` |
 | 3 | When a target appears, `Spawned object N: <name>` is logged, but only for the first 15 spawns (`nlogs < 16`). | `ObjetivosManager.Spawn()` |
 | 4 | When a bullet hits an object tagged `Disparable`, the target is hidden immediately, the bullet is deactivated and the score goes up by 1. | `FuncionamientoBalas.OnCollisionEnter` |
 | 5 | On a hit the log gets `Reaction time: X.XXX seconds` and a blank line. The value is `despawn time - spawn time`, formatted with `F3` using the current culture. | `ObjetivosManager.Despawn()` |
@@ -36,7 +36,7 @@ Notes:
 | 2 | A target spawned at t=0 | Time is 3.99 s | Nothing happens | 2 |
 | 3 | A target spawned at t=0 | Time is exactly 4.00 s | Nothing happens (strictly greater) | 2 |
 | 4 | A target spawned at t=0, not hit | Time passes 4.00 s | The target despawns with reason Timeout and a new one spawns | 2, 7 |
-| 5 | A tick just happened | The random pick returns the same target | The same target spawns again | 2 |
+| 5 | A tick just happened | The random pick returns the current target | The last target spawns instead; the same target never spawns twice in a row | change 2 |
 | 6 | A tick happened at t=4.02 | Time advances | The next tick is 4 s after the tick was processed (8.02) | 2 |
 | 7 | A target is active | A hit arrives | It despawns with reason Hit, score +1, reaction time = now - spawn time | 4, 5 |
 | 8 | A hit just happened | Time passes, before the tick | No new target spawns | 6 |
@@ -51,10 +51,20 @@ Logger, score and end-summary cases are added when those parts are extracted.
 | # | Old behaviour | New behaviour | Reason | Decided |
 |---|---|---|---|---|
 | 1 | Nothing prevents a second hit on the same target before the next tick. If it happened, it would add another point and another `Reaction time` line. | Only the first hit on a target counts. | One target should give at most one point. | 2026-11-26 |
+| 2 | Each tick picks any of the 6 targets, so a target could appear twice in a row. | Each tick after the first picks one of the other 5 targets, all equally likely. | A bullet fired at the previous target could hit the new one in the same place, giving a point and a false reaction time. | 2026-11-26 |
 
 For change 1: in the 56 reaction-time logs stored in `Assets/Logs`, no two `Reaction time` lines appear for the same
 logged spawn. After the 15th spawn the logs cannot show this, because later spawns are not logged. The case has not
 been reproduced in the game.
+
+For change 2: two Desktop test rounds on 2026-11-26 each recorded a hit just after a target reappeared in the same
+place (0.062 s and 0.214 s), with no new shot in the Console between the spawn and the hit. The cause, an earlier
+bullet still in flight, is inferred from that message order. In the 56 stored logs, 2 of 345 reaction times are under
+0.5 s: 0.290 s (same target as the spawn before, `reaction-time-20251218-105947.txt`) and 0.102 s (a different target,
+cause unknown, `reaction-time-20251219-132834.txt`).
+
+Change 2 alters the target sequence, so rounds recorded before and after it follow slightly different rules. This still
+needs to be confirmed with the supervising professor.
 
 ## 3. Golden master (captured from the old code)
 

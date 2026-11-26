@@ -87,18 +87,34 @@ namespace TFM.Shooter.Tests
         }
 
         [Test]
-        public void Update_WhenSameIndexIsChosen_SpawnsItAgain()
+        public void Update_WhenSameIndexIsChosen_SpawnsTheLastTargetInstead()
         {
-            // Arrange
+            // Arrange: the pick always returns 2
             var spawned = new List<int>();
             var spawner = CreateSpawner(spawned);
             spawner.Start(0f);
 
-            // Act 
+            // Act
             spawner.Update(4.01f);
 
-            //Assert
-            CollectionAssert.AreEqual(new[] { 2, 2 }, spawned);
+            // Assert: 2 cannot repeat, so the last target (5) appears
+            CollectionAssert.AreEqual(new[] { 2, 5 }, spawned);
+        }
+
+        [Test]
+        public void Spawn_PicksFromAllTargetsFirst_ThenFromOneFewer()
+        {
+            // Arrange: remember what the pick was asked for
+            var askedFor = new List<int>();
+            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f,
+                chooseTargetIndex: count => { askedFor.Add(count); return 2; });
+
+            // Act
+            spawner.Start(0f);
+            spawner.Update(4.01f);
+
+            // Assert
+            CollectionAssert.AreEqual(new[] { 6, 5 }, askedFor);
         }
 
         [Test]

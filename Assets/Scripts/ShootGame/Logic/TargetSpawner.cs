@@ -18,7 +18,8 @@ namespace TFM.Shooter
         /// <summary>Raised with the index of the target that must disappear.</summary>
         public event Action<int, DespawnReason, float> Despawned; // index, reason, seconds visible
 
-        private int currentTarget;
+        private const int NoTarget = -1;
+        private int currentTarget = NoTarget;
         private float nextTick;
         private float spawnedAt;
         private bool isTargetVisible;
@@ -49,7 +50,7 @@ namespace TFM.Shooter
 
         private void Spawn(float now)
         {
-            currentTarget = chooseTargetIndex(targetCount);
+            currentTarget = PickNextTarget();
             Spawned?.Invoke(currentTarget);
             nextTick = now + respawnSeconds;
             spawnedAt = now;
@@ -68,6 +69,19 @@ namespace TFM.Shooter
             if (!isTargetVisible) return; // This is to prevent hitting a target twice ( will avoid counting score twice)
 
             Despawn(now, DespawnReason.Hit);
+        }
+
+        private int PickNextTarget()
+        {
+            // Nothing to avoid on the first spawn, or when there is only one target
+            if (currentTarget == NoTarget || targetCount < 2)
+            {
+                return chooseTargetIndex(targetCount);
+            }
+
+            // Pick from one fewer. If the pick is the current target, use the last one instead
+            int pick = chooseTargetIndex(targetCount - 1);
+            return pick == currentTarget ? targetCount - 1 : pick;
         }
     }
 
