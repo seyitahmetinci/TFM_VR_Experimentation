@@ -9,10 +9,8 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Windows.Speech;
 using TMPro;
 
-public class ReconocimientoVoz : MonoBehaviour
+public class ReconocimientoVoz : Gun
 {
-    public Transform bulletSpawnPoint;
-    public float bulletSpeed = 10;
     public TMP_Text scoreText;
 
     [SerializeField] LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
@@ -64,16 +62,6 @@ public class ReconocimientoVoz : MonoBehaviour
     {
         Debug.Log(word.text);
         wordsToActions[word.text].Invoke();
-    }
-
-    public void Shoot()
-    {
-        Debug.Log("Shoot");
-        var bullet = PoolManager.Instance.GetBullet();
-        bullet.transform.position = bulletSpawnPoint.position;
-        bullet.transform.rotation = bulletSpawnPoint.rotation;
-        bullet.SetActive(true);
-        bullet.GetComponent<Rigidbody>().linearVelocity = bulletSpawnPoint.forward * bulletSpeed;
     }
 
     void Puntaje()
