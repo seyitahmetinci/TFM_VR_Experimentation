@@ -21,6 +21,7 @@ public class ObjetivosManager : MonoBehaviour
     private GameObject[] objetivos;
 
     private TargetSpawner spawner;
+    private ShooterLogger logger;
   
     public int puntos = 0;
     private string logPath;
@@ -42,6 +43,8 @@ public class ObjetivosManager : MonoBehaviour
         InitLogFile();   // <- prepare local log file
         InitSessionLog(); // <- also log to ParticipantSession
 
+        logger = new ShooterLogger(AppendLogToFile, AppendLogToSession);
+
         if (objetivos.Length > 0)
         {
             spawner = new TargetSpawner(targetCount: objetivos.Length, respawnSeconds: tiempoRespawn,
@@ -54,7 +57,31 @@ public class ObjetivosManager : MonoBehaviour
         {
             Debug.LogWarning("[ObjetivosManager] No objetivos found to spawn.");
         }
+        
     }
+
+    private void AppendLogToFile(string line)
+    {
+        if (string.IsNullOrEmpty(logPath)) return;
+
+        try
+        {
+            File.AppendAllText(logPath, line + "\n");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("[ObjetivosManager] Error writing log: " + ex);
+        }
+    }
+
+    private void AppendLogToSession(string line)
+    {
+        if (ParticipantSession.Instance == null) 
+            return;
+
+        ParticipantSession.Instance.AppendLog(line);
+    }
+
 
     /// <summary>
     /// Write a header to ParticipantSession log for shooter game details
