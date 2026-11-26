@@ -24,5 +24,10 @@ namespace TFM.Shooter
         {
             Spawned?.Invoke(pick(targetCount));
         }
+
+        public void Update(float time)
+        {
+
+        }
     }
 }
