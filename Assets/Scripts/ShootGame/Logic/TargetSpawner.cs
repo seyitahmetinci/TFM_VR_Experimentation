@@ -16,10 +16,11 @@ namespace TFM.Shooter
         public event Action<int> Spawned;
 
         /// <summary>Raised with the index of the target that must disappear.</summary>
-        public event Action<int, DespawnReason> Despawned;
+        public event Action<int, DespawnReason, float> Despawned; // index, reason, seconds visible
 
         private int currentTarget;
         private float nextTick;
+        private float spawnedAt;
 
         public TargetSpawner(int targetCount, float respawnSeconds, Func<int, int> chooseTargetIndex)
         {
@@ -37,7 +38,8 @@ namespace TFM.Shooter
         {
             if(now > nextTick)
             {
-                Despawned?.Invoke(currentTarget, DespawnReason.Timeout);
+                float secondsVisible = now - spawnedAt;
+                Despawned?.Invoke(currentTarget, DespawnReason.Timeout, secondsVisible);
                 Spawn(now);
             }
         }
@@ -47,6 +49,13 @@ namespace TFM.Shooter
             currentTarget = chooseTargetIndex(targetCount);
             Spawned?.Invoke(currentTarget);
             nextTick = now + respawnSeconds;
+            spawnedAt = now;
+        }
+
+        public void HandleHit(float now)
+        {
+            float secondsVisible = now - spawnedAt;
+            Despawned?.Invoke(currentTarget, DespawnReason.Hit, secondsVisible);
         }
     }
 

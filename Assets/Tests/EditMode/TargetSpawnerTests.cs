@@ -70,7 +70,7 @@ namespace TFM.Shooter.Tests
             var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, chooseTargetIndex: count => picks.Dequeue());
             var log = new List<string>();
             spawner.Spawned += index => log.Add("spawn " + index);
-            spawner.Despawned += (index, reason) => log.Add("despawn " + index + " " + reason);
+            spawner.Despawned += (index, reason, secondsVisible) => log.Add("despawn " + index + " " + reason);
             spawner.Start(now: 0f);
 
             // Act:     advance time to just past 4 s
@@ -127,6 +127,29 @@ namespace TFM.Shooter.Tests
 
             // Assert: now the third target has spawned
             Assert.AreEqual(3, spawned.Count);
+        }
+
+        [Test]
+        public void HandleHit_VisibleTarget_DespawnsWithHitAndSecondsVisible()
+        {
+            // Arrange
+            var spawner = CreateSpawner(new List<int>());
+            var reasons = new List<DespawnReason>();
+            float secondsVisible = 0f;
+            spawner.Despawned += (index, reason, seconds) =>
+            {
+                reasons.Add(reason);
+                secondsVisible = seconds;
+            };
+
+            // Act: start at 10, then hit 1.5 seconds later
+            spawner.Start(10);
+            spawner.HandleHit(11.5f);
+
+            // Assert: how many despawns, with which reason, and how many seconds?
+            Assert.AreEqual(1, reasons.Count);                      // it despawned once
+            Assert.AreEqual(DespawnReason.Hit, reasons[0]);         // because of a hit
+            Assert.AreEqual(1.5f, secondsVisible, 0.001f);          // after 1.5 seconds
         }
 
 
