@@ -42,7 +42,7 @@ public class ObjetivosManager : MonoBehaviour
         InitLogFile();   // <- prepare local log file
 
         logger = new ShooterLogger(AppendLogToFile, AppendLogToSession);
-        logger?.GameStarted(GetGameModeName(), DateTime.Now);
+        logger.GameStarted(GetGameModeName(), DateTime.Now);
 
         if (objetivos.Length > 0)
         {
@@ -58,29 +58,6 @@ public class ObjetivosManager : MonoBehaviour
         }
         
     }
-
-    private void AppendLogToFile(string line)
-    {
-        if (string.IsNullOrEmpty(logPath)) return;
-
-        try
-        {
-            File.AppendAllText(logPath, line + "\n");
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError("[ObjetivosManager] Error writing log: " + ex);
-        }
-    }
-
-    private void AppendLogToSession(string line)
-    {
-        if (ParticipantSession.Instance == null) 
-            return;
-
-        ParticipantSession.Instance.AppendLog(line);
-    }
-
 
     private string GetGameModeName()
     {
@@ -119,12 +96,12 @@ public class ObjetivosManager : MonoBehaviour
 
         if (reason == DespawnReason.Hit)
         {
-            logger?.TargetHit(secondsVisible);
+            logger.TargetHit(secondsVisible);
             puntos++;
         }
         else
         {
-            logger?.TargetMissed();
+            logger.TargetMissed();
         }
 
         Debug.Log("Objeto desactivado: " + obj.name);
@@ -132,6 +109,27 @@ public class ObjetivosManager : MonoBehaviour
 
     // -------------------- LOGGING --------------------
 
+    private void AppendLogToFile(string line)
+    {
+        if (string.IsNullOrEmpty(logPath)) return;
+
+        try
+        {
+            File.AppendAllText(logPath, line + "\n");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("[ObjetivosManager] Error writing log: " + ex);
+        }
+    }
+
+    private void AppendLogToSession(string line)
+    {
+        if (ParticipantSession.Instance == null)
+            return;
+
+        ParticipantSession.Instance.AppendLog(line);
+    }
     void InitLogFile()
     {
         try
