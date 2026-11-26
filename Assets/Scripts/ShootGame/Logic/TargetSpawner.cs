@@ -10,7 +10,7 @@ namespace TFM.Shooter
     {
         private readonly int targetCount;
         private readonly float respawnSeconds;
-        private readonly Func<int, int> pick;
+        private readonly Func<int, int> chooseTargetIndex;
 
         /// <summary>Raised with the index of the target that must appear.</summary>
         public event Action<int> Spawned;
@@ -21,11 +21,11 @@ namespace TFM.Shooter
         private int currentTarget;
         private float nextTick;
 
-        public TargetSpawner(int targetCount, float respawnSeconds, Func<int, int> pick)
+        public TargetSpawner(int targetCount, float respawnSeconds, Func<int, int> chooseTargetIndex)
         {
             this.targetCount = targetCount;
             this.respawnSeconds = respawnSeconds;
-            this.pick = pick;
+            this.chooseTargetIndex = chooseTargetIndex;
         }
 
         public void Start(float now)
@@ -44,7 +44,7 @@ namespace TFM.Shooter
 
         private void Spawn(float now)
         {
-            currentTarget = pick(targetCount);
+            currentTarget = chooseTargetIndex(targetCount);
             Spawned?.Invoke(currentTarget);
             nextTick = now + respawnSeconds;
         }

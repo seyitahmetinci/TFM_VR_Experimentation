@@ -8,13 +8,19 @@ namespace TFM.Shooter.Tests
 {
     public class TargetSpawnerTests
     {
+        private static TargetSpawner CreateSpawner(List<int> spawned)
+        {
+            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, chooseTargetIndex: count => 2);
+            spawner.Spawned += index => spawned.Add(index);
+            return spawner;
+        }
+
         [Test]
         public void Start_SpawnsOneTarget_ChosenByThePick()
         {
             // Arrange
-            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, pick: max => 2);
             var spawned = new List<int>();
-            spawner.Spawned += index => spawned.Add(index);
+            var spawner = CreateSpawner(spawned);
 
             // Act
             spawner.Start(now: 0f);
@@ -29,9 +35,8 @@ namespace TFM.Shooter.Tests
         public void Update_BeforeTheTick_DoesNotSpawn()
         {
             // Arrange: same spawner as before, and start it at t = 0
-            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, pick: max => 2);
             var spawned = new List<int>();
-            spawner.Spawned += index => spawned.Add(index);
+            var spawner = CreateSpawner(spawned);
             spawner.Start(now: 0f);
 
             // Act:     advance time to 3.99 s
@@ -45,9 +50,9 @@ namespace TFM.Shooter.Tests
         public void Update_AtTheTick_DoesNotSpawn()
         {
             // Arrange: same spawner as before, and start it at t = 0
-            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, pick: max => 2);
             var spawned = new List<int>();
-            spawner.Spawned += index => spawned.Add(index);
+            var spawner = CreateSpawner(spawned);
+            
             spawner.Start(now: 0f);
 
             // Act:     advance time to 4 s
@@ -62,7 +67,7 @@ namespace TFM.Shooter.Tests
         {
             // Arrange: same spawner as before, and start it at t = 0
             var picks = new Queue<int>(new[] { 2, 5 });
-            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, pick: max => picks.Dequeue());
+            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, chooseTargetIndex: count => picks.Dequeue());
             var log = new List<string>();
             spawner.Spawned += index => log.Add("spawn " + index);
             spawner.Despawned += (index, reason) => log.Add("despawn " + index + " " + reason);
