@@ -41,7 +41,7 @@ namespace TFM.Shooter
             {
                 if (isTargetVisible)  // only for the timeout announcement
                 {
-                    Despawn(now);
+                    Despawn(now, DespawnReason.Timeout);
                 }
                 Spawn(now);  // always spawn after respawn timer expired
             }
@@ -56,18 +56,16 @@ namespace TFM.Shooter
             isTargetVisible = true;
         }
 
-        private void Despawn(float now)
+        private void Despawn(float now, DespawnReason despawnReason)
         {
             float secondsVisible = now - spawnedAt;
-            Despawned?.Invoke(currentTarget, DespawnReason.Timeout, secondsVisible);
+            Despawned?.Invoke(currentTarget, despawnReason, secondsVisible);
             isTargetVisible = false;
         }
 
         public void HandleHit(float now)
         {
-            float secondsVisible = now - spawnedAt;
-            Despawned?.Invoke(currentTarget, DespawnReason.Hit, secondsVisible);
-            isTargetVisible = false;
+            Despawn(now, DespawnReason.Hit);
         }
     }
 
