@@ -1,12 +1,49 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public abstract class Gun : MonoBehaviour
 {
     public Transform bulletSpawnPoint;
     public float bulletSpeed = 10;
     public TMP_Text scoreText;
+    [SerializeField] LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
+    string _cachedScoreLabel = "Score";
+
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+        RefreshScoreLabel();
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
+    void OnLocaleChanged(Locale _) => RefreshScoreLabel();
+
+    void RefreshScoreLabel()
+    {
+        var handle = scoreLabel.GetLocalizedStringAsync();
+        handle.Completed += op =>
+        {
+            _cachedScoreLabel = op.Status == AsyncOperationStatus.Succeeded && !string.IsNullOrEmpty(op.Result)
+                ? op.Result
+                : "Score";
+        };
+    }
+
+    protected void Puntaje()
+    {
+        if (scoreText == null || ObjetivosManager.Instance == null)
+            return;
+
+        scoreText.text = $"{_cachedScoreLabel} {ObjetivosManager.Instance.Score}";
+    }
 
     protected void Shoot()
     {
