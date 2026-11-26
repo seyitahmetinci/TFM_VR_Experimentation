@@ -8,7 +8,6 @@ public class ObjetivosManager : MonoBehaviour
     public static ObjetivosManager Instance;
 
     [Header("Target Settings")]
-    public string tagToFind = "Disparable";
     public float tiempoRespawn = 4f;
 
     [Header("Log Settings")]
@@ -18,7 +17,7 @@ public class ObjetivosManager : MonoBehaviour
     [Tooltip("Optional ABSOLUTE directory path. If empty, uses Application.persistentDataPath.")]
     public string customLogDirectory;
 
-    private GameObject[] objetivos;
+    private Target[] objetivos;
 
     private TargetSpawner spawner;
     private ShooterLogger logger;
@@ -35,8 +34,13 @@ public class ObjetivosManager : MonoBehaviour
 
     void Start()
     {
-        objetivos = GameObject.FindGameObjectsWithTag(tagToFind);
+        objetivos = FindObjectsByType<Target>();
         Debug.Log("Objetivos encontrados: " + objetivos.Length);
+
+        foreach(var target in objetivos)
+        {
+            target.WasHit += HandleHit;
+        }
 
         PrintAllTaggedObjectNames();
         DisableAllTaggedObjects();
@@ -84,16 +88,16 @@ public class ObjetivosManager : MonoBehaviour
     // -------------------- SPAWN / DESPAWN --------------------
     private void OnTargetSpawned(int index)
     {
-        GameObject obj = objetivos[index];
-        obj.SetActive(true);
-        logger.TargetSpawned(obj.name);
-        Debug.Log("Objeto activado: " + obj.name);
+        Target target = objetivos[index];
+        target.gameObject.SetActive(true);
+        logger.TargetSpawned(target.name);
+        Debug.Log("Objeto activado: " + target.name);
     }
 
     private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
     {
-        GameObject obj = objetivos[index];
-        obj.SetActive(false);
+        Target target = objetivos[index];
+        target.gameObject.SetActive(false);
 
         if (reason == DespawnReason.Hit)
         {
@@ -106,7 +110,7 @@ public class ObjetivosManager : MonoBehaviour
             logger.TargetMissed();
         }
 
-        Debug.Log("Objeto desactivado: " + obj.name);
+        Debug.Log("Objeto desactivado: " + target.name);
     }
 
     // -------------------- LOGGING --------------------
@@ -170,17 +174,17 @@ public class ObjetivosManager : MonoBehaviour
 
     public void PrintAllTaggedObjectNames()
     {
-        foreach (GameObject obj in objetivos)
+        foreach (var target in objetivos)
         {
-            Debug.Log("Tagged Object: " + obj.name);
+            Debug.Log("Tagged Object: " + target.gameObject.name);
         }
     }
 
     void DisableAllTaggedObjects()
     {
-        foreach (GameObject obj in objetivos)
+        foreach (var target in objetivos)
         {
-            obj.SetActive(false);
+            target.gameObject.SetActive(false);
         }
     }
 
