@@ -5,7 +5,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using TMPro;
 
-public class FuncionamientoPistola : MonoBehaviour
+public class FuncionamientoPistola : Gun
 {
     public Transform bulletSpawnPoint;
     public GameObject bulletPrefab;
