@@ -80,7 +80,7 @@ public class ObjetivosManager : MonoBehaviour
         spawner?.Update(Time.time);
     }
 
-    public void HandleHit()
+    private void HandleHit()
     {
         spawner?.HandleHit(Time.time);
     }
@@ -104,6 +104,7 @@ public class ObjetivosManager : MonoBehaviour
             logger.TargetHit(secondsVisible);
             Score++;
             ScoreChanged?.Invoke(Score);
+            Debug.Log("Puntos: " + Score);
         }
         else
         {

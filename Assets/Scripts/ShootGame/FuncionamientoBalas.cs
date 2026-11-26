@@ -17,13 +17,11 @@ public class FuncionamientoBalas : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision) {
 
-        if (!collision.gameObject.CompareTag("Disparable")) return;
+        if (!collision.gameObject.TryGetComponent(out IShootable shootable)) return;
 
         Debug.Log("Objetivo destruido");
-        ObjetivosManager.Instance.HandleHit();
+        shootable.TakeHit();
         gameObject.SetActive(false);
         Debug.Log("Bala destruida");
-        Debug.Log("Puntos: " + ObjetivosManager.Instance.Score);
-
     }
 }
