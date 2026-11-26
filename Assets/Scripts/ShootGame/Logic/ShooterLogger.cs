@@ -1,5 +1,4 @@
 using System;
-using Unity.Android.Gradle;
 
 namespace TFM.Shooter
 {
@@ -16,6 +15,31 @@ namespace TFM.Shooter
         {
             this.writeToFile = writeToFile;
             this.writeToSession = writeToSession;
+        }
+
+        public void GameStarted(string mode, DateTime startTime)
+        {
+            // file header
+            WriteFileOnly("Reaction time Log Inmersive");
+            WriteFileOnly($"Created: {startTime:G}");
+            WriteFileOnly("=====================================");
+            WriteFileOnly("");
+
+            WriteSessionOnly("");
+            WriteSessionOnly("=== Shooter Game - Reaction Time Log ===");
+            WriteSessionOnly($"Mode: {mode}");
+            WriteSessionOnly($"Started: {startTime:G}");
+            WriteSessionOnly("");
+        }
+
+        public void GameEnded(int score, DateTime endTime)
+        {
+            WriteSessionOnly("");
+            WriteSessionOnly("=== Shooter Game Ended ===");
+            WriteSessionOnly($"End time: {endTime:G}");
+            WriteSessionOnly($"Final Score: {score}");
+            WriteSessionOnly($"Total Spawns: {spawnCount}");
+            WriteSessionOnly("");
         }
 
         public void TargetMissed()
@@ -36,25 +60,20 @@ namespace TFM.Shooter
             spawnCount++;
             Write($"Spawned object {spawnCount}: {targetName}");
         }
-
-        public void GameEnded(int score, DateTime endTime)
-        {
-            WriteSessionOnly("");
-            WriteSessionOnly("=== Shooter Game Ended ===");
-            WriteSessionOnly($"End time: {endTime.ToString("G")}");
-            WriteSessionOnly($"Final Score: {score}");
-            WriteSessionOnly($"Total Spawns: {spawnCount}");
-            WriteSessionOnly("");
-        }
-
+       
         private void Write(string line)
         {
-            writeToFile?.Invoke(line);
+            WriteFileOnly(line);
 
             if (!string.IsNullOrEmpty(line))
             {
                WriteSessionOnly(line);
             }
+        }
+
+        private void WriteFileOnly(string line)
+        {
+            writeToFile?.Invoke(line);
         }
 
         private void WriteSessionOnly(string line)

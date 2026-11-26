@@ -97,6 +97,40 @@ namespace TFM.Shooter.Tests
         }
 
         [Test]
+        public void GameStarted_WritesASeparateHeaderToEachLog()
+        {
+            // Arrange
+            var fileLines = new List<string>();
+            var sessionLines = new List<string>();
+            var logger = CreateLogger(fileLines, sessionLines);
+            var startTime = new DateTime(2026, 11, 26, 12, 27, 4);
+
+            // Act:     start the game with mode "Desktop"
+            string gameMode = "Desktop";
+            logger.GameStarted(gameMode, startTime);
+
+            // Assert: the file header
+            CollectionAssert.AreEqual(new[]
+            {
+                "Reaction time Log Inmersive",
+                $"Created: {startTime:G}",
+                "=====================================",
+                ""
+            }, fileLines);
+
+            var expected = new[]
+            {
+                  "",
+                  "=== Shooter Game - Reaction Time Log ===",
+                  $"Mode: {gameMode}",
+                  $"Started: {startTime:G}",
+                  ""
+              };
+            CollectionAssert.AreEqual(expected, sessionLines);
+
+        }
+
+        [Test]
         public void GameEnded_WritesSummaryToSessionOnly()
         {
             // Arrange
@@ -126,5 +160,7 @@ namespace TFM.Shooter.Tests
             CollectionAssert.AreEqual(expected, sessionLines);
 
         }
+
+       
     }
 }
