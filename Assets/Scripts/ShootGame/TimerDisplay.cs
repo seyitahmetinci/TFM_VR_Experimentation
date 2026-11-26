@@ -1,38 +1,21 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
-[RequireComponent(typeof(TMP_Text))]
-public class TimerDisplay : MonoBehaviour
+public class TimerDisplay : LocalizedDisplay
 {
-    private TMP_Text _timerText;
-    private string _label = "Time Left";
-    private int _secondsLeft = -1;
     [SerializeField] LocalizedString timeLeftLabel = new LocalizedString("TimeLEftShooting", "Time Left");
+    private int _secondsLeft = -1;
 
     private Countdown _countdown;
 
-    private void Awake()
-    {
-        _timerText = GetComponent<TMP_Text>();
-        _countdown = GetComponentInParent<Countdown>();
-    }
-
-    void OnEnable()
-    {
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-        RefreshTimeLeftLabel();
-    }
-
-    void OnDisable()
-    {
-        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-    }
+    protected override LocalizedString LabelSource => timeLeftLabel;
+    protected override string FallbackLabel => "Time Left";
+    protected override string Format(string label) => $"{label} {(_secondsLeft / 60):00}:{(_secondsLeft % 60):00}";
+    protected override bool HasValue => _secondsLeft >= 0;
 
     private void Start()
     {
+        _countdown = GetComponentInParent<Countdown>();
         if (_countdown == null) return;
         _countdown.SecondChanged += OnSecondChanged;
     }
@@ -42,33 +25,10 @@ public class TimerDisplay : MonoBehaviour
         _countdown.SecondChanged -= OnSecondChanged;
     }
 
-    void OnLocaleChanged(Locale _) => RefreshTimeLeftLabel();
-
-    void RefreshTimeLeftLabel()
-    {
-        var handle = timeLeftLabel.GetLocalizedStringAsync();
-        handle.Completed += op =>
-        {
-            _label = op.Status == AsyncOperationStatus.Succeeded && !string.IsNullOrEmpty(op.Result)
-                ? op.Result
-                : "Time Left";
-            Render();
-        };
-    }
-
-
     private void OnSecondChanged(int secondsLeft)
     {
         _secondsLeft = secondsLeft;
         Render();
     }
 
-    private void Render()
-    {
-        if (_timerText == null || _secondsLeft < 0) return;
-
-        int minutes = _secondsLeft / 60;
-        int seconds = _secondsLeft % 60;
-        _timerText.text = $"{_label} {minutes:00}:{seconds:00}";
-    }
 }
