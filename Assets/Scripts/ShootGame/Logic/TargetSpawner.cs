@@ -65,6 +65,8 @@ namespace TFM.Shooter
 
         public void HandleHit(float now)
         {
+            if (!isTargetVisible) return; // This is to prevent hitting a target twice ( will avoid counting score twice)
+
             Despawn(now, DespawnReason.Hit);
         }
     }

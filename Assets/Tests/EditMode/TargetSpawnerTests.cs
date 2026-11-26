@@ -177,5 +177,32 @@ namespace TFM.Shooter.Tests
             CollectionAssert.AreEqual(expected, log);
         }
 
+        [Test]
+        public void HandleHit_AlreadyHit_IsIgnored()
+        {
+            // Arrange
+            var picks = new Queue<int>(new[] { 2, 5 });
+            var spawner = new TargetSpawner(targetCount: 6, respawnSeconds: 4f, chooseTargetIndex: count => picks.Dequeue());
+            var log = new List<string>();
+            spawner.Spawned += index => log.Add("spawn " + index);
+            spawner.Despawned += (index, reason, secondsVisible) => log.Add("despawn " + index + " " + reason);
+            spawner.Start(now: 0f);
+
+
+            // Act
+            spawner.HandleHit(1.5f);
+            spawner.HandleHit(1.5f);
+
+            //Assert
+            // Assert: the two entries in the "Announced" column
+            var expected = new List<string>()
+            {
+                "spawn 2",
+                "despawn 2 Hit",
+            };
+            CollectionAssert.AreEqual(expected, log);
+
+        }
+
     }
 }
