@@ -9,25 +9,46 @@ namespace TFM.Shooter
     public class TargetSpawner
     {
         private readonly int targetCount;
+        private readonly float respawnSeconds;
         private readonly Func<int, int> pick;
 
         /// <summary>Raised with the index of the target that must appear.</summary>
         public event Action<int> Spawned;
 
+        /// <summary>Raised with the index of the target that must disappear.</summary>
+        public event Action<int, DespawnReason> Despawned;
+
+        private int currentTarget;
+        private float nextTick;
+
         public TargetSpawner(int targetCount, float respawnSeconds, Func<int, int> pick)
         {
             this.targetCount = targetCount;
+            this.respawnSeconds = respawnSeconds;
             this.pick = pick;
         }
 
         public void Start(float now)
         {
-            Spawned?.Invoke(pick(targetCount));
+            Spawn(now);
         }
 
-        public void Update(float time)
+        public void Update(float now)
         {
+            if(now > nextTick)
+            {
+                Despawned?.Invoke(currentTarget, DespawnReason.Timeout);
+                Spawn(now);
+            }
+        }
 
+        private void Spawn(float now)
+        {
+            currentTarget = pick(targetCount);
+            Spawned?.Invoke(currentTarget);
+            nextTick = now + respawnSeconds;
         }
     }
+
+    public enum DespawnReason { Hit, Timeout}
 }
