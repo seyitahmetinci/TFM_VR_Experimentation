@@ -15,7 +15,7 @@ public class RaycastMirilla : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, Range))
         {
-            Color color = hit.collider.CompareTag("Disparable") ? Color.magenta : Color.yellow;
+            Color color = hit.transform.TryGetComponent(out IShootable _) ? Color.magenta : Color.yellow;
             DrawLine(hit.point, color);
         }
         else
