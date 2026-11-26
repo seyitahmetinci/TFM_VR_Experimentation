@@ -25,7 +25,6 @@ public class ObjetivosManager : MonoBehaviour
   
     public int puntos = 0;
     private string logPath;
-    private int nlogs = 1;
 
     void Awake()
     {
@@ -43,7 +42,7 @@ public class ObjetivosManager : MonoBehaviour
         InitLogFile();   // <- prepare local log file
 
         logger = new ShooterLogger(AppendLogToFile, AppendLogToSession);
-        logger.GameStarted(GetGameModeName(), DateTime.Now);
+        logger?.GameStarted(GetGameModeName(), DateTime.Now);
 
         if (objetivos.Length > 0)
         {
@@ -109,12 +108,7 @@ public class ObjetivosManager : MonoBehaviour
     {
         GameObject obj = objetivos[index];
         obj.SetActive(true);
-
-        if (nlogs < 16)
-        {
-            SafeAppendLog($"Spawned object {nlogs}: {obj.name}");
-            nlogs++;
-        }
+        logger.TargetSpawned(obj.name);
         Debug.Log("Objeto activado: " + obj.name);
     }
 
@@ -125,14 +119,12 @@ public class ObjetivosManager : MonoBehaviour
 
         if (reason == DespawnReason.Hit)
         {
-            SafeAppendLog($"Reaction time: {secondsVisible:F3} seconds");
-            SafeAppendLog("");   // blank line
+            logger?.TargetHit(secondsVisible);
             puntos++;
         }
         else
         {
-            SafeAppendLog("Manual despawn");
-            SafeAppendLog("");
+            logger?.TargetMissed();
         }
 
         Debug.Log("Objeto desactivado: " + obj.name);
@@ -171,28 +163,6 @@ public class ObjetivosManager : MonoBehaviour
         {
             Debug.LogError("[ObjetivosManager] Error creating log file: " + ex);
             logPath = null;
-        }
-    }
-
-    void SafeAppendLog(string line)
-    {
-        // Write to local detailed log file
-        if (!string.IsNullOrEmpty(logPath))
-        {
-            try
-            {
-                File.AppendAllText(logPath, line + "\n");
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError("[ObjetivosManager] Error writing log: " + ex);
-            }
-        }
-
-        // Also write to ParticipantSession log (main session log)
-        if (ParticipantSession.Instance != null && !string.IsNullOrEmpty(line))
-        {
-            ParticipantSession.Instance.AppendLog(line);
         }
     }
 
@@ -237,14 +207,6 @@ public class ObjetivosManager : MonoBehaviour
     /// </summary>
     void OnDestroy()
     {
-        if (ParticipantSession.Instance != null)
-        {
-            ParticipantSession.Instance.AppendLog("");
-            ParticipantSession.Instance.AppendLog($"=== Shooter Game Ended ===");
-            ParticipantSession.Instance.AppendLog($"End time: {DateTime.Now:G}");
-            ParticipantSession.Instance.AppendLog($"Final Score: {puntos}");
-            ParticipantSession.Instance.AppendLog($"Total Spawns: {nlogs - 1}");
-            ParticipantSession.Instance.AppendLog("");
-        }
+        logger?.GameEnded(puntos, DateTime.Now);
     }
 }
