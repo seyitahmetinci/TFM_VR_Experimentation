@@ -147,7 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79e1c99b47d43c4fa8ac52a8ddfc463, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
+  bulletPrefab: {fileID: 0}
   bulletSpawnPoint: {fileID: 633286139172713857}
   bulletSpeed: 30
   scoreText: {fileID: 4888474426699775614}
