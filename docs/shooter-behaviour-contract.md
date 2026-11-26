@@ -319,3 +319,16 @@ Reaction time: 1.582 seconds
 
 
 ```
+
+## 4. Comparison after connecting TargetSpawner (2026-11-26, commit 9129070)
+
+The same scripted 60 s round was played on the new code, with `ParticipantSession` and `SceneTracker` present.
+
+- With target names, dates, scores and each outcome line (`Reaction time` or `Manual despawn`) masked, the local log
+  and the session log have identical structure to run 2 (48 and 47 lines).
+- 15 spawns, 12 reaction-time lines, 3 `Manual despawn` lines, `shooterScore=12`, `PreviousScene=ShooterScene`.
+- Ticks fell on 4 s steps as before, and scripted hits gave reaction times of about 1.6 s as before.
+- Spawns 4 and 7 were meant to be misses but were hit. The editor log shows shots from the pistol's input action
+  during the run, which the script does not use, so these were manual input.
+- Not covered by this run: a second hit on the same target (covered only by the unit test), variants other than
+  `V1_Basic_Version`, and VR mode.
