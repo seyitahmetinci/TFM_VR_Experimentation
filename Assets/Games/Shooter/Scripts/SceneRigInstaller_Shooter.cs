@@ -1,14 +1,17 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
 public class SceneRigInstaller_Shooter : MonoBehaviour
 {
     [Header("Rig Prefabs")]
     [SerializeField] private GameObject desktopRigPrefab;          // normal Desktop rig
-    [SerializeField] private GameObject desktopRigPrefab_Voz;      // Desktop rig for voice control
+    [FormerlySerializedAs("desktopRigPrefab_Voz")]
+    [SerializeField] private GameObject desktopVoiceRigPrefab;      // Desktop rig for voice control
     [SerializeField] private GameObject vrRigPrefab;               // XR Origin rig
 
     [Header("Scene References")]
-    [SerializeField] private GameObject vozObject;                 // if active -> use voice desktop rig
+    [FormerlySerializedAs("vozObject")]
+    [SerializeField] private GameObject voiceVersionObject;         // if active -> use voice desktop rig
     [SerializeField] private Transform spawnPoint;
 
     private void Start()
@@ -41,9 +44,9 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     {
         if (mode == GameMode.VR) return vrRigPrefab;
 
-        bool isVoiceRound = vozObject != null
-              && PlayerPrefs.GetString("ObjectToActivate", "") == vozObject.name;
-        return isVoiceRound ? desktopRigPrefab_Voz : desktopRigPrefab;
+        bool isVoiceRound = voiceVersionObject != null
+              && PlayerPrefs.GetString("ObjectToActivate", "") == voiceVersionObject.name;
+        return isVoiceRound ? desktopVoiceRigPrefab : desktopRigPrefab;
     }
 
     /// <summary>
