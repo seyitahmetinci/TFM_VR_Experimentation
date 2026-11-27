@@ -2,18 +2,21 @@ using System;
 using TFM.Shooter;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 public class Countdown : MonoBehaviour
 {
     private const string GameOverScene = "GameOverScene";
-    [SerializeField] private float tiempo = 60f;
+
+    [FormerlySerializedAs("tiempo")]
+    [SerializeField] private float roundSeconds = 60f;
     public event Action<int> SecondChanged;
 
     private RoundTimer timer;
 
     private void OnEnable()
     {
-        timer = new RoundTimer(tiempo);
+        timer = new RoundTimer(roundSeconds);
         timer.SecondChanged += OnSecondChanged;
         timer.Finished += EndShooterSession;
     }
