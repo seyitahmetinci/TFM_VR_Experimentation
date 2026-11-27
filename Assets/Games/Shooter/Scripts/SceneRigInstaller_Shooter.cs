@@ -11,18 +11,17 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [SerializeField] private GameObject vozObject;                 // if active -> use voice desktop rig
     [SerializeField] private Transform spawnPoint;
 
-    void Start()
+    private void Start()
     {
         if (GameSettings.Instance.HasSavedMode())
             Install();
     }
 
-    void Install()
+    private void Install()
     {
         var mode = GameSettings.Instance.CurrentMode;
         XRBootstrapper.Instance.ApplyMode(mode);
 
-        // --- pick rig prefab ---
         var prefab = ChooseRigPrefab(mode);
 
         if (prefab == null)
@@ -31,12 +30,10 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
             return;
         }
 
-        // --- spawn rig ---
         var pos = spawnPoint ? spawnPoint.position : Vector3.zero;
         var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
         var rig = Instantiate(prefab, pos, rot);
 
-        // --- NEW: activate the correct sub-objects for this rig ---
         ApplyControllerSelectionToRig(rig);
     }
 
@@ -51,12 +48,12 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     /// <summary>
     /// Switches on the saved controller object inside the spawned rig.
     /// </summary>
-    void ApplyControllerSelectionToRig(GameObject rigRoot)
+    private void ApplyControllerSelectionToRig(GameObject rigRoot)
     {
         string controllerName = PlayerPrefs.GetString("ControllerToActivate", "");
         if (string.IsNullOrEmpty(controllerName)) return;
           
-        var ctrl = FindChildRecursive(rigRoot.transform, controllerName);
+        var ctrl = FindChild(rigRoot.transform, controllerName);
         if (ctrl == null)
         {
             Debug.LogWarning($"[RigInstall] Could not find controller '{controllerName}' under rig '{rigRoot.name}'");
@@ -67,11 +64,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         Debug.Log($"[RigInstall] Activated controller in rig: {controllerName}");
     }
 
-    /// <summary>
-    /// Recursively search by name in children of root.
-    /// (Works even if the object is inactive in the prefab.)
-    /// </summary>
-    GameObject FindChildRecursive(Transform root, string targetName)
+    private GameObject FindChild(Transform root, string targetName)
     {
         foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
         {
