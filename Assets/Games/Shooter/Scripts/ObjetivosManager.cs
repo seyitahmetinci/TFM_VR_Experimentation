@@ -2,6 +2,7 @@ using System;
 using TFM.Shooter;
 using UnityEngine;
 
+[DefaultExecutionOrder(100)]   // start after ActivateObjectOnStart has switched on the version
 public class ObjetivosManager : MonoBehaviour
 {
     public static ObjetivosManager Instance { get; private set; }

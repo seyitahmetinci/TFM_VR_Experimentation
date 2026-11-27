@@ -41,7 +41,8 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     {
         if (mode == GameMode.VR) return vrRigPrefab;
 
-        bool isVoiceRound = vozObject != null && vozObject.activeInHierarchy;
+        bool isVoiceRound = vozObject != null
+              && PlayerPrefs.GetString("ObjectToActivate", "") == vozObject.name;
         return isVoiceRound ? desktopRigPrefab_Voz : desktopRigPrefab;
     }
 
