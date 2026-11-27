@@ -24,17 +24,19 @@ public class ObjetivosManager : MonoBehaviour
     private ShooterLogger logger;
 
     private void Awake() => Instance = this;
+
     private void Start()
     {
         objetivos = FindObjectsByType<Target>();
 
-        foreach(var target in objetivos)
+        foreach (var target in objetivos)
         {
             target.WasHit += HandleHit;
             target.gameObject.SetActive(false);
         }
 
-        var logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now, message => Debug.LogError("[ObjetivosManager] " + message));
+        var logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now,
+            message => Debug.LogError("[ObjetivosManager] " + message));
         if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
@@ -46,7 +48,9 @@ public class ObjetivosManager : MonoBehaviour
             return;
         }
 
-        spawner = new TargetSpawner(targetCount: objetivos.Length, respawnSeconds: tiempoRespawn,
+        spawner = new TargetSpawner(
+            targetCount: objetivos.Length,
+            respawnSeconds: tiempoRespawn,
             chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
         spawner.Spawned += OnTargetSpawned;
         spawner.Despawned += OnTargetDespawned;
@@ -91,13 +95,13 @@ public class ObjetivosManager : MonoBehaviour
 
     private string GetLogDirectory()
     {
-        return string.IsNullOrWhiteSpace(customLogDirectory) ? 
-            Application.persistentDataPath : customLogDirectory;
+        return string.IsNullOrWhiteSpace(customLogDirectory)
+            ? Application.persistentDataPath
+            : customLogDirectory;
     }
 
     private void AppendLogToSession(string line)
     {
-        if (ParticipantSession.Instance != null)  ParticipantSession.Instance.AppendLog(line);
+        if (ParticipantSession.Instance != null) ParticipantSession.Instance.AppendLog(line);
     }
-
 }
