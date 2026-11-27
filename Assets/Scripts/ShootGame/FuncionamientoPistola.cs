@@ -3,24 +3,11 @@ using UnityEngine.InputSystem;
 public class FuncionamientoPistola : Gun
 {
     public InputActionProperty shootAction;
-    public bool disparo = false;
-    public bool disparado = true;
-
+    private bool wasPressed;
     private void Update()
     {
-        float shoot = shootAction.action.ReadValue<float>();
-        if (shoot == 1)
-            disparo = true;
-        else
-        {
-            disparo = false;
-            disparado = true;
-        }
-
-        if (disparo && disparado)
-        {
-            Shoot();
-            disparado = false;
-        }
+        bool isPressed = shootAction.action.ReadValue<float>() == 1;
+        if (isPressed && !wasPressed) Shoot();
+        wasPressed = isPressed;
     }
 }
