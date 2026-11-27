@@ -5,19 +5,20 @@ using UnityEngine.SceneManagement;
 
 public class Countdown : MonoBehaviour
 {
+    private const string GameOverScene = "GameOverScene";
     [SerializeField] private float tiempo = 60f;
     public event Action<int> SecondChanged;
 
     private RoundTimer _timer;
 
-    void OnEnable()
+    private void OnEnable()
     {
         _timer = new RoundTimer(tiempo);
         _timer.SecondChanged += OnSecondChanged;
         _timer.Finished += EndShooterSession;
     }
 
-    void Update()
+    private void Update()
     {
         _timer.Tick(Time.deltaTime);
     }
@@ -27,7 +28,7 @@ public class Countdown : MonoBehaviour
         SecondChanged?.Invoke(secondsLeft);
     }
 
-    void EndShooterSession()
+    private void EndShooterSession()
     {
         if (SceneTracker.Instance != null)
         {
@@ -36,6 +37,6 @@ public class Countdown : MonoBehaviour
             SceneTracker.Instance.SetShooterResults(score);
         }
 
-        SceneManager.LoadScene("GameOverScene");
+        SceneManager.LoadScene(GameOverScene);
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine.Localization;
 
 public class ScoreDisplay : LocalizedDisplay
 {
-    [SerializeField] LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
+    [SerializeField] private LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
     private int _score;
     protected override LocalizedString LabelSource => scoreLabel;
     protected override string FallbackLabel => "Score";

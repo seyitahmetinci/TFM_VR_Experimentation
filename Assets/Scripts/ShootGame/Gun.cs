@@ -24,7 +24,6 @@ public abstract class Gun : MonoBehaviour
     {
         if (pool == null) return;
 
-        Debug.Log("Shoot");
         var bullet = pool.Get();
         bullet.transform.position = bulletSpawnPoint.position;
         bullet.transform.rotation = bulletSpawnPoint.rotation;

@@ -3,7 +3,7 @@ using UnityEngine.Localization;
 
 public class TimerDisplay : LocalizedDisplay
 {
-    [SerializeField] LocalizedString timeLeftLabel = new LocalizedString("TimeLEftShooting", "Time Left");
+    [SerializeField] private LocalizedString timeLeftLabel = new LocalizedString("TimeLEftShooting", "Time Left");
     private int _secondsLeft = -1;
 
     private Countdown _countdown;

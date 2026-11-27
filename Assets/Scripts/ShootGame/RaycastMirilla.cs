@@ -5,13 +5,13 @@ public class RaycastMirilla : MonoBehaviour
     private const float Range = 20f;
     private const float Width = 0.02f;
     [SerializeField] private LineRenderer lineRenderer;
-    void Start()
+    private void Start()
     {
         lineRenderer.startWidth = Width;
         lineRenderer.endWidth = Width;
         lineRenderer.positionCount = 2;
     }
-    void Update()
+    private void Update()
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, Range))
         {
@@ -24,7 +24,7 @@ public class RaycastMirilla : MonoBehaviour
         }
     }
 
-    void DrawLine(Vector3 end, Color color)
+    private void DrawLine(Vector3 end, Color color)
     {
         Debug.DrawLine(transform.position, end, color);
         lineRenderer.material.color = color;
