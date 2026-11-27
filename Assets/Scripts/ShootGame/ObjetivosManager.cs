@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using TFM.Shooter;
 using UnityEngine;
 
@@ -25,7 +24,7 @@ public class ObjetivosManager : MonoBehaviour
     public int Score { get; private set; }
     public event Action<int> ScoreChanged;
 
-    private string logPath;
+    private LogFile logFile;
 
     void Awake()
     {
@@ -45,9 +44,12 @@ public class ObjetivosManager : MonoBehaviour
         LogTargetNames();
         HideAllTargets();
 
-        InitLogFile();   // <- prepare local log file
+        // prepare local log file
+        logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now, message => Debug.LogError("[ObjetivosManager] " + message));
+        if (!string.IsNullOrEmpty(logFile.FilePath)) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 
-        logger = new ShooterLogger(AppendLogToFile, AppendLogToSession);
+        // Create Logger
+        logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
 
         if (objetivos.Length > 0)
@@ -111,18 +113,10 @@ public class ObjetivosManager : MonoBehaviour
 
     // -------------------- LOGGING --------------------
 
-    private void AppendLogToFile(string line)
+    private string GetLogDirectory()
     {
-        if (string.IsNullOrEmpty(logPath)) return;
-
-        try
-        {
-            File.AppendAllText(logPath, line + "\n");
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError("[ObjetivosManager] Error writing log: " + ex);
-        }
+        return string.IsNullOrWhiteSpace(customLogDirectory) ? 
+            Application.persistentDataPath : customLogDirectory;
     }
 
     private void AppendLogToSession(string line)
@@ -131,39 +125,6 @@ public class ObjetivosManager : MonoBehaviour
             return;
 
         ParticipantSession.Instance.AppendLog(line);
-    }
-    void InitLogFile()
-    {
-        try
-        {
-            // choose directory
-            string dir = string.IsNullOrWhiteSpace(customLogDirectory)
-                ? Application.persistentDataPath      // default safe location
-                : customLogDirectory;
-
-            if (!Directory.Exists(dir))
-            {
-                Directory.CreateDirectory(dir);
-                Debug.Log($"[ObjetivosManager] Created log directory: {dir}");
-            }
-
-            string baseName = string.IsNullOrWhiteSpace(logFileBaseName)
-                ? "reaction-time"
-                : logFileBaseName.Trim();
-
-            string timestamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-            string fileName = $"{baseName}-{timestamp}.txt";
-
-            logPath = Path.Combine(dir, fileName);
-            File.WriteAllText(logPath, "");
-
-            Debug.Log($"[ObjetivosManager] Log file created at: {logPath}");
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError("[ObjetivosManager] Error creating log file: " + ex);
-            logPath = null;
-        }
     }
 
     // -------------------- HELPERS --------------------
