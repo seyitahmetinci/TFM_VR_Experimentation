@@ -45,16 +45,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         // --- spawn rig ---
         var pos = spawnPoint ? spawnPoint.position : Vector3.zero;
         var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
-
         var rig = Instantiate(prefab, pos, rot);
-
-        // --- kill any leftover temp camera (lobby cam etc.) ---
-        var cam = Camera.main;
-        var rigCam = rig.GetComponentInChildren<Camera>();
-        if (cam != null && rigCam != null && cam != rigCam)
-        {
-            Destroy(cam.gameObject);
-        }
 
         // --- NEW: activate the correct sub-objects for this rig ---
         ApplyControllerSelectionToRig(rig);
