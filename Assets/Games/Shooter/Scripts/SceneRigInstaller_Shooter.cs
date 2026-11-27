@@ -12,21 +12,10 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [SerializeField] private GameObject vozObject;                 // if active -> use voice desktop rig
     [SerializeField] private Transform spawnPoint;
 
-    private GameObject currentRig;
-
     void Start()
     {
         if (GameSettings.Instance.HasSavedMode())
             Install();
-        // else ModeSelectionUI will call ForceInstallNow()
-    }
-
-    public void ForceInstallNow()
-    {
-        if (currentRig != null)
-            Destroy(currentRig);
-
-        Install();
     }
 
     void Install()
@@ -58,13 +47,10 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var pos = spawnPoint ? spawnPoint.position : Vector3.zero;
         var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
 
-        if (currentRig != null)
-            Destroy(currentRig);
-
-        currentRig = Instantiate(prefab, pos, rot);
+        var rig = Instantiate(prefab, pos, rot);
 
         // --- set control scheme on PlayerInput if present ---
-        var pi = currentRig.GetComponent<PlayerInput>();
+        var pi = rig.GetComponent<PlayerInput>();
         if (pi != null)
         {
             var scheme = (mode == GameMode.VR) ? "VR" : "Desktop";
@@ -74,14 +60,14 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
         // --- kill any leftover temp camera (lobby cam etc.) ---
         var cam = Camera.main;
-        var rigCam = currentRig.GetComponentInChildren<Camera>();
+        var rigCam = rig.GetComponentInChildren<Camera>();
         if (cam != null && rigCam != null && cam != rigCam)
         {
             Destroy(cam.gameObject);
         }
 
         // --- NEW: activate the correct sub-objects for this rig ---
-        ApplyControllerSelectionToRig(currentRig);
+        ApplyControllerSelectionToRig(rig);
     }
 
     /// <summary>
