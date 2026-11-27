@@ -36,7 +36,7 @@ namespace TFM.Shooter
                 SecondChanged?.Invoke(wholeSeconds);
             }
 
-            if(remaining <= 0f)
+            if (remaining <= 0f)
             {
                 isFinished = true;
                 Finished?.Invoke();

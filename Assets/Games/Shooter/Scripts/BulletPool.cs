@@ -10,11 +10,12 @@ public class BulletPool
     {
         this.prefab = prefab;
 
-        for(int i=0; i< size; i++)
+        for (int i = 0; i < size; i++)
         {
             CreateBullet();
         }
     }
+
     public GameObject Get()
     {
         foreach (GameObject bullet in bullets)

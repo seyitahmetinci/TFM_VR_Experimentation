@@ -38,13 +38,13 @@ namespace TFM.Shooter
 
         public void Update(float now)
         {
-            if(now > nextTick)
+            if (now > nextTick)
             {
-                if (isTargetVisible)  // only for the timeout announcement
+                if (isTargetVisible) // only for the timeout announcement
                 {
                     Despawn(now, DespawnReason.Timeout);
                 }
-                Spawn(now);  // always spawn after respawn timer expired
+                Spawn(now); // always spawn after respawn timer expired
             }
         }
 
@@ -85,5 +85,5 @@ namespace TFM.Shooter
         }
     }
 
-    public enum DespawnReason { Hit, Timeout}
+    public enum DespawnReason { Hit, Timeout }
 }
