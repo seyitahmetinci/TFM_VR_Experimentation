@@ -10,10 +10,10 @@ public class NetworkRigSpawner : NetworkBehaviour
         Instance = this;
     }
 
-    [ServerRpc(RequireOwnership = false)]
-    public void SpawnRigServerRpc(bool isVR, Vector3 pos, Quaternion rot, ServerRpcParams rpcParams = default)
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void SpawnRigServerRpc(bool isVR, Vector3 pos, Quaternion rot, RpcParams rpcParams = default)
     {
-        var installer = FindObjectOfType<SceneRigInstaller>();
+        var installer = FindAnyObjectByType<SceneRigInstaller>();
         GameObject prefab = isVR ? installer.vrRigPrefab : installer.desktopRigPrefab;
 
         var oldRig = NetworkManager.SpawnManager.GetPlayerNetworkObject(rpcParams.Receive.SenderClientId);
