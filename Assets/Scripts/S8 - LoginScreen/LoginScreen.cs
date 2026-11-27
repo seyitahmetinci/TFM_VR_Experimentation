@@ -24,6 +24,7 @@ public class LoginScreen : MonoBehaviour
     public bool autoFocusInputOnStart = true;
     
     private static bool hasAutoFocused = false;
+    private bool hasLoggedIn;
 
     void Awake()
     {
@@ -313,6 +314,8 @@ public class LoginScreen : MonoBehaviour
 
     void OnOkClicked()
     {
+        if (hasLoggedIn) return;
+
         if (enableDebug)
             Debug.Log("[LoginScreen] OnOkClicked called!");
 
@@ -332,6 +335,8 @@ public class LoginScreen : MonoBehaviour
                 errorText.text = "Please enter a Participant ID.";
             return;
         }
+
+        hasLoggedIn = true;
 
         if (ParticipantSession.Instance == null)
         {
