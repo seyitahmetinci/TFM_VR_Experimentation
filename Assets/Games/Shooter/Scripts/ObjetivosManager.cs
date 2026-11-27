@@ -19,7 +19,7 @@ public class ObjetivosManager : MonoBehaviour
     [Tooltip("Folder for the log file. If empty, uses Application.persistentDataPath.")]
     [SerializeField] private string customLogDirectory;
 
-    private Target[] objetivos;
+    private Target[] targets;
     private TargetSpawner spawner;
     private ShooterLogger logger;
 
@@ -27,9 +27,9 @@ public class ObjetivosManager : MonoBehaviour
 
     private void Start()
     {
-        objetivos = FindObjectsByType<Target>();
+        targets = FindObjectsByType<Target>();
 
-        foreach (var target in objetivos)
+        foreach (var target in targets)
         {
             target.WasHit += HandleHit;
             target.gameObject.SetActive(false);
@@ -42,14 +42,14 @@ public class ObjetivosManager : MonoBehaviour
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
 
-        if (objetivos.Length == 0)
+        if (targets.Length == 0)
         {
             Debug.LogWarning("[ObjetivosManager] No targets found to spawn.");
             return;
         }
 
         spawner = new TargetSpawner(
-            targetCount: objetivos.Length,
+            targetCount: targets.Length,
             respawnSeconds: tiempoRespawn,
             chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
         spawner.Spawned += OnTargetSpawned;
@@ -71,14 +71,14 @@ public class ObjetivosManager : MonoBehaviour
 
     private void OnTargetSpawned(int index)
     {
-        Target target = objetivos[index];
+        Target target = targets[index];
         target.gameObject.SetActive(true);
         logger.TargetSpawned(target.name);
     }
 
     private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
     {
-        Target target = objetivos[index];
+        Target target = targets[index];
         target.gameObject.SetActive(false);
 
         if (reason == DespawnReason.Hit)
