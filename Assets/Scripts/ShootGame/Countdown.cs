@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class Countdown : MonoBehaviour
 {
-    public float tiempo = 60f;
+    [SerializeField] private float tiempo = 60f;
     public event Action<int> SecondChanged;
 
     private RoundTimer _timer;

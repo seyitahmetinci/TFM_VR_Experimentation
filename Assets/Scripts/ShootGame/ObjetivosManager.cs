@@ -5,17 +5,17 @@ using UnityEngine;
 
 public class ObjetivosManager : MonoBehaviour
 {
-    public static ObjetivosManager Instance;
+    public static ObjetivosManager Instance { get; private set; }
 
     [Header("Target Settings")]
-    public float tiempoRespawn = 4f;
+    [SerializeField] private float tiempoRespawn = 4f;
 
     [Header("Log Settings")]
     [Tooltip("Base name for the log file, without extension.")]
-    public string logFileBaseName = "reaction-time";
+    [SerializeField] private string logFileBaseName = "reaction-time";
 
     [Tooltip("Optional ABSOLUTE directory path. If empty, uses Application.persistentDataPath.")]
-    public string customLogDirectory;
+    [SerializeField] private string customLogDirectory;
 
     private Target[] objetivos;
 

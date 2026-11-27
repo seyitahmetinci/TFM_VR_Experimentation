@@ -6,8 +6,8 @@ public abstract class Gun : MonoBehaviour
     private const int PoolSize = 20;
     private BulletPool pool;
 
-    public Transform bulletSpawnPoint;
-    public float bulletSpeed = 10;
+    [SerializeField] private Transform bulletSpawnPoint;
+    [SerializeField] private float bulletSpeed = 10;
 
     void Awake()
     {

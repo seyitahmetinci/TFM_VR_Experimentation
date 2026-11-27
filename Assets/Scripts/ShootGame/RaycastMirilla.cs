@@ -4,7 +4,7 @@ public class RaycastMirilla : MonoBehaviour
 {
     private const float Range = 20f;
     private const float Width = 0.02f;
-    public LineRenderer lineRenderer;
+    [SerializeField] private LineRenderer lineRenderer;
     void Start()
     {
         lineRenderer.startWidth = Width;

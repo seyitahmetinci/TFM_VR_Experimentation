@@ -1,8 +1,9 @@
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class FuncionamientoPistola : Gun
 {
-    public InputActionProperty shootAction;
+    [SerializeField] private InputActionProperty shootAction;
     private bool wasPressed;
     private void Update()
     {
