@@ -23,18 +23,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         XRBootstrapper.Instance.ApplyMode(mode);
 
         // --- pick rig prefab ---
-        GameObject prefab = null;
-
-        if (mode == GameMode.Desktop && vozObject != null && vozObject.activeInHierarchy)
-        {
-            // desktop with voice
-            prefab = desktopRigPrefab_Voz;
-        }
-        else
-        {
-            // either normal desktop or vr
-            prefab = (mode == GameMode.VR) ? vrRigPrefab : desktopRigPrefab;
-        }
+        var prefab = ChooseRigPrefab(mode);
 
         if (prefab == null)
         {
@@ -49,6 +38,14 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
         // --- NEW: activate the correct sub-objects for this rig ---
         ApplyControllerSelectionToRig(rig);
+    }
+
+    private GameObject ChooseRigPrefab(GameMode mode)
+    {
+        if (mode == GameMode.VR) return vrRigPrefab;
+
+        bool isVoiceRound = vozObject != null && vozObject.activeInHierarchy;
+        return isVoiceRound ? desktopRigPrefab_Voz : desktopRigPrefab;
     }
 
     /// <summary>
