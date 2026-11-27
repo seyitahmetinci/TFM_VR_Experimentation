@@ -13,9 +13,9 @@ public class ReconocimientoVoz : Gun
         _keywordRecognizer.Start();
     }
 
-    private void OnPhraseRecognized(PhraseRecognizedEventArgs word)
+    private void OnPhraseRecognized(PhraseRecognizedEventArgs phrase)
     {
-        Debug.Log(word.text);
+        Debug.Log(phrase.text);
         Shoot();
     }
 
