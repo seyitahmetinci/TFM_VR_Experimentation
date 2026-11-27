@@ -9,18 +9,18 @@ public class Countdown : MonoBehaviour
     [SerializeField] private float tiempo = 60f;
     public event Action<int> SecondChanged;
 
-    private RoundTimer _timer;
+    private RoundTimer timer;
 
     private void OnEnable()
     {
-        _timer = new RoundTimer(tiempo);
-        _timer.SecondChanged += OnSecondChanged;
-        _timer.Finished += EndShooterSession;
+        timer = new RoundTimer(tiempo);
+        timer.SecondChanged += OnSecondChanged;
+        timer.Finished += EndShooterSession;
     }
 
     private void Update()
     {
-        _timer.Tick(Time.deltaTime);
+        timer.Tick(Time.deltaTime);
     }
 
     private void OnSecondChanged(int secondsLeft)

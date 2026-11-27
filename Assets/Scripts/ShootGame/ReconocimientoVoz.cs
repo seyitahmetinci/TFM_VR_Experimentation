@@ -3,14 +3,14 @@ using UnityEngine.Windows.Speech;
 
 public class ReconocimientoVoz : Gun
 {
-    private KeywordRecognizer _keywordRecognizer;
+    private KeywordRecognizer keywordRecognizer;
     private const string ShootWord = "shoot";
 
     private void Start()
     {
-        _keywordRecognizer = new KeywordRecognizer(new[] {ShootWord}, ConfidenceLevel.Low);
-        _keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
-        _keywordRecognizer.Start();
+        keywordRecognizer = new KeywordRecognizer(new[] {ShootWord}, ConfidenceLevel.Low);
+        keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
+        keywordRecognizer.Start();
     }
 
     private void OnPhraseRecognized(PhraseRecognizedEventArgs phrase)
@@ -21,11 +21,11 @@ public class ReconocimientoVoz : Gun
 
     private void OnDestroy()
     {
-        if (_keywordRecognizer == null) return;
+        if (keywordRecognizer == null) return;
 
-        _keywordRecognizer.OnPhraseRecognized -= OnPhraseRecognized;
-        _keywordRecognizer.Stop();
-        _keywordRecognizer.Dispose();
+        keywordRecognizer.OnPhraseRecognized -= OnPhraseRecognized;
+        keywordRecognizer.Stop();
+        keywordRecognizer.Dispose();
     }
 
 }

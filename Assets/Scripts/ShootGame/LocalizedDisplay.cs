@@ -7,8 +7,8 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 [RequireComponent(typeof(TMP_Text))]
 public abstract class LocalizedDisplay : MonoBehaviour
 {
-    private TMP_Text _text;
-    private string _label;
+    private TMP_Text textComponent;
+    private string label;
 
     // Each child must answer these
     protected abstract LocalizedString LabelSource { get; }
@@ -20,8 +20,8 @@ public abstract class LocalizedDisplay : MonoBehaviour
 
     private void Awake()
     {
-        _text = GetComponent<TMP_Text>();
-        _label = FallbackLabel;
+        textComponent = GetComponent<TMP_Text>();
+        label = FallbackLabel;
     }
 
     private void OnEnable()
@@ -42,7 +42,7 @@ public abstract class LocalizedDisplay : MonoBehaviour
         var handle = LabelSource.GetLocalizedStringAsync();
         handle.Completed += op =>
         {
-            _label = op.Status == AsyncOperationStatus.Succeeded && !string.IsNullOrEmpty(op.Result)
+            label = op.Status == AsyncOperationStatus.Succeeded && !string.IsNullOrEmpty(op.Result)
                 ? op.Result
                 : FallbackLabel;
             Render();
@@ -51,8 +51,8 @@ public abstract class LocalizedDisplay : MonoBehaviour
 
     protected void Render()
     {
-        if (_text == null || !HasValue) return;
+        if (textComponent == null || !HasValue) return;
 
-        _text.text = Format(_label);
+        textComponent.text = Format(label);
     }
 }

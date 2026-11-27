@@ -4,17 +4,17 @@ using UnityEngine.Localization;
 public class ScoreDisplay : LocalizedDisplay
 {
     [SerializeField] private LocalizedString scoreLabel = new LocalizedString("ScoreShooting", "Score Shooting");
-    private int _score;
+    private int score;
     protected override LocalizedString LabelSource => scoreLabel;
     protected override string FallbackLabel => "Score";
-    protected override string Format(string label) => $"{label} {_score}";
+    protected override string Format(string label) => $"{label} {score}";
 
     private void Start()
     {
         if (ObjetivosManager.Instance == null) return;
 
         ObjetivosManager.Instance.ScoreChanged += OnScoreChanged;
-        _score = ObjetivosManager.Instance.Score;
+        score = ObjetivosManager.Instance.Score;
         Render();
     }
     private void OnDestroy()
@@ -24,7 +24,7 @@ public class ScoreDisplay : LocalizedDisplay
     }
     private void OnScoreChanged(int score)
     {
-        _score = score;
+        this.score = score;
         Render();
     }
 }
