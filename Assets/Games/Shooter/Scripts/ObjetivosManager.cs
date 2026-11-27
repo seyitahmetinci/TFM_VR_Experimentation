@@ -1,6 +1,7 @@
 using System;
 using TFM.Shooter;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [DefaultExecutionOrder(100)]   // start after ActivateObjectOnStart has switched on the version
 public class ObjetivosManager : MonoBehaviour
@@ -10,7 +11,8 @@ public class ObjetivosManager : MonoBehaviour
     public event Action<int> ScoreChanged;
 
     [Header("Target Settings")]
-    [SerializeField] private float tiempoRespawn = 4f;
+    [FormerlySerializedAs("tiempoRespawn")]
+    [SerializeField] private float respawnSeconds = 4f;
 
     [Header("Log Settings")]
     [Tooltip("Base name for the log file, without extension.")]
@@ -50,7 +52,7 @@ public class ObjetivosManager : MonoBehaviour
 
         spawner = new TargetSpawner(
             targetCount: targets.Length,
-            respawnSeconds: tiempoRespawn,
+            respawnSeconds: respawnSeconds,
             chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
         spawner.Spawned += OnTargetSpawned;
         spawner.Despawned += OnTargetDespawned;
