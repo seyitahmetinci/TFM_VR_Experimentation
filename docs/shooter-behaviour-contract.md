@@ -6,6 +6,8 @@ past and future experiments stays comparable.
 
 Code references are to the code as it was before the refactor.
 
+For every change made since the Unity 6 upgrade, see [changes.md](changes.md).
+
 ## 1. Behaviour contract
 
 | # | Rule | Where in the old code |

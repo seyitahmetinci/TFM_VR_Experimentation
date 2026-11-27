@@ -1,0 +1,119 @@
+# Changes since the Unity 6 upgrade
+
+Branch: `devendra_unity6-upgrade`. Covers the work from 25 to 27 November 2026, starting with commit `7e7ed4d`.
+
+All testing was in the Unity editor in **Desktop mode**. **VR mode has not been tested** (no headset).
+
+For the exact change behind an entry, run `git show <commit>`.
+
+## 1. Changes that can affect behaviour or data
+
+Read this section before comparing new experiment data with old data.
+
+| Change | Before | Now | Commit | Status |
+|---|---|---|---|---|
+| Unity upgrade (all games) | Unity 2022.3 | Unity 6000.5.5f1, with newer URP, XR Interaction Toolkit, Netcode and Input System | `7e7ed4d` | Effect on timing and visuals **not measured** |
+| Second hit on a target (Shooter) | Nothing prevented a second point on the same target | Only the first hit counts | `0017246`, `9129070` | Decided 26 November |
+| Target order (Shooter) | The same target could appear twice in a row | It never does; the other 5 are equally likely | `cc58402` | **Professor's approval still to be confirmed** |
+| Aim line (Shooter) | The line could hit the player's own bullet and turn yellow | Bullets are on the `Ignore Raycast` layer | `d676319` | Tell the professor: the player sees something different |
+| Login (all games) | Pressing Enter could log in 3 times | Logs in once, so one `SessionStart` line | `aa2d81f` | Older logs may show it 3 times |
+| Keyboard and mouse (Shooter desktop rigs) | The rig installer unpaired them from the player input | They stay paired | `04e41fd` | One mouse round played, no problem reported |
+
+The first two Shooter changes are described in more detail in
+[shooter-behaviour-contract.md](shooter-behaviour-contract.md).
+
+## 2. Bugs fixed
+
+### Shooter
+
+| What was wrong | Fix | Where | Commit |
+|---|---|---|---|
+| The voice version depended on which script started first | The installer reads the version chosen in the menu, and the target manager starts later | `SceneRigInstaller_Shooter.ChooseRigPrefab`, `[DefaultExecutionOrder(100)]` on `ObjetivosManager` | `6c895f9` |
+| The voice recogniser was never stopped | It is stopped and disposed with the gun | `ReconocimientoVoz.OnDestroy` | `c5666a0` |
+
+### Menu, room and network
+
+| What was wrong | Fix | Where | Commit |
+|---|---|---|---|
+| Choosing a mode threw an error after asking for a rig | Removed the code that could no longer run | `SceneRigInstaller.cs` | `c698964` |
+| Asking for a rig twice left two rigs | The old rig is removed first (tested on the host only) | `NetworkRigSpawner.cs` | `15ce8a6` |
+| A prefab without `NetworkObject` caused a warning on every play | Removed it from the network prefab list | default network prefab list | `e4c0b68` |
+
+### Other games and shared code
+
+| What was wrong | Fix | Where | Commit |
+|---|---|---|---|
+| An old pickup script threw an error every frame (Puzzle, GameOver desktop rigs) | Removed it; each rig already had a working grabber | `PickUpScript_DesktopMode` | `c6d1d7a` |
+| Two audio listeners warned every frame (Puzzle, GameOver desktop rigs) | Removed the extra one | `CrossAimCamera` in 3 rig prefabs | `b2dd334` |
+| The obstacle logger wrote to a folder before its file existed | It writes only after the file is created | `ObstacleCourseLogger.cs` | `733ed66` |
+| The database logger said "connected" without checking | It pings the server and reports an error if events will not be saved | `LoggerService.Init`, `IsConnected` | `9580cb2` |
+
+## 3. Cleanup and structure
+
+None of these were meant to change what the player does or what is logged.
+
+### Shooter
+
+| Area | Change |
+|---|---|
+| Spawning | Timing and target choice moved to `TargetSpawner`, plain C# |
+| Logging | Moved to `ShooterLogger` and `LogFile`; the log format was compared with recordings of the old code |
+| Timer | `RoundTimer` counts, `Countdown` ends the round, `TimerDisplay` shows the time |
+| Score and labels | `ScoreDisplay` and `TimerDisplay` share the `LocalizedDisplay` base class |
+| Guns | Mouse and voice guns share the `Gun` base class; each gun owns a `BulletPool` (replaces the `PoolManager` singleton). The Parkour rig has no bullet assigned, so its gun does not fire |
+| Hit detection | The `Disparable` tag was replaced by `IShootable` and the `Target` component |
+| Rig installer | `SceneRigInstaller_Shooter` reduced from 145 to 80 lines |
+| Names | Several Spanish and unclear fields renamed. `FormerlySerializedAs` keeps saved Inspector values: **do not remove it** |
+| Tests | 25 EditMode tests in `Assets/Games/Shooter/Tests`, all passing on 27 November |
+| Folders | The shooting game's own files moved to `Assets/Games/Shooter`; most scripts are grouped into `Gameplay`, `UI` and `Logic` |
+| Removed | Unused scripts, objects, components and assets, including the spawn sound script (the sound now relies on `Play On Awake`) and `DesktopInteract` on the two desktop Shooter rigs |
+
+### Whole project
+
+| Change | Commits |
+|---|---|
+| Removed 33 unused scripts and the folders left empty | `f8f9d46` to `1772261` |
+| Replaced deprecated calls in the network rig spawner | `67321f8` |
+| Included the VR Simulator package in `Packages` and fixed its Unity 6 compile error | `f522828`, `0e78da2` |
+
+## 4. Open problems
+
+### Questions for the professor
+
+| Question | Detail |
+|---|---|
+| Is the no-repeat target rule approved? | See section 1 |
+| Are two very fast stored reaction times valid? | 2 of 345 are under 0.5 s: 0.290 s (`reaction-time-20251218-105947.txt`) and 0.102 s (`reaction-time-20251219-132834.txt`) |
+| How should older logs with repeated `SessionStart` be read? | Of 202 stored session logs, 57 show it 3 times and 1 shows it twice |
+| Should the Game Over score be visible? | `Score_text` is hidden because its parent `BaseCanva` is switched off |
+| Should a session stop if the database is unreachable? | Now it warns and continues, and events are not saved |
+| May the pistol's trigger handling change? | It fires only when the input value is exactly 1; changing this could change when a VR trigger fires |
+
+### Known problems, not fixed
+
+| Problem | Detail |
+|---|---|
+| A menu button can react several times | The Shooter scene loaded 3 times from one choice in the last test |
+| `DesktopLongDistanceGrabber.OnInteract` not found | Error on the Game Over screen |
+| "Coroutine couldn't be started ... DesktopButton is inactive" | Error in the menu; no effect seen |
+| "The referenced script is missing" warnings during play | Source not yet found; none in the prefabs and scenes that use the Shooter scripts |
+| The saved mode is not applied in RoomScene | The person has to choose the mode again |
+| Voice shooting may fire without the word being said | Suspected, not proven; the recogniser uses `ConfidenceLevel.Low` |
+| Some logs are written inside `Assets/` | Test rounds add files to the project |
+
+### Expected messages without a headset
+
+- `No OpenXR loader library found` and `Failed to initialize XR Loader`
+- `[RigInstall] Could not find controller` on desktop rigs
+
+## 5. Not tested
+
+- VR mode, in every game
+- The eye control variant (`V4_Eye_Control`)
+- A remote (non-host) network client
+- The gun on the Parkour rig
+- Voice response delay, which is included in voice reaction times and has not been measured
+
+## Keeping this file up to date
+
+Add an entry with every fix. A change that affects behaviour or data goes in section 1.
