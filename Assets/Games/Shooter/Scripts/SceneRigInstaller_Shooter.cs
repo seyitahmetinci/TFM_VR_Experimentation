@@ -53,23 +53,18 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     /// </summary>
     void ApplyControllerSelectionToRig(GameObject rigRoot)
     {
-        if (rigRoot == null) return;
-
         string controllerName = PlayerPrefs.GetString("ControllerToActivate", "");
-
-        if (!string.IsNullOrEmpty(controllerName))
+        if (string.IsNullOrEmpty(controllerName)) return;
+          
+        var ctrl = FindChildRecursive(rigRoot.transform, controllerName);
+        if (ctrl == null)
         {
-            var ctrl = FindChildRecursive(rigRoot.transform, controllerName);
-            if (ctrl != null)
-            {
-                ctrl.SetActive(true);
-                Debug.Log($"[RigInstall] Activated controller in rig: {controllerName}");
-            }
-            else
-            {
-                Debug.LogWarning($"[RigInstall] Could not find controller '{controllerName}' under rig '{rigRoot.name}'");
-            }
+            Debug.LogWarning($"[RigInstall] Could not find controller '{controllerName}' under rig '{rigRoot.name}'");
+            return;
         }
+
+        ctrl.SetActive(true);
+        Debug.Log($"[RigInstall] Activated controller in rig: {controllerName}");
     }
 
     /// <summary>
