@@ -5,6 +5,8 @@ using UnityEngine;
 public class ObjetivosManager : MonoBehaviour
 {
     public static ObjetivosManager Instance { get; private set; }
+    public int Score { get; private set; }
+    public event Action<int> ScoreChanged;
 
     [Header("Target Settings")]
     [SerializeField] private float tiempoRespawn = 4f;
@@ -13,58 +15,46 @@ public class ObjetivosManager : MonoBehaviour
     [Tooltip("Base name for the log file, without extension.")]
     [SerializeField] private string logFileBaseName = "reaction-time";
 
-    [Tooltip("Optional ABSOLUTE directory path. If empty, uses Application.persistentDataPath.")]
+    [Tooltip("Folder for the log file. If empty, uses Application.persistentDataPath.")]
     [SerializeField] private string customLogDirectory;
 
     private Target[] objetivos;
-
     private TargetSpawner spawner;
     private ShooterLogger logger;
 
-    public int Score { get; private set; }
-    public event Action<int> ScoreChanged;
-
-    private LogFile logFile;
-
-    void Awake()
-    {
-        Instance = this;
-    }
-
-    void Start()
+    private void Awake() => Instance = this;
+    private void Start()
     {
         objetivos = FindObjectsByType<Target>();
-        Debug.Log("Objetivos encontrados: " + objetivos.Length);
 
         foreach(var target in objetivos)
         {
             target.WasHit += HandleHit;
+            target.gameObject.SetActive(false);
         }
 
-        LogTargetNames();
-        HideAllTargets();
+        var logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now, message => Debug.LogError("[ObjetivosManager] " + message));
+        if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 
-        // prepare local log file
-        logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now, message => Debug.LogError("[ObjetivosManager] " + message));
-        if (!string.IsNullOrEmpty(logFile.FilePath)) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
-
-        // Create Logger
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
 
-        if (objetivos.Length > 0)
+        if (objetivos.Length == 0)
         {
-            spawner = new TargetSpawner(targetCount: objetivos.Length, respawnSeconds: tiempoRespawn,
-                chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
-            spawner.Spawned += OnTargetSpawned;
-            spawner.Despawned += OnTargetDespawned;
-            spawner.Start(Time.time);
+            Debug.LogWarning("[ObjetivosManager] No targets found to spawn.");
+            return;
         }
-        else
-        {
-            Debug.LogWarning("[ObjetivosManager] No objetivos found to spawn.");
-        } 
+
+        spawner = new TargetSpawner(targetCount: objetivos.Length, respawnSeconds: tiempoRespawn,
+            chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
+        spawner.Spawned += OnTargetSpawned;
+        spawner.Despawned += OnTargetDespawned;
+        spawner.Start(Time.time);
     }
+
+    private void Update() => spawner?.Update(Time.time);
+
+    private void OnDestroy() => logger?.GameEnded(Score, DateTime.Now);
 
     private string GetGameModeName()
     {
@@ -72,23 +62,13 @@ public class ObjetivosManager : MonoBehaviour
         return GameSettings.Instance.CurrentMode == GameMode.VR ? "VR" : "Desktop";
     }
 
-    void Update()
-    {
-        spawner?.Update(Time.time);
-    }
+    private void HandleHit() => spawner?.HandleHit(Time.time);
 
-    private void HandleHit()
-    {
-        spawner?.HandleHit(Time.time);
-    }
-
-    // -------------------- SPAWN / DESPAWN --------------------
     private void OnTargetSpawned(int index)
     {
         Target target = objetivos[index];
         target.gameObject.SetActive(true);
-        logger.TargetSpawned(target.gameObject.name);
-        Debug.Log("Objeto activado: " + target.gameObject.name);
+        logger.TargetSpawned(target.name);
     }
 
     private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
@@ -101,17 +81,12 @@ public class ObjetivosManager : MonoBehaviour
             logger.TargetHit(secondsVisible);
             Score++;
             ScoreChanged?.Invoke(Score);
-            Debug.Log("Puntos: " + Score);
         }
         else
         {
             logger.TargetMissed();
         }
-
-        Debug.Log("Objeto desactivado: " + target.gameObject.name);
     }
-
-    // -------------------- LOGGING --------------------
 
     private string GetLogDirectory()
     {
@@ -121,35 +96,7 @@ public class ObjetivosManager : MonoBehaviour
 
     private void AppendLogToSession(string line)
     {
-        if (ParticipantSession.Instance == null)
-            return;
-
-        ParticipantSession.Instance.AppendLog(line);
+        if (ParticipantSession.Instance != null)  ParticipantSession.Instance.AppendLog(line);
     }
 
-    // -------------------- HELPERS --------------------
-
-    private void LogTargetNames()
-    {
-        foreach (var target in objetivos)
-        {
-            Debug.Log("Target Object: " + target.gameObject.name);
-        }
-    }
-
-    private void HideAllTargets()
-    {
-        foreach (var target in objetivos)
-        {
-            target.gameObject.SetActive(false);
-        }
-    }
-
-    /// <summary>
-    /// Called when scene ends - write summary to session log
-    /// </summary>
-    void OnDestroy()
-    {
-        logger?.GameEnded(Score, DateTime.Now);
-    }
 }
