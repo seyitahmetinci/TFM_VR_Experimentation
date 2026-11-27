@@ -16,6 +16,9 @@ public class NetworkRigSpawner : NetworkBehaviour
         var installer = FindObjectOfType<SceneRigInstaller>();
         GameObject prefab = isVR ? installer.vrRigPrefab : installer.desktopRigPrefab;
 
+        var oldRig = NetworkManager.SpawnManager.GetPlayerNetworkObject(rpcParams.Receive.SenderClientId);
+        if (oldRig != null) oldRig.Despawn();
+
         var rig = Instantiate(prefab, pos, rot);
 
         var netObj = rig.GetComponent<NetworkObject>();
