@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class SceneRigInstaller_Shooter : MonoBehaviour
 {
@@ -48,15 +47,6 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
 
         var rig = Instantiate(prefab, pos, rot);
-
-        // --- set control scheme on PlayerInput if present ---
-        var pi = rig.GetComponent<PlayerInput>();
-        if (pi != null)
-        {
-            var scheme = (mode == GameMode.VR) ? "VR" : "Desktop";
-            pi.defaultControlScheme = scheme;
-            pi.SwitchCurrentControlScheme(scheme);
-        }
 
         // --- kill any leftover temp camera (lobby cam etc.) ---
         var cam = Camera.main;
