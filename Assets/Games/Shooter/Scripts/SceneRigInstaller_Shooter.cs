@@ -11,7 +11,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
     [Header("Scene References")]
     [FormerlySerializedAs("vozObject")]
-    [SerializeField] private GameObject voiceVersionObject;         // if active -> use voice desktop rig
+    [SerializeField] private GameObject voiceVersionObject;         // the voice version; if chosen in the menu -> use the voice rig
     [SerializeField] private Transform spawnPoint;
 
     private void Start()
