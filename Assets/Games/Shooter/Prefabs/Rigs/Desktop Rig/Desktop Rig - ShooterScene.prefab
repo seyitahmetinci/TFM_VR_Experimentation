@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8395775499734692902}
   - component: {fileID: 4129306907158607916}
   - component: {fileID: 7161516293263517038}
-  - component: {fileID: 5896452974499494579}
   - component: {fileID: 2758536376553690122}
   - component: {fileID: 7645641261419412010}
   - component: {fileID: 7963675616846018713}
@@ -117,24 +116,6 @@ MonoBehaviour:
   mouseSensitivity: 0.12
   minPitch: -80
   maxPitch: 80
---- !u!114 &5896452974499494579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 109950894710080233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d4874cc9b2448f4915a753826ae783, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cam: {fileID: 701807570875191214}
-  range: 3
-  interactLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  playerInput: {fileID: 0}
 --- !u!114 &2758536376553690122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,8 +143,6 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: -8745878559240763396, guid: b14599109a100481582b81f39d36f356, type: 3}
-  disparo: 0
-  disparado: 1
 --- !u!114 &7645641261419412010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1127,20 +1106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: baf3de1bfe2922047969bfe818907a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tiempo: 60
-  countDownText: {fileID: 4455944104671773804}
-  timeLeftLabel:
-    m_TableReference:
-      m_TableCollectionName: TimeLEftShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Time Left
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  references:
-    version: 2
-    RefIds: []
+  roundSeconds: 60
 --- !u!1 &7379255453542561277
 GameObject:
   m_ObjectHideFlags: 0

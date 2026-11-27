@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 4129306907158607916}
   - component: {fileID: 7161516293263517038}
   - component: {fileID: -8802110590633547307}
-  - component: {fileID: 5896452974499494579}
   - component: {fileID: 7645641261419412010}
   - component: {fileID: 7963675616846018713}
   m_Layer: 0
@@ -132,24 +131,6 @@ MonoBehaviour:
   bulletPrefab: {fileID: 425786971985179520, guid: 8211d2a9b018d3746aec70617c52d812, type: 3}
   bulletSpawnPoint: {fileID: 633286139172713857}
   bulletSpeed: 30
---- !u!114 &5896452974499494579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 109950894710080233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d4874cc9b2448f4915a753826ae783, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cam: {fileID: 701807570875191214}
-  range: 3
-  interactLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  playerInput: {fileID: 0}
 --- !u!114 &7645641261419412010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -991,20 +972,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: baf3de1bfe2922047969bfe818907a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tiempo: 60
-  countDownText: {fileID: 4455944104671773804}
-  timeLeftLabel:
-    m_TableReference:
-      m_TableCollectionName: TimeLEftShooting
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: Time Left
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  references:
-    version: 2
-    RefIds: []
+  roundSeconds: 60
 --- !u!1 &7379255453542561277
 GameObject:
   m_ObjectHideFlags: 0
