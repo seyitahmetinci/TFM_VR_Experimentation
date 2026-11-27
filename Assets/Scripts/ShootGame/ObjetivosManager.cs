@@ -177,7 +177,7 @@ public class ObjetivosManager : MonoBehaviour
     {
         foreach (var target in objetivos)
         {
-            Debug.Log("Tagged Object: " + target.gameObject.name);
+            Debug.Log("Target Object: " + target.gameObject.name);
         }
     }
 
