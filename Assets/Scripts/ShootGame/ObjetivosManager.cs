@@ -66,13 +66,8 @@ public class ObjetivosManager : MonoBehaviour
 
     private string GetGameModeName()
     {
-        // Get current game mode
-        string gameMode = "Unknown";
-        if (GameSettings.Instance != null)
-        {
-            gameMode = GameSettings.Instance.CurrentMode == GameMode.VR ? "VR" : "Desktop";
-        }
-        return gameMode;
+        if (GameSettings.Instance == null) return "Unknown";
+        return GameSettings.Instance.CurrentMode == GameMode.VR ? "VR" : "Desktop";
     }
 
     void Update()
