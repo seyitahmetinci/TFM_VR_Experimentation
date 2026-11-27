@@ -79,26 +79,9 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     {
         if (rigRoot == null) return;
 
-        string objectName = PlayerPrefs.GetString("ObjectToActivate", "");
         string controllerName = PlayerPrefs.GetString("ControllerToActivate", "");
-
-        // Example:
-        //  objectName:       "V1_Basic_Version_Controller"
+        // Example
         //  controllerName:   "Right Controller"  (or whatever you stored)
-
-        if (!string.IsNullOrEmpty(objectName))
-        {
-            var obj = FindChildRecursive(rigRoot.transform, objectName);
-            if (obj != null)
-            {
-                obj.SetActive(true);
-                Debug.Log($"[RigInstall] Activated object in rig: {objectName}");
-            }
-            else
-            {
-                Debug.LogWarning($"[RigInstall] Could not find '{objectName}' under rig '{rigRoot.name}'");
-            }
-        }
 
         if (!string.IsNullOrEmpty(controllerName))
         {
