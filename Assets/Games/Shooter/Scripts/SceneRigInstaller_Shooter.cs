@@ -71,17 +71,13 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     }
 
     /// <summary>
-    /// Reads PlayerPrefs ("ObjectToActivate", "ControllerToActivate")
-    /// and activates those objects INSIDE the spawned rig.
-    /// Works for both Desktop rigs and VR rig.
+    /// Switches on the saved controller object inside the spawned rig.
     /// </summary>
     void ApplyControllerSelectionToRig(GameObject rigRoot)
     {
         if (rigRoot == null) return;
 
         string controllerName = PlayerPrefs.GetString("ControllerToActivate", "");
-        // Example
-        //  controllerName:   "Right Controller"  (or whatever you stored)
 
         if (!string.IsNullOrEmpty(controllerName))
         {
