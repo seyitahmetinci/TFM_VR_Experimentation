@@ -22,6 +22,10 @@ MonoBehaviour:
     m_Localized: "Para disparar: Clic Izquierdo del Rat\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 74957793294782464
+    m_Localized: 'Para disparar: di "Shoot"'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
