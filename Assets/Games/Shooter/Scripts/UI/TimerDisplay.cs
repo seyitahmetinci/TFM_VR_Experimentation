@@ -4,8 +4,8 @@ using UnityEngine.Localization;
 public class TimerDisplay : LocalizedDisplay
 {
     [SerializeField] private LocalizedString timeLeftLabel = new LocalizedString("TimeLEftShooting", "Time Left");
-    private int secondsLeft = -1;
 
+    private int secondsLeft = -1;
     private Countdown countdown;
 
     protected override LocalizedString LabelSource => timeLeftLabel;
@@ -17,11 +17,14 @@ public class TimerDisplay : LocalizedDisplay
     {
         countdown = GetComponentInParent<Countdown>();
         if (countdown == null) return;
+
         countdown.SecondChanged += OnSecondChanged;
     }
+
     private void OnDestroy()
     {
         if (countdown == null) return;
+
         countdown.SecondChanged -= OnSecondChanged;
     }
 
@@ -30,5 +33,4 @@ public class TimerDisplay : LocalizedDisplay
         this.secondsLeft = secondsLeft;
         Render();
     }
-
 }

@@ -72,7 +72,7 @@ namespace TFM.Shooter
 
             if (!string.IsNullOrEmpty(line))
             {
-               WriteSessionOnly(line);
+                WriteSessionOnly(line);
             }
         }
 

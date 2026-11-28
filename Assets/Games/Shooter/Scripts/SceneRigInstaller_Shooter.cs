@@ -13,10 +13,11 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [SerializeField] private Transform spawnPoint;
 
     [Header("Extra Effects")]
-    [SerializeField] private bool extraEffects;                     // keep off for experiments
-    public bool ExtraEffects => extraEffects;
+    [SerializeField] private bool extraEffects;                    // keep off for experiments
     [SerializeField] private TargetEffects targetEffects;
     [SerializeField] private AudioSource ambientSound;
+
+    public bool ExtraEffects => extraEffects;
 
     private void Start()
     {

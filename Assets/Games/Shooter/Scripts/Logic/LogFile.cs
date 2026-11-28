@@ -3,12 +3,15 @@ using System.IO;
 
 namespace TFM.Shooter
 {
-    /// <summary>A text log on disk. The caller chooses the folder and passes in thetime.</summary>
+    /// <summary>A text log on disk. The caller chooses the folder and passes in the time.</summary>
     public class LogFile
     {
         private const string DefaultBaseName = "reaction-time";
+
         private readonly Action<string> onError;
+
         public string FilePath { get; }
+
         public LogFile(string directory, string baseName, DateTime createdAt, Action<string> onError)
         {
             this.onError = onError;

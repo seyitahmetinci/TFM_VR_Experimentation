@@ -1,10 +1,11 @@
 using UnityEngine;
+
 public class ShotEffects : ExtraEffect
 {
-    private Gun[] guns;
-
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private AudioSource shotSound;
+
+    private Gun[] guns;
 
     private void Awake()
     {

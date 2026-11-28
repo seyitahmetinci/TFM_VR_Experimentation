@@ -3,14 +3,16 @@ using System;
 
 public abstract class Gun : MonoBehaviour
 {
-    public event Action<GameObject> Fired;
-    [SerializeField] private GameObject bulletPrefab;
     private const int PoolSize = 20;
-    private BulletPool pool;
 
+    [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform bulletSpawnPoint;
     [SerializeField] private float bulletSpeed = 10;
     [SerializeField] private GameObject hint;
+
+    private BulletPool pool;
+
+    public event Action<GameObject> Fired;
 
     protected virtual void Start()
     {
