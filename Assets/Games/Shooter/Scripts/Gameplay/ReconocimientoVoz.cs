@@ -8,7 +8,7 @@ public class ReconocimientoVoz : Gun
 
     protected override void Start()
     {
-        base.Start(); // creates the bulet pool
+        base.Start(); // creates the bullet pool
         keywordRecognizer = new KeywordRecognizer(new[] {ShootWord}, ConfidenceLevel.Low);
         keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
         keywordRecognizer.Start();
