@@ -4333,6 +4333,7 @@ GameObject:
   - component: {fileID: 495961606}
   - component: {fileID: 495961605}
   - component: {fileID: 495961604}
+  - component: {fileID: 495961607}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -4386,10 +4387,10 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 0.21
+    m_Strength: 0.7
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 4.96
@@ -4449,6 +4450,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1691751925}
   m_LocalEulerAnglesHint: {x: 139.48, y: 180, z: 127.399}
+--- !u!114 &495961607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495961603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c9a14918f9c0b74f97db3dc31401660, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneShadowDistance
+  shadowDistance: 60
 --- !u!1001 &505998277
 PrefabInstance:
   m_ObjectHideFlags: 0
