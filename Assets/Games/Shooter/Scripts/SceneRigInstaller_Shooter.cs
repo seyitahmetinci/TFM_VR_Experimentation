@@ -15,7 +15,8 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [Header("Extra Effects")]
     [SerializeField] private bool extraEffects;                     // keep off for experiments
     public bool ExtraEffects => extraEffects;
-    
+    [SerializeField] private TargetEffects targetEffects;
+
     private void Start()
     {
         if (GameSettings.Instance.HasSavedMode())
@@ -75,6 +76,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     {
         var shotEffects = rig.GetComponent<ShotEffects>();
         if (shotEffects != null) shotEffects.enabled = extraEffects;
+        if (targetEffects != null) targetEffects.enabled = extraEffects;
     }
 
     /// <summary>
