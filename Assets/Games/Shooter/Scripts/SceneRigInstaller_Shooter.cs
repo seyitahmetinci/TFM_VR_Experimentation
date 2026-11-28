@@ -12,6 +12,9 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [SerializeField] private GameObject voiceVersionObject;          // the voice version; if chosen in the menu -> use the voice gun
     [SerializeField] private Transform spawnPoint;
 
+    [Header("Extra Effects")]
+    [SerializeField] private bool extraEffects;          // keep off for experiments
+
     private void Start()
     {
         if (GameSettings.Instance.HasSavedMode())
@@ -35,6 +38,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
         var rig = Instantiate(prefab, pos, rot);
         SelectGun(rig);
+        ApplyExtraEffects(rig);
         ApplyControllerSelectionToRig(rig);
     }
 
@@ -61,6 +65,15 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         bool isVoiceRound = IsVoiceRound();
         mouseGun.enabled = !isVoiceRound;
         voiceGun.enabled = isVoiceRound;
+    }
+
+    /// <summary>
+    /// Switches the rig's extra effects on or off.
+    /// </summary>
+    private void ApplyExtraEffects(GameObject rig)
+    {
+        var shotEffects = rig.GetComponent<ShotEffects>();
+        if (shotEffects != null) shotEffects.enabled = extraEffects;
     }
 
     /// <summary>
