@@ -8,6 +8,7 @@ public abstract class Gun : MonoBehaviour
 
     [SerializeField] private Transform bulletSpawnPoint;
     [SerializeField] private float bulletSpeed = 10;
+    [SerializeField] private GameObject hint;
 
     protected virtual void Start()
     {
@@ -18,6 +19,8 @@ public abstract class Gun : MonoBehaviour
         }
 
         pool = new BulletPool(bulletPrefab, PoolSize);
+
+        if (hint != null) hint.SetActive(true);
     }
 
     protected void Shoot()
