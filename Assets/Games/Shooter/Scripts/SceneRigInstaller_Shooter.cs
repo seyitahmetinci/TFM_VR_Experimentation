@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using UnityEngine.Serialization;
+using TFM.Shooter;
 
 public class SceneRigInstaller_Shooter : MonoBehaviour
 {
@@ -8,8 +8,6 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [SerializeField] private GameObject vrRigPrefab;               // XR Origin rig
 
     [Header("Scene References")]
-    [FormerlySerializedAs("vozObject")]
-    [SerializeField] private GameObject voiceVersionObject;        // the voice version; if chosen in the menu -> use the voice gun
     [SerializeField] private Transform spawnPoint;
 
     [Header("Extra Effects")]
@@ -51,12 +49,6 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         return mode == GameMode.VR ? vrRigPrefab : desktopRigPrefab;
     }
 
-    private bool IsVoiceRound()
-    {
-        return voiceVersionObject != null
-            && PlayerPrefs.GetString("ObjectToActivate", "") == voiceVersionObject.name;
-    }
-
     /// <summary>
     /// Switches on the gun for this round, on rigs that hold both guns.
     /// </summary>
@@ -66,7 +58,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var voiceGun = rig.GetComponent<ReconocimientoVoz>();
         if (mouseGun == null || voiceGun == null) return;
 
-        bool isVoiceRound = IsVoiceRound();
+        bool isVoiceRound = SelectedShooterVersion.Current == ShooterVersion.Voice;
         mouseGun.enabled = !isVoiceRound;
         voiceGun.enabled = isVoiceRound;
     }
