@@ -59,6 +59,22 @@ namespace TFM.Shooter.Tests
         }
 
         [Test]
+        public void ExtraEffectsOn_WritesMarkerToFileAndSession()
+        {
+            // Arrange
+            var fileLines = new List<string>();
+            var sessionLines = new List<string>();
+            var logger = CreateLogger(fileLines, sessionLines);
+
+            // Act
+            logger.ExtraEffectsOn();
+
+            // Assert: the marker that separates these logs from experiment data
+            CollectionAssert.AreEqual(new[] { "Extra effects: ON" }, fileLines);
+            CollectionAssert.AreEqual(new[] { "Extra effects: ON" }, sessionLines);
+        }
+
+        [Test]
         public void TargetSpawned_NumbersEachSpawnWithoutBlankLine()
         {
             // Arrange
