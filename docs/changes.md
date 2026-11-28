@@ -1,6 +1,6 @@
 # Changes since the Unity 6 upgrade
 
-Branch: `devendra_unity6-upgrade`. Covers the work from 25 to 27 November 2026, starting with commit `7e7ed4d`.
+Branch: `devendra_unity6-upgrade`. Covers the work from 25 to 28 November 2026, starting with commit `7e7ed4d`.
 
 All testing was in the Unity editor in **Desktop mode**. **VR mode has not been tested** (no headset).
 
@@ -18,6 +18,7 @@ Read this section before comparing new experiment data with old data.
 | Aim line (Shooter) | The line could hit the player's own bullet and turn yellow | Bullets are on the `Ignore Raycast` layer | `d676319` | Tell the professor: the player sees something different |
 | Login (all games) | Pressing Enter could log in 3 times | Logs in once, so one `SessionStart` line | `aa2d81f` | Older logs may show it 3 times |
 | Keyboard and mouse (Shooter desktop rigs) | The rig installer unpaired them from the player input | They stay paired | `04e41fd` | One mouse round played, no problem reported |
+| Voice instruction (Shooter desktop) | No voice instruction (the old text said "Left Mouse Click" and sat outside any canvas) | Voice rounds show `To Shoot: Say "Shoot"` in English or Spanish | `cb49805` | Tell the professor: the player sees something different. One voice round played on 28 November |
 
 The first two Shooter changes are described in more detail in
 [shooter-behaviour-contract.md](shooter-behaviour-contract.md).
