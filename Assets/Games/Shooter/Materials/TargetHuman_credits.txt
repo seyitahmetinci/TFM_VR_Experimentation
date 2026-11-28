@@ -1,0 +1,3 @@
+TargetHuman.png / TargetHuman.mat (human figure shooting-range target)
+Drawn by code for this project. No external pictures or licences involved.
+Used with TargetBoard.asset (a copy of Unity's cube with the picture upright on both faces).

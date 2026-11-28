@@ -1,0 +1,2 @@
+TargetRings.png / TargetRings.mat (red and white ring target)
+Drawn by code for this project. No external pictures or licences involved.
