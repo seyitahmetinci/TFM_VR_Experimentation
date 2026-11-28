@@ -71,16 +71,19 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     }
 
     /// <summary>
-    /// Applies the extra effects switch to the rig, the targets and the background sound.
+    /// Applies the extra effects switch to the rig and the scene.
     /// </summary>
     private void ApplyExtraEffects(GameObject rig)
     {
         var shotEffects = rig.GetComponent<ShotEffects>();
         if (shotEffects != null) shotEffects.enabled = extraEffects;
-        if (targetEffects != null) targetEffects.enabled = extraEffects;
-        if (extraEffects && ambientSound != null) ambientSound.Play();
+
         var screenEffects = rig.GetComponent<ScreenEffects>();
         if (screenEffects != null) screenEffects.enabled = extraEffects;
+
+        if (targetEffects != null) targetEffects.enabled = extraEffects;
+        if (extraEffects && ambientSound != null) ambientSound.Play();
+        if (extraEffects) RenderSettings.fog = true;
     }
 
     /// <summary>
