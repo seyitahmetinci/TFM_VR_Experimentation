@@ -88,6 +88,7 @@ None of these were meant to change what the player does or what is logged.
 | Extra effects | `ShotEffects`, `ScreenEffects` and `TargetEffects` share the `ExtraEffect` base class. The rig installer switches every `ExtraEffect` on the rig instead of naming each one (`ApplyExtraEffects`). Checked in a Play run with the switch off and on |
 | Layout tidy-up | Consistent field order and blank lines in the shooter scripts, unused `using` lines removed from three test files, one comment typo fixed. No code logic changed |
 | Readability | Clearer local names in the rig installer (`spawnPosition`, `spawnRotation`, `controller`), the timer text built from named `minutes` and `seconds`, and the trigger value named `FullyPressed`. Same behaviour |
+| Unused lights | Removed three switched-off lights, `Directional Light (1)` to `(3)`, from `ShooterScene`. Nothing referred to them |
 
 ### Whole project
 
