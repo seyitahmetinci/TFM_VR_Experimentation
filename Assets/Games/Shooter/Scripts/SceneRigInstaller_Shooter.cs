@@ -79,6 +79,8 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         if (shotEffects != null) shotEffects.enabled = extraEffects;
         if (targetEffects != null) targetEffects.enabled = extraEffects;
         if (extraEffects && ambientSound != null) ambientSound.Play();
+        var screenEffects = rig.GetComponent<ScreenEffects>();
+        if (screenEffects != null) screenEffects.enabled = extraEffects;
     }
 
     /// <summary>
