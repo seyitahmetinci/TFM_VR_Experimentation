@@ -5606,8 +5606,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetEffects
   audioSource: {fileID: 1709342607}
-  hitClip: {fileID: 0}
-  missClip: {fileID: 0}
+  hitClip: {fileID: 8300000, guid: 9b67677cc5bb43f488ff1a236b6e92a9, type: 3}
+  missClip: {fileID: 8300000, guid: f64f19cbe6b361c41895a0f751195ffa, type: 3}
 --- !u!82 &1709342607
 AudioSource:
   m_ObjectHideFlags: 0

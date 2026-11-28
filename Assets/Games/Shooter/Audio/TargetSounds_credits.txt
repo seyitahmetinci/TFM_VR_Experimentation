@@ -1,0 +1,8 @@
+TargetHit.wav and TargetMiss.wav
+
+Created for this project by code (synthesised from noise and sine waves).
+No recordings or third-party material are used, so there is no external licence.
+Created: 28 November 2026
+
+TargetHit.wav  - 0.40 s, a short crack followed by small falling pieces
+TargetMiss.wav - 0.30 s, a soft puff of air that gets lower
