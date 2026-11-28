@@ -60,7 +60,12 @@ namespace TFM.Shooter
             spawnCount++;
             Write($"Spawned object {spawnCount}: {targetName}");
         }
-       
+
+        public void ExtraEffectsOn()
+        {
+            Write("Extra effects: ON");
+        }
+
         private void Write(string line)
         {
             WriteFileOnly(line);

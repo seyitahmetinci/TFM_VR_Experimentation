@@ -9,12 +9,12 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
     [Header("Scene References")]
     [FormerlySerializedAs("vozObject")]
-    [SerializeField] private GameObject voiceVersionObject;          // the voice version; if chosen in the menu -> use the voice gun
+    [SerializeField] private GameObject voiceVersionObject;        // the voice version; if chosen in the menu -> use the voice gun
     [SerializeField] private Transform spawnPoint;
 
     [Header("Extra Effects")]
-    [SerializeField] private bool extraEffects;          // keep off for experiments
-
+    [SerializeField] private bool extraEffects;                     // keep off for experiments
+    public bool ExtraEffects => extraEffects;
     private void Start()
     {
         if (GameSettings.Instance.HasSavedMode())

@@ -44,6 +44,9 @@ public class ObjetivosManager : MonoBehaviour
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
 
+        var installer = FindAnyObjectByType<SceneRigInstaller_Shooter>();
+        if (installer != null && installer.ExtraEffects) logger.ExtraEffectsOn();
+
         if (targets.Length == 0)
         {
             Debug.LogWarning("[ObjetivosManager] No targets found to spawn.");
