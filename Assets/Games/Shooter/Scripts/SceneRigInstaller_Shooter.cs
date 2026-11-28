@@ -76,7 +76,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     /// </summary>
     private void ApplyExtraEffects(GameObject rig)
     {
-        foreach (var effect in rig.GetComponents<ExtraEffect>())
+        foreach (var effect in rig.GetComponentsInChildren<ExtraEffect>(true))
         {
             effect.enabled = extraEffects;
         }
