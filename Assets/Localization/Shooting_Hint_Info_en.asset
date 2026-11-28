@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 75104350312828928
-    m_Localized: 'To Shoot: Pull the Trigger'
+    m_Localized: 'To Shoot: Press the Trigger Button'
     m_Metadata:
       m_Items: []
   references:
