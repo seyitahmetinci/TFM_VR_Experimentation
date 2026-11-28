@@ -36,7 +36,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var pos = spawnPoint ? spawnPoint.position : Vector3.zero;
         var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
         var rig = Instantiate(prefab, pos, rot);
-
+        SelectGun(rig);
         ApplyControllerSelectionToRig(rig);
     }
 
@@ -51,6 +51,20 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     {
         return voiceVersionObject != null
             && PlayerPrefs.GetString("ObjectToActivate", "") == voiceVersionObject.name;
+    }
+
+    /// <summary>
+    /// Switches on the gun for this round, on rigs that hold both guns.
+    /// </summary>
+    private void SelectGun(GameObject rig)
+    {
+        var mouseGun = rig.GetComponent<FuncionamientoPistola>();
+        var voiceGun = rig.GetComponent<ReconocimientoVoz>();
+        if (mouseGun == null || voiceGun == null) return;
+
+        bool isVoiceRound = IsVoiceRound();
+        mouseGun.enabled = !isVoiceRound;
+        voiceGun.enabled = isVoiceRound;
     }
 
     /// <summary>
