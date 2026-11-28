@@ -38,9 +38,9 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
             return;
         }
 
-        var pos = spawnPoint ? spawnPoint.position : Vector3.zero;
-        var rot = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
-        var rig = Instantiate(prefab, pos, rot);
+        var spawnPosition = spawnPoint ? spawnPoint.position : Vector3.zero;
+        var spawnRotation = spawnPoint ? spawnPoint.rotation : Quaternion.identity;
+        var rig = Instantiate(prefab, spawnPosition, spawnRotation);
         SelectGun(rig);
         ApplyExtraEffects(rig);
         ApplyControllerSelectionToRig(rig);
@@ -93,14 +93,14 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         string controllerName = PlayerPrefs.GetString("ControllerToActivate", "");
         if (string.IsNullOrEmpty(controllerName)) return;
           
-        var ctrl = FindChild(rigRoot.transform, controllerName);
-        if (ctrl == null)
+        var controller = FindChild(rigRoot.transform, controllerName);
+        if (controller == null)
         {
             Debug.LogWarning($"[RigInstall] Could not find controller '{controllerName}' under rig '{rigRoot.name}'");
             return;
         }
 
-        ctrl.SetActive(true);
+        controller.SetActive(true);
         Debug.Log($"[RigInstall] Activated controller in rig: {controllerName}");
     }
 

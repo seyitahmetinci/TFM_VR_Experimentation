@@ -10,7 +10,13 @@ public class TimerDisplay : LocalizedDisplay
 
     protected override LocalizedString LabelSource => timeLeftLabel;
     protected override string FallbackLabel => "Time Left";
-    protected override string Format(string label) => $"{label} {(secondsLeft / 60):00}:{(secondsLeft % 60):00}";
+    protected override string Format(string label) 
+    {
+        int minutes = secondsLeft / 60;
+        int seconds = secondsLeft % 60;
+        return $"{label} {minutes:00}:{seconds:00}";
+    }
+
     protected override bool HasValue => secondsLeft >= 0;
 
     private void Start()
