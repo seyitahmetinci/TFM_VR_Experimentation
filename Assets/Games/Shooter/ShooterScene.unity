@@ -5537,6 +5537,7 @@ MonoBehaviour:
   vrRigPrefab: {fileID: 4534318597007935425, guid: f34e0a1d4ce0f7f46965f75e5e56ac59, type: 3}
   voiceVersionObject: {fileID: 1757891239}
   spawnPoint: {fileID: 1691751922}
+  extraEffects: 0
 --- !u!4 &1691751925 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8484961050548099477, guid: 6c896df2a2d0c4efa9a78e9e0cb4ad64, type: 3}
