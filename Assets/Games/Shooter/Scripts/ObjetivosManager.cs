@@ -9,7 +9,7 @@ public class ObjetivosManager : MonoBehaviour
     public static ObjetivosManager Instance { get; private set; }
     public int Score { get; private set; }
     public event Action<int> ScoreChanged;
-    public event Action<DespawnReason> TargetDespawned;
+    public event Action<DespawnReason, Vector3> TargetDespawned;
 
     [Header("Target Settings")]
     [FormerlySerializedAs("tiempoRespawn")]
@@ -98,7 +98,7 @@ public class ObjetivosManager : MonoBehaviour
             logger.TargetMissed();
         }
 
-        TargetDespawned?.Invoke(reason);
+        TargetDespawned?.Invoke(reason, target.transform.position);
     }
 
     private string GetLogDirectory()

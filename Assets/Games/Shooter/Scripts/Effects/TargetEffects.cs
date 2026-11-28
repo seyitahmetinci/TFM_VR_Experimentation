@@ -24,7 +24,7 @@ public class TargetEffects : MonoBehaviour
         manager.TargetDespawned -= PlayEffects;
     }
 
-    private void PlayEffects(DespawnReason reason)
+    private void PlayEffects(DespawnReason reason, Vector3 position)
     {
         var clip = reason == DespawnReason.Hit ? hitClip : missClip;
         if (audioSource != null && clip != null) audioSource.PlayOneShot(clip);
