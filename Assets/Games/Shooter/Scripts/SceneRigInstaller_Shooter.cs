@@ -16,6 +16,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [SerializeField] private bool extraEffects;                     // keep off for experiments
     public bool ExtraEffects => extraEffects;
     [SerializeField] private TargetEffects targetEffects;
+    [SerializeField] private AudioSource ambientSound;
 
     private void Start()
     {
@@ -70,13 +71,14 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     }
 
     /// <summary>
-    /// Switches the rig's extra effects on or off.
+    /// Applies the extra effects switch to the rig, the targets and the background sound.
     /// </summary>
     private void ApplyExtraEffects(GameObject rig)
     {
         var shotEffects = rig.GetComponent<ShotEffects>();
         if (shotEffects != null) shotEffects.enabled = extraEffects;
         if (targetEffects != null) targetEffects.enabled = extraEffects;
+        if (extraEffects && ambientSound != null) ambientSound.Play();
     }
 
     /// <summary>
