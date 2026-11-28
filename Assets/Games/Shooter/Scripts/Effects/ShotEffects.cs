@@ -25,5 +25,15 @@ public class ShotEffects : MonoBehaviour
     {
         if (muzzleFlash != null) muzzleFlash.Play();
         if (shotSound != null) shotSound.Play();
+        ShowTrail(bullet);
+    }
+
+    private void ShowTrail(GameObject bullet)
+    {
+        var trail = bullet.GetComponent<TrailRenderer>();
+        if (trail == null) return;
+
+        trail.Clear();
+        trail.enabled = true;
     }
 }
