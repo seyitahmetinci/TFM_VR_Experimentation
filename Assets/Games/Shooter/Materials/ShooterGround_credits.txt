@@ -4,5 +4,5 @@ Made for this project by code from the stone path texture of the Polygonal Mind 
 Assets/Import/Polygonal Mind/Assets/2210_MedievalFairAssetPack/Materials/Textures/Pathway_Albedo.tif
 (the original file is unchanged). The asset pack's licence applies.
 
-Changes: reduced to 512 x 512, moss removed, colours turned into warm brown, contrast lowered by 55% so the ground does not draw attention away from the targets.
+Changes: reduced to 512 x 512, moss removed, colours turned into a neutral, slightly cool grey, contrast lowered by 55% so the ground does not draw attention away from the targets.
 Created: 28 November 2026

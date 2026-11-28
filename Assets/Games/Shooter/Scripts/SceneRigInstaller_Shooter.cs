@@ -83,7 +83,6 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
         if (targetEffects != null) targetEffects.enabled = extraEffects;
         if (extraEffects && ambientSound != null) ambientSound.Play();
-        if (extraEffects) RenderSettings.fog = true;
     }
 
     /// <summary>
