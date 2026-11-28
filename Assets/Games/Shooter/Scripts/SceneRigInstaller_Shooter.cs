@@ -41,7 +41,6 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var rig = Instantiate(prefab, spawnPosition, spawnRotation);
         SelectGun(rig);
         ApplyExtraEffects(rig);
-        ApplyControllerSelectionToRig(rig);
     }
 
     private GameObject ChooseRigPrefab(GameMode mode)
@@ -54,8 +53,8 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     /// </summary>
     private void SelectGun(GameObject rig)
     {
-        var mouseGun = rig.GetComponent<FuncionamientoPistola>();
-        var voiceGun = rig.GetComponent<ReconocimientoVoz>();
+        var mouseGun = rig.GetComponentInChildren<FuncionamientoPistola>(true);
+        var voiceGun = rig.GetComponentInChildren<ReconocimientoVoz>(true);
         if (mouseGun == null || voiceGun == null) return;
 
         bool isVoiceRound = SelectedShooterVersion.Current == ShooterVersion.Voice;
@@ -75,34 +74,5 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
         if (targetEffects != null) targetEffects.enabled = extraEffects;
         if (extraEffects && ambientSound != null) ambientSound.Play();
-    }
-
-    /// <summary>
-    /// Switches on the saved controller object inside the spawned rig.
-    /// </summary>
-    private void ApplyControllerSelectionToRig(GameObject rigRoot)
-    {
-        string controllerName = PlayerPrefs.GetString("ControllerToActivate", "");
-        if (string.IsNullOrEmpty(controllerName)) return;
-          
-        var controller = FindChild(rigRoot.transform, controllerName);
-        if (controller == null)
-        {
-            Debug.LogWarning($"[RigInstall] Could not find controller '{controllerName}' under rig '{rigRoot.name}'");
-            return;
-        }
-
-        controller.SetActive(true);
-        Debug.Log($"[RigInstall] Activated controller in rig: {controllerName}");
-    }
-
-    private GameObject FindChild(Transform root, string targetName)
-    {
-        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
-        {
-            if (t.name == targetName)
-                return t.gameObject;
-        }
-        return null;
     }
 }
