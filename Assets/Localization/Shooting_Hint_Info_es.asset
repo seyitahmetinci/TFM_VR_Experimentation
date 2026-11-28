@@ -26,6 +26,10 @@ MonoBehaviour:
     m_Localized: 'Para disparar: di "Shoot"'
     m_Metadata:
       m_Items: []
+  - m_Id: 75104350312828928
+    m_Localized: 'Para disparar: aprieta el gatillo'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
