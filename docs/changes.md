@@ -63,11 +63,12 @@ None of these were meant to change what the player does or what is logged.
 | Score and labels | `ScoreDisplay` and `TimerDisplay` share the `LocalizedDisplay` base class |
 | Guns | Mouse and voice guns share the `Gun` base class; each gun owns a `BulletPool` (replaces the `PoolManager` singleton). The Parkour rig has no bullet assigned, so its gun does not fire |
 | Hit detection | The `Disparable` tag was replaced by `IShootable` and the `Target` component |
-| Rig installer | `SceneRigInstaller_Shooter` reduced from 145 to 80 lines |
+| Rig installer | Unused code removed from `SceneRigInstaller_Shooter` (145 lines before, 94 now) |
+| Desktop rig | One rig now serves mouse and voice rounds: the installer switches on the right gun (`SelectGun`). The separate voice rig was removed (`2803c32` to `e89e470`) |
 | Names | Several Spanish and unclear fields renamed. `FormerlySerializedAs` keeps saved Inspector values: **do not remove it** |
-| Tests | 25 EditMode tests in `Assets/Games/Shooter/Tests`, all passing on 27 November |
+| Tests | 25 EditMode tests in `Assets/Games/Shooter/Tests`, all passing on 28 November |
 | Folders | The shooting game's own files moved to `Assets/Games/Shooter`; most scripts are grouped into `Gameplay`, `UI` and `Logic` |
-| Removed | Unused scripts, objects, components and assets, including the spawn sound script (the sound now relies on `Play On Awake`) and `DesktopInteract` on the two desktop Shooter rigs |
+| Removed | Unused scripts, objects, components and assets, including the spawn sound script (the sound now relies on `Play On Awake`) and `DesktopInteract` on the desktop Shooter rig |
 
 ### Whole project
 
