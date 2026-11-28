@@ -4,6 +4,7 @@ public class ShotEffects : MonoBehaviour
     private Gun[] guns;
 
     [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private AudioSource shotSound;
 
     private void Awake()
     {
@@ -23,5 +24,6 @@ public class ShotEffects : MonoBehaviour
     private void PlayEffects()
     {
         if (muzzleFlash != null) muzzleFlash.Play();
+        if (shotSound != null) shotSound.Play();
     }
 }
