@@ -1,0 +1,9 @@
+GunShot.mp3 (original) and GunShot_Short.wav (trimmed copy)
+
+Source: https://bigsoundbank.com/sound-0438-shot-in-357-magnum-9-mm.html
+Sound: #0438, a single shot, described as .357 Magnum
+Author: Joseph SARDIN (BigSoundBank)
+Licence stated on the page: CC0 (public domain), free and royalty-free
+Licence checked: 28 November 2026
+
+Change made for this project: silence at the start removed, cut to 0.65 seconds, last 0.25 seconds faded out.
