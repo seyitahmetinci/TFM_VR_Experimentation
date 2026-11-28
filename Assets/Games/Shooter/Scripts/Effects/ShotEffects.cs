@@ -3,6 +3,8 @@ public class ShotEffects : MonoBehaviour
 {
     private Gun[] guns;
 
+    [SerializeField] private ParticleSystem muzzleFlash;
+
     private void Awake()
     {
         guns = GetComponents<Gun>();
@@ -20,6 +22,6 @@ public class ShotEffects : MonoBehaviour
 
     private void PlayEffects()
     {
-        Debug.Log("Shot effects");
+        if (muzzleFlash != null) muzzleFlash.Play();
     }
 }

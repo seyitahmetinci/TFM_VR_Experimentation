@@ -15,6 +15,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     [Header("Extra Effects")]
     [SerializeField] private bool extraEffects;                     // keep off for experiments
     public bool ExtraEffects => extraEffects;
+    
     private void Start()
     {
         if (GameSettings.Instance.HasSavedMode())
