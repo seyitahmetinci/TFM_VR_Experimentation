@@ -9,7 +9,7 @@ public abstract class Gun : MonoBehaviour
     [SerializeField] private Transform bulletSpawnPoint;
     [SerializeField] private float bulletSpeed = 10;
 
-    void Awake()
+    protected virtual void Start()
     {
         if (bulletPrefab == null)
         {

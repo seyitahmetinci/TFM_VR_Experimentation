@@ -6,8 +6,9 @@ public class ReconocimientoVoz : Gun
     private KeywordRecognizer keywordRecognizer;
     private const string ShootWord = "shoot";
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start(); // creates the bulet pool
         keywordRecognizer = new KeywordRecognizer(new[] {ShootWord}, ConfidenceLevel.Low);
         keywordRecognizer.OnPhraseRecognized += OnPhraseRecognized;
         keywordRecognizer.Start();
