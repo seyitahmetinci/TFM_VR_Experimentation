@@ -1,0 +1,7 @@
+WindLoop.wav
+
+Created for this project by code (synthesised from filtered noise).
+No recordings or third-party material are used, so there is no external licence.
+Created: 28 November 2026
+
+12 s, mono, made to loop without a gap. Intended to play quietly as 2D background sound.
