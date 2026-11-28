@@ -19,6 +19,7 @@ Read this section before comparing new experiment data with old data.
 | Login (all games) | Pressing Enter could log in 3 times | Logs in once, so one `SessionStart` line | `aa2d81f` | Older logs may show it 3 times |
 | Keyboard and mouse (Shooter desktop rigs) | The rig installer unpaired them from the player input | They stay paired | `04e41fd` | One mouse round played, no problem reported |
 | Voice instruction (Shooter desktop) | No voice instruction (the old text said "Left Mouse Click" and sat outside any canvas) | Voice rounds show `To Shoot: Say "Shoot"` in English or Spanish | `cb49805` | Tell the professor: the player sees something different. One voice round played on 28 November |
+| Score, time and hint (Shooter desktop) | Tilted text floating over the scenery | Fixed on screen: score top-left and time top-right on dark panels, hint at the bottom | `857523c` | Tell the professor: the player sees them in different places. Checked in mouse rounds; not viewed in a voice round. VR unchanged |
 
 The first two Shooter changes are described in more detail in
 [shooter-behaviour-contract.md](shooter-behaviour-contract.md).
