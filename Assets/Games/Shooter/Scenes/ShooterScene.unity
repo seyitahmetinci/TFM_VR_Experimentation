@@ -5534,9 +5534,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   desktopRigPrefab: {fileID: 109950894710080233, guid: 8c55127b5426d17438f8566faa2aba4c, type: 3}
-  desktopRigPrefab_Voz: {fileID: 109950894710080233, guid: 5356798367d97a1478d12fcff2670209, type: 3}
   vrRigPrefab: {fileID: 4534318597007935425, guid: f34e0a1d4ce0f7f46965f75e5e56ac59, type: 3}
-  vozObject: {fileID: 1757891239}
+  voiceVersionObject: {fileID: 1757891239}
   spawnPoint: {fileID: 1691751922}
 --- !u!4 &1691751925 stripped
 Transform:
@@ -5587,8 +5586,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef2fa4523d72f6142a4559aa57fe994c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tagToFind: Disparable
-  tiempoRespawn: 4
+  respawnSeconds: 4
   logFileBaseName: reaction-time
   customLogDirectory: Assets/Logs/1-ShooterSceneLogs
 --- !u!1 &1731696312

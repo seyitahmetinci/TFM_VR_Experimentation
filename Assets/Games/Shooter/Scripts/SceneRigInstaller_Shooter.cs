@@ -5,13 +5,11 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 {
     [Header("Rig Prefabs")]
     [SerializeField] private GameObject desktopRigPrefab;          // normal Desktop rig
-    [FormerlySerializedAs("desktopRigPrefab_Voz")]
-    [SerializeField] private GameObject desktopVoiceRigPrefab;      // Desktop rig for voice control
     [SerializeField] private GameObject vrRigPrefab;               // XR Origin rig
 
     [Header("Scene References")]
     [FormerlySerializedAs("vozObject")]
-    [SerializeField] private GameObject voiceVersionObject;         // the voice version; if chosen in the menu -> use the voice rig
+    [SerializeField] private GameObject voiceVersionObject;          // the voice version; if chosen in the menu -> use the voice gun
     [SerializeField] private Transform spawnPoint;
 
     private void Start()
