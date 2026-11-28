@@ -42,9 +42,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
 
     private GameObject ChooseRigPrefab(GameMode mode)
     {
-        if (mode == GameMode.VR) return vrRigPrefab;
-
-        return IsVoiceRound() ? desktopVoiceRigPrefab : desktopRigPrefab;
+        return mode == GameMode.VR ? vrRigPrefab : desktopRigPrefab;
     }
 
     private bool IsVoiceRound()
