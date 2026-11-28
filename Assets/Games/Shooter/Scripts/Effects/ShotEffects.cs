@@ -21,7 +21,7 @@ public class ShotEffects : MonoBehaviour
         foreach (var gun in guns) gun.Fired -= PlayEffects;
     }
 
-    private void PlayEffects()
+    private void PlayEffects(GameObject bullet)
     {
         if (muzzleFlash != null) muzzleFlash.Play();
         if (shotSound != null) shotSound.Play();

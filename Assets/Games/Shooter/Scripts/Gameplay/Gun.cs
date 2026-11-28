@@ -3,7 +3,7 @@ using System;
 
 public abstract class Gun : MonoBehaviour
 {
-    public event Action Fired;
+    public event Action<GameObject> Fired;
     [SerializeField] private GameObject bulletPrefab;
     private const int PoolSize = 20;
     private BulletPool pool;
@@ -34,6 +34,6 @@ public abstract class Gun : MonoBehaviour
         bullet.transform.rotation = bulletSpawnPoint.rotation;
         bullet.SetActive(true);
         bullet.GetComponent<Rigidbody>().linearVelocity = bulletSpawnPoint.forward * bulletSpeed;
-        Fired?.Invoke();
+        Fired?.Invoke(bullet);
     }
 }
