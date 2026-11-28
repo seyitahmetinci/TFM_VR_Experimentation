@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-public class ScreenEffects : MonoBehaviour
+public class ScreenEffects : ExtraEffect
 {
     [SerializeField] private Camera playerCamera;
 

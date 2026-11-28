@@ -85,6 +85,7 @@ None of these were meant to change what the player does or what is logged.
 | Tests | 25 EditMode tests in `Assets/Games/Shooter/Tests`, all passing on 28 November |
 | Folders | The shooting game's own files moved to `Assets/Games/Shooter`; most scripts are grouped into `Gameplay`, `UI` and `Logic` |
 | Removed | Unused scripts, objects, components and assets, including the spawn sound script (the sound now relies on `Play On Awake`) and `DesktopInteract` on the desktop Shooter rig |
+| Extra effects | `ShotEffects`, `ScreenEffects` and `TargetEffects` share the `ExtraEffect` base class. The rig installer switches every `ExtraEffect` on the rig instead of naming each one (`ApplyExtraEffects`). Checked in a Play run with the switch off and on |
 
 ### Whole project
 

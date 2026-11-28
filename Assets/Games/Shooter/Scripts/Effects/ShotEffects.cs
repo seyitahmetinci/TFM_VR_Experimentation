@@ -1,5 +1,5 @@
 using UnityEngine;
-public class ShotEffects : MonoBehaviour
+public class ShotEffects : ExtraEffect
 {
     private Gun[] guns;
 
