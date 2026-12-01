@@ -1,9 +1,7 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.UI;
 using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LoginScreen : MonoBehaviour
@@ -19,21 +17,12 @@ public class LoginScreen : MonoBehaviour
     [Header("Debug")]
     public bool enableDebug = true;
 
-    [Header("Auto Focus")]
-    [Tooltip("Only focus input field once at startup, don't interfere with Tab navigation")]
-    public bool autoFocusInputOnStart = true;
-    
-    private static bool hasAutoFocused = false;
     private bool hasLoggedIn;
 
     void Awake()
     {
         // A previous VR run may have left the keyboard and mouse off
         InputDeviceGate.EnableDesktop(true);
-
-        // CRITICAL: Reset Input System state on scene load
-        // This fixes the "works first time, not after" issue
-        ResetInputSystem();
     }
 
     void Start()
@@ -57,7 +46,7 @@ public class LoginScreen : MonoBehaviour
             okButton.interactable = true;
             okButton.onClick.RemoveAllListeners();
             okButton.onClick.AddListener(OnOkClicked);
-            
+
             if (enableDebug)
                 Debug.Log($"[LoginScreen] Button '{okButton.name}' listener added. Interactable: {okButton.interactable}");
         }
@@ -70,15 +59,17 @@ public class LoginScreen : MonoBehaviour
         if (idInput != null)
         {
             idInput.onSubmit.RemoveAllListeners();
-            idInput.onSubmit.AddListener((text) => {
+            idInput.onSubmit.AddListener((text) =>
+            {
                 if (enableDebug)
                     Debug.Log($"[LoginScreen] Input field onSubmit fired with: {text}");
                 OnOkClicked();
             });
-            
+
             // Also use onEndEdit as backup
             idInput.onEndEdit.RemoveAllListeners();
-            idInput.onEndEdit.AddListener((text) => {
+            idInput.onEndEdit.AddListener((text) =>
+            {
                 // Only submit if Enter was pressed (not just clicking away)
                 var keyboard = Keyboard.current;
                 if (keyboard != null && (keyboard.enterKey.isPressed || keyboard.numpadEnterKey.isPressed))
@@ -88,170 +79,26 @@ public class LoginScreen : MonoBehaviour
                     OnOkClicked();
                 }
             });
-            
+
             if (enableDebug)
                 Debug.Log("[LoginScreen] Input field submit listeners added");
         }
 
-        // Ensure EventSystem is properly set up BEFORE auto-focus so the input
-        // module is stable when ActivateInputField() runs.
-        FixEventSystem();
-
-        // Auto-focus the input field after the input module has settled
-        // (only once per session)
-        if (autoFocusInputOnStart && !hasAutoFocused)
-        {
-            StartCoroutine(FocusInputFieldDelayed());
-        }
-    }
-
-    System.Collections.IEnumerator FocusInputFieldDelayed()
-    {
-        // Real-time delay so the input module finishes its enable cycle and
-        // the keyboard text-input pipeline is live before we activate.
-        yield return new WaitForSecondsRealtime(0.15f);
-
-        if (idInput == null || EventSystem.current == null) yield break;
-
-        // Don't steal focus if user has already tabbed to something else
-        var currentSelection = EventSystem.current.currentSelectedGameObject;
-        if (currentSelection != null && currentSelection != idInput.gameObject) yield break;
-
-        // Mimic the click-away-then-back workaround: fully deactivate, wait a
-        // frame, then re-select and re-activate. This forces TMP_InputField to
-        // re-subscribe to keyboard text input cleanly.
-        EventSystem.current.SetSelectedGameObject(null);
-        idInput.DeactivateInputField();
-        yield return null;
-
-        EventSystem.current.SetSelectedGameObject(idInput.gameObject);
         idInput.ActivateInputField();
-        idInput.Select();
-        idInput.caretPosition = idInput.text.Length;
-
-        hasAutoFocused = true;
-
-        if (enableDebug)
-            Debug.Log("[LoginScreen] Auto-focused input field (one-time)");
     }
 
-    void ResetInputSystem()
-    {
-        // Force reset Input System - this fixes state issues between play sessions.
-        // Skip Keyboard and Mouse: resetting them on a UI scene clears their state
-        // right when TMP_InputField is about to subscribe to keyboard text input,
-        // leaving the field selected but unable to receive keystrokes.
-        if (InputSystem.devices.Count > 0)
-        {
-            foreach (var device in InputSystem.devices)
-            {
-                if (device is Keyboard || device is Mouse) continue;
-                InputSystem.ResetDevice(device);
-            }
-            if (enableDebug)
-                Debug.Log("[LoginScreen] Input devices reset (keyboard/mouse skipped)");
-        }
-    }
-
-    void FixEventSystem()
-    {
-        // Destroy duplicate EventSystems
-        var allEventSystems = FindObjectsByType<EventSystem>(FindObjectsSortMode.None);
-        if (allEventSystems.Length > 1)
-        {
-            Debug.LogWarning($"[LoginScreen] Found {allEventSystems.Length} EventSystems! Keeping first, destroying others.");
-            for (int i = 1; i < allEventSystems.Length; i++)
-            {
-                Destroy(allEventSystems[i].gameObject);
-            }
-        }
-
-        var eventSystem = EventSystem.current;
-        if (eventSystem == null)
-        {
-            eventSystem = FindFirstObjectByType<EventSystem>();
-        }
-
-        if (eventSystem != null)
-        {
-            // Force refresh the input module
-            var inputModule = eventSystem.GetComponent<InputSystemUIInputModule>();
-            if (inputModule != null)
-            {
-                // Disable and re-enable to force refresh
-                inputModule.enabled = false;
-                inputModule.enabled = true;
-                
-                // Make sure actions are enabled
-                if (inputModule.actionsAsset != null)
-                {
-                    inputModule.actionsAsset.Enable();
-                }
-                
-                if (enableDebug)
-                    Debug.Log("[LoginScreen] InputSystemUIInputModule refreshed and actions enabled");
-            }
-
-            // Force update the EventSystem
-            eventSystem.enabled = false;
-            eventSystem.enabled = true;
-            
-            if (enableDebug)
-                Debug.Log($"[LoginScreen] EventSystem refreshed: {eventSystem.name}");
-        }
-    }
 
     void Update()
     {
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
-        
+
         // Allow Enter key to submit (using NEW Input System)
         if (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
         {
             if (enableDebug)
                 Debug.Log("[LoginScreen] Enter key pressed - calling OnOkClicked");
             OnOkClicked();
-        }
-    }
-
-    // Use OnGUI for reliable click detection (bypasses Input System issues)
-    void OnGUI()
-    {
-        Event e = Event.current;
-        if (e.type == EventType.MouseDown && e.button == 0)
-        {
-            // GUI coordinates are flipped on Y axis
-            Vector2 mousePos = new Vector2(e.mousePosition.x, Screen.height - e.mousePosition.y);
-            
-            // Check if clicking on input field
-            if (idInput != null)
-            {
-                RectTransform inputRect = idInput.GetComponent<RectTransform>();
-                if (inputRect != null && RectTransformUtility.RectangleContainsScreenPoint(inputRect, mousePos, null))
-                {
-                    if (enableDebug)
-                        Debug.Log("[LoginScreen] OnGUI click on input field - focusing");
-                    
-                    EventSystem.current?.SetSelectedGameObject(idInput.gameObject);
-                    idInput.ActivateInputField();
-                    idInput.Select();
-                    return;
-                }
-            }
-            
-            // Check if clicking on button
-            if (okButton != null)
-            {
-                RectTransform buttonRect = okButton.GetComponent<RectTransform>();
-                if (buttonRect != null && RectTransformUtility.RectangleContainsScreenPoint(buttonRect, mousePos, null))
-                {
-                    if (enableDebug)
-                        Debug.Log("[LoginScreen] OnGUI click on button - invoking");
-                    OnOkClicked();
-                    return;
-                }
-            }
         }
     }
 
