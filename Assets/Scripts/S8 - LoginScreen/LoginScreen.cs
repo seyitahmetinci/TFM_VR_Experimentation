@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -58,26 +57,12 @@ public class LoginScreen : MonoBehaviour
         // Use TMP_InputField's onSubmit event (fires when Enter is pressed while focused)
         if (idInput != null)
         {
-            idInput.onSubmit.RemoveAllListeners();
             idInput.onSubmit.AddListener((text) =>
             {
                 if (enableDebug)
                     Debug.Log($"[LoginScreen] Input field onSubmit fired with: {text}");
-                OnOkClicked();
-            });
 
-            // Also use onEndEdit as backup
-            idInput.onEndEdit.RemoveAllListeners();
-            idInput.onEndEdit.AddListener((text) =>
-            {
-                // Only submit if Enter was pressed (not just clicking away)
-                var keyboard = Keyboard.current;
-                if (keyboard != null && (keyboard.enterKey.isPressed || keyboard.numpadEnterKey.isPressed))
-                {
-                    if (enableDebug)
-                        Debug.Log($"[LoginScreen] Input field onEndEdit with Enter key: {text}");
-                    OnOkClicked();
-                }
+                OnOkClicked();
             });
 
             if (enableDebug)
@@ -85,21 +70,6 @@ public class LoginScreen : MonoBehaviour
         }
 
         idInput.ActivateInputField();
-    }
-
-
-    void Update()
-    {
-        var keyboard = Keyboard.current;
-        var mouse = Mouse.current;
-
-        // Allow Enter key to submit (using NEW Input System)
-        if (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
-        {
-            if (enableDebug)
-                Debug.Log("[LoginScreen] Enter key pressed - calling OnOkClicked");
-            OnOkClicked();
-        }
     }
 
     void OnOkClicked()
