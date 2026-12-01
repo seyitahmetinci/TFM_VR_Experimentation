@@ -93,9 +93,6 @@ public class LoginScreen : MonoBehaviour
                 Debug.Log("[LoginScreen] Input field submit listeners added");
         }
 
-        // Fix: Disable RaycastTarget on background images that might block button clicks
-        DisableBackgroundRaycasts();
-
         // Ensure EventSystem is properly set up BEFORE auto-focus so the input
         // module is stable when ActivateInputField() runs.
         FixEventSystem();
@@ -204,31 +201,6 @@ public class LoginScreen : MonoBehaviour
         }
     }
 
-    void DisableBackgroundRaycasts()
-    {
-        // Find RawImage components and disable their raycast if they're not interactive
-        var canvas = GetComponentInParent<Canvas>();
-        if (canvas == null) canvas = FindFirstObjectByType<Canvas>();
-        
-        if (canvas != null)
-        {
-            var rawImages = canvas.GetComponentsInChildren<RawImage>(true);
-            foreach (var img in rawImages)
-            {
-                // Only disable if it's not a button's child
-                if (img.GetComponent<Button>() == null && 
-                    img.GetComponentInParent<Button>() == null &&
-                    img.GetComponent<TMP_InputField>() == null &&
-                    img.GetComponentInParent<TMP_InputField>() == null)
-                {
-                    img.raycastTarget = false;
-                    if (enableDebug)
-                        Debug.Log($"[LoginScreen] Disabled raycast on: {img.name}");
-                }
-            }
-        }
-    }
-
     void Update()
     {
         var keyboard = Keyboard.current;
@@ -281,38 +253,6 @@ public class LoginScreen : MonoBehaviour
                 }
             }
         }
-    }
-
-    bool IsPointerOverButton(Button button, Vector2 screenPosition)
-    {
-        if (button == null) return false;
-        
-        RectTransform rectTransform = button.GetComponent<RectTransform>();
-        if (rectTransform == null) return false;
-
-        Vector2 localPoint;
-        Canvas canvas = button.GetComponentInParent<Canvas>();
-        Camera cam = null;
-        
-        if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-        {
-            cam = canvas.worldCamera;
-            if (cam == null) cam = Camera.main;
-        }
-
-        bool isInside = RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            rectTransform, 
-            screenPosition, 
-            cam, 
-            out localPoint
-        );
-
-        if (isInside)
-        {
-            isInside = rectTransform.rect.Contains(localPoint);
-        }
-
-        return isInside;
     }
 
     void OnOkClicked()
