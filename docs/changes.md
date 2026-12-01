@@ -42,6 +42,7 @@ Read this section before comparing new experiment data with old data.
 | Shooting hint (Shooter VR) | VR showed no on-screen instruction; desktop did | **A hint below the score and time for the whole round**: "To Shoot: Press the Trigger Button" (basic and spatial sound) or "To Shoot: Say Shoot" (voice), in English and Spanish. New canvas `CanvasHint` on the VR rig; new text entry in `Shooting_Hint_Info` | `9753c24` | Changes what VR participants see, so tell the professor before comparing with earlier VR data. Checked in short editor Play runs without a headset (right hint in all three versions); both languages previewed for the trigger hint. Position not checked in a headset |
 | Score, time and hint position (Shooter VR) | The panels were attached to the camera, so they **followed the head** | **Fixed in the world** as one board about 6 m ahead of the start position, bottom edge about 3.1 m high (above the targets), 1.6 times the previous canvas size. They no longer move when the player looks around, so they are out of view when facing away | `fb89c2e` | Changes what VR participants see, so tell the professor before comparing with earlier VR data. Checked in a short editor Play run with a simulated eye height; by calculation the board stays above all targets for eye heights up to 3.0 m. Also viewed in the XR Interaction Simulator. The trigger hint was reworded here from "Pull the Trigger" to "Press the Trigger Button". Not checked in a headset |
 | Gun muzzle point (Shooter VR) | Bullets started at local position (0, 0.068, 0.129) on the revolver | Moved by hand to (0.0009, 0.0694, 0.1718), about **4 cm further forward**; bullets, the aim line and the muzzle flash start there | `5a2068d` | Small change to the VR experiment. Not checked in a headset |
+| Keyboard and mouse at login (all games) | After VR was chosen on the mode screen, they stayed switched off in later Play sessions (seen in the editor) | The start menu **switches them on when it opens** (`LoginScreen.Awake`). Choosing VR still switches them off | `b1b32ae` | Nothing changes during a round |
 
 The first two Shooter changes are described in more detail in
 [shooter-behaviour-contract.md](shooter-behaviour-contract.md).
@@ -59,6 +60,7 @@ The first two Shooter changes are described in more detail in
 
 | What was wrong | Fix | Where | Commit |
 |---|---|---|---|
+| Login: the ID could be typed and Tab reached Save, but Enter did nothing. A VR run had left the keyboard switched off; typing and Tab still worked because they read it another way. Reproduced with simulated key presses in Unity 6; not proven to be the cause on Unity 2022.3 | The start menu switches the keyboard and mouse on | `LoginScreen.Awake` | `b1b32ae` |
 | Choosing a mode threw an error after asking for a rig | Removed the code that could no longer run | `SceneRigInstaller.cs` | `c698964` |
 | Asking for a rig twice left two rigs | The old rig is removed first (tested on the host only) | `NetworkRigSpawner.cs` | `15ce8a6` |
 | A prefab without `NetworkObject` caused a warning on every play | Removed it from the network prefab list | default network prefab list | `e4c0b68` |
