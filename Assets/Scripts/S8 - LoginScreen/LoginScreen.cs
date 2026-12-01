@@ -48,21 +48,10 @@ public class LoginScreen : MonoBehaviour
     {
         if (hasLoggedIn) return;
 
-        if (enableDebug)
-            Debug.Log("[LoginScreen] OnOkClicked called!");
-
-        if (idInput == null)
-        {
-            Debug.LogError("[LoginScreen] idInput is NULL!");
-            return;
-        }
-
         string raw = idInput.text.Trim();
-        Debug.Log($"[LoginScreen] Input text: '{raw}'");
 
         if (string.IsNullOrEmpty(raw))
         {
-            Debug.Log("[LoginScreen] Input is empty, showing error");
             if (errorText != null)
                 errorText.text = "Please enter a Participant ID.";
             return;
@@ -70,23 +59,8 @@ public class LoginScreen : MonoBehaviour
 
         hasLoggedIn = true;
 
-        if (ParticipantSession.Instance == null)
-        {
-            Debug.LogError("[LoginScreen] ParticipantSession.Instance is NULL!");
-            // Try to find it
-            var ps = FindFirstObjectByType<ParticipantSession>();
-            if (ps != null)
-            {
-                Debug.Log("[LoginScreen] Found ParticipantSession, proceeding...");
-                ps.SetParticipant(raw);
-                ps.AppendLog("SessionStart");
-            }
-        }
-        else
-        {
-            ParticipantSession.Instance.SetParticipant(raw);
-            ParticipantSession.Instance.AppendLog("SessionStart");
-        }
+        ParticipantSession.Instance.SetParticipant(raw);
+        ParticipantSession.Instance.AppendLog("SessionStart");
 
         Debug.Log($"[LoginScreen] Loading scene: {nextSceneName}");
         SceneManager.LoadScene(nextSceneName);
