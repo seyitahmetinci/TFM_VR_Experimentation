@@ -105,6 +105,8 @@ None of these were meant to change what the player does or what is logged.
 | Change | Commit |
 |---|---|
 | Removed `SimpleButtonClick`, a second mouse click handler on the Save button; Unity's `Button` already does this. Unity also rewrote old settings in `0-StartMenu.unity` in its Unity 6 format. Checked with simulated input: one mouse click on Save reached the button once; no round played, no headset | `4b58c2e` |
+| Rebuilt the start menu layout with the same look: every object under the canvas now has scale 1 and is sized by width, height and font size. The 3D box and the sprite became UI images (`HintStrip`, `LoginPanel`), the hint became one object (`Hint`), a second `Graphic Raycaster` was removed, the position and margin offsets that cancelled each other were removed, and objects were renamed (`Title`, `ParticipantIdField`). Compared in editor renders: at 1920x1080 about 0.1% of pixels differ slightly, along text edges; at 1280x720 the panel is also 1 to 2 pixels larger. Mouse, Tab and Enter checked with simulated input; no headset | `ab92001` |
+| The start menu now **scales with the screen** (`Canvas Scaler`: Scale With Screen Size, reference 1920x1080, match 0.5); before it kept the same pixel size on every screen. In editor renders it is pixel-identical at 1920x1080 and keeps the same share of the width (34.8%) at 1280x720 and 3840x2160; 40% at 1024x768, 30% at 2560x1080. No Play run after this setting | `ab92001` |
 
 ### Whole project
 
@@ -133,6 +135,7 @@ None of these were meant to change what the player does or what is logged.
 | Problem | Detail |
 |---|---|
 | A menu button can react several times | The Shooter scene loaded 3 times from one choice in the last test |
+| The login error message is never shown | `ErrorText` is switched off in `0-StartMenu.unity` and the code only sets its text. When switched on in the editor it is mostly hidden behind the ID field |
 | `DesktopLongDistanceGrabber.OnInteract` not found | Error on the Game Over screen |
 | "Coroutine couldn't be started ... DesktopButton is inactive" | Error in the menu; no effect seen |
 | "The referenced script is missing" warnings during play | Source not yet found; none in the prefabs and scenes that use the Shooter scripts |
