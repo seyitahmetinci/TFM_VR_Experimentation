@@ -39,36 +39,8 @@ public class LoginScreen : MonoBehaviour
             idInput.text = ParticipantSession.Instance.ParticipantId;
         }
 
-        // Ensure button is interactable and has listener
-        if (okButton != null)
-        {
-            okButton.interactable = true;
-            okButton.onClick.RemoveAllListeners();
-            okButton.onClick.AddListener(OnOkClicked);
-
-            if (enableDebug)
-                Debug.Log($"[LoginScreen] Button '{okButton.name}' listener added. Interactable: {okButton.interactable}");
-        }
-        else
-        {
-            Debug.LogError("[LoginScreen] okButton is NULL! Please assign it in Inspector.");
-        }
-
-        // Use TMP_InputField's onSubmit event (fires when Enter is pressed while focused)
-        if (idInput != null)
-        {
-            idInput.onSubmit.AddListener((text) =>
-            {
-                if (enableDebug)
-                    Debug.Log($"[LoginScreen] Input field onSubmit fired with: {text}");
-
-                OnOkClicked();
-            });
-
-            if (enableDebug)
-                Debug.Log("[LoginScreen] Input field submit listeners added");
-        }
-
+        okButton.onClick.AddListener(OnOkClicked);
+        idInput.onSubmit.AddListener((text) => OnOkClicked());
         idInput.ActivateInputField();
     }
 
