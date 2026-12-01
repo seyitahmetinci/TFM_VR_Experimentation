@@ -28,6 +28,9 @@ public class LoginScreen : MonoBehaviour
 
     void Awake()
     {
+        // A previous VR run may have left the keyboard and mouse off
+        InputDeviceGate.EnableDesktop(true);
+
         // CRITICAL: Reset Input System state on scene load
         // This fixes the "works first time, not after" issue
         ResetInputSystem();
