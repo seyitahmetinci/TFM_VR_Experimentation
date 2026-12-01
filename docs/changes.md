@@ -61,6 +61,7 @@ The first two Shooter changes are described in more detail in
 | What was wrong | Fix | Where | Commit |
 |---|---|---|---|
 | Login: the ID could be typed and Tab reached Save, but Enter did nothing. A VR run had left the keyboard switched off; typing and Tab still worked because they read it another way. Reproduced with simulated key presses in Unity 6; not proven to be the cause on Unity 2022.3 | The start menu switches the keyboard and mouse on | `LoginScreen.Awake` | `b1b32ae` |
+| Start menu: the invisible text box of the keyboard hint covered the whole Save button, so Unity's normal mouse click never reached it | `Raycast Target` switched off on the hint text | `0-StartMenu.unity`, `DesktopHintText (TMP)` | `4b58c2e` |
 | Choosing a mode threw an error after asking for a rig | Removed the code that could no longer run | `SceneRigInstaller.cs` | `c698964` |
 | Asking for a rig twice left two rigs | The old rig is removed first (tested on the host only) | `NetworkRigSpawner.cs` | `15ce8a6` |
 | A prefab without `NetworkObject` caused a warning on every play | Removed it from the network prefab list | default network prefab list | `e4c0b68` |
@@ -98,6 +99,12 @@ None of these were meant to change what the player does or what is logged.
 | Layout tidy-up | Consistent field order and blank lines in the shooter scripts, unused `using` lines removed from three test files, one comment typo fixed. No code logic changed |
 | Readability | Clearer local names in the rig installer (`spawnPosition`, `spawnRotation`, `controller`), the timer text built from named `minutes` and `seconds`, and the trigger value named `FullyPressed`. Same behaviour |
 | Unused lights | Removed three switched-off lights, `Directional Light (1)` to `(3)`, from `ShooterScene`. Nothing referred to them |
+
+### Menu and login
+
+| Change | Commit |
+|---|---|
+| Removed `SimpleButtonClick`, a second mouse click handler on the Save button; Unity's `Button` already does this. Unity also rewrote old settings in `0-StartMenu.unity` in its Unity 6 format. Checked with simulated input: one mouse click on Save reached the button once; no round played, no headset | `4b58c2e` |
 
 ### Whole project
 
