@@ -13,7 +13,7 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(-200)]
 public class TeleportFSelectionController : MonoBehaviour
 {
-    [Header("References (optional — auto-found by child name if empty)")]
+    [Header("References")]
     public Button[] gameModeButtons = new Button[3];
     public Button[] mazeButtons = new Button[3];
     public Button startButton;
@@ -34,10 +34,6 @@ public class TeleportFSelectionController : MonoBehaviour
     [SerializeField] bool showKeyboardFocusOutline = false;
     [SerializeField] Color keyboardFocusOutlineColor = new Color(0.85f, 0.7f, 0f, 1f);
     [SerializeField] Vector2 keyboardFocusOutlineDistance = new Vector2(2f, -2f);
-
-    static readonly string[] ModeNames = { "Btn_Mode_Roadline", "Btn_Mode_Agent", "Btn_Mode_Verbal" };
-    static readonly string[] MazeNames = { "Btn_Maze_1", "Btn_Maze_2", "Btn_Maze_3" };
-    const string StartName = "Btn_Start";
 
     int _modeIndex = -1;
     int _mazeIndex = -1;
@@ -60,7 +56,6 @@ public class TeleportFSelectionController : MonoBehaviour
 
     void Awake()
     {
-        TryBindByChildName();
         CacheGraphicsAndShadows();
         WireKeyboardFocusFeedback();
 
@@ -145,40 +140,6 @@ public class TeleportFSelectionController : MonoBehaviour
     {
         Keyboard k = Keyboard.current;
         return k != null && (k.leftShiftKey.isPressed || k.rightShiftKey.isPressed);
-    }
-
-    void TryBindByChildName()
-    {
-        if (gameModeButtons == null || gameModeButtons.Length != 3)
-            gameModeButtons = new Button[3];
-        if (mazeButtons == null || mazeButtons.Length != 3)
-            mazeButtons = new Button[3];
-
-        for (int i = 0; i < 3; i++)
-        {
-            if (gameModeButtons[i] == null)
-            {
-                var t = FindChildTransformByName(ModeNames[i]);
-                if (t != null)
-                    gameModeButtons[i] = t.GetComponent<Button>();
-            }
-            if (mazeButtons[i] == null)
-            {
-                var t = FindChildTransformByName(MazeNames[i]);
-                if (t != null)
-                    mazeButtons[i] = t.GetComponent<Button>();
-            }
-        }
-
-        if (startButton == null)
-        {
-            var st = FindChildTransformByName(StartName);
-            if (st != null)
-                startButton = st.GetComponent<Button>();
-        }
-
-        if (startLoadScene == null && startButton != null)
-            startLoadScene = startButton.GetComponent<LoadSceneButton>();
     }
 
     void CacheGraphicsAndShadows()
@@ -453,16 +414,6 @@ public class TeleportFSelectionController : MonoBehaviour
             startLoadScene.LoadScene();
         else
             Debug.LogWarning("TeleportFSelectionController: Add LoadSceneButton to Btn_Start to load NavigationScene.");
-    }
-
-    Transform FindChildTransformByName(string name)
-    {
-        foreach (Transform t in GetComponentsInChildren<Transform>(true))
-        {
-            if (t.name == name)
-                return t;
-        }
-        return null;
     }
 }
 
