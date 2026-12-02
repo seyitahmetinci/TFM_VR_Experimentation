@@ -138,17 +138,13 @@ public class TeleportFSelectionController : MonoBehaviour
     static bool WasTabPressedThisFrame()
     {
         Keyboard k = Keyboard.current;
-        if (k != null && k.tabKey.wasPressedThisFrame)
-            return true;
-        return Input.GetKeyDown(KeyCode.Tab);
+        return k != null && k.tabKey.wasPressedThisFrame;
     }
 
     static bool ShiftHeldThisFrame()
     {
         Keyboard k = Keyboard.current;
-        if (k != null)
-            return k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
-        return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        return k != null && (k.leftShiftKey.isPressed || k.rightShiftKey.isPressed);
     }
 
     void TryBindByChildName()
