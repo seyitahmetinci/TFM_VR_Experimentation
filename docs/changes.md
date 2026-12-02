@@ -139,6 +139,7 @@ None of these were meant to change what the player does or what is logged.
 |---|---|
 | Removed 33 unused scripts and the folders left empty | `f8f9d46` to `1772261` |
 | Replaced deprecated calls in the network rig spawner | `67321f8` |
+| Started the folder restructure with the main menu scene, one scene at a time: moved `0-StartMenu.unity`, `LoginScreen.cs` and its two images (`UI_Canva_Designs1.jpg`, `ui_button_startmenu.png`) to `Assets/Menu/StartMenu/` (`Scenes`, `Scripts/S8 - LoginScreen` and `Images` no longer hold them; the empty `S8 - LoginScreen` folder was removed). Files moved together with their `.meta` files, so every reference keeps working; `ProjectSettings/EditorBuildSettings.asset` has the new path of the scene (one line), still scene number 0. Files shared with other scenes stay where they are until their scene is done (`DesktopHint` and `MenuKeyboardNavigation` with RoomScene; `ParticipantSession`, used from code by the games, with the shared core). Checked: compile, no missing scripts in the scene, both images load, and a login in Play mode (test ID, OK) opens RoomScene with the participant set and no console messages; no headset | `f575084` |
 | Included the VR Simulator package in `Packages` and fixed its Unity 6 compile error | `f522828`, `0e78da2` |
 
 ## 4. Open problems
