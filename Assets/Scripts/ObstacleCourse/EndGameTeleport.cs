@@ -19,7 +19,7 @@ public class EndGameTeleport : MonoBehaviour
             {
                 cronometer.DetenerCronometro();
             }
-            
+
             if (!string.IsNullOrEmpty(sceneToLoad))
             {
                 StartCoroutine(TeleportAfterDelay(1f)); // Espera 1 segundo antes de teletransportar
@@ -27,17 +27,18 @@ public class EndGameTeleport : MonoBehaviour
         }
     }
 
-private IEnumerator TeleportAfterDelay(float delay)
-{
-    isTeleporting = true;
-    yield return new WaitForSeconds(delay);
-
-    if (SceneTracker.Instance != null)
+    private IEnumerator TeleportAfterDelay(float delay)
     {
-        SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
-    }
+        isTeleporting = true;
+        yield return new WaitForSeconds(delay);
 
-    SceneManager.LoadScene(sceneToLoad);
-}
+        if (SceneTracker.Instance != null)
+        {
+            SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
+            SceneTracker.Instance.PreviousGame = GameType.ObstacleCourse;
+        }
+
+        SceneManager.LoadScene(sceneToLoad);
+    }
 
 }

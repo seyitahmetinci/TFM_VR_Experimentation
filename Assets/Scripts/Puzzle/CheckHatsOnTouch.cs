@@ -221,6 +221,7 @@ public class CheckHatsOnTouch : MonoBehaviour
         if (SceneTracker.Instance != null)
         {
             SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
+            SceneTracker.Instance.PreviousGame = GameType.Puzzle;
         }
         SceneManager.LoadScene("GameOverScene");
     }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class SceneTracker : MonoBehaviour
 {
     public static SceneTracker Instance;
+    public GameType PreviousGame;
     public string PreviousScene;
     
     // Game results storage

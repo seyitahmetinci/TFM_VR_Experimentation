@@ -1,0 +1,11 @@
+public static class GameScenes 
+{
+    public static string NameOf(GameType game) => game switch
+    {
+        GameType.Shooter        =>  "ShooterScene",
+        GameType.ObstacleCourse =>  "ObstacleCourseScene",
+        GameType.Puzzle         =>  "PuzzleScene",
+        GameType.Navigation     =>  "NavigationScene",
+        _ => throw new System.ArgumentOutOfRangeException(nameof(game))
+    };
+}

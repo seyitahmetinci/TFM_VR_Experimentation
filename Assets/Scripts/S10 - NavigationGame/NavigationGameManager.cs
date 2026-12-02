@@ -98,6 +98,7 @@ public class NavigationGameManager : MonoBehaviour
         if (SceneTracker.Instance != null)
         {
             SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
+            SceneTracker.Instance.PreviousGame = GameType.Navigation;
             SceneTracker.Instance.SetNavigationResults(LastRound1Seconds, LastRound2Seconds, guide, maze);
         }
 
