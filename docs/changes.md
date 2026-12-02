@@ -142,6 +142,7 @@ None of these were meant to change what the player does or what is logged.
 | Change | Commit |
 |---|---|
 | `ShowTeleportUI` from 90 to 29 lines: removed the A/B/C/F enum and the two identical `switch` blocks (each pad now has its own panel and the list of all panels), removed the search for `UI_TeleportF` by name (the panel is wired in the scene; the tool that builds it, `TeleportFPanelBuilder`, now says to wire it by hand), `[SerializeField] private` fields, English comment. The scene changed only in the 4 pad components. Checked in Play mode, see section 1 | `6af71e7` |
+| Removed `LoadSceneByMode.cs` (class `LoadSceneByButton`, a copy of `LoadSceneButton` whose Desktop and VR scene names were both `PuzzleScene`). Its only button, `Button_Short_Distance` in `RoomScene`, now uses `LoadSceneButton` with the same values and click event. Only the scene changed (the component was added in the scene, not in the `UI_Scenes` prefab). Checked in Play mode: the click opens `PuzzleScene` and writes the same PlayerPrefs values as before | `3717173` |
 
 ### Whole project
 
@@ -175,6 +176,7 @@ None of these were meant to change what the player does or what is logged.
 | `DesktopLongDistanceGrabber.OnInteract` not found | Error on the Game Over screen |
 | "Coroutine couldn't be started ... DesktopButton is inactive" | Error in the menu; no effect seen |
 | "The referenced script is missing" warnings during play | Source not yet found; none in the prefabs and scenes that use the Shooter scripts |
+| Controller objects named by the portal buttons do not exist in the game scene | `V1_Corta_Distancia_Controller` and `V2_Larga_Distancia_Controller` (from `RoomScene`) are not in `PuzzleScene`, so `ActivateObjectOnStart` prints a "not found" warning. No effect seen. To check when the game scenes are reviewed |
 | The saved mode is not applied in RoomScene | The person has to choose the mode again |
 | Voice shooting may fire without the word being said | Suspected, not proven; the recogniser uses `ConfidenceLevel.Low` |
 | Some logs are written inside `Assets/` | Test rounds add files to the project |
