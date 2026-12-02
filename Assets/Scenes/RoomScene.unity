@@ -7406,33 +7406,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 198422, guid: 2d927feb0fbf1a7429c095369d395de7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1174596769}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2d927feb0fbf1a7429c095369d395de7, type: 3}
 --- !u!4 &1174596767 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 408632, guid: 2d927feb0fbf1a7429c095369d395de7, type: 3}
   m_PrefabInstance: {fileID: 1174596766}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1174596768 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 198422, guid: 2d927feb0fbf1a7429c095369d395de7, type: 3}
-  m_PrefabInstance: {fileID: 1174596766}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1174596769
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1174596768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbf7dc3bb84e0fd439f2310aef0205da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1227055465 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3134691647604069915, guid: 326a13103f95f7549bbe88807709218f, type: 3}
@@ -7816,7 +7796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dcc69939a10a604789999675fcb956c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PreviousScene: 
+  PreviousGame: 0
   shooterScore: 0
   obstacleCourseTime: 0
   obstacleCourseSuccessRate: 0
