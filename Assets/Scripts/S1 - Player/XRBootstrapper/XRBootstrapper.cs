@@ -16,7 +16,6 @@ public class XRBootstrapper : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
     }
 
     /// <summary>

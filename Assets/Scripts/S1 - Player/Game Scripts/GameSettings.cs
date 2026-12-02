@@ -10,7 +10,6 @@ public class GameSettings : MonoBehaviour
     {
         if (Instance != null) { Destroy(gameObject); return; }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
 
         if (PlayerPrefs.HasKey(Key))
             CurrentMode = (GameMode)PlayerPrefs.GetInt(Key, (int)GameMode.Desktop);
