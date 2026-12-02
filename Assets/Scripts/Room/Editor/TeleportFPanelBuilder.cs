@@ -8,7 +8,7 @@ using UnityEngine.XR.Interaction.Toolkit.UI;
 /// <summary>
 /// One-time (or refresh) build of <c>UI_TeleportF</c> under <c>UI_Scenes</c> in the project prefab.
 /// Run: <b>Tools / Room / Build UI_TeleportF Into UI_Scenes Prefab</b>
-/// Then assign the new <c>UI_TeleportF</c> reference to <see cref="ShowTeleportUI.uiTeleportF"/> on teleport pads.
+/// Then assign the new <c>UI_TeleportF</c> to the <see cref="ShowTeleportUI"/> of pad F (Own Panel) and to the All Panels list of every pad.
 /// </summary>
 public static class TeleportFPanelBuilder
 {
@@ -44,7 +44,7 @@ public static class TeleportFPanelBuilder
             panel.SetActive(false);
 
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
-            Debug.Log("TeleportFPanelBuilder: UI_TeleportF created under UI_Scenes. Pad F can use ShowTeleportUI auto-resolve or assign uiTeleportF.");
+            Debug.Log("TeleportFPanelBuilder: UI_TeleportF created under UI_Scenes. Assign it to Own Panel (and add it to All Panels) on the ShowTeleportUI of pad F.");
         }
         finally
         {

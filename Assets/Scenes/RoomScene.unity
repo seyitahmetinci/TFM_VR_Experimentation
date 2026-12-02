@@ -719,11 +719,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e451ac4c70583574298f02a3ca95d071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiTeleportA: {fileID: 160905270}
-  uiTeleportB: {fileID: 473521404}
-  uiTeleportC: {fileID: 1624939026}
-  uiTeleportF: {fileID: 0}
-  teleportType: 1
+  ownPanel: {fileID: 473521404}
+  allPanels:
+  - {fileID: 160905270}
+  - {fileID: 473521404}
+  - {fileID: 1624939026}
+  - {fileID: 1821166168}
 --- !u!4 &63846239 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 931a75669ffc1214f93c0d969895e8a1, type: 3}
@@ -1730,11 +1731,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e451ac4c70583574298f02a3ca95d071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiTeleportA: {fileID: 160905270}
-  uiTeleportB: {fileID: 473521404}
-  uiTeleportC: {fileID: 1624939026}
-  uiTeleportF: {fileID: 0}
-  teleportType: 0
+  ownPanel: {fileID: 160905270}
+  allPanels:
+  - {fileID: 160905270}
+  - {fileID: 473521404}
+  - {fileID: 1624939026}
+  - {fileID: 1821166168}
 --- !u!4 &319087888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 60ea8a8ee79fc564294d0a35f8b0ae4a, type: 3}
@@ -12707,11 +12709,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e451ac4c70583574298f02a3ca95d071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiTeleportA: {fileID: 160905270}
-  uiTeleportB: {fileID: 473521404}
-  uiTeleportC: {fileID: 1624939026}
-  uiTeleportF: {fileID: 1821166168}
-  teleportType: 3
+  ownPanel: {fileID: 1821166168}
+  allPanels:
+  - {fileID: 160905270}
+  - {fileID: 473521404}
+  - {fileID: 1624939026}
+  - {fileID: 1821166168}
 --- !u!1001 &1908605491
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12793,11 +12796,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e451ac4c70583574298f02a3ca95d071, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiTeleportA: {fileID: 160905270}
-  uiTeleportB: {fileID: 473521404}
-  uiTeleportC: {fileID: 1624939026}
-  uiTeleportF: {fileID: 0}
-  teleportType: 2
+  ownPanel: {fileID: 1624939026}
+  allPanels:
+  - {fileID: 160905270}
+  - {fileID: 473521404}
+  - {fileID: 1624939026}
+  - {fileID: 1821166168}
 --- !u!4 &1908605494 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: b46e0920d9667ca45b59dc5301c885aa, type: 3}
