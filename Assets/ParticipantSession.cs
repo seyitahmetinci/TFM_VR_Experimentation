@@ -12,10 +12,8 @@ public class ParticipantSession : MonoBehaviour
     [Tooltip("Optional override. If empty, Application.persistentDataPath is used.")]
     public string customLogDirectory;
 
-    public string LogFilePath => _logFilePath;
-
-    string _logFilePath;
-    bool _logInitialized;
+    string logFilePath;
+    bool logInitialized;
 
     void Awake()
     {
@@ -27,16 +25,6 @@ public class ParticipantSession : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        string dataFolder = System.DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
-        string dailyPath = Path.Combine(Application.persistentDataPath, "Logs", dataFolder);
-
-        if (!Directory.Exists(dailyPath))
-            {
-            Directory.CreateDirectory(dailyPath);
-            Debug.Log($"[ParticipantSession] Created log directory at: {dailyPath}");
-        }
-
     }
 
     // Called once on the login scene when the player presses Save
@@ -48,7 +36,7 @@ public class ParticipantSession : MonoBehaviour
 
     void InitLogFileIfNeeded()
     {
-        if (_logInitialized) return;
+        if (logInitialized) return;
 
         // --- choose directory ---
         string dir = string.IsNullOrWhiteSpace(customLogDirectory)
@@ -62,23 +50,23 @@ public class ParticipantSession : MonoBehaviour
         string timestamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         string fileName = $"Participant({ParticipantId})-{timestamp}-log.txt";
 
-        _logFilePath = Path.Combine(dir, fileName);
+        logFilePath = Path.Combine(dir, fileName);
 
         // --- header ---
-        File.WriteAllText(_logFilePath,
+        File.WriteAllText(logFilePath,
             $"Participant: {ParticipantId}\n" +
             $"Session start: {DateTime.Now:G}\n" +
             "=========================================\n\n");
 
-        _logInitialized = true;
+        logInitialized = true;
 
-        Debug.Log($"[ParticipantSession] Log file created at: {_logFilePath}");
+        Debug.Log($"[ParticipantSession] Log file created at: {logFilePath}");
     }
 
     public void AppendLog(string line)
     {
         InitLogFileIfNeeded();
-        File.AppendAllText(_logFilePath, line + "\n");
+        File.AppendAllText(logFilePath, line + "\n");
         Debug.Log($"[ParticipantSession] {line}");
     }
 }
