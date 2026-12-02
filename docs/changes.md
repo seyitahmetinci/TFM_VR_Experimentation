@@ -69,6 +69,7 @@ The first two Shooter changes are described in more detail in
 | Choosing a mode threw an error after asking for a rig | Removed the code that could no longer run | `SceneRigInstaller.cs` | `c698964` |
 | Asking for a rig twice left two rigs | The old rig is removed first (tested on the host only) | `NetworkRigSpawner.cs` | `15ce8a6` |
 | A prefab without `NetworkObject` caused a warning on every play | Removed it from the network prefab list | default network prefab list | `e4c0b68` |
+| The Navigation menu in `RoomScene` (pad F) threw an `InvalidOperationException` on every frame while it was open: it read the old `Input` class, but the project uses the Input System only | The two helpers now read only the Input System keyboard (`Keyboard.current`); Tab and Shift+Tab behave as before. Checked in Play mode with simulated keys: same focus order before and after (mode row, maze row, START once both are chosen, Shift+Tab backwards), 0 exceptions instead of 1 per frame; no headset | `TeleportFSelectionController.WasTabPressedThisFrame`, `ShiftHeldThisFrame` | `0c66cca` |
 
 ### Other games and shared code
 
