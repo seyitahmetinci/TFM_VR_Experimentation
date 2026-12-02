@@ -312,11 +312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   label: {fileID: 128485139}
   desktopMessage: 
-  autoHideAfterSeconds: 0
-  hideWhenAnyKeyUsed: 0
-  alwaysShowInStartMenu: 1
-  onlyShowForDesktopMode: 1
-  startMenuSceneName: 0-StartMenu
+  showInEveryMode: 1
 --- !u!1 &238116732
 GameObject:
   m_ObjectHideFlags: 0
