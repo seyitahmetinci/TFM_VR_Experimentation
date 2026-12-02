@@ -143,6 +143,7 @@ None of these were meant to change what the player does or what is logged.
 |---|---|
 | `ShowTeleportUI` from 90 to 29 lines: removed the A/B/C/F enum and the two identical `switch` blocks (each pad now has its own panel and the list of all panels), removed the search for `UI_TeleportF` by name (the panel is wired in the scene; the tool that builds it, `TeleportFPanelBuilder`, now says to wire it by hand), `[SerializeField] private` fields, English comment. The scene changed only in the 4 pad components. Checked in Play mode, see section 1 | `6af71e7` |
 | Removed `LoadSceneByMode.cs` (class `LoadSceneByButton`, a copy of `LoadSceneButton` whose Desktop and VR scene names were both `PuzzleScene`). Its only button, `Button_Short_Distance` in `RoomScene`, now uses `LoadSceneButton` with the same values and click event. Only the scene changed (the component was added in the scene, not in the `UI_Scenes` prefab). Checked in Play mode: the click opens `PuzzleScene` and writes the same PlayerPrefs values as before | `3717173` |
+| `TeleportFSelectionController` (Navigation menu): removed the search for the buttons by child name (`TryBindByChildName`, `FindChildTransformByName` and the three name constants; 49 lines), because the scene and the panel-building tool wire all the buttons. The Inspector header no longer promises an auto-find. Done together with the user, who made the edits. Tab order checked in Play mode: identical to before; the scene file is unchanged | `f47f706` |
 
 ### Whole project
 
