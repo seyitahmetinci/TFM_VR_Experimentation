@@ -142,6 +142,7 @@ None of these were meant to change what the player does or what is logged.
 | Removed 33 unused scripts and the folders left empty | `f8f9d46` to `1772261` |
 | Replaced deprecated calls in the network rig spawner | `67321f8` |
 | Started the folder restructure with the main menu scene, one scene at a time: moved `0-StartMenu.unity`, `LoginScreen.cs` and its two images (`UI_Canva_Designs1.jpg`, `ui_button_startmenu.png`) to `Assets/Menu/StartMenu/` (`Scenes`, `Scripts/S8 - LoginScreen` and `Images` no longer hold them; the empty `S8 - LoginScreen` folder was removed). Files moved together with their `.meta` files, so every reference keeps working; `ProjectSettings/EditorBuildSettings.asset` has the new path of the scene (one line), still scene number 0. Files shared with other scenes stay where they are until their scene is done (`DesktopHint` and `MenuKeyboardNavigation` with RoomScene; `ParticipantSession`, used from code by the games, with the shared core). Checked: compile, no missing scripts in the scene, both images load, and a login in Play mode (test ID, OK) opens RoomScene with the participant set and no console messages; no headset | `f575084` |
+| Moved the 16 localization files that only the start menu uses (the tables `enterIDtext`, `participantIDenter`, `errorIDtext` and `SaveButtonTExt`, 4 files each) from the `Assets` root to `Assets/Menu/StartMenu/Localization/`. Moved with Unity itself, so the guids and the Addressables entries follow the files. The address *labels* of the 4 `Shared Data` entries still show the old path text (Unity does not rewrite them); they are only labels and nothing broke in the editor, but this was not tested in a built player. Checked in Play mode: every text of the menu in English and Spanish, no console messages. `DesktopHintText` stays where it is because RoomScene also uses it | `dcb2fbd` |
 | Included the VR Simulator package in `Packages` and fixed its Unity 6 compile error | `f522828`, `0e78da2` |
 
 ## 4. Open problems
@@ -162,7 +163,7 @@ None of these were meant to change what the player does or what is logged.
 
 | Problem | Detail |
 |---|---|
-| The login error message is never shown | `ErrorText` is switched off in `0-StartMenu.unity` and the code only sets its text. When switched on in the editor it is mostly hidden behind the ID field |
+| Menu localization may fail in a **built player** (not tested) | After the 16 start menu localization files were moved to `Assets/Menu/StartMenu/Localization/`, the 4 `Shared Data` entries (`enterIDtext`, `participantIDenter`, `errorIDtext`, `SaveButtonTExt`) in the Addressables group `Localization-Assets-Shared` still have their old path as address (for example `Assets/errorIDtext Shared Data.asset`). The editor works (all texts checked in English and Spanish), but a build could show empty or missing menu texts. If it happens: select the 4 entries in the Addressables Groups window and set the address to the new path (or use Simplify), then rebuild the Addressables content |
 | `DesktopLongDistanceGrabber.OnInteract` not found | Error on the Game Over screen |
 | "Coroutine couldn't be started ... DesktopButton is inactive" | Error in the menu; no effect seen |
 | "The referenced script is missing" warnings during play | Source not yet found; none in the prefabs and scenes that use the Shooter scripts |
@@ -178,6 +179,7 @@ None of these were meant to change what the player does or what is logged.
 ## 5. Not tested
 
 - VR mode in a headset, in every game. With the simulator, only the Shooter basic, spatial sound and voice variants have been played
+- A built player (not the editor): menu texts after the localization files moved; see "Known problems"
 - The eye control variant (`V4_Eye_Control`)
 - A remote (non-host) network client
 - The gun on the Parkour rig
