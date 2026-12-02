@@ -220,10 +220,9 @@ public class CheckHatsOnTouch : MonoBehaviour
         yield return new WaitForSeconds(sceneChangeDelay);
         if (SceneTracker.Instance != null)
         {
-            SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
             SceneTracker.Instance.PreviousGame = GameType.Puzzle;
         }
-        SceneManager.LoadScene("GameOverScene");
+        SceneManager.LoadScene(GameScenes.GameOver);
     }
 
     // ───────────── Button color feedback ─────────────

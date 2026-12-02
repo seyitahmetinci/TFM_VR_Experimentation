@@ -1,5 +1,7 @@
-public static class GameScenes 
+public static class GameScenes
 {
+    public const string GameOver = "GameOverScene";
+
     public static string NameOf(GameType game) => game switch
     {
         GameType.Shooter        =>  "ShooterScene",

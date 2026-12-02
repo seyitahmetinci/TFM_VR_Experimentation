@@ -9,8 +9,8 @@ public class GameOverLogger : MonoBehaviour
 
         var game = SceneTracker.Instance.PreviousGame;
 
-        // None means a game forgot to set PreviousGame: keep the old text so the log still has its lines.
-        string prev = game == GameType.None ? SceneTracker.Instance.PreviousScene : GameScenes.NameOf(game);
+        // None means a game forgot to set PreviousGame: the log still gets its lines.
+        string prev = game == GameType.None ? "unknown" : GameScenes.NameOf(game);
         string line = $"[GameOver] From scene '{prev}' - ";
 
         switch (game)

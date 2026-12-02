@@ -6,8 +6,6 @@ using UnityEngine.Serialization;
 
 public class Countdown : MonoBehaviour
 {
-    private const string GameOverScene = "GameOverScene";
-
     [FormerlySerializedAs("tiempo")]
     [SerializeField] private float roundSeconds = 60f;
     public event Action<int> SecondChanged;
@@ -35,12 +33,11 @@ public class Countdown : MonoBehaviour
     {
         if (SceneTracker.Instance != null)
         {
-            SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
             SceneTracker.Instance.PreviousGame = GameType.Shooter;
             int score = ObjetivosManager.Instance != null ? ObjetivosManager.Instance.Score : 0;
             SceneTracker.Instance.SetShooterResults(score);
         }
 
-        SceneManager.LoadScene(GameOverScene);
+        SceneManager.LoadScene(GameScenes.GameOver);
     }
 }

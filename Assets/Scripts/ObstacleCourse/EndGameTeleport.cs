@@ -34,7 +34,6 @@ public class EndGameTeleport : MonoBehaviour
 
         if (SceneTracker.Instance != null)
         {
-            SceneTracker.Instance.PreviousScene = SceneManager.GetActiveScene().name;
             SceneTracker.Instance.PreviousGame = GameType.ObstacleCourse;
         }
 
