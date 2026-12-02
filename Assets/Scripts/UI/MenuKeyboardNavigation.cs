@@ -22,6 +22,14 @@ public class MenuKeyboardNavigation : MonoBehaviour
 
     void SelectNext(EventSystem eventSystem, int step)
     {
+        // A menu that sets its own links (like the Navigation menu) decides its own order
+        Selectable linked = FindLinkedSelectable(eventSystem.currentSelectedGameObject, step);
+        if (linked != null)
+        {
+            eventSystem.SetSelectedGameObject(linked.gameObject);
+            return;
+        }
+
         var selectables = new List<Selectable>();
         foreach (var selectable in Selectable.allSelectablesArray)
             if (selectable.IsInteractable()) selectables.Add(selectable);
@@ -38,6 +46,16 @@ public class MenuKeyboardNavigation : MonoBehaviour
 
         eventSystem.SetSelectedGameObject(selectables[next].gameObject);
         (selectables[next] as TMP_InputField)?.ActivateInputField();
+    }
+
+    static Selectable FindLinkedSelectable(GameObject current, int step)
+    {
+        var selectable = current != null ? current.GetComponent<Selectable>() : null;
+        if (selectable == null || selectable.navigation.mode != Navigation.Mode.Explicit)
+            return null;
+
+        var target = step > 0 ? selectable.navigation.selectOnDown : selectable.navigation.selectOnUp;
+        return target != null && target.IsInteractable() ? target : null;
     }
 
     void PressSelected(EventSystem eventSystem)
