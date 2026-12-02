@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 7604318208
-    m_Localized: Se produjo un error
+    m_Localized: Por favor, ingrese el ID del participante.
     m_Metadata:
       m_Items: []
   references:

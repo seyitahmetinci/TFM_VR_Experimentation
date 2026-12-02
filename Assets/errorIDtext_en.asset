@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 7604318208
-    m_Localized: Error Occured
+    m_Localized: Please enter a Participant ID.
     m_Metadata:
       m_Items: []
   references:

@@ -30,7 +30,8 @@ public class LoginScreen : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        if (errorText != null) errorText.text = "";
+        // The message comes from the localization table; the label is only shown after an empty OK
+        errorText.gameObject.SetActive(false);
 
         // Pre-fill last ID if we have one
         if (ParticipantSession.Instance != null &&
@@ -41,6 +42,7 @@ public class LoginScreen : MonoBehaviour
 
         okButton.onClick.AddListener(OnOkClicked);
         idInput.onSubmit.AddListener((text) => OnOkClicked());
+        idInput.onValueChanged.AddListener((text) => errorText.gameObject.SetActive(false));
         idInput.ActivateInputField();
     }
 
@@ -52,8 +54,7 @@ public class LoginScreen : MonoBehaviour
 
         if (string.IsNullOrEmpty(raw))
         {
-            if (errorText != null)
-                errorText.text = "Please enter a Participant ID.";
+            errorText.gameObject.SetActive(true);
             return;
         }
 
