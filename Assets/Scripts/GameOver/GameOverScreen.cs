@@ -11,34 +11,36 @@ public class GameOverScreen : MonoBehaviour
     {
         var tracker = SceneTracker.Instance;
 
-        switch (tracker.PreviousScene)
+        switch (tracker.PreviousGame)
         {
-            case "ShooterScene":
+            case GameType.Shooter:
                 shootGamePanel.SetActive(true);
                 scoreText.text = $"Score: {tracker.shooterScore}";
                 break;
 
-            case "ObstacleCourseScene":
+            case GameType.ObstacleCourse:
                 obstacleCoursePanel.SetActive(true);
                 scoreText.text = $"Time: {FormatMinutesSeconds(tracker.obstacleCourseTime)}      " +
                                  $"Success rate: {tracker.obstacleCourseSuccessRate:F1}%";
                 break;
 
-            case "PuzzleScene":
+            case GameType.Puzzle:
                 puzzlePanel.SetActive(true);
                 scoreText.text = $"Time: {FormatMinutesSeconds(tracker.puzzleTime)}        " +
                                  $"Accuracy: {tracker.puzzleAccuracy:F1}%";
                 break;
 
-            case "NavigationScene":
+            case GameType.Navigation:
                 navigationPanel.SetActive(true);
                 navigationResultText.text =
                     $"Guided round: {FormatNavigationDuration(tracker.navigationRound1Seconds)}\n" +
                     $"Unguided round: {FormatNavigationDuration(tracker.navigationRound2Seconds)}";
                 break;
-
+            case GameType.None:
+                Debug.LogError($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
+                break;
             default:
-                Debug.LogWarning($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousScene}'");
+                Debug.LogWarning($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
                 break;
         }
     }
