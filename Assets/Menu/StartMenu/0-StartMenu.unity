@@ -663,8 +663,6 @@ MonoBehaviour:
   idInput: {fileID: 1713260482}
   okButton: {fileID: 238116733}
   errorText: {fileID: 490374421}
-  nextSceneName: RoomScene
-  enableDebug: 1
 --- !u!1 &581552646
 GameObject:
   m_ObjectHideFlags: 0

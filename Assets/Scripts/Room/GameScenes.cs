@@ -1,5 +1,6 @@
 public static class GameScenes
 {
+    public const string Room = "RoomScene";
     public const string GameOver = "GameOverScene";
 
     public static string NameOf(GameType game) => game switch

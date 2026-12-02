@@ -6,15 +6,9 @@ using UnityEngine.UI;
 public class LoginScreen : MonoBehaviour
 {
     [Header("UI")]
-    public TMP_InputField idInput;
-    public Button okButton;
-    public TextMeshProUGUI errorText;
-
-    [Header("Flow")]
-    public string nextSceneName = "RoomScene";
-
-    [Header("Debug")]
-    public bool enableDebug = true;
+    [SerializeField] private TMP_InputField idInput;
+    [SerializeField] private Button okButton;
+    [SerializeField] private TextMeshProUGUI errorText;
 
     private bool hasLoggedIn;
 
@@ -63,7 +57,6 @@ public class LoginScreen : MonoBehaviour
         ParticipantSession.Instance.SetParticipant(raw);
         ParticipantSession.Instance.AppendLog("SessionStart");
 
-        Debug.Log($"[LoginScreen] Loading scene: {nextSceneName}");
-        SceneManager.LoadScene(nextSceneName);
+        SceneManager.LoadScene(GameScenes.Room);
     }
 }
