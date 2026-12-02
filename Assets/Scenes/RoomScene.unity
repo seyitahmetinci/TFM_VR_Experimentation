@@ -12547,7 +12547,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8010754413446973211, guid: 326a13103f95f7549bbe88807709218f, type: 3}
   m_PrefabInstance: {fileID: 7324367929662813927}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1864478198
+--- !u!114 &1864478193
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12556,11 +12556,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1864478192}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56f67e4a1d4830f459ab5dc6e24326c7, type: 3}
+  m_Script: {fileID: 11500000, guid: c9843e4ccf075554a8fc7d1043889120, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  desktopSceneName: PuzzleScene
-  vrSceneName: PuzzleScene
+  m_EditorClassIdentifier: Assembly-CSharp::LoadSceneButton
+  sceneName: PuzzleScene
   objectToActivateInScene: V1_Corta_Distancia
   controllerToActivateInScene: V1_Corta_Distancia_Controller
 --- !u!1001 &1879145691
@@ -16790,14 +16789,18 @@ PrefabInstance:
     - target: {fileID: 8418311443534110739, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1864478198}
+      objectReference: {fileID: 1864478193}
     - target: {fileID: 8418311443534110739, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: LoadScene
       objectReference: {fileID: 0}
     - target: {fileID: 8418311443534110739, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoadSceneByButton, Assembly-CSharp
+      value: LoadSceneButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8418311443534110739, guid: 326a13103f95f7549bbe88807709218f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8419400009242502909, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_Pivot.x
@@ -17063,8 +17066,8 @@ PrefabInstance:
       addedObject: {fileID: 299150448}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8010754413446973211, guid: 326a13103f95f7549bbe88807709218f, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 1864478198}
+      insertIndex: -1
+      addedObject: {fileID: 1864478193}
     - targetCorrespondingSourceObject: {fileID: 7835794866931590863, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 903107398}
