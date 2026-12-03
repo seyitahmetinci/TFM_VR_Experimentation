@@ -514,7 +514,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de22cd8b4fd2f2548938252736bb7f7c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3f3dd7d0ad2733e4ca15ba5ac475fea6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -524,7 +524,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -9494,7 +9494,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eeeb9e9376b18cb46abd91af61ac04d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpatialSoundSetup
+  m_EditorClassIdentifier: Assembly-CSharp::TargetSpawnSounds
   targetSounds:
   - {fileID: 629017188}
   - {fileID: 1307062321}
@@ -9827,7 +9827,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de22cd8b4fd2f2548938252736bb7f7c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3f3dd7d0ad2733e4ca15ba5ac475fea6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -9837,7 +9837,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -10016,7 +10016,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de22cd8b4fd2f2548938252736bb7f7c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3f3dd7d0ad2733e4ca15ba5ac475fea6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -10026,7 +10026,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -10205,7 +10205,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de22cd8b4fd2f2548938252736bb7f7c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3f3dd7d0ad2733e4ca15ba5ac475fea6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -10215,7 +10215,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -15436,7 +15436,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de22cd8b4fd2f2548938252736bb7f7c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3f3dd7d0ad2733e4ca15ba5ac475fea6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -15446,7 +15446,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -26088,7 +26088,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de22cd8b4fd2f2548938252736bb7f7c, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3f3dd7d0ad2733e4ca15ba5ac475fea6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -26098,7 +26098,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 6
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0

@@ -6,3 +6,16 @@ Created: 28 November 2026
 
 TargetHit.wav  - 0.40 s, a short crack followed by small falling pieces
 TargetMiss.wav - 0.30 s, a soft puff of air that gets lower
+
+
+TargetSpawn.wav
+
+Created for this project by code (synthesised from sine waves and noise).
+No recordings or third-party material are used, so there is no external licence.
+Created: 3 December 2026
+
+TargetSpawn.wav - 2.00 s, mono, 44.1 kHz. A range pop-up target being raised: a latch clunk,
+about 1.3 s of motor whirr that rises in pitch and then slows down, a metallic clack with a
+second hit, and a few settling ticks. Plays when a target appears.
+In the spatial sound round it comes from the target (3D); in the other rounds the same sound
+is played flat, at volume 0.5 (see TargetSpawnSounds).
