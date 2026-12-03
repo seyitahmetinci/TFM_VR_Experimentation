@@ -6,6 +6,8 @@ public class ShowTeleportUI : MonoBehaviour
 {
     [SerializeField] private GameObject ownPanel;
     [SerializeField] private GameObject[] allPanels;
+    [Tooltip("VR: where the menu hangs, in front of this pad.")]
+    [SerializeField] private Transform menuAnchor;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -14,6 +16,7 @@ public class ShowTeleportUI : MonoBehaviour
         foreach (var panel in allPanels)
             panel.SetActive(false);
 
+        ownPanel.GetComponent<PadMenuPlacement>().Place(menuAnchor);
         ownPanel.SetActive(true);
     }
 
