@@ -41,8 +41,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     }
 
     /// <summary>
-    /// Switches on the gun for this round. The eye gun is only on the VR rig, the voice gun only
-    /// on the Desktop rig.
+    /// Switches on the gun for this round. The eye gun is only on the VR rig.
     /// </summary>
     private void SelectGun(GameObject rig)
     {
@@ -51,19 +50,22 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
         var eyeGun = rig.GetComponentInChildren<EyeGun>(true);
 
         var version = SelectedShooterVersion.Current;
+        bool isVoiceRound = version == ShooterVersion.Voice;
+        bool isEyeRound = version == ShooterVersion.EyeControl;
+
+        if (mouseGun != null && voiceGun != null)
+        {
+            mouseGun.enabled = !isVoiceRound;
+            voiceGun.enabled = isVoiceRound;
+        }
 
         if (eyeGun != null)
         {
             // The whole object, because it also holds the eye tracker framework
-            bool isEyeRound = version == ShooterVersion.EyeControl;
             eyeGun.gameObject.SetActive(isEyeRound);
-            if (mouseGun != null) mouseGun.enabled = !isEyeRound;
+
+            // The eye gun replaces the trigger. This comes last so that it wins
+            if (isEyeRound && mouseGun != null) mouseGun.enabled = false;
         }
-
-        if (mouseGun == null || voiceGun == null) return;
-
-        bool isVoiceRound = version == ShooterVersion.Voice;
-        mouseGun.enabled = !isVoiceRound;
-        voiceGun.enabled = isVoiceRound;
     }
 }
