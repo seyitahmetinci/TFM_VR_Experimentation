@@ -322,10 +322,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bce623170cbb034d87018913fd76280, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerInput: {fileID: 0}
-  lookActionName: Look
-  lockCursorWhenHidden: 1
-  cameraLookScript: {fileID: 0}
 --- !u!1 &5217546202050402585
 GameObject:
   m_ObjectHideFlags: 0
