@@ -14,8 +14,9 @@ Created for this project by code (synthesised from sine waves and noise).
 No recordings or third-party material are used, so there is no external licence.
 Created: 3 December 2026
 
-TargetSpawn.wav - 2.00 s, mono, 44.1 kHz. A struck steel plate or small bell: a sharp strike at the
-very start, then a ring that fades out over the 2 seconds. It starts at full strength because the target
-appears instantly; nothing builds up. Plays when a target appears.
+TargetSpawn.wav - 2.00 s, mono, 44.1 kHz. The usual "something appeared" cue: a soft pop at the
+instant the target appears, a quick ascending sparkle of five glockenspiel-like notes (in the first
+quarter second), then a shimmering tail made with a small reverb that fades out by 2 seconds.
+Plays when a target appears.
 In the spatial sound round it comes from the target (3D); in the other rounds the same sound
 is played flat, at volume 0.5 (see TargetSpawnSounds).
