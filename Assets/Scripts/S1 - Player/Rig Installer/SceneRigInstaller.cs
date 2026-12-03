@@ -6,16 +6,7 @@ public class SceneRigInstaller : NetworkBehaviour
     public GameObject vrRigPrefab;      // your XR Origin (Action-based) prefab
     public Transform spawnPoint;
 
-    void Start()
-    {
-        // Only auto-install if the player already has a saved mode
-        if (GameSettings.Instance.HasSavedMode())
-        {
-            Install();
-        }
-        // else: wait. ModeSelectionUI will call ForceInstallNow() after the user chooses.
-    }
-
+    // ModeSelectionUI calls this after the participant has chosen the mode
     public void ForceInstallNow() => Install();
 
     void Install()
@@ -24,7 +15,6 @@ public class SceneRigInstaller : NetworkBehaviour
             return;
 
         var mode = GameSettings.Instance.CurrentMode;
-        XRBootstrapper.Instance.ApplyMode(mode);
 
         var prefab = mode == GameMode.VR ? vrRigPrefab : desktopRigPrefab;
         if (prefab == null)
