@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Menu/StartMenu/0-StartMenu.unity
     guid: 8e3a2320dbe451947b007d700bcbcecd
   - enabled: 1
-    path: Assets/Scenes/RoomScene.unity
+    path: Assets/Menu/Room/RoomScene.unity
     guid: 7f9cc7548e675474bb619d43eb61c374
   - enabled: 1
     path: Assets/Games/Shooter/ShooterScene.unity

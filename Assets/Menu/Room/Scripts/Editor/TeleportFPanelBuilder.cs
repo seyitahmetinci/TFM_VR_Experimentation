@@ -12,7 +12,7 @@ using UnityEngine.XR.Interaction.Toolkit.UI;
 /// </summary>
 public static class TeleportFPanelBuilder
 {
-    const string PrefabPath = "Assets/Prefabs/S1 - Rigs/Canvas/UI_Scenes.prefab";
+    const string PrefabPath = "Assets/Menu/Room/Prefabs/UI_Scenes.prefab";
 
     [MenuItem("Tools/Room/Build UI_TeleportF Into UI_Scenes Prefab")]
     static void BuildMenu() => ExecuteBuild();
