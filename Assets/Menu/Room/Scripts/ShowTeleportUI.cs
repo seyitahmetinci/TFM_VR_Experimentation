@@ -8,6 +8,8 @@ public class ShowTeleportUI : MonoBehaviour
     [SerializeField] private GameObject[] allPanels;
     [Tooltip("VR: where the menu hangs, in front of this pad.")]
     [SerializeField] private Transform menuAnchor;
+    [Tooltip("The glow of this pad's portal; it gets brighter while the player stands on the pad.")]
+    [SerializeField] private PortalGlow portalGlow;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -18,12 +20,15 @@ public class ShowTeleportUI : MonoBehaviour
 
         ownPanel.GetComponent<PadMenuPlacement>().Place(menuAnchor);
         ownPanel.SetActive(true);
+        portalGlow.SetPlayerOnPad(true);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (IsPlayer(other))
-            ownPanel.SetActive(false);
+        if (!IsPlayer(other)) return;
+
+        ownPanel.SetActive(false);
+        portalGlow.SetPlayerOnPad(false);
     }
 
     private static bool IsPlayer(Collider other)
