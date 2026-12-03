@@ -7,6 +7,9 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Canvas))]
 public class PadMenuPlacement : MonoBehaviour
 {
+    [Tooltip("VR: size of the menu in the world, as a part of the size it was drawn at (0.7 = 70 %).")]
+    [SerializeField, Range(0.2f, 1.5f)] private float vrScale = 0.7f;
+
     [Tooltip("Desktop: how much of the screen height the menu fills (0.4 = 40 %).")]
     [SerializeField, Range(0.1f, 1f)] private float desktopScreenHeight = 0.4f;
 
@@ -47,7 +50,7 @@ public class PadMenuPlacement : MonoBehaviour
         canvas.renderMode = RenderMode.WorldSpace;
         canvas.worldCamera = Camera.main;
         rect.sizeDelta = worldSize;
-        rect.localScale = worldScale;
+        rect.localScale = worldScale * vrScale;
         rect.SetPositionAndRotation(anchor.position, anchor.rotation);
     }
 
