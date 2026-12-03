@@ -1,22 +1,20 @@
 using UnityEngine;
 
+// Shows the mouse cursor while the player stands in this trigger, so the menus can be clicked.
+// CursorHelper itself does nothing outside Desktop mode.
 public class UICursorTrigger : MonoBehaviour
 {
-    [Tooltip("Assign the player's desktop rig here if you want to cache it manually")]
-    public CursorHelper desktopRig;
-
     private void OnTriggerEnter(Collider other)
     {
-        // If player has CursorHelper, show cursor
         var cursor = other.GetComponentInParent<CursorHelper>();
-        if (cursor != null && GameSettings.Instance.CurrentMode == GameMode.Desktop)
+        if (cursor != null)
             cursor.ShowCursor();
     }
 
     private void OnTriggerExit(Collider other)
     {
         var cursor = other.GetComponentInParent<CursorHelper>();
-        if (cursor != null && GameSettings.Instance.CurrentMode == GameMode.Desktop)
+        if (cursor != null)
             cursor.HideCursor();
     }
 }
