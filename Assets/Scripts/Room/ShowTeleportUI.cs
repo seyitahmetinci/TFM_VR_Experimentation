@@ -13,6 +13,7 @@ public class ShowTeleportUI : MonoBehaviour
 
         foreach (var panel in allPanels)
             panel.SetActive(false);
+
         ownPanel.SetActive(true);
     }
 
