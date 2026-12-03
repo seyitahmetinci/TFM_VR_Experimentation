@@ -61,11 +61,6 @@ namespace TFM.Shooter
             Write($"Spawned object {spawnCount}: {targetName}");
         }
 
-        public void ExtraEffectsOn()
-        {
-            Write("Extra effects: ON");
-        }
-
         private void Write(string line)
         {
             WriteFileOnly(line);

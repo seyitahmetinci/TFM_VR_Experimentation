@@ -2,7 +2,7 @@ using TFM.Shooter;
 using UnityEngine;
 
 [RequireComponent(typeof(ObjetivosManager))]
-public class TargetEffects : ExtraEffect
+public class TargetEffects : MonoBehaviour
 {
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip hitClip;

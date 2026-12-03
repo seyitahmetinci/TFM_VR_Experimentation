@@ -18386,9 +18386,6 @@ MonoBehaviour:
   desktopRigPrefab: {fileID: 109950894710080233, guid: 8c55127b5426d17438f8566faa2aba4c, type: 3}
   vrRigPrefab: {fileID: 4534318597007935425, guid: f34e0a1d4ce0f7f46965f75e5e56ac59, type: 3}
   spawnPoint: {fileID: 1691751922}
-  extraEffects: 0
-  targetEffects: {fileID: 1709342606}
-  ambientSound: {fileID: 2080059431}
 --- !u!4 &1691751925 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8484961050548099477, guid: 6c896df2a2d0c4efa9a78e9e0cb4ad64, type: 3}
@@ -18600,7 +18597,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1709342602}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 221d72f6023ccbc488ef5402ef81cc11, type: 3}
   m_Name: 
@@ -26206,7 +26203,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 893c48dca7466c1458ca6058efb08e41, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 0.15
   m_Pitch: 1
   Loop: 1

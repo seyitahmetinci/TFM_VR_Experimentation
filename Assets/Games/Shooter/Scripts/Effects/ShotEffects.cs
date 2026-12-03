@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShotEffects : ExtraEffect
+public class ShotEffects : MonoBehaviour
 {
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private AudioSource shotSound;
