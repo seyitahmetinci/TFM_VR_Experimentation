@@ -14,6 +14,9 @@ public abstract class Gun : MonoBehaviour
 
     public event Action<GameObject> Fired;
 
+    // Guns whose aim is not fixed to the barrel (the eye gun) move this before they call Shoot()
+    protected Transform BulletSpawnPoint => bulletSpawnPoint;
+
     protected virtual void Start()
     {
         if (bulletPrefab == null)
