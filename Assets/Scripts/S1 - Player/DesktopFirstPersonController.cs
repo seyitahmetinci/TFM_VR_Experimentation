@@ -5,8 +5,10 @@ using UnityEngine.InputSystem;
 public class DesktopFirstPersonController : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private Transform cameraPivot; // drag your PlayerCamera here
-    [SerializeField] private PlayerInput playerInput; // drag the PlayerInput from the same GO
+    [Tooltip("The player camera, which tilts up and down.")]
+    [SerializeField] private Transform cameraPivot;
+    [Tooltip("The PlayerInput of this rig; found on this object if empty.")]
+    [SerializeField] private PlayerInput playerInput;
 
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 3.5f;
@@ -33,63 +35,26 @@ public class DesktopFirstPersonController : MonoBehaviour
         cc = GetComponent<CharacterController>();
 
         if (playerInput == null) playerInput = GetComponent<PlayerInput>();
-        if (playerInput != null)
-        {
-            // Make sure we're in Desktop scheme
-            if (playerInput.currentControlScheme != "Desktop")
-            {
-                playerInput.defaultControlScheme = "Desktop";
-                playerInput.SwitchCurrentControlScheme("Desktop");
-            }
-        }
-
-        var actions = playerInput != null ? playerInput.actions : null;
-        if (actions == null)
+        if (playerInput == null || playerInput.actions == null)
         {
             Debug.LogError("PlayerInput or Actions not assigned on DesktopFirstPersonController.");
             enabled = false;
             return;
         }
 
+        // Make sure we're in the Desktop scheme
+        if (playerInput.currentControlScheme != "Desktop")
+        {
+            playerInput.defaultControlScheme = "Desktop";
+            playerInput.SwitchCurrentControlScheme("Desktop");
+        }
+
+        // WASD and the arrow keys are both bindings of "Move" in the input asset
+        var actions = playerInput.actions;
         moveAction = actions["Move"];
         lookAction = actions["Look"];
         jumpAction = actions["Jump"];
         sprintAction = actions["Sprint"];
-
-        // --- Ensure Arrow Keys composite exists for Move (adds if missing) ---
-        if (moveAction != null)
-        {
-            bool hasArrowComposite = false;
-
-            // Look through bindings to see if any child uses upArrow (cheap detection)
-            for (int i = 0; i < moveAction.bindings.Count; i++)
-            {
-                // Find a 2DVector composite and inspect its children
-                if (moveAction.bindings[i].isComposite && moveAction.bindings[i].name == "2DVector")
-                {
-                    for (int j = i + 1; j < moveAction.bindings.Count && !moveAction.bindings[j].isComposite; j++)
-                    {
-                        var path = moveAction.bindings[j].effectivePath;
-                        if (!string.IsNullOrEmpty(path) && path.Contains("upArrow"))
-                        {
-                            hasArrowComposite = true;
-                            break;
-                        }
-                    }
-                }
-                if (hasArrowComposite) break;
-            }
-
-            if (!hasArrowComposite)
-            {
-                // Add Arrow Keys composite
-                var comp = moveAction.AddCompositeBinding("2DVector");
-                comp.With("Up", "<Keyboard>/upArrow")
-                    .With("Down", "<Keyboard>/downArrow")
-                    .With("Left", "<Keyboard>/leftArrow")
-                    .With("Right", "<Keyboard>/rightArrow");
-            }
-        }
 
         if (cameraPivot == null)
             Debug.LogWarning("Camera Pivot not set. Drag your PlayerCamera into the cameraPivot field.");
