@@ -8,7 +8,7 @@ public class ObjetivosManager : MonoBehaviour
     public static ObjetivosManager Instance { get; private set; }
     public int Score { get; private set; }
     public event Action<int> ScoreChanged;
-    public event Action<Target> TargetSpawned;
+    public event Action TargetSpawned;
     public event Action<DespawnReason, Vector3> TargetDespawned;
 
     [Header("Target Settings")]
@@ -78,7 +78,7 @@ public class ObjetivosManager : MonoBehaviour
         target.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
         target.gameObject.SetActive(true);
         logger.TargetSpawned(spawnPoint.name);
-        TargetSpawned?.Invoke(target);
+        TargetSpawned?.Invoke();
     }
 
     private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)

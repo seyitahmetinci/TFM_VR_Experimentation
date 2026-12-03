@@ -9370,6 +9370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetSpawnSounds
   manager: {fileID: 1709342605}
+  source: {fileID: 1307062321}
   flatVolume: 0.5
 --- !u!1001 &606062272
 PrefabInstance:

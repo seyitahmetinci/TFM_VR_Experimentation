@@ -16,14 +16,17 @@ public class TargetSpawnSounds : MonoBehaviour
 
     [SerializeField] private ObjetivosManager manager;
 
+    [Tooltip("The sound source on the target.")]
+    [SerializeField] private AudioSource source;
+
     [Tooltip("Volume of the flat sound, set to about the level the 3D sound has at the usual target distance (11 to 14 m).")]
     [SerializeField, Range(0f, 1f)] private float flatVolume = 0.5f;
 
-    private bool spatialSoundVersion;
-
     private void Awake()
     {
-        spatialSoundVersion = SelectedShooterVersion.Current == ShooterVersion.SpatialSound;
+        bool spatialSoundVersion = SelectedShooterVersion.Current == ShooterVersion.SpatialSound;
+        source.spatialBlend = spatialSoundVersion ? FullySpatial : Flat;
+        if (!spatialSoundVersion) source.volume = flatVolume;
     }
 
     private void OnEnable()
@@ -36,21 +39,16 @@ public class TargetSpawnSounds : MonoBehaviour
         manager.TargetSpawned -= PlaySound;
     }
 
-    private void PlaySound(Target target)
+    private void PlaySound()
     {
-        if (!target.TryGetComponent(out AudioSource source)) return;
-
-        source.spatialBlend = spatialSoundVersion ? FullySpatial : Flat;
-        if (!spatialSoundVersion) source.volume = flatVolume;
-
-        if (Time.timeSinceLevelLoad < StartupSeconds) StartCoroutine(PlayWhenRunningSmoothly(source));
+        if (Time.timeSinceLevelLoad < StartupSeconds) StartCoroutine(PlayWhenRunningSmoothly());
         else source.Play();
     }
 
     // The rig and XR start while the first frames run, which can freeze the game for seconds.
     // Game time hardly moves then, but a sound started in it plays out in real time and is over
     // before anything is on screen, so the first target would appear without its sound.
-    private IEnumerator PlayWhenRunningSmoothly(AudioSource source)
+    private IEnumerator PlayWhenRunningSmoothly()
     {
         do yield return null;
         while (Time.unscaledDeltaTime > SmoothFrameSeconds);
