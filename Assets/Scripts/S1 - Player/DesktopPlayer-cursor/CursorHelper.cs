@@ -2,62 +2,55 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Desktop mode: shows the mouse cursor and pauses mouse-look while a menu is open,
+// and hides and locks the cursor again afterwards. Does nothing in VR.
 public class CursorHelper : MonoBehaviour
 {
-    [Header("Input System")]
-    public PlayerInput playerInput;                // auto-picked if null
-    public string lookActionName = "Look";         // your mouse-look action name
-    public bool lockCursorWhenHidden = true;       // typical FPS behavior
-
-    [Header("Optional Fallback (no Input System)")]
-    public Behaviour cameraLookScript;             // e.g., your MouseLook/Controller script
-
-    InputAction _lookAction;
+    private InputAction lookAction;
 
     void Awake()
     {
-        if (playerInput == null) playerInput = GetComponentInParent<PlayerInput>();
-        if (playerInput != null && !string.IsNullOrEmpty(lookActionName))
-            _lookAction = playerInput.actions?[lookActionName];
+        // The rig's PlayerInput owns the "Look" action that turns the camera
+        var playerInput = GetComponentInParent<PlayerInput>();
+        if (playerInput != null)
+            lookAction = playerInput.actions?["Look"];
     }
 
     void Start()
     {
-        if (GameSettings.Instance == null) return;
-        if (GameSettings.Instance.CurrentMode != GameMode.Desktop) return;
+        if (!IsDesktop()) return;
+
         HideCursor();
         StartCoroutine(HideCursorAfterOtherScripts());
     }
 
+    // Other scripts may change the cursor during the first frame, so it is hidden once more a frame later
     IEnumerator HideCursorAfterOtherScripts()
     {
         yield return null;
-        if (GameSettings.Instance == null) yield break;
-        if (GameSettings.Instance.CurrentMode != GameMode.Desktop) yield break;
         HideCursor();
     }
 
     public void ShowCursor()
     {
-        if (GameSettings.Instance.CurrentMode != GameMode.Desktop) return;
+        if (!IsDesktop()) return;
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-
-        // Disable camera look
-        if (_lookAction != null && _lookAction.enabled) _lookAction.Disable();
-        if (cameraLookScript != null) cameraLookScript.enabled = false;
+        lookAction?.Disable();
     }
 
     public void HideCursor()
     {
-        if (GameSettings.Instance.CurrentMode != GameMode.Desktop) return;
+        if (!IsDesktop()) return;
 
-        Cursor.visible = !lockCursorWhenHidden;
-        Cursor.lockState = lockCursorWhenHidden ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        lookAction?.Enable();
+    }
 
-        // Re-enable camera look
-        if (_lookAction != null && !_lookAction.enabled) _lookAction.Enable();
-        if (cameraLookScript != null) cameraLookScript.enabled = true;
+    private static bool IsDesktop()
+    {
+        return GameSettings.Instance != null && GameSettings.Instance.CurrentMode == GameMode.Desktop;
     }
 }
