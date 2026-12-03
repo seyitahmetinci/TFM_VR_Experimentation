@@ -12,6 +12,12 @@ public class ObjetivosManager : MonoBehaviour
     public event Action<DespawnReason, Vector3> TargetDespawned;
 
     [Header("Target Settings")]
+    [Tooltip("The one target; it is moved to a spawn point each time it appears.")]
+    [SerializeField] private Target target;
+
+    [Tooltip("The places where the target can appear. The log uses the name of the spawn point.")]
+    [SerializeField] private Transform[] spawnPoints;
+
     [FormerlySerializedAs("tiempoRespawn")]
     [SerializeField] private float respawnSeconds = 4f;
 
@@ -22,7 +28,6 @@ public class ObjetivosManager : MonoBehaviour
     [Tooltip("Folder for the log file. If empty, uses Application.persistentDataPath.")]
     [SerializeField] private string customLogDirectory;
 
-    private Target[] targets;
     private TargetSpawner spawner;
     private ShooterLogger logger;
 
@@ -30,13 +35,8 @@ public class ObjetivosManager : MonoBehaviour
 
     private void Start()
     {
-        targets = FindObjectsByType<Target>();
-
-        foreach (var target in targets)
-        {
-            target.WasHit += HandleHit;
-            target.gameObject.SetActive(false);
-        }
+        target.WasHit += HandleHit;
+        target.gameObject.SetActive(false);
 
         var logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now,
             message => Debug.LogError("[ObjetivosManager] " + message));
@@ -45,14 +45,14 @@ public class ObjetivosManager : MonoBehaviour
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
 
-        if (targets.Length == 0)
+        if (spawnPoints.Length == 0)
         {
-            Debug.LogWarning("[ObjetivosManager] No targets found to spawn.");
+            Debug.LogWarning("[ObjetivosManager] No spawn points to spawn the target at.");
             return;
         }
 
         spawner = new TargetSpawner(
-            targetCount: targets.Length,
+            targetCount: spawnPoints.Length,
             respawnSeconds: respawnSeconds,
             chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
         spawner.Spawned += OnTargetSpawned;
@@ -74,15 +74,15 @@ public class ObjetivosManager : MonoBehaviour
 
     private void OnTargetSpawned(int index)
     {
-        Target target = targets[index];
+        Transform spawnPoint = spawnPoints[index];
+        target.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
         target.gameObject.SetActive(true);
-        logger.TargetSpawned(target.name);
+        logger.TargetSpawned(spawnPoint.name);
         TargetSpawned?.Invoke(target);
     }
 
     private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
     {
-        Target target = targets[index];
         target.gameObject.SetActive(false);
 
         if (reason == DespawnReason.Hit)
