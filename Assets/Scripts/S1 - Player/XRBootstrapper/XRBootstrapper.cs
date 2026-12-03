@@ -1,8 +1,8 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.XR;
 using UnityEngine.XR.Management;
 
+// Starts XR when the player chooses VR and stops it for Desktop; shuts XR down when the game ends
 public class XRBootstrapper : MonoBehaviour
 {
     public static XRBootstrapper Instance { get; private set; }
@@ -18,100 +18,78 @@ public class XRBootstrapper : MonoBehaviour
         Instance = this;
     }
 
-    /// <summary>
-    /// Called by SceneRigInstaller whenever we enter a scene and know the chosen mode.
-    /// </summary>
+    // Called by the mode screen and by each game's rig installer once the mode is known
     public void ApplyMode(GameMode mode)
     {
-        // In VR: ensure XR is running.
-        // In Desktop: stop XR subsystems (but keep loader alive so we can switch back).
         if (mode == GameMode.VR)
             StartCoroutine(StartXR());
         else
-            StartCoroutine(StopXR(deinitializeLoader: false));
+            StopXR();
     }
 
     IEnumerator StartXR()
     {
-        var xr = XRGeneralSettings.Instance?.Manager;
-        if (xr == null)
+        var manager = XRGeneralSettings.Instance?.Manager;
+        if (manager == null)
             yield break;
 
-        // Already initialized → just start subsystems.
-        if (xr.activeLoader != null)
+        // The loader is only created the first time VR is chosen
+        if (manager.activeLoader == null)
         {
-            xr.StartSubsystems();
-            yield break;
+            yield return manager.InitializeLoader();
+
+            if (manager.activeLoader == null)
+            {
+                Debug.LogError("[XRBootstrapper] Failed to initialize XR Loader.");
+                yield break;
+            }
         }
 
-        // First-time init
-        yield return xr.InitializeLoader();
-
-        if (xr.activeLoader == null)
-        {
-            Debug.LogError("[XRBootstrapper] Failed to initialize XR Loader.");
-            yield break;
-        }
-
-        xr.StartSubsystems();
+        manager.StartSubsystems();
     }
 
-    /// <summary>
-    /// Runtime stop. If deinitializeLoader == false, we only stop subsystems.
-    /// If true, we fully deinit the loader (used when Play ends).
-    /// </summary>
-    IEnumerator StopXR(bool deinitializeLoader)
+    // Desktop: stop the XR subsystems but keep the loader, so VR can start again quickly
+    void StopXR()
     {
-        var xr = XRGeneralSettings.Instance?.Manager;
-        if (xr == null || xr.activeLoader == null)
-            yield break;
-
-        xr.StopSubsystems();
-
-        if (deinitializeLoader)
-        {
-            xr.DeinitializeLoader();
-        }
-
-        yield return null;
+        RunningManager()?.StopSubsystems();
     }
 
-    /// <summary>
-    /// Called when the Editor exits Play mode / app quits.
-    /// Here we do a *full* stop + deinit so SteamVR knows the app is gone.
-    /// </summary>
-    void OnApplicationQuit()
-    {
-        StopXRImmediate();
-    }
-
-    // This also runs when exiting Play mode in the Editor.
+    // Also runs when a scene unloads, because the object is disabled then
     void OnDisable()
     {
-        if (!Application.isPlaying)
-            return;
-
-        StopXRImmediate();
+        if (Application.isPlaying)
+            ShutDownXR();
     }
 
-    /// <summary>
-    /// Synchronous cleanup used on Play-mode exit.
-    /// </summary>
-    void StopXRImmediate()
+    // Also runs when the editor leaves Play mode
+    void OnApplicationQuit()
     {
-        var xr = XRGeneralSettings.Instance?.Manager;
-        if (xr == null || xr.activeLoader == null)
+        ShutDownXR();
+    }
+
+    // Full stop, so SteamVR knows the app is gone
+    void ShutDownXR()
+    {
+        var manager = RunningManager();
+        if (manager == null)
             return;
 
         try
         {
-            xr.StopSubsystems();
-            xr.DeinitializeLoader();
+            manager.StopSubsystems();
+            manager.DeinitializeLoader();
             Debug.Log("[XRBootstrapper] XR subsystems and loader fully deinitialized on exit.");
         }
         catch (System.Exception e)
         {
             Debug.LogWarning($"[XRBootstrapper] Error while deinitializing XR on exit: {e}");
         }
+    }
+
+    // The XR manager, or null when no loader is running
+    private static XRManagerSettings RunningManager()
+    {
+        var manager = XRGeneralSettings.Instance?.Manager;
+        return manager != null && manager.activeLoader != null ? manager : null;
     }
 }
