@@ -1,29 +1,28 @@
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.XR;
 
+// Switches the desktop devices (keyboard, mouse, touch, pen) and the XR devices on or off,
+// so only the family of the chosen mode can act on menus and in the games
 public static class InputDeviceGate
 {
     public static void EnableDesktop(bool enable)
     {
-        if (Keyboard.current != null) Toggle(Keyboard.current, enable);
-        if (Mouse.current != null) Toggle(Mouse.current, enable);
-
-        // Optional: block touchscreen/pen too
-        foreach (var d in InputSystem.devices)
-            if (d is Pen || d is Touchscreen) Toggle(d, enable);
+        // Every device of these kinds, not only the one used last, so none stays switched off
+        foreach (var device in InputSystem.devices)
+            if (device is Keyboard || device is Mouse || device is Pen || device is Touchscreen)
+                Toggle(device, enable);
     }
 
     public static void EnableXR(bool enable)
     {
-        foreach (var d in InputSystem.devices)
+        foreach (var device in InputSystem.devices)
         {
-            // Covers HMD, controllers, generic tracked devices
-            if (d is XRHMD || d is XRController || d is TrackedDevice || d.layout.Contains("XR"))
-                Toggle(d, enable);
+            // Headset, controllers and other tracked devices; the layout name catches XR devices of other types
+            if (device is TrackedDevice || device.layout.Contains("XR"))
+                Toggle(device, enable);
         }
     }
 
-    static void Toggle(InputDevice device, bool enable)
+    private static void Toggle(InputDevice device, bool enable)
     {
         if (enable) InputSystem.EnableDevice(device);
         else InputSystem.DisableDevice(device);
