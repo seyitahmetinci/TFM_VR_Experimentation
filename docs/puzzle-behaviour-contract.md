@@ -1,0 +1,157 @@
+# Puzzle scene: behaviour contract and golden master
+
+Written before refactoring the Puzzle scene (`Assets/Scenes/PuzzleScene.unity`, scripts in `Assets/Scripts/Puzzle/`
+plus `Assets/DesktopLongDistanceGrabber.cs` and `Assets/VRRayPuzzleButtonClick.cs`). The refactor must change the
+structure of the code without changing what the game does or what it writes to the log, so that data from past and
+future experiments stays comparable. The text of the Puzzle log is **frozen** for now, like the Shooter log (a script
+outside this repository may read it).
+
+Code references are to the code as it was on 4 December 2026, before any change to the Puzzle scene.
+
+For every change made since the Unity 6 upgrade, see [changes.md](changes.md). The Shooter equivalent of this file is
+[shooter-behaviour-contract.md](shooter-behaviour-contract.md).
+
+## 1. The game in short
+
+Six hats lie on pedestals and five stands (`Stand_bob`, `_carla`, `_diego`, `_alice`, `_enma`) wait on a table. The
+`Sombrero` hat has no stand. The player picks up one hat at a time; a clue panel for that hat appears. The player
+puts it on the stand it belongs to, then presses the check button. When all five stands hold the right hat, the game
+ends and the Game Over scene shows time and accuracy.
+
+Variants, chosen by the menu (`ObjectToActivate`, read by `ActivateObjectOnStart`):
+
+| Variant | `ObjectToActivate` | Desktop rig | Pickup range | VR |
+|---|---|---|---|---|
+| Short distance | `V1_Corta_Distancia` | `Desktop Rig - Puzzle Game` with `DesktopGrabber` | 1.7 m | VR rig in the scene, toolkit grabbing |
+| Long distance | `V2_Larga_Distancia` | `Desktop Rig - Puzzle Game - Long Distance` with `DesktopLongDistanceGrabber` | 40 m | VR rig, ray, `PlaceHatWithRaycast` enabled |
+
+## 2. Behaviour contract
+
+Rules marked **[run]** were observed in the Desktop runs of section 4. The others are read from the code only.
+
+| # | Rule | Where |
+|---|---|---|
+| 1 | At scene start `PuzzleLogsManager` opens `Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt` (name and folder are set in the scene). If the file exists, it appends `--- NUEVA SESION ---` and the date; if not, it writes a header. Then it writes `=== INICIO DEL PUZZLE ===`, the start time, `Objetivo: Colocar 5 sombreros en sus stands correctos` and a blank line. **[run]** | `PuzzleLogsManager.Start`, `CrearArchivoLog`, `IniciarJuego` |
+| 2 | The rig is chosen after one frame: VR uses the rig already in the scene; Desktop with `V2_Larga_Distancia` active uses the long-distance Desktop rig; any other Desktop case uses the short one. **[run]** | `SceneRigInstaller_Puzzle` |
+| 3 | Picking up a hat logs `AGARRE - Sombrero '<name>' agarrado` and, if the hat has a clue, `PISTA - ...`. All clue panels are hidden and only that hat's panel is shown. **[run]** | `ShowClueOnGrab.HandleGrab`, the two Desktop grabbers |
+| 4 | The first pickup time of each hat is remembered once and never replaced. | `PuzzleLogsManager.RegistrarAgarreSombrero` |
+| 5 | Letting go logs `SUELTA - Sombrero '<name>' soltado` and hides the clue panel. **[run]** | `ShowClueOnGrab.HandleRelease` |
+| 6 | A hat that enters a stand's zone is moved to the stand's snap point (turned to yaw 180 degrees), held still for 0.15 s and then frozen. On Desktop the grabber lets go of it. **[run]** | `HatStandTrigger.TryAcceptHat`, `SnapAndSettle` |
+| 7 | If the hat's name (without `(Clone)`) is the stand's `correctHatName`, the log gets `ACIERTO - Sombrero '<hat>' colocado correctamente en stand '<stand>'`, then the lines `    Progreso: N/5 sombreros correctos`, `    Intentos para este sombrero: K`, `    Tiempo desde primer agarre: X.XXs`, and a blank line. **[run]** | `RegistrarColocacionCorrecta` |
+| 8 | Otherwise (only when the hat enters, not while it stays) the log gets `ERROR - Sombrero '<hat>' colocado incorrectamente en stand '<stand>'`, `    Intentos para este sombrero: K`, and a blank line. **[run]** | `RegistrarColocacionIncorrecta` |
+| 9 | A stand holds one hat. Another hat is refused while the first is within 0.20 m of the snap point. After a hat leaves, the stand refuses everything for 2 s. | `HatStandTrigger` |
+| 10 | When the correct hat on a stand leaves it (more than 0.20 m from the snap point), the log gets `REMOCION - Sombrero '<hat>' removido del stand '<stand>'`, `    Progreso: N/5 ...` (one less, never below 0) and a blank line. A wrong hat leaving logs nothing. **[run]** | `HatStandTrigger.OnTriggerExit`, `RegistrarRemoverSombrero` |
+| 11 | The same event for the same hat (and stand) within 0.5 s is not logged twice. This applies to every line type above. | `PuzzleLogsManager` cooldown |
+| 12 | The check button is pressed on Desktop with a click or `E` (a ray of 4 m from the camera), in VR by touching it (short) or with the trigger on a ray (long). It has a 0.5 s cooldown and flashes green for 0.3 s. **[run]** (Desktop) | `DesktopButtonInteractor`, `CheckHatsOnTouch`, `VRRayPuzzleButtonClick` |
+| 13 | A press counts the correct hats by physics: a stand counts if its zone holds a collider tagged `Hat` named like the stand's `correctHatName`. The board shows `N/5`. **[run]** | `CheckHatsOnTouch.GetCorrectHatsCount` |
+| 14 | If not all stands are correct, every hat that is not correctly placed goes back to its start position and rotation, with its speed set to zero. This happens twice, the second time after one physics step. **Nothing is written to the log for a failed check.** Correct hats stay. **[run]** | `ResetIncorrectHats`, `SecondPassReset` |
+| 15 | If all stands are correct, the log gets the completion block (section 4), the time and accuracy are stored in `SceneTracker` (if it exists), and after 2 s `PreviousGame` is set to `Puzzle` and `GameOverScene` is loaded. **[run]** | `CheckAndUpdateHats`, `DelayAndLoadScene` |
+| 16 | Accuracy = `aciertos / intentos * 100`. `intentos` counts every `ACIERTO` and every `ERROR` line; `aciertos` goes up with each `ACIERTO` and down with each `REMOCION`. The time is `Time.time` since the log manager started, not the chronometer on the board. **[run]** | `PuzzleLogsManager.ObtenerEstadisticas` |
+| 17 | The Game Over scene shows `Time: mm:ss` and `Accuracy: X.X%` from `SceneTracker`. | `GameOverScreen` |
+| 18 | Numbers in the log use the machine's culture. The logs of 28 November 2025 have commas (`[1,11s]`), those of 6 May 2026 and today have dots. | `ToString` / interpolation without culture |
+
+## 3. Known behaviour, kept for now
+
+None of these has been changed. Each is a candidate for a later, separate step, to be decided together.
+
+| # | Observation | Evidence |
+|---|---|---|
+| A | **The long-distance Desktop grabber throws a `NullReferenceException` every time a hat is placed through a stand.** `HatStandTrigger.ForcePlaceHat` makes the grabber let go, which sets its `held` to null; the grabber's next line (`held.enabled = true`, `DesktopLongDistanceGrabber.cs:147`) then fails. The placement, the clue and the log still work, because the release code already did the cleanup. The short grabber has the same pattern in its code (`held.GetComponent<ShowClueOnGrab>()`, `DesktopGrabber.cs:136`) but it was not seen throwing. | Long-distance run: all five placements threw, inner exception captured (through a script, so the game would show it as a console error). In the short run the stand was never found by the grabber's ray (see B). |
+| B | **In the short Desktop variant the stand ray is usually blocked by the hat in the hand.** The held hat is 1.1 m in front of the camera, in the middle of the view, so a stand farther than 1.1 m is not found. The hat is then simply dropped and the stand accepts it when it falls into the zone. Both ways log the same lines. | Short run: a drop aimed at a stand 1.5 m away only dropped the hat on the floor. Seen in a scripted run, not with a person. |
+| C | `Tiempo desde primer agarre` counts from the first pickup ever, also if that hat was dropped on the floor or sent back by the button. | Short run: 53.13 s and 124.69 s for hats picked up for 0.35 s. |
+| D | A hat placed again after a `REMOCION` counts as another attempt, which lowers the accuracy: 5 correct and 1 wrong gave 71.4% (7 attempts) in the short run and 83.3% (6 attempts) in the long run, where nothing was removed. | Both runs. |
+| E | The log has no participant ID, and every session is appended to one file (76 sessions, 31 completed, in the current file). Texts are Spanish. The `5` is written into the text. | `Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt` |
+| F | Three counts of "correct hats" exist: a static counter in `HatStandTrigger` that nothing reads, `aciertos` in the log manager, and the physics count in `CheckHatsOnTouch`, which alone decides the end of the game. | Code |
+| G | In the stored logs, 3 of 57 `ERROR` lines come at the same instant as an `ACIERTO` for the same hat (a correct hat that also touches a neighbour's zone is a likely cause, not proven). | Stored log |
+| H | Not used anywhere: `CronometerScore.DetenerCronometro`, `ReiniciarCronometro`, `ObtenerTiempoFinal` (the board chronometer never stops, and the Game Over time does not come from it), `HatStandTrigger.SetHighlighted`, `PlaceHatWithRaycast.ForceStabilize`. `SceneRigInstaller_Puzzle.ForceInstallNow` is probably unused too. An inactive copy of a stand (`Stand_enma_old`) and an inactive second check button are in the scene. | Search of the project |
+| I | `Assets/puzzle-game4-log.txt` (5 MB, 123,750 lines, last written 25 November 2025) is tracked in git but nothing writes to it any more. | File |
+| J | Running the Puzzle scene alone ends in a `NullReferenceException` in `GameOverScreen.Start`, because `SceneTracker` lives in the room. Not a problem in normal play. | Both runs |
+
+## 4. Golden master (captured from the code as it was)
+
+Method: the Puzzle scene was played in Desktop mode in the editor on 4 December 2026, once per variant. Keys were not
+pressed. The game's own grabber methods (`TryPickup`, `TryDropOrPlace`) and the button interactor's `TryPressButton`
+were called from a script, after moving the rig close to the hat or the stand, as a person walking would. Because
+the runs are scripted and their times are long, compare **structure, counts and rules**, not times. The scene was
+run on its own, so `SceneTracker` did not exist (rule 15 stored nothing). VR was not run.
+
+Scenario of both runs: a correct placement, a wrong placement (`PoliceCap` on the `CowboyHat` stand), a check with
+some hats right (the wrong one went home, the right ones stayed), the rest placed, a final check. The short run also
+had a drop that missed every stand (hat on the floor, sent home by a check) and a `REMOCION`.
+
+### 4.1 Run 1: Desktop, short distance (`V1_Corta_Distancia`)
+
+```text
+--- NUEVA SESION ---
+Sesión iniciada el: 04-12-2026 12:17:49
+
+=== INICIO DEL PUZZLE ===
+Tiempo de inicio: 04-12-2026 12:17:49
+Objetivo: Colocar 5 sombreros en sus stands correctos
+
+[54.93s] AGARRE - Sombrero 'MagicianHat' agarrado
+[54.93s] PISTA - Pista mostrada para sombrero 'MagicianHat'
+[61.89s] SUELTA - Sombrero 'MagicianHat' soltado
+[107.33s] AGARRE - Sombrero 'MagicianHat' agarrado
+[107.33s] PISTA - Pista mostrada para sombrero 'MagicianHat'
+[107.68s] SUELTA - Sombrero 'MagicianHat' soltado
+[108.06s] ACIERTO - Sombrero 'MagicianHat' colocado correctamente en stand 'MagicianHat'
+    Progreso: 1/5 sombreros correctos
+    Intentos para este sombrero: 1
+    Tiempo desde primer agarre: 53.13s
+
+[120.88s] AGARRE - Sombrero 'PoliceCap' agarrado
+[120.88s] PISTA - Pista mostrada para sombrero 'PoliceCap'
+[121.23s] SUELTA - Sombrero 'PoliceCap' soltado
+[121.60s] ERROR - Sombrero 'PoliceCap' colocado incorrectamente en stand 'CowboyHat'
+    Intentos para este sombrero: 1
+
+[140.28s] REMOCION - Sombrero 'MagicianHat' removido del stand 'MagicianHat'
+    Progreso: 0/5 sombreros correctos
+...
+=== PUZZLE COMPLETADO ===
+Todos los sombreros colocados correctamente!
+Tiempo total: 189.98 segundos (3.2 minutos)
+Estadisticas finales:
+    - Total de intentos: 7
+    - Aciertos: 5
+    - Errores: 1
+    - Precisión: 71.4%
+    - Promedio de tiempo por acierto: 38.00s
+
+Detalles por sombrero:
+    - MagicianHat: 2 intentos
+    - PoliceCap: 2 intentos
+    - Crown: 1 intentos
+    - VikingHelmet: 1 intentos
+    - CowboyHat: 1 intentos
+
+Juego completado el: 04-12-2026 12:21:21
+=====================================
+```
+
+(`...` stands for the placements of `Crown`, `VikingHelmet`, `CowboyHat` and the final two, written like the first
+`ACIERTO` with `Progreso: 1/5` up to `5/5`.) What the run showed:
+
+- The check with one right and one wrong hat left the board at `1/5`, sent the wrong hat home and wrote nothing.
+- A check with a hat on the floor sent it home, board `0/5`, nothing written.
+- Lifting the right hat off its stand wrote the `REMOCION` and the board went back down.
+- The last check with five right hats wrote the completion block, then the scene changed to Game Over after about 2 s.
+
+### 4.2 Run 2: Desktop, long distance (`V2_Larga_Distancia`)
+
+Same line shapes as run 1, with these differences:
+
+- Every placement goes through the stand (`ForcePlaceHat`): `AGARRE`, `PISTA`, `SUELTA` and `ACIERTO` or `ERROR` are logged at the same instant, and each throws the exception of 3.A.
+- `Tiempo desde primer agarre` is `0.00s` for hats picked up and placed in the same call.
+- `PlaceHatWithRaycast` was present and disabled on all six hats; the check button is the lower one (y 0.59).
+- Completion: `Total de intentos: 6`, `Aciertos: 5`, `Errores: 1`, `Precisión: 83.3%`, `Tiempo total: 68.46 segundos`.
+
+## 5. Not covered
+
+- VR in a headset (short and long). With the simulator the VR rig has not been run in this scene either.
+- The real keys and mouse. The grabbers' own methods were called, not the input actions.
+- A built player, and the menu path into the scene (the runs set `ObjectToActivate` directly).
+- What the Game Over scene shows for the Puzzle (no `SceneTracker`).
+
+Logic tests are added when the logic is extracted.
