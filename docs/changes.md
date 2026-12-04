@@ -181,6 +181,14 @@ None of these were meant to change what the player does or what is logged.
 | `PadMenuPlacement` has a new list `vrOnlyObjects`: each time the menu is placed, those objects are switched on in VR and off in Desktop. Pad A uses it for the Eye Control button | `c875753` |
 | Removed `CustomTeleporter` (the asset-store pad script) and its unused `door_open_Louder` AudioSource from the four pads in `RoomScene`. It was set to teleport instantly to a random pad, but its destination list is empty on all four pads, and it only reacts to an object whose tag equals `empty = any object` (the asset's placeholder text, not a tag), so it never noticed the player. If that tag text were ever cleared, it would pick from the empty list every frame and throw an error while the player stood on a pad. The `laser_hum` AudioSource (the looping hum, audible within 5 m) stays. Done as removed-component overrides on the four scene instances; the imported pack in `Assets/Import/Teleportation Pad` was not edited (its pad prefabs D and E are not used anywhere). Checked in Play mode in Desktop mode with real physics: standing on a pad opens its menu and raises the glow, walking off closes it and lowers the glow, `laser_hum` is playing, nothing teleports, no errors. The only console warnings are the two known OpenXR settings ones | `e66e112` |
 
+### Puzzle
+
+| Change | Commit |
+|---|---|
+| Removed from `CronometerScore` (the timer on the board) the methods `DetenerCronometro`, `ReiniciarCronometro` and `ObtenerTiempoFinal`, which nothing called, and the flag `contando` that only they changed (it was always true). The timer behaves the same. The obstacle course has its own `Cronometer` with methods of the same names; it was not touched | `71f1c7e` |
+| Removed `PlaceHatWithRaycast.ForceStabilize`, a debugging method that nothing called | `0f138eb` |
+| Removed the unused highlight code of `HatStandTrigger` (`SetHighlighted`, `Awake`, and the fields `standRenderer`, `highlightMaterial`). Highlighting a stand under the VR ray is done by `VRRayStandHighlighter`, which does not use these fields (not tried in a headset). Removed the data of those fields from `PuzzleScene` (they were set on five stands) and the inactive copy of a stand, `Stand_enma_old` (13 objects, nothing pointed at it). The scene file was edited directly, with only these deletions, so Unity's re-save of the old scene format (about 600 changed lines) is not in the diff; it will come with the next real save. Checked in the editor: the scene loads with 5 stands, no missing scripts, both check buttons list all 5 stands; a full Desktop long-distance run writes a log of the same shape as before (74 lines, 6 attempts, 83.3%) | `06f3656` |
+
 ### Whole project
 
 | Change | Commits |
