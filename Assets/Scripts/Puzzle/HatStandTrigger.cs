@@ -214,26 +214,4 @@ public class HatStandTrigger : MonoBehaviour
 
     static bool IsDesktop() =>
         GameSettings.Instance != null && GameSettings.Instance.CurrentMode == GameMode.Desktop;
-
-    // ─────────────────────────────────────────────
-    // HIGHLIGHT SUPPORT
-    // ─────────────────────────────────────────────
-    [Header("Highlight (optional)")]
-    public Renderer standRenderer;          // assign the MeshRenderer from your visible stand
-    public Material highlightMaterial;      // glowing yellow, etc.
-    private Material _defaultMaterial;      // cached original
-
-    void Awake()
-    {
-        if (standRenderer != null)
-            _defaultMaterial = standRenderer.material;
-    }
-
-    public void SetHighlighted(bool on)
-    {
-        if (standRenderer == null || _defaultMaterial == null || highlightMaterial == null)
-            return;
-
-        standRenderer.material = on ? highlightMaterial : _defaultMaterial;
-    }
 }
