@@ -89,6 +89,29 @@ namespace TFM.Puzzle.Tests
             CollectionAssert.AreEqual(expected, lines);
         }
 
+        [Test]
+        public void HatPlacedCorrectly_WritesTheHitAndTheProgress()
+        {
+            // Arrange: the game starts at second 10, the hat is grabbed at second 11
+            StartGameAt(second: 10f);
+            logger.HatGrabbed("MagicianHat", now: 11f);
+            lines.Clear();
+
+            // Act: the hat is placed on its stand at second 13.5, 3.5 seconds after the start
+            logger.HatPlacedCorrectly("MagicianHat", "MagicianHat", now: 13.5f);
+
+            // Assert: the hit, the progress, the attempts for this hat, and the time since its first grab (2.5 s)
+            var expected = new[]
+            {
+                $"[{3.5f:F2}s] ACIERTO - Sombrero 'MagicianHat' colocado correctamente en stand 'MagicianHat'",
+                "    Progreso: 1/5 sombreros correctos",
+                "    Intentos para este sombrero: 1",
+                $"    Tiempo desde primer agarre: {2.5f:F2}s",
+                ""
+            };
+            CollectionAssert.AreEqual(expected, lines);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {

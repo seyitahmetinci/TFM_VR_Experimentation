@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace TFM.Puzzle
 {
@@ -8,7 +9,11 @@ namespace TFM.Puzzle
         private readonly Action<string> write;
         private readonly int standCount;
 
+        private readonly Dictionary<string, int> attemptsByHat = new Dictionary<string, int>();
+        private readonly Dictionary<string, float> firstGrabByHat = new Dictionary<string, float>();
+
         private float startedAt;
+        private int correctCount;
 
         public PuzzleLogger(Action<string> write, int standCount)
         {
@@ -29,6 +34,9 @@ namespace TFM.Puzzle
         public void HatGrabbed(string hatName, float now)
         {
             Write($"[{Elapsed(now):F2}s] AGARRE - Sombrero '{hatName}' agarrado");
+
+            // Only the first grab of a hat counts for "time since the first grab"
+            if (!firstGrabByHat.ContainsKey(hatName)) firstGrabByHat[hatName] = Elapsed(now);
         }
 
         public void ClueShown(string hatName, float now)
@@ -39,6 +47,30 @@ namespace TFM.Puzzle
         public void HatReleased(string hatName, float now)
         {
             Write($"[{Elapsed(now):F2}s] SUELTA - Sombrero '{hatName}' soltado");
+        }
+
+        public void HatPlacedCorrectly(string hatName, string standName, float now)
+        {
+            correctCount++;
+            int attempts = CountAttempt(hatName);
+            float elapsed = Elapsed(now);
+
+            Write($"[{elapsed:F2}s] ACIERTO - Sombrero '{hatName}' colocado correctamente en stand '{standName}'");
+            Write($"    Progreso: {correctCount}/{standCount} sombreros correctos");
+            Write($"    Intentos para este sombrero: {attempts}");
+
+            if (firstGrabByHat.TryGetValue(hatName, out float firstGrab))
+                Write($"    Tiempo desde primer agarre: {elapsed - firstGrab:F2}s");
+
+            Write("");
+        }
+
+        private int CountAttempt(string hatName)
+        {
+            attemptsByHat.TryGetValue(hatName, out int attempts);
+            attempts++;
+            attemptsByHat[hatName] = attempts;
+            return attempts;
         }
 
         private float Elapsed(float now)
