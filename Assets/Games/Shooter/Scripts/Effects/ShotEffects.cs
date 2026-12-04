@@ -9,7 +9,8 @@ public class ShotEffects : MonoBehaviour
 
     private void Awake()
     {
-        guns = GetComponents<Gun>();
+        // The whole rig, because the eye gun is on its own object, next to the controller
+        guns = transform.root.GetComponentsInChildren<Gun>(true);
     }
 
     private void OnEnable()
