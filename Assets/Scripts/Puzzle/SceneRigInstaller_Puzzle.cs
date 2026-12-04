@@ -32,14 +32,6 @@ public class SceneRigInstaller_Puzzle : MonoBehaviour
         }
     }
 
-    public void ForceInstallNow()
-    {
-        if (currentRig != null && currentRig != vrRigInScene)
-            Destroy(currentRig);
-
-        Install();
-    }
-
     void Install()
     {
         var mode = GameSettings.Instance.CurrentMode;

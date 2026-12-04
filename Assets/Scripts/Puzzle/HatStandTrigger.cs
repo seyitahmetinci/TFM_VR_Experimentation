@@ -1,14 +1,10 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class HatStandTrigger : MonoBehaviour
 {
     [Header("Correct hat name (no '(Clone)')")]
     public string correctHatName;
-
-    private static int correctHatsPlaced = 0;
 
     // scoring state
     private bool hatAlreadyPlaced = false;
@@ -55,8 +51,7 @@ public class HatStandTrigger : MonoBehaviour
                 {
                     hatAlreadyPlaced = false;
                     placedCorrectHatGO = null;
-                    correctHatsPlaced--;
-                    Debug.Log($"[Stand {name}] Correct hat REMOVED. Total: {correctHatsPlaced}");
+                    Debug.Log($"[Stand {name}] Correct hat REMOVED.");
                     PuzzleLogsManager.Instance?.RegistrarRemoverSombrero(Clean(root.name), correctHatName);
                 }
 
@@ -99,11 +94,10 @@ public class HatStandTrigger : MonoBehaviour
         {
             hatAlreadyPlaced = true;
             placedCorrectHatGO = hatRoot;
-            correctHatsPlaced++;
             if (fromStay)
-                Debug.Log($"(Stay) ✅ '{incoming}' on '{correctHatName}'. Total: {correctHatsPlaced}");
+                Debug.Log($"(Stay) ✅ '{incoming}' on '{correctHatName}'.");
             else
-                Debug.Log($"✅ '{incoming}' on '{correctHatName}'. Total: {correctHatsPlaced}");
+                Debug.Log($"✅ '{incoming}' on '{correctHatName}'.");
             PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
         }
         else if (!isCorrect && !fromStay)
@@ -201,8 +195,7 @@ public class HatStandTrigger : MonoBehaviour
         {
             hatAlreadyPlaced = true;
             placedCorrectHatGO = hatRoot;
-            correctHatsPlaced++;
-            Debug.Log($"[ForcePlace] ✅ '{incoming}' on '{correctHatName}'. Total: {correctHatsPlaced}");
+            Debug.Log($"[ForcePlace] ✅ '{incoming}' on '{correctHatName}'.");
             PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
         }
         else if (!isCorrect)

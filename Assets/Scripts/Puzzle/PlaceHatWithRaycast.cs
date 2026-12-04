@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using UnityEngine.InputSystem;
 
 public class PlaceHatWithRaycast : MonoBehaviour
 {
@@ -39,7 +38,6 @@ public class PlaceHatWithRaycast : MonoBehaviour
     private XRGrabInteractable grab;
     private Transform handTransform;
     private HatStandTrigger currentTargetStand;
-    private HatStandTrigger nearbyStand;
     private Material originalStandMaterial;
     private Renderer standRenderer;
     private bool isBeingGrabbed = false;
@@ -163,7 +161,6 @@ public class PlaceHatWithRaycast : MonoBehaviour
     private HatStandTrigger FindBestStand()
     {
         HatStandTrigger bestStand = null;
-        float bestScore = float.MaxValue;
         bool foundDirectHit = false;
 
         // PRIORIDAD 1: Raycast directo desde la mano (más importante)
