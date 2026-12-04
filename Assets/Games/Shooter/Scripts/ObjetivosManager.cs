@@ -3,6 +3,8 @@ using TFM.Shooter;
 using UnityEngine;
 using UnityEngine.Serialization;
 
+// Starts after SceneRigInstaller_Shooter, so the player's head exists when the first target is placed
+[DefaultExecutionOrder(100)]
 public class ObjetivosManager : MonoBehaviour
 {
     public static ObjetivosManager Instance { get; private set; }
@@ -12,11 +14,14 @@ public class ObjetivosManager : MonoBehaviour
     public event Action<DespawnReason, Vector3> TargetDespawned;
 
     [Header("Target Settings")]
-    [Tooltip("The one target; it is moved to a spawn point each time it appears.")]
+    [Tooltip("The one target; it is moved to a new place around the player each time it appears.")]
     [SerializeField] private Target target;
 
-    [Tooltip("The places where the target can appear. The log uses the name of the spawn point.")]
-    [SerializeField] private Transform[] spawnPoints;
+    [Tooltip("How far from the player's head the target appears, in metres. Always the same.")]
+    [SerializeField] private float targetDistance = 13f;
+
+    [Tooltip("How far (at least, in degrees) each target must be from the previous one, seen from the player.")]
+    [SerializeField] private float minimumDegreesFromPrevious = 45f;
 
     [FormerlySerializedAs("tiempoRespawn")]
     [SerializeField] private float respawnSeconds = 4f;
@@ -29,6 +34,7 @@ public class ObjetivosManager : MonoBehaviour
     [SerializeField] private string customLogDirectory;
 
     private TargetSpawner spawner;
+    private TargetDirectionPicker directionPicker;
     private ShooterLogger logger;
 
     private void Awake() => Instance = this;
@@ -45,16 +51,13 @@ public class ObjetivosManager : MonoBehaviour
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
 
-        if (spawnPoints.Length == 0)
-        {
-            Debug.LogWarning("[ObjetivosManager] No spawn points to spawn the target at.");
-            return;
-        }
+        // The seed is shown in the console so a round can be repeated with the same targets
+        int seed = Environment.TickCount;
+        var random = new System.Random(seed);
+        Debug.Log($"[ObjetivosManager] Random seed: {seed}");
+        directionPicker = new TargetDirectionPicker(minimumDegreesFromPrevious, () => (float)random.NextDouble());
 
-        spawner = new TargetSpawner(
-            targetCount: spawnPoints.Length,
-            respawnSeconds: respawnSeconds,
-            chooseTargetIndex: count => UnityEngine.Random.Range(0, count));
+        spawner = new TargetSpawner(respawnSeconds);
         spawner.Spawned += OnTargetSpawned;
         spawner.Despawned += OnTargetDespawned;
         spawner.Start(Time.time);
@@ -72,16 +75,28 @@ public class ObjetivosManager : MonoBehaviour
 
     private void HandleHit() => spawner?.HandleHit(Time.time);
 
-    private void OnTargetSpawned(int index)
+    private void OnTargetSpawned()
     {
-        Transform spawnPoint = spawnPoints[index];
-        target.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+        // On a circle around the head, at the height of the head, so every target is at eye level
+        Vector3 head = GetHeadPosition();
+        float degrees = directionPicker.Next();
+        Vector3 direction = Quaternion.Euler(0f, degrees, 0f) * Vector3.forward;
+
+        target.transform.SetPositionAndRotation(head + direction * targetDistance, Quaternion.LookRotation(direction));
         target.gameObject.SetActive(true);
-        logger.TargetSpawned(spawnPoint.name);
+        logger.TargetSpawned($"direction {degrees:F1} degrees");
         TargetSpawned?.Invoke();
     }
 
-    private void OnTargetDespawned(int index, DespawnReason reason, float secondsVisible)
+    private static Vector3 GetHeadPosition()
+    {
+        if (Camera.main != null) return Camera.main.transform.position;
+
+        Debug.LogWarning("[ObjetivosManager] No main camera: the target is placed around the origin at 1.6 m (testing only).");
+        return new Vector3(0f, 1.6f, 0f);
+    }
+
+    private void OnTargetDespawned(DespawnReason reason, float secondsVisible)
     {
         target.gameObject.SetActive(false);
 

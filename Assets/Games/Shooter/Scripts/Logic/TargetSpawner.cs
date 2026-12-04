@@ -3,32 +3,26 @@ using System;
 namespace TFM.Shooter
 {
     /// <summary>
-    /// Decides WHEN a target spawns and WHICH one. Plain C#: no Unity types,
-    /// so it can be tested without running the game.
+    /// Decides WHEN the target appears and disappears. WHERE it appears is not decided here.
+    /// Plain C#: no Unity types, so it can be tested without running the game.
     /// </summary>
     public class TargetSpawner
     {
-        private readonly int targetCount;
         private readonly float respawnSeconds;
-        private readonly Func<int, int> chooseTargetIndex;
 
-        /// <summary>Raised with the index of the target that must appear.</summary>
-        public event Action<int> Spawned;
+        /// <summary>Raised when the target must appear.</summary>
+        public event Action Spawned;
 
-        /// <summary>Raised with the index of the target that must disappear.</summary>
-        public event Action<int, DespawnReason, float> Despawned; // index, reason, seconds visible
+        /// <summary>Raised when the target must disappear, with the reason and the seconds it was visible.</summary>
+        public event Action<DespawnReason, float> Despawned;
 
-        private const int NoTarget = -1;
-        private int currentTarget = NoTarget;
         private float nextTick;
         private float spawnedAt;
         private bool isTargetVisible;
 
-        public TargetSpawner(int targetCount, float respawnSeconds, Func<int, int> chooseTargetIndex)
+        public TargetSpawner(float respawnSeconds)
         {
-            this.targetCount = targetCount;
             this.respawnSeconds = respawnSeconds;
-            this.chooseTargetIndex = chooseTargetIndex;
         }
 
         public void Start(float now)
@@ -50,8 +44,7 @@ namespace TFM.Shooter
 
         private void Spawn(float now)
         {
-            currentTarget = PickNextTarget();
-            Spawned?.Invoke(currentTarget);
+            Spawned?.Invoke();
             nextTick = now + respawnSeconds;
             spawnedAt = now;
             isTargetVisible = true;
@@ -60,7 +53,7 @@ namespace TFM.Shooter
         private void Despawn(float now, DespawnReason despawnReason)
         {
             float secondsVisible = now - spawnedAt;
-            Despawned?.Invoke(currentTarget, despawnReason, secondsVisible);
+            Despawned?.Invoke(despawnReason, secondsVisible);
             isTargetVisible = false;
         }
 
@@ -69,19 +62,6 @@ namespace TFM.Shooter
             if (!isTargetVisible) return; // This is to prevent hitting a target twice ( will avoid counting score twice)
 
             Despawn(now, DespawnReason.Hit);
-        }
-
-        private int PickNextTarget()
-        {
-            // Nothing to avoid on the first spawn, or when there is only one target
-            if (currentTarget == NoTarget || targetCount < 2)
-            {
-                return chooseTargetIndex(targetCount);
-            }
-
-            // Pick from one fewer. If the pick is the current target, use the last one instead
-            int pick = chooseTargetIndex(targetCount - 1);
-            return pick == currentTarget ? targetCount - 1 : pick;
         }
     }
 
