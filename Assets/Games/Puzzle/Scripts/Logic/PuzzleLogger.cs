@@ -6,11 +6,15 @@ namespace TFM.Puzzle
     /// <summary>Decides what the Puzzle game writes to its log. It does not know where the lines go.</summary>
     public class PuzzleLogger
     {
+        // The game reports some events twice in a row, so an event is written once per this many seconds
+        private const float RepeatSeconds = 0.5f;
+
         private readonly Action<string> write;
         private readonly int standCount;
 
         private readonly Dictionary<string, int> attemptsByHat = new Dictionary<string, int>();
         private readonly Dictionary<string, float> firstGrabByHat = new Dictionary<string, float>();
+        private readonly Dictionary<string, float> lastWrittenAt = new Dictionary<string, float>();
 
         private float startedAt;
         private int correctCount;
@@ -35,6 +39,8 @@ namespace TFM.Puzzle
 
         public void HatGrabbed(string hatName, float now)
         {
+            if (IsRepeat($"AGARRE_{hatName}", now)) return;
+
             Write($"[{Elapsed(now):F2}s] AGARRE - Sombrero '{hatName}' agarrado");
 
             // Only the first grab of a hat counts for "time since the first grab"
@@ -43,16 +49,22 @@ namespace TFM.Puzzle
 
         public void ClueShown(string hatName, float now)
         {
+            if (IsRepeat($"PISTA_{hatName}", now)) return;
+
             Write($"[{Elapsed(now):F2}s] PISTA - Pista mostrada para sombrero '{hatName}'");
         }
 
         public void HatReleased(string hatName, float now)
         {
+            if (IsRepeat($"SUELTA_{hatName}", now)) return;
+
             Write($"[{Elapsed(now):F2}s] SUELTA - Sombrero '{hatName}' soltado");
         }
 
         public void HatPlacedCorrectly(string hatName, string standName, float now)
         {
+            if (IsRepeat($"ACIERTO_{hatName}_{standName}", now)) return;
+
             correctCount++;
             totalAttempts++;
             int attempts = CountAttempt(hatName);
@@ -70,6 +82,8 @@ namespace TFM.Puzzle
 
         public void HatPlacedWrongly(string hatName, string standName, float now)
         {
+            if (IsRepeat($"ERROR_{hatName}_{standName}", now)) return;
+
             errorCount++;
             totalAttempts++;
             int attempts = CountAttempt(hatName);
@@ -81,6 +95,8 @@ namespace TFM.Puzzle
 
         public void HatRemoved(string hatName, string standName, float now)
         {
+            if (IsRepeat($"REMOCION_{hatName}_{standName}", now)) return;
+
             // A removal undoes a hit, but the count never goes below zero
             correctCount = Math.Max(0, correctCount - 1);
 
@@ -114,6 +130,17 @@ namespace TFM.Puzzle
             Write($"Juego completado el: {completedAt}");
             Write(new string('=', 37));
             Write("");
+        }
+
+        // True if this event (the same type, hat and stand) was written less than RepeatSeconds ago.
+        // Only an event that is written moves the clock of its key.
+        private bool IsRepeat(string eventKey, float now)
+        {
+            if (lastWrittenAt.TryGetValue(eventKey, out float lastTime) && now - lastTime < RepeatSeconds)
+                return true;
+
+            lastWrittenAt[eventKey] = now;
+            return false;
         }
 
         private int CountAttempt(string hatName)

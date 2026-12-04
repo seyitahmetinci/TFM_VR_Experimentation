@@ -212,6 +212,72 @@ namespace TFM.Puzzle.Tests
             CollectionAssert.AreEqual(expected, lines);
         }
 
+        [Test]
+        public void SameEventOfTheSameHat_WithinHalfASecond_IsIgnored()
+        {
+            // Arrange
+            StartGameAt(second: 10f);
+
+            // Act: the grab is reported again 0.4 s later (ignored), and once more 0.6 s after the first (written)
+            logger.HatGrabbed("Crown", now: 11f);
+            logger.HatGrabbed("Crown", now: 11.4f);
+            logger.HatGrabbed("Crown", now: 11.6f);
+
+            // Assert: two lines, at 1.00 s and 1.60 s. The ignored one did not move the clock of this event
+            var expected = new[]
+            {
+                $"[{1f:F2}s] AGARRE - Sombrero 'Crown' agarrado",
+                $"[{1.6f:F2}s] AGARRE - Sombrero 'Crown' agarrado"
+            };
+            CollectionAssert.AreEqual(expected, lines);
+        }
+
+        [Test]
+        public void DifferentEventsOfTheSameHat_AtTheSameTime_AreAllWritten()
+        {
+            // Arrange
+            StartGameAt(second: 10f);
+
+            // Act: a grab, its clue and its release at the same moment, as the game reports them
+            logger.HatGrabbed("Crown", now: 11f);
+            logger.ClueShown("Crown", now: 11f);
+            logger.HatReleased("Crown", now: 11f);
+
+            // Assert: the event type is part of the key, so none of them is ignored
+            Assert.AreEqual(3, lines.Count);
+        }
+
+        [Test]
+        public void HatPlacedCorrectly_ReportedTwiceWithinHalfASecond_CountsOnce()
+        {
+            // Arrange
+            StartGameAt(second: 10f);
+
+            // Act: the same hit twice in a row (the stand reports it twice), then a different hat
+            logger.HatPlacedCorrectly("Crown", "Crown", now: 12f);
+            logger.HatPlacedCorrectly("Crown", "Crown", now: 12.2f);
+            logger.HatPlacedCorrectly("MagicianHat", "MagicianHat", now: 12.3f);
+
+            // Assert: the ignored report did not count, so the second hat is the second hit (not the third)
+            Assert.AreEqual("    Progreso: 2/5 sombreros correctos", lines[lines.Count - 3]);
+            Assert.AreEqual("    Intentos para este sombrero: 1", lines[lines.Count - 2]);
+        }
+
+        [Test]
+        public void SameHatOnTwoDifferentStands_WithinHalfASecond_IsWrittenTwice()
+        {
+            // Arrange
+            StartGameAt(second: 10f);
+
+            // Act: the PoliceCap touches two wrong stands almost at once
+            logger.HatPlacedWrongly("PoliceCap", "CowboyHat", now: 12f);
+            logger.HatPlacedWrongly("PoliceCap", "Crown", now: 12.1f);
+
+            // Assert: the stand is part of the key, so both errors are written, as attempts 1 and 2
+            Assert.AreEqual("    Intentos para este sombrero: 1", lines[1]);
+            Assert.AreEqual("    Intentos para este sombrero: 2", lines[4]);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {
