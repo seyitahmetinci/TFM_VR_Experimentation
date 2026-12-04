@@ -112,6 +112,27 @@ namespace TFM.Puzzle.Tests
             CollectionAssert.AreEqual(expected, lines);
         }
 
+        [Test]
+        public void HatPlacedWrongly_WritesTheErrorAndTheAttempts()
+        {
+            // Arrange: the game starts at second 10, the hat is grabbed at second 11
+            StartGameAt(second: 10f);
+            logger.HatGrabbed("PoliceCap", now: 11f);
+            lines.Clear();
+
+            // Act: the hat is placed on a wrong stand at second 12, 2 seconds after the start
+            logger.HatPlacedWrongly("PoliceCap", "CowboyHat", now: 12f);
+
+            // Assert: the error and the attempts for this hat, without a progress line
+            var expected = new[]
+            {
+                $"[{2f:F2}s] ERROR - Sombrero 'PoliceCap' colocado incorrectamente en stand 'CowboyHat'",
+                "    Intentos para este sombrero: 1",
+                ""
+            };
+            CollectionAssert.AreEqual(expected, lines);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {

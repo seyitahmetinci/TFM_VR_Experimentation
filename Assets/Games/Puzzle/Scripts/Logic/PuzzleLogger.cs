@@ -65,6 +65,15 @@ namespace TFM.Puzzle
             Write("");
         }
 
+        public void HatPlacedWrongly(string hatName, string standName, float now)
+        {
+            int attempts = CountAttempt(hatName);
+
+            Write($"[{Elapsed(now):F2}s] ERROR - Sombrero '{hatName}' colocado incorrectamente en stand '{standName}'");
+            Write($"    Intentos para este sombrero: {attempts}");
+            Write("");
+        }
+
         private int CountAttempt(string hatName)
         {
             attemptsByHat.TryGetValue(hatName, out int attempts);
