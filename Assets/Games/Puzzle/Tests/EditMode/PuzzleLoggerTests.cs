@@ -6,12 +6,22 @@ namespace TFM.Puzzle.Tests
 {
     public class PuzzleLoggerTests
     {
+        private const int StandCount = 5;
+
+        private List<string> lines;
+        private PuzzleLogger logger;
+
+        [SetUp]
+        public void SetUp()
+        {
+            lines = new List<string>();
+            logger = new PuzzleLogger(line => lines.Add(line), StandCount);
+        }
+
         [Test]
         public void GameStarted_WritesTheStartLines()
         {
             // Arrange
-            var lines = new List<string>();
-            var logger = new PuzzleLogger(line => lines.Add(line), standCount: 5);
             var startTime = new DateTime(2026, 12, 4, 12, 17, 49);
 
             // Act
@@ -31,11 +41,8 @@ namespace TFM.Puzzle.Tests
         [Test]
         public void HatGrabbed_WritesTheLineWithTheSecondsSinceTheStart()
         {
-            // Arrange: the game started at second 10, and the start lines are not what this test is about
-            var lines = new List<string>();
-            var logger = new PuzzleLogger(line => lines.Add(line), standCount: 5);
-            logger.GameStarted(new DateTime(2026, 12, 4, 12, 17, 49), now: 10f);
-            lines.Clear();
+            // Arrange
+            StartGameAt(second: 10f);
 
             // Act: the hat is grabbed at second 11.5, so 1.5 seconds after the start
             logger.HatGrabbed("MagicianHat", now: 11.5f);
@@ -51,11 +58,8 @@ namespace TFM.Puzzle.Tests
         [Test]
         public void ClueShown_WritesTheClueLine()
         {
-            // Arrange: the game started at second 10, and the start lines are not what this test is about
-            var lines = new List<string>();
-            var logger = new PuzzleLogger(line => lines.Add(line), standCount: 5);
-            logger.GameStarted(new DateTime(2026, 12, 4, 12, 17, 49), now: 10f);
-            lines.Clear();
+            // Arrange
+            StartGameAt(second: 10f);
 
             // Act: the clue of the hat is shown at second 11.5, so 1.5 seconds after the start
             logger.ClueShown("MagicianHat", now: 11.5f);
@@ -66,6 +70,13 @@ namespace TFM.Puzzle.Tests
                 $"[{1.5f:F2}s] PISTA - Pista mostrada para sombrero 'MagicianHat'"
             };
             CollectionAssert.AreEqual(expected, lines);
+        }
+
+        // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
+        private void StartGameAt(float second)
+        {
+            logger.GameStarted(new DateTime(2026, 12, 4, 12, 17, 49), second);
+            lines.Clear();
         }
     }
 }
