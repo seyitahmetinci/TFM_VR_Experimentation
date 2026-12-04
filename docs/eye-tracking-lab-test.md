@@ -1,5 +1,7 @@
 # Eye tracking test at the lab (Shooter version 4)
 
+> **Result, 4 December 2026:** test A (SRanipal) works after the eye calibration of the headset (`Eye tracker: WORKING`); test B (OpenXR) gave `eye device found, not tracking`. Decision taken: SRanipal is kept and the OpenXR route was removed. Test B below is kept only as a record; its steps no longer apply because the OpenXR choice is gone.
+
 Goal: find out which way of reading the eyes works with the Vive Pro Eye in this project, SRanipal or OpenXR, so the other one can be deleted. Nothing in the eye gun has been tried with a real headset yet; this page lists what to try and what each result means.
 
 ## Before starting
