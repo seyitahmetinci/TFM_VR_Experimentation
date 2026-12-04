@@ -19,8 +19,8 @@ public class TargetSpawnSounds : MonoBehaviour
     [Tooltip("The sound source on the target.")]
     [SerializeField] private AudioSource source;
 
-    [Tooltip("Volume of the flat sound, set to about the level the 3D sound has at the usual target distance (11 to 14 m).")]
-    [SerializeField, Range(0f, 1f)] private float flatVolume = 0.5f;
+    [Tooltip("Volume of the flat sound: the level the 3D sound has at the fixed target distance. With logarithmic rolloff that is the minimum distance of the source divided by the target distance (6 / 13 = 0.46).")]
+    [SerializeField, Range(0f, 1f)] private float flatVolume = 0.46f;
 
     private void Awake()
     {
