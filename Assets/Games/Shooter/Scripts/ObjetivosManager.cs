@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TFM.Shooter;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -57,13 +58,42 @@ public class ObjetivosManager : MonoBehaviour
         Debug.Log($"[ObjetivosManager] Random seed: {seed}");
         directionPicker = new TargetDirectionPicker(minimumDegreesFromPrevious, () => (float)random.NextDouble());
 
+        StartCoroutine(StartSpawningWhenTheHeadIsStill());
+    }
+
+    private void Update() => spawner?.Update(Time.time);
+
+    // The Desktop player falls to the floor for a moment after it appears. The first target waits
+    // for that, otherwise it would be placed at the height of the head while it is still falling
+    private IEnumerator StartSpawningWhenTheHeadIsStill()
+    {
+        const float StillMetresPerFrame = 0.005f;
+        const int StillFramesNeeded = 5;
+        const float MaxWaitSeconds = 2f;
+
+        float startedWaiting = Time.time;
+        float lastHeight = float.NaN;
+        int stillFrames = 0;
+
+        while (stillFrames < StillFramesNeeded && Time.time - startedWaiting < MaxWaitSeconds)
+        {
+            yield return null;
+
+            if (Camera.main == null) break; // nobody to wait for, GetHeadPosition explains it
+
+            float height = Camera.main.transform.position.y;
+            stillFrames = Mathf.Abs(height - lastHeight) < StillMetresPerFrame ? stillFrames + 1 : 0;
+            lastHeight = height;
+        }
+
+        if (stillFrames < StillFramesNeeded && Camera.main != null)
+            Debug.LogWarning("[ObjetivosManager] The head did not stop moving after 2 s: the first target is placed anyway.");
+
         spawner = new TargetSpawner(respawnSeconds);
         spawner.Spawned += OnTargetSpawned;
         spawner.Despawned += OnTargetDespawned;
         spawner.Start(Time.time);
     }
-
-    private void Update() => spawner?.Update(Time.time);
 
     private void OnDestroy() => logger?.GameEnded(Score, DateTime.Now);
 
