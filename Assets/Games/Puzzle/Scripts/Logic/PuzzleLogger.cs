@@ -74,6 +74,16 @@ namespace TFM.Puzzle
             Write("");
         }
 
+        public void HatRemoved(string hatName, string standName, float now)
+        {
+            // A removal undoes a hit, but the count never goes below zero
+            correctCount = Math.Max(0, correctCount - 1);
+
+            Write($"[{Elapsed(now):F2}s] REMOCION - Sombrero '{hatName}' removido del stand '{standName}'");
+            Write($"    Progreso: {correctCount}/{standCount} sombreros correctos");
+            Write("");
+        }
+
         private int CountAttempt(string hatName)
         {
             attemptsByHat.TryGetValue(hatName, out int attempts);

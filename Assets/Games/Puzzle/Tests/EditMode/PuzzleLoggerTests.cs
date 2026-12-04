@@ -133,6 +133,41 @@ namespace TFM.Puzzle.Tests
             CollectionAssert.AreEqual(expected, lines);
         }
 
+        [Test]
+        public void HatRemoved_LowersTheProgressByOne()
+        {
+            // Arrange: two hats are on their stands
+            StartGameAt(second: 10f);
+            logger.HatPlacedCorrectly("MagicianHat", "MagicianHat", now: 12f);
+            logger.HatPlacedCorrectly("Crown", "Crown", now: 13f);
+            lines.Clear();
+
+            // Act: one of them is taken off its stand at second 14.5, 4.5 seconds after the start
+            logger.HatRemoved("Crown", "Crown", now: 14.5f);
+
+            // Assert: the removal and the progress without that hat
+            var expected = new[]
+            {
+                $"[{4.5f:F2}s] REMOCION - Sombrero 'Crown' removido del stand 'Crown'",
+                "    Progreso: 1/5 sombreros correctos",
+                ""
+            };
+            CollectionAssert.AreEqual(expected, lines);
+        }
+
+        [Test]
+        public void HatRemoved_NeverLowersTheProgressBelowZero()
+        {
+            // Arrange: nothing was placed
+            StartGameAt(second: 10f);
+
+            // Act
+            logger.HatRemoved("Crown", "Crown", now: 11f);
+
+            // Assert: the progress stays at 0, not -1
+            Assert.AreEqual("    Progreso: 0/5 sombreros correctos", lines[1]);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {
