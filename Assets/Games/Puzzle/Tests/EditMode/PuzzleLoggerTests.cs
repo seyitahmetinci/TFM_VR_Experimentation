@@ -278,6 +278,24 @@ namespace TFM.Puzzle.Tests
             Assert.AreEqual("    Intentos para este sombrero: 2", lines[4]);
         }
 
+        [Test]
+        public void Counts_AfterSomePlacements_ExposeTheStatistics()
+        {
+            // Arrange
+            StartGameAt(second: 10f);
+
+            // Act: two hits and one error, and one hit taken away again
+            logger.HatPlacedCorrectly("Crown", "Crown", now: 12f);
+            logger.HatPlacedCorrectly("MagicianHat", "MagicianHat", now: 13f);
+            logger.HatPlacedWrongly("PoliceCap", "CowboyHat", now: 14f);
+            logger.HatRemoved("Crown", "Crown", now: 15f);
+
+            // Assert: the hits go down with a removal, the errors and the placements never do
+            Assert.AreEqual(1, logger.CorrectCount);
+            Assert.AreEqual(1, logger.ErrorCount);
+            Assert.AreEqual(3, logger.TotalAttempts);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {

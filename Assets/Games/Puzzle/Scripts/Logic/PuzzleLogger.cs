@@ -27,6 +27,14 @@ namespace TFM.Puzzle
             this.standCount = standCount;
         }
 
+        /// <summary>Hats on their stands now: a removal takes one away.</summary>
+        public int CorrectCount => correctCount;
+
+        public int ErrorCount => errorCount;
+
+        /// <summary>Every placement, right or wrong. A removal does not take one away.</summary>
+        public int TotalAttempts => totalAttempts;
+
         public void GameStarted(DateTime startTime, float now)
         {
             startedAt = now;
