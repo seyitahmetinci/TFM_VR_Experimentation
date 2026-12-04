@@ -114,7 +114,7 @@ public class ObjetivosManager : MonoBehaviour
 
         target.transform.SetPositionAndRotation(head + direction * targetDistance, Quaternion.LookRotation(direction));
         target.gameObject.SetActive(true);
-        logger.TargetSpawned($"direction {degrees:F1} degrees");
+        logger.TargetSpawned(target.name); // the line keeps the shape it had when it carried the marker name
         TargetSpawned?.Invoke();
     }
 
