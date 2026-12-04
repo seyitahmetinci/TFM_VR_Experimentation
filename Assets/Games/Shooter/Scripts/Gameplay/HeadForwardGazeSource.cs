@@ -7,11 +7,18 @@ using UnityEngine;
 /// </summary>
 public class HeadForwardGazeSource : IGazeSource
 {
+    private readonly Transform head;
+
+    public HeadForwardGazeSource(Transform head)
+    {
+        this.head = head;
+    }
+
     public string Status => "STAND-IN: looking straight ahead, no eye tracking";
 
-    public bool TryGetGazeDirection(out Vector3 directionInHeadSpace)
+    public bool TryGetGazeDirection(out Vector3 worldDirection)
     {
-        directionInHeadSpace = Vector3.forward;
+        worldDirection = head.forward;
         return true;
     }
 }

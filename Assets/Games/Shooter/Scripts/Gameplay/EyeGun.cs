@@ -35,7 +35,7 @@ public class EyeGun : Gun
         if (head == null && Camera.main != null) head = Camera.main.transform;
         if (head == null) Debug.LogError("[EyeGun] No head camera found, the gun cannot aim.");
 
-        gazeSource = useHeadDirectionInstead ? new HeadForwardGazeSource() : new SRanipalGazeSource();
+        gazeSource = useHeadDirectionInstead ? new HeadForwardGazeSource(head) : new SRanipalGazeSource(head);
         if (useHeadDirectionInstead) Debug.LogWarning("[EyeGun] Testing mode: the eye tracker is NOT used.");
 
         shotRule = new EyeShotRule(secondsBetweenShots);
@@ -47,9 +47,8 @@ public class EyeGun : Gun
     private void Update()
     {
         if (head == null) return;
-        if (!gazeSource.TryGetGazeDirection(out Vector3 gazeInHeadSpace)) return;
+        if (!gazeSource.TryGetGazeDirection(out Vector3 gazeDirection)) return;
 
-        Vector3 gazeDirection = head.TransformDirection(gazeInHeadSpace);
         bool lookingAtTarget = IsLookingAtTarget(head.position, gazeDirection);
         if (!shotRule.TryShoot(Time.time, lookingAtTarget)) return;
 
