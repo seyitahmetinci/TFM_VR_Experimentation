@@ -34,11 +34,11 @@ Notes:
 
 | # | Given | When | Then | Rule |
 |---|---|---|---|---|
-| 1 | A new round with 6 targets | It starts | One target spawns immediately (chosen by the random pick) and spawn #1 is reported | 1 |
+| 1 | A new round | It starts | One target spawns immediately and spawn #1 is reported (changed since: the first target waits until the head is still, see change 4) | 1 |
 | 2 | A target spawned at t=0 | Time is 3.99 s | Nothing happens | 2 |
 | 3 | A target spawned at t=0 | Time is exactly 4.00 s | Nothing happens (strictly greater) | 2 |
 | 4 | A target spawned at t=0, not hit | Time passes 4.00 s | The target despawns with reason Timeout and a new one spawns | 2, 7 |
-| 5 | A tick just happened | The random pick returns the current target | The last target spawns instead; the same target never spawns twice in a row | change 2 |
+| 5 | A tick just happened | The next place is picked | It is at least 45 degrees away from the previous one (covered by `TargetDirectionPickerTests`, not by the spawner tests) | change 3 |
 | 6 | A tick happened at t=4.02 | Time advances | The next tick is 4 s after the tick was processed (8.02) | 2 |
 | 7 | A target is active | A hit arrives | It despawns with reason Hit, score +1, reaction time = now - spawn time | 4, 5 |
 | 8 | A hit just happened | Time passes, before the tick | No new target spawns | 6 |
@@ -54,6 +54,9 @@ Logger, score and end-summary cases are added when those parts are extracted.
 |---|---|---|---|---|
 | 1 | Nothing prevents a second hit on the same target before the next tick. If it happened, it would add another point and another `Reaction time` line. | Only the first hit on a target counts. | One target should give at most one point. | 2026-11-26 |
 | 2 | Each tick picks any of the 6 targets, so a target could appear twice in a row. | Each tick after the first picks one of the other 5 targets, all equally likely. | A bullet fired at the previous target could hit the new one in the same place, giving a point and a false reaction time. | 2026-11-26 |
+| 3 | Six fixed places; each tick picked one of the other five. | One target on a circle of 13 m around the player's head, at the height of the head, anywhere in 360 degrees, at least 45 degrees from the previous target. Replaces change 2. | Wider and fairer range of directions for the experiment, approved by the professor. | 2026-12-04 |
+| 4 | The first target appeared at once. | The first target appears when the head height has been still for 5 frames (at most 2 s). The 4 s timer starts then. | In Desktop the player falls about 0.75 m at the start, so the first target would be at the wrong height. | 2026-12-04 |
+| 5 | `Spawned object N: <marker name>` (`ObjetivoRea4`). | `Spawned object N: Target`. Rule 3 otherwise unchanged. | There is one target now. If an outside script reads the name, it breaks: to ask the developer. | 2026-12-04 |
 
 For change 1: in the 56 reaction-time logs stored in `Assets/Logs`, no two `Reaction time` lines appear for the same
 logged spawn. After the 15th spawn the logs cannot show this, because later spawns are not logged. The case has not
@@ -65,7 +68,7 @@ bullet still in flight, is inferred from that message order. In the 56 stored lo
 0.5 s: 0.290 s (same target as the spawn before, `reaction-time-20251218-105947.txt`) and 0.102 s (a different target,
 cause unknown, `reaction-time-20251219-132834.txt`).
 
-Change 2 alters the target sequence, so rounds recorded before and after it follow slightly different rules. This still
+Changes 2 and 3 alter the target sequence, so rounds recorded before and after it follow slightly different rules. This still
 needs to be confirmed with the supervising professor.
 
 ## 3. Golden master (captured from the old code)
