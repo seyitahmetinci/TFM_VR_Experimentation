@@ -250,6 +250,7 @@ None of these were meant to change what the player does or what is logged.
 
 ## 5. Not tested
 
+- OpenXR eye gaze on the Vive Pro Eye, to try again at the lab. The first test (4 December) is doubtful because the OpenXR input setup had failed in that run (see the `XRBootstrapper` row in section 2). To retry: pull the `XRBootstrapper` fix, restore `OpenXRGazeSource` and the `OpenXR` choice of `EyeGun.gazeSourceKind` from commit `2e56644`, switch the OpenXR setting `Eye Gaze Interaction Profile` (Standalone) back on, and look for `OPENXR: tracking`. SRanipal is what the eye gun uses until then
 - VR mode in a headset, in the games (Shooter, Obstacle Course, Puzzle, Navigation). Only the start menu, the mode screen and the `RoomScene` pad menus have been tried with a headset. With the simulator, only the Shooter basic, spatial sound and voice variants have been played
 - A built player (not the editor): menu texts after the localization files moved; see "Known problems"
 - The eye control variant (`V4_Eye_Control`): SRanipal reached `WORKING` at the lab (4 December). Still to check with the headset on: how accurate the gaze is (do small targets get hit, is there a delay), and the `reaction-time` log of a full round. The SRanipal conversion with real data was used at the lab; the head-direction stand-in was tried in the editor (one bullet in 0.7 s, as the cooldown says)
