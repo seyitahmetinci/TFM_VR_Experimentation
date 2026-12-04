@@ -21,8 +21,10 @@ public class EyeGun : Gun
 
     [SerializeField] private float secondsBetweenShots = 1f;
 
-    [Tooltip("Testing only: look straight ahead instead of using the eye tracker, so the gun shoots what the head points at.")]
-    [SerializeField] private bool useHeadDirectionInstead;
+    [Tooltip("How the eyes are read. SRanipal needs the SRanipal runtime of the Vive Pro Eye; OpenXR needs a runtime that offers eye gaze. HeadDirectionForTesting does not use the eyes: the gun shoots what the head points at.")]
+    [SerializeField] private GazeSourceKind gazeSourceKind = GazeSourceKind.SRanipal;
+
+    public enum GazeSourceKind { SRanipal, OpenXR, HeadDirectionForTesting }
 
     private IGazeSource gazeSource;
     private EyeShotRule shotRule;
@@ -33,10 +35,14 @@ public class EyeGun : Gun
         base.Start(); // creates the bullet pool
 
         if (head == null && Camera.main != null) head = Camera.main.transform;
-        if (head == null) Debug.LogError("[EyeGun] No head camera found, the gun cannot aim.");
+        if (head == null)
+        {
+            Debug.LogError("[EyeGun] No head camera found, the gun cannot aim.");
+            return;
+        }
 
-        gazeSource = useHeadDirectionInstead ? new HeadForwardGazeSource(head) : new SRanipalGazeSource(head);
-        if (useHeadDirectionInstead) Debug.LogWarning("[EyeGun] Testing mode: the eye tracker is NOT used.");
+        gazeSource = CreateGazeSource();
+        if (gazeSourceKind == GazeSourceKind.HeadDirectionForTesting) Debug.LogWarning("[EyeGun] Testing mode: the eye tracker is NOT used.");
 
         shotRule = new EyeShotRule(secondsBetweenShots);
 
@@ -54,6 +60,21 @@ public class EyeGun : Gun
 
         BulletSpawnPoint.SetPositionAndRotation(head.position, Quaternion.LookRotation(gazeDirection));
         Shoot();
+    }
+
+    private void OnDestroy()
+    {
+        (gazeSource as System.IDisposable)?.Dispose();
+    }
+
+    private IGazeSource CreateGazeSource()
+    {
+        switch (gazeSourceKind)
+        {
+            case GazeSourceKind.OpenXR: return new OpenXRGazeSource(head);
+            case GazeSourceKind.HeadDirectionForTesting: return new HeadForwardGazeSource(head);
+            default: return new SRanipalGazeSource(head);
+        }
     }
 
     private bool IsLookingAtTarget(Vector3 origin, Vector3 direction)
