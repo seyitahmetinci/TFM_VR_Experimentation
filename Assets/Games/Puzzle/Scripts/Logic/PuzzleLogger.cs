@@ -26,6 +26,16 @@ namespace TFM.Puzzle
             Write("");
         }
 
+        public void HatGrabbed(string hatName, float now)
+        {
+            Write($"[{Elapsed(now):F2}s] AGARRE - Sombrero '{hatName}' agarrado");
+        }
+
+        private float Elapsed(float now)
+        {
+            return now - startedAt;
+        }
+
         private void Write(string line)
         {
             write?.Invoke(line);
