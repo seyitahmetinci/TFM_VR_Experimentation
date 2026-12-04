@@ -31,6 +31,11 @@ namespace TFM.Puzzle
             Write($"[{Elapsed(now):F2}s] AGARRE - Sombrero '{hatName}' agarrado");
         }
 
+        public void ClueShown(string hatName, float now)
+        {
+            Write($"[{Elapsed(now):F2}s] PISTA - Pista mostrada para sombrero '{hatName}'");
+        }
+
         private float Elapsed(float now)
         {
             return now - startedAt;
