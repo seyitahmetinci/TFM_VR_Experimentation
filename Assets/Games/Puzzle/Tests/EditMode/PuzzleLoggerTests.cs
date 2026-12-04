@@ -72,6 +72,23 @@ namespace TFM.Puzzle.Tests
             CollectionAssert.AreEqual(expected, lines);
         }
 
+        [Test]
+        public void HatReleased_WritesTheReleaseLine()
+        {
+            // Arrange
+            StartGameAt(second: 10f);
+
+            // Act: the hat is let go at second 11.5, so 1.5 seconds after the start
+            logger.HatReleased("MagicianHat", now: 11.5f);
+
+            // Assert: one line, with the elapsed time in two decimals
+            var expected = new[]
+            {
+                $"[{1.5f:F2}s] SUELTA - Sombrero 'MagicianHat' soltado"
+            };
+            CollectionAssert.AreEqual(expected, lines);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {

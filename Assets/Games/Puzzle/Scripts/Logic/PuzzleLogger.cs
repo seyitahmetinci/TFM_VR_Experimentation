@@ -36,6 +36,11 @@ namespace TFM.Puzzle
             Write($"[{Elapsed(now):F2}s] PISTA - Pista mostrada para sombrero '{hatName}'");
         }
 
+        public void HatReleased(string hatName, float now)
+        {
+            Write($"[{Elapsed(now):F2}s] SUELTA - Sombrero '{hatName}' soltado");
+        }
+
         private float Elapsed(float now)
         {
             return now - startedAt;
