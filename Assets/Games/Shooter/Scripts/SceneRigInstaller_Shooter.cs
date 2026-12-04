@@ -3,6 +3,8 @@ using TFM.Shooter;
 
 public class SceneRigInstaller_Shooter : MonoBehaviour
 {
+    private const string RevolverName = "Revolver_LP";
+
     [Header("Rig Prefabs")]
     [SerializeField] private GameObject desktopRigPrefab;          // normal Desktop rig
     [SerializeField] private GameObject vrRigPrefab;               // XR Origin rig
@@ -65,7 +67,27 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
             eyeGun.gameObject.SetActive(isEyeRound);
 
             // The eye gun replaces the trigger. This comes last so that it wins
-            if (isEyeRound && mouseGun != null) mouseGun.enabled = false;
+            if (isEyeRound && mouseGun != null)
+            {
+                mouseGun.enabled = false;
+                HideRevolver(mouseGun);
+            }
         }
+    }
+
+    /// <summary>
+    /// In the eye round the revolver does not shoot, so its model and its laser sight are hidden.
+    /// The revolver is a child of the object that holds the trigger gun.
+    /// </summary>
+    private static void HideRevolver(FuncionamientoPistola triggerGun)
+    {
+        var revolver = triggerGun.transform.Find(RevolverName);
+        if (revolver == null)
+        {
+            Debug.LogWarning($"[SceneRigInstaller_Shooter] No child called '{RevolverName}' on the trigger gun, the revolver stays visible.");
+            return;
+        }
+
+        revolver.gameObject.SetActive(false);
     }
 }
