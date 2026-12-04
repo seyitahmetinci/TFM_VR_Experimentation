@@ -13,6 +13,9 @@ public class PadMenuPlacement : MonoBehaviour
     [Tooltip("Desktop: how much of the screen height the menu fills (0.4 = 40 %).")]
     [SerializeField, Range(0.1f, 1f)] private float desktopScreenHeight = 0.4f;
 
+    [Tooltip("Parts of the menu that are only shown in VR, for example a version that needs the headset's eye tracker.")]
+    [SerializeField] private GameObject[] vrOnlyObjects;
+
     private Canvas canvas;
     private CanvasScaler scaler;
     private RectTransform rect;
@@ -27,7 +30,12 @@ public class PadMenuPlacement : MonoBehaviour
     {
         Initialise();
 
-        if (GameSettings.Instance.CurrentMode == GameMode.VR)
+        bool isVR = GameSettings.Instance.CurrentMode == GameMode.VR;
+
+        foreach (var vrOnlyObject in vrOnlyObjects)
+            vrOnlyObject.SetActive(isVR);
+
+        if (isVR)
             PlaceInWorld(vrAnchor);
         else
             ShowOnScreen();

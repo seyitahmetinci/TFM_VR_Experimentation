@@ -115,6 +115,10 @@ MonoBehaviour:
     m_Key: Maze3
     m_Metadata:
       m_Items: []
+  - m_Id: 203643364887416832
+    m_Key: Eye_Control_Text
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
