@@ -14,6 +14,8 @@ namespace TFM.Puzzle
 
         private float startedAt;
         private int correctCount;
+        private int errorCount;
+        private int totalAttempts;
 
         public PuzzleLogger(Action<string> write, int standCount)
         {
@@ -52,6 +54,7 @@ namespace TFM.Puzzle
         public void HatPlacedCorrectly(string hatName, string standName, float now)
         {
             correctCount++;
+            totalAttempts++;
             int attempts = CountAttempt(hatName);
             float elapsed = Elapsed(now);
 
@@ -67,6 +70,8 @@ namespace TFM.Puzzle
 
         public void HatPlacedWrongly(string hatName, string standName, float now)
         {
+            errorCount++;
+            totalAttempts++;
             int attempts = CountAttempt(hatName);
 
             Write($"[{Elapsed(now):F2}s] ERROR - Sombrero '{hatName}' colocado incorrectamente en stand '{standName}'");
@@ -81,6 +86,33 @@ namespace TFM.Puzzle
 
             Write($"[{Elapsed(now):F2}s] REMOCION - Sombrero '{hatName}' removido del stand '{standName}'");
             Write($"    Progreso: {correctCount}/{standCount} sombreros correctos");
+            Write("");
+        }
+
+        public void PuzzleCompleted(DateTime completedAt, float now)
+        {
+            float totalSeconds = Elapsed(now);
+            float accuracy = correctCount * 100f / totalAttempts;
+            float averageSecondsPerHit = totalSeconds / correctCount;
+
+            Write("=== PUZZLE COMPLETADO ===");
+            Write("Todos los sombreros colocados correctamente!");
+            Write($"Tiempo total: {totalSeconds:F2} segundos ({totalSeconds / 60:F1} minutos)");
+            Write("Estadisticas finales:");
+            Write($"    - Total de intentos: {totalAttempts}");
+            Write($"    - Aciertos: {correctCount}");
+            Write($"    - Errores: {errorCount}");
+            Write($"    - Precisión: {accuracy:F1}%");
+            Write($"    - Promedio de tiempo por acierto: {averageSecondsPerHit:F2}s");
+            Write("");
+            Write("Detalles por sombrero:");
+
+            foreach (var hat in attemptsByHat)
+                Write($"    - {hat.Key}: {hat.Value} intentos");
+
+            Write("");
+            Write($"Juego completado el: {completedAt}");
+            Write(new string('=', 37));
             Write("");
         }
 

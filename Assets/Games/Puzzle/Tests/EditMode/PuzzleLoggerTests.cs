@@ -168,6 +168,50 @@ namespace TFM.Puzzle.Tests
             Assert.AreEqual("    Progreso: 0/5 sombreros correctos", lines[1]);
         }
 
+        [Test]
+        public void PuzzleCompleted_WritesTheFinalStatistics()
+        {
+            // Arrange: the game starts at second 10 and has 6 placements: 5 hits and 1 error (the PoliceCap goes wrong once)
+            StartGameAt(second: 10f);
+            logger.HatPlacedCorrectly("MagicianHat", "MagicianHat", now: 20f);
+            logger.HatPlacedWrongly("PoliceCap", "CowboyHat", now: 30f);
+            logger.HatPlacedCorrectly("PoliceCap", "PoliceCap", now: 40f);
+            logger.HatPlacedCorrectly("Crown", "Crown", now: 50f);
+            logger.HatPlacedCorrectly("VikingHelmet", "VikingHelmet", now: 60f);
+            logger.HatPlacedCorrectly("CowboyHat", "CowboyHat", now: 65f);
+            lines.Clear();
+            var completedAt = new DateTime(2026, 12, 4, 12, 23, 18);
+
+            // Act: the puzzle is completed at second 70, so 60 seconds after the start
+            logger.PuzzleCompleted(completedAt, now: 70f);
+
+            // Assert: the block of the contract. The precision is 5 hits out of 6 placements, the average time is 60 / 5
+            var expected = new[]
+            {
+                "=== PUZZLE COMPLETADO ===",
+                "Todos los sombreros colocados correctamente!",
+                $"Tiempo total: {60f:F2} segundos ({1f:F1} minutos)",
+                "Estadisticas finales:",
+                "    - Total de intentos: 6",
+                "    - Aciertos: 5",
+                "    - Errores: 1",
+                $"    - Precisión: {83.3f:F1}%",
+                $"    - Promedio de tiempo por acierto: {12f:F2}s",
+                "",
+                "Detalles por sombrero:",
+                "    - MagicianHat: 1 intentos",
+                "    - PoliceCap: 2 intentos",
+                "    - Crown: 1 intentos",
+                "    - VikingHelmet: 1 intentos",
+                "    - CowboyHat: 1 intentos",
+                "",
+                $"Juego completado el: {completedAt}",
+                "=====================================",
+                ""
+            };
+            CollectionAssert.AreEqual(expected, lines);
+        }
+
         // Starts the game at the given second and forgets the start lines, so a test only sees what it causes
         private void StartGameAt(float second)
         {
