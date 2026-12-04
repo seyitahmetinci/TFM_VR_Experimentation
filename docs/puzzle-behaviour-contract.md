@@ -56,7 +56,7 @@ None of these has been changed. Each is a candidate for a later, separate step, 
 
 | # | Observation | Evidence |
 |---|---|---|
-| A | **The long-distance Desktop grabber throws a `NullReferenceException` every time a hat is placed through a stand.** `HatStandTrigger.ForcePlaceHat` makes the grabber let go, which sets its `held` to null; the grabber's next line (`held.enabled = true`, `DesktopLongDistanceGrabber.cs:147`) then fails. The placement, the clue and the log still work, because the release code already did the cleanup. The short grabber has the same pattern in its code (`held.GetComponent<ShowClueOnGrab>()`, `DesktopGrabber.cs:136`) but it was not seen throwing. | Long-distance run: all five placements threw, inner exception captured (through a script, so the game would show it as a console error). In the short run the stand was never found by the grabber's ray (see B). |
+| A | **Fixed on 4 December (`5cffef6`).** Both Desktop grabbers threw a `NullReferenceException` whenever a hat was placed through a stand: `HatStandTrigger.ForcePlaceHat` makes the grabber let go, which sets its `held` to null, and the next line failed (`DesktopLongDistanceGrabber.cs:147`, `DesktopGrabber.cs:136`). The placement, the clue and the log worked anyway. Both grabbers now return after the stand takes the hat. | Seen in both variants before the fix (the short one once a stand was closer than the held hat). After the fix a replay of the long run has the same log shape (74 lines) and no exception. |
 | B | **In the short Desktop variant the stand ray is usually blocked by the hat in the hand.** The held hat is 1.1 m in front of the camera, in the middle of the view, so a stand farther than 1.1 m is not found. The hat is then simply dropped and the stand accepts it when it falls into the zone. Both ways log the same lines. | Short run: a drop aimed at a stand 1.5 m away only dropped the hat on the floor. Seen in a scripted run, not with a person. |
 | C | `Tiempo desde primer agarre` counts from the first pickup ever, also if that hat was dropped on the floor or sent back by the button. | Short run: 53.13 s and 124.69 s for hats picked up for 0.35 s. |
 | D | A hat placed again after a `REMOCION` counts as another attempt, which lowers the accuracy: 5 correct and 1 wrong gave 71.4% (7 attempts) in the short run and 83.3% (6 attempts) in the long run, where nothing was removed. | Both runs. |
@@ -142,7 +142,7 @@ Juego completado el: 04-12-2026 12:21:21
 
 Same line shapes as run 1, with these differences:
 
-- Every placement goes through the stand (`ForcePlaceHat`): `AGARRE`, `PISTA`, `SUELTA` and `ACIERTO` or `ERROR` are logged at the same instant, and each throws the exception of 3.A.
+- Every placement goes through the stand (`ForcePlaceHat`): `AGARRE`, `PISTA`, `SUELTA` and `ACIERTO` or `ERROR` are logged at the same instant, and each threw the exception of 3.A (fixed since).
 - `Tiempo desde primer agarre` is `0.00s` for hats picked up and placed in the same call.
 - `PlaceHatWithRaycast` was present and disabled on all six hats; the check button is the lower one (y 0.59).
 - Completion: `Total de intentos: 6`, `Aciertos: 5`, `Errores: 1`, `Precisión: 83.3%`, `Tiempo total: 68.46 segundos`.
