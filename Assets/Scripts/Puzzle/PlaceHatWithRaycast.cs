@@ -402,19 +402,6 @@ public class PlaceHatWithRaycast : MonoBehaviour
         }
     }
 
-    // Método público para forzar estabilización (útil para debugging)
-    public void ForceStabilize()
-    {
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = true;
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-        }
-        isPlacedOnStand = true;
-    }
-
     // Método de ayuda para visualizar el área de detección en el editor
     void OnDrawGizmosSelected()
     {
