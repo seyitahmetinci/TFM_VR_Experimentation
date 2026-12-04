@@ -122,6 +122,10 @@ public class DesktopGrabber : MonoBehaviour
         {
             // ask the stand to claim, snap, and evaluate correctness
             stand.ForcePlaceHat(hatGO);
+
+            // A stand that takes the hat makes this grabber let go of it (ForceFullReleaseIfHolding),
+            // which already did everything below. A stand that refuses it leaves the hat in the hand.
+            if (held == null) return;
         }
         else
         {
