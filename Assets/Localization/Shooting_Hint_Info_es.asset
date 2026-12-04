@@ -30,6 +30,10 @@ MonoBehaviour:
     m_Localized: "Para disparar: pulsa el bot\xF3n del gatillo"
     m_Metadata:
       m_Items: []
+  - m_Id: 77187812796583936
+    m_Localized: 'Para disparar: mira al objetivo'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

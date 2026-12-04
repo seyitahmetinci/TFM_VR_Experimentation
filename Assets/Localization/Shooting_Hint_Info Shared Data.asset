@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: 'To Shoot: Press the Trigger Button'
     m_Metadata:
       m_Items: []
+  - m_Id: 77187812796583936
+    m_Key: 'To Shoot: Look at the Target'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
