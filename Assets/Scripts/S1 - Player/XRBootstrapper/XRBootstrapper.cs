@@ -2,7 +2,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Management;
 
-// Starts XR when the player chooses VR and stops it for Desktop; shuts XR down when the game ends
+// Starts XR when the player chooses VR and stops it for Desktop; shuts XR down when the game ends.
+// XR is NOT shut down when a scene unloads: the next scene finds the loader running and only starts
+// the subsystems. Shutting it down and starting it again within a second made OpenXR fail
+// (xrCreateReferenceSpace) and crashed the editor when Play mode stopped.
 public class XRBootstrapper : MonoBehaviour
 {
     public static XRBootstrapper Instance { get; private set; }
@@ -52,13 +55,6 @@ public class XRBootstrapper : MonoBehaviour
     void StopXR()
     {
         RunningManager()?.StopSubsystems();
-    }
-
-    // Also runs when a scene unloads, because the object is disabled then
-    void OnDisable()
-    {
-        if (Application.isPlaying)
-            ShutDownXR();
     }
 
     // Also runs when the editor leaves Play mode
