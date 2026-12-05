@@ -3,6 +3,7 @@ namespace TFM.Puzzle
     public class StandRules
     {
         private readonly string correctHatName;
+        private bool hatAlreadyPlaced;
 
         public StandRules(string correctHatName)
         {
@@ -11,7 +12,13 @@ namespace TFM.Puzzle
 
         public PlacementResult Place(string incomingHatName)
         {
-            return incomingHatName == correctHatName ? PlacementResult.Correct : PlacementResult.Wrong;
+            bool result = incomingHatName == correctHatName;
+
+            if (!result) return PlacementResult.Wrong;
+            if (hatAlreadyPlaced) return PlacementResult.Ignored;
+
+            hatAlreadyPlaced = true;
+            return PlacementResult.Correct;
         }
     }
 
