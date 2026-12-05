@@ -42,6 +42,10 @@ MonoBehaviour:
       al bot\xF3n rojo y pulsa el gatillo"
     m_Metadata:
       m_Items: []
+  - m_Id: 77289441931792384
+    m_Localized: SOMBREROS CORRECTOS
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
