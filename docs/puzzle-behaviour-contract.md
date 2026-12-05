@@ -1,7 +1,7 @@
 # Puzzle scene: behaviour contract and golden master
 
 Written before refactoring the Puzzle scene (`Assets/Scenes/PuzzleScene.unity`, scripts in `Assets/Scripts/Puzzle/`
-plus `Assets/DesktopLongDistanceGrabber.cs` and `Assets/VRRayPuzzleButtonClick.cs`). The refactor must change the
+plus `Assets/DesktopLongDistanceGrabber.cs` and `Assets/VRRayPuzzleButtonClick.cs`; **since 6 December all of them are in `Assets/Games/Puzzle/Scripts/`**, in the folders `Gameplay`, `Desktop`, `VR`, `Effects`, `UI` and `Logic`). The refactor must change the
 structure of the code without changing what the game does or what it writes to the log, so that data from past and
 future experiments stays comparable. The text of the Puzzle log is **frozen** for now, like the Shooter log (a script
 outside this repository may read it).
@@ -168,8 +168,8 @@ Logic tests are added when the logic is extracted.
 
 What changed is how the Desktop player carries and places a hat. The text of the log and rules 1 to 18 are unchanged:
 a whole game in instant mode (fly and glide times set to 0) wrote the same 71 log lines as the run before the changes,
-once the times were removed, in the long variant. VR changed later the same day, with the same rules (section 7). The code is `Assets/Scripts/Puzzle/DesktopHatGrabber.cs`
-(shared), `Assets/DesktopLongDistanceGrabber.cs` (long: the crosshair colour), `DesktopGrabber.cs` (short: nothing of its
+once the times were removed, in the long variant. VR changed later the same day, with the same rules (section 7). The code is `Assets/Games/Puzzle/Scripts/Desktop/DesktopHatGrabber.cs`
+(shared), `DesktopLongDistanceGrabber.cs` (long: the crosshair colour; also on a GameOver rig), `DesktopGrabber.cs` (short: nothing of its
 own) and `HatStandTrigger.cs`; the steps are in [changes.md](changes.md).
 
 | # | Rule | Where |
@@ -195,8 +195,8 @@ same way; only how the hat is held and let go differs. The old VR placement code
 All of this was checked by script in Play mode on the VR rig (a fake controller and manual grabs); **the feel on a headset is
 the project owner's to confirm**, and the thresholds marked below are choices to tune there.
 
-Code: `VR_ModeScripts/VRHatPlacement.cs`, `HandInputAnimator.cs`, `HatAwareSnapTurnProvider.cs`, `FallenHatRecovery.cs`,
-`HatStandTrigger.cs`; plain logic and tests in `Assets/Games/Puzzle/` (`FallenHatRule`, `HeldHatTurnRule`).
+Code in `Assets/Games/Puzzle/Scripts/`: `VR/VRHatPlacement.cs`, `VR/HandInputAnimator.cs`, `VR/HatAwareSnapTurnProvider.cs`, `Gameplay/FallenHatRecovery.cs`,
+`Gameplay/HatStandTrigger.cs`; plain logic and tests in `Logic/` and `Tests/` (`FallenHatRule`, `HeldHatTurnRule`, `StandRules`, `StandOccupancy`, `CheckPressRule`, `CheckRules`).
 
 | # | Rule | Where |
 |---|---|---|
