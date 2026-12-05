@@ -31,7 +31,7 @@ public class CheckHatsOnTouch : MonoBehaviour
 
     private Dictionary<GameObject, Vector3> initialHatPositions;
     private Dictionary<GameObject, Quaternion> initialHatRotations;
-    private float lastCheckTime = 0f;
+    private readonly CheckPressRule pressRule = new CheckPressRule();
     private bool wrongHatsAreReturning;
 
     void Reset()
@@ -59,22 +59,23 @@ public class CheckHatsOnTouch : MonoBehaviour
     // ───────────── VR trigger path ─────────────
     private void OnTriggerEnter(Collider other)
     {
-        if ((other.CompareTag("Player") || other.name.Contains("Hand") || other.name.Contains("Controller")) &&
-            Time.time - lastCheckTime >= checkCooldown && !wrongHatsAreReturning)
-        {
-            lastCheckTime = Time.time;
-            Pressed?.Invoke();
-            CheckAndUpdateHats();
-        }
+        if (!CheckPressRule.IsPresser(other.CompareTag("Player"), other.name)) return;
+
+        Press();
     }
 
     // ───────────── Desktop path (called from DesktopButtonInteractor) ─────────────
     public void ManualPress()
     {
-        if (Time.time - lastCheckTime < checkCooldown || wrongHatsAreReturning)
+        Press();
+    }
+
+    // Both paths end here: the rule says whether the press counts
+    private void Press()
+    {
+        if (!pressRule.TryPress(Time.time, checkCooldown, wrongHatsAreReturning))
             return;
 
-        lastCheckTime = Time.time;
         Pressed?.Invoke();
         CheckAndUpdateHats();
     }
