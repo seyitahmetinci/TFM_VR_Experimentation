@@ -6,16 +6,30 @@ public class DesktopGrabber : DesktopHatGrabber
 {
     private const float standMaxDistance = 3f;
 
+    private readonly RaycastHit[] hitBuffer = new RaycastHit[16];
+
+    // The ray sees everything (not only the stands), so the first thing it hits decides: a stand or not.
+    // The hat in the hand is skipped, it is right in front of the camera.
     protected override HatStandTrigger FindStandInFront()
     {
         if (cam == null) return null;
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, standMaxDistance, ~0, QueryTriggerInteraction.Collide))
+        int hitCount = Physics.RaycastNonAlloc(ray, hitBuffer, standMaxDistance, ~0, QueryTriggerInteraction.Collide);
+
+        Collider nearest = null;
+        float nearestDistance = float.MaxValue;
+        for (int i = 0; i < hitCount; i++)
         {
-            return StandOf(hit.collider);
+            if (IsPartOfHeldHat(hitBuffer[i].collider)) continue;
+
+            if (hitBuffer[i].distance < nearestDistance)
+            {
+                nearest = hitBuffer[i].collider;
+                nearestDistance = hitBuffer[i].distance;
+            }
         }
 
-        return null;
+        return nearest != null ? StandOf(nearest) : null;
     }
 }

@@ -156,6 +156,12 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     }
 
     // Not called OnInteract: the rig's PlayerInput sends a message with that name, and Unity cannot call a private method of a base class by name
+    // The hat in the hand has colliders too; a ray from the camera has to look past it
+    protected bool IsPartOfHeldHat(Collider collider)
+    {
+        return held != null && collider.transform.IsChildOf(held.transform);
+    }
+
     void HandleInteract(InputAction.CallbackContext ctx)
     {
         if (held == null)
