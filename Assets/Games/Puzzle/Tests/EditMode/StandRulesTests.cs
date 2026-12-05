@@ -38,5 +38,16 @@ namespace TFM.Puzzle.Tests
             //Assert
             Assert.AreEqual(PlacementResult.Wrong, result);
         }
+        [Test]
+        public void Place_CorrectHatAfterAWrongOne_ReturnsCorrect()
+        {
+            //Arrange
+            var stand = new StandRules("Crown");
+            //Act
+            stand.Place("PoliceCap");
+            var result = stand.Place("Crown");
+            //Assert
+            Assert.AreEqual(PlacementResult.Correct, result);
+        }
     }
 }
