@@ -11,8 +11,8 @@ public class HandInputAnimator : MonoBehaviour
     [Tooltip("How fast the fingers follow the buttons (per second). Higher = snappier.")]
     public float followSpeed = 20f;
 
-    private static readonly int GripParameter = Animator.StringToHash("Grip");
-    private static readonly int TriggerParameter = Animator.StringToHash("Trigger");
+    private static readonly int gripParameter = Animator.StringToHash("Grip");
+    private static readonly int triggerParameter = Animator.StringToHash("Trigger");
 
     private Animator handAnimator;
     private float grip;
@@ -39,8 +39,8 @@ public class HandInputAnimator : MonoBehaviour
         grip = Mathf.MoveTowards(grip, gripTarget, step);
         trigger = Mathf.MoveTowards(trigger, triggerTarget, step);
 
-        handAnimator.SetFloat(GripParameter, grip);
-        handAnimator.SetFloat(TriggerParameter, trigger);
+        handAnimator.SetFloat(gripParameter, grip);
+        handAnimator.SetFloat(triggerParameter, trigger);
     }
 
     static float ReadValue(UnityEngine.InputSystem.InputActionProperty property)

@@ -1,6 +1,7 @@
 using System.Collections;
 using TFM.Puzzle;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class HatStandTrigger : MonoBehaviour
 {
@@ -17,15 +18,16 @@ public class HatStandTrigger : MonoBehaviour
     public event System.Action<GameObject> HatRemoved;                  // after a hat was taken off this stand
 
     [Header("Occupancy")]
-    public float releaseDistance = 0.20f;       // how far from SnapPoint to consider "really left"
+    public float releaseDistance = 0.20f;       // how far from the snap point to consider "really left"
 
     [Header("Snapping")]
-    public GameObject SnapPoint;
+    [FormerlySerializedAs("SnapPoint")]
+    [SerializeField] private GameObject snapPoint;
     public float settleKinematicTime = 0.15f;
-    public Vector3 SnapPosition => SnapPoint ? SnapPoint.transform.position : transform.position;
+    public Vector3 SnapPosition => snapPoint ? snapPoint.transform.position : transform.position;
 
-    // With a SnapPoint the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
-    public Quaternion SnapRotation => SnapPoint ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+    // With a snap point the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
+    public Quaternion SnapRotation => snapPoint ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
 
     public bool IsFree => currentOccupant == null || !IsInsideHoldArea(currentOccupant);
 
@@ -156,7 +158,7 @@ public class HatStandTrigger : MonoBehaviour
 
     bool IsInsideHoldArea(GameObject hatRoot)
     {
-        var refPos = (SnapPoint ? SnapPoint.transform.position : transform.position);
+        var refPos = (snapPoint ? snapPoint.transform.position : transform.position);
         return Vector3.Distance(hatRoot.transform.position, refPos) <= releaseDistance;
     }
 

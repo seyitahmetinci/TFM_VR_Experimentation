@@ -52,8 +52,8 @@ public class CheckButtonVisuals : MonoBehaviour
     private Vector3 domeRestScale = Vector3.one;
     private MaterialPropertyBlock block;
 
-    private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
-    private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+    private static readonly int emissionColorId = Shader.PropertyToID("_EmissionColor");
+    private static readonly int baseColorId = Shader.PropertyToID("_BaseColor");
 
     void Awake()
     {
@@ -175,8 +175,8 @@ public class CheckButtonVisuals : MonoBehaviour
         if (target == null) return;
 
         target.GetPropertyBlock(block);
-        block.SetColor(EmissionColor, glow);
-        if (body.HasValue) block.SetColor(BaseColor, body.Value);
+        block.SetColor(emissionColorId, glow);
+        if (body.HasValue) block.SetColor(baseColorId, body.Value);
         target.SetPropertyBlock(block);
     }
 }
