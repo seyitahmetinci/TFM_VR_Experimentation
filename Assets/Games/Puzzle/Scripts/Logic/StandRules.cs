@@ -12,9 +12,9 @@ namespace TFM.Puzzle
 
         public PlacementResult Place(string incomingHatName)
         {
-            bool result = incomingHatName == correctHatName;
+            bool isRightHat = incomingHatName == correctHatName;
 
-            if (!result) return PlacementResult.Wrong;
+            if (!isRightHat) return PlacementResult.Wrong;
             if (hatAlreadyPlaced) return PlacementResult.Ignored;
 
             hatAlreadyPlaced = true;
