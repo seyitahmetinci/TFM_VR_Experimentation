@@ -12,6 +12,10 @@ public class HatStandTrigger : MonoBehaviour
 
     private StandRules rules;
 
+    // Announcements for whoever wants to react (sounds, particles, ...), so they do not have to live in the stand's rules
+    public event System.Action<GameObject, PlacementResult> HatPlaced;  // after the hat was snapped and scored
+    public event System.Action<GameObject> HatRemoved;                  // after a hat was taken off this stand
+
     [Header("Occupancy")]
     public float releaseDistance = 0.20f;       // how far from SnapPoint to consider "really left"
 
@@ -127,6 +131,7 @@ public class HatStandTrigger : MonoBehaviour
             PuzzleLogsManager.Instance?.RegistrarRemoverSombrero(HatNames.Clean(hatRoot.name), correctHatName);
         }
         currentOccupant = null;
+        HatRemoved?.Invoke(hatRoot);
     }
 
     // The Desktop grabbers call this on every stand when a hat is picked up; only the stand holding it reacts
@@ -217,6 +222,8 @@ public class HatStandTrigger : MonoBehaviour
             default:
                 break;
         }
+
+        HatPlaced?.Invoke(hatRoot, result);
     }
 
     static bool IsDesktop() =>

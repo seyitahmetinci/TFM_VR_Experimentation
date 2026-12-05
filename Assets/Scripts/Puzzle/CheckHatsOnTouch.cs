@@ -26,6 +26,11 @@ public class CheckHatsOnTouch : MonoBehaviour
     public Color pressedColor = Color.green;
     public float colorResetDelay = 0.3f;
 
+    // Announcements for whoever wants to react (sounds, lights, particles, ...)
+    public event System.Action Pressed;                  // every press that is accepted (not during the cooldown)
+    public event System.Action CheckPassed;              // all hats are right
+    public event System.Action<int, int> CheckFailed;    // correct hats, total hats
+
     private Dictionary<GameObject, Vector3> initialHatPositions;
     private Dictionary<GameObject, Quaternion> initialHatRotations;
     private float lastCheckTime = 0f;
@@ -63,6 +68,7 @@ public class CheckHatsOnTouch : MonoBehaviour
             Time.time - lastCheckTime >= checkCooldown)
         {
             lastCheckTime = Time.time;
+            Pressed?.Invoke();
             StartCoroutine(FlashButtonColor());
             CheckAndUpdateHats();
         }
@@ -75,6 +81,7 @@ public class CheckHatsOnTouch : MonoBehaviour
             return;
 
         lastCheckTime = Time.time;
+        Pressed?.Invoke();
         StartCoroutine(FlashButtonColor());
         CheckAndUpdateHats();
     }
@@ -116,10 +123,13 @@ public class CheckHatsOnTouch : MonoBehaviour
                 SceneTracker.Instance.SetPuzzleResults(tiempoTotal, accuracy);
             }
 
+            CheckPassed?.Invoke();
             StartCoroutine(DelayAndLoadScene());
         }
         else
         {
+            CheckFailed?.Invoke(correctHats, totalHats);
+
             // FIRST PASS: same as original
             ResetIncorrectHats();
 
