@@ -8,6 +8,10 @@ outside this repository may read it).
 
 Code references are to the code as it was on 4 December 2026, before any change to the Puzzle scene.
 
+Section 6 describes the Desktop interaction as it is since 5 December 2026 (a preview of where the hat will go, and the
+hat flying to the hand and gliding to the stand). The rules of sections 2 and 4 describe the code as it was; where a Desktop
+rule has changed it says so.
+
 For every change made since the Unity 6 upgrade, see [changes.md](changes.md). The Shooter equivalent of this file is
 [shooter-behaviour-contract.md](shooter-behaviour-contract.md).
 
@@ -36,11 +40,11 @@ Rules marked **[run]** were observed in the Desktop runs of section 4. The other
 | 3 | Picking up a hat logs `AGARRE - Sombrero '<name>' agarrado` and, if the hat has a clue, `PISTA - ...`. All clue panels are hidden and only that hat's panel is shown. **[run]** | `ShowClueOnGrab.HandleGrab`, the two Desktop grabbers |
 | 4 | The first pickup time of each hat is remembered once and never replaced. | `PuzzleLogsManager.RegistrarAgarreSombrero` |
 | 5 | Letting go logs `SUELTA - Sombrero '<name>' soltado` and hides the clue panel. **[run]** | `ShowClueOnGrab.HandleRelease` |
-| 6 | A hat that enters a stand's zone is moved to the stand's snap point (turned to yaw 180 degrees), held still for 0.15 s and then frozen. On Desktop the grabber lets go of it. **[run]** | `HatStandTrigger.TryAcceptHat`, `SnapAndSettle` |
+| 6 | A hat that enters a stand's zone is moved to the stand's snap point (turned to yaw 180 degrees), held still for 0.15 s and then frozen. On Desktop the grabber lets go of it. **[run]** On Desktop a hat in the player's hand is no longer taken by touching the zone, only by pressing the key (section 6). | `HatStandTrigger.TryAcceptHat`, `SnapAndSettle` |
 | 7 | If the hat's name (without `(Clone)`) is the stand's `correctHatName`, the log gets `ACIERTO - Sombrero '<hat>' colocado correctamente en stand '<stand>'`, then the lines `    Progreso: N/5 sombreros correctos`, `    Intentos para este sombrero: K`, `    Tiempo desde primer agarre: X.XXs`, and a blank line. **[run]** | `RegistrarColocacionCorrecta` |
 | 8 | Otherwise (only when the hat enters, not while it stays) the log gets `ERROR - Sombrero '<hat>' colocado incorrectamente en stand '<stand>'`, `    Intentos para este sombrero: K`, and a blank line. **[run]** | `RegistrarColocacionIncorrecta` |
-| 9 | A stand holds one hat. Another hat is refused while the first is within 0.20 m of the snap point. After a hat leaves, the stand refuses everything for 2 s. | `HatStandTrigger` |
-| 10 | When the correct hat on a stand leaves it (more than 0.20 m from the snap point), the log gets `REMOCION - Sombrero '<hat>' removido del stand '<stand>'`, `    Progreso: N/5 ...` (one less, never below 0) and a blank line. A wrong hat leaving logs nothing. **[run]** | `HatStandTrigger.OnTriggerExit`, `RegistrarRemoverSombrero` |
+| 9 | A stand holds one hat. Another hat is refused while the first is within 0.20 m of the snap point. After a hat leaves, the stand refuses everything for 0.9 s (`regrabCooldownSeconds` in the scene, on all five stands; the script's own default is 2 s, which was written here before by mistake). | `HatStandTrigger` |
+| 10 | When the correct hat on a stand leaves it (more than 0.20 m from the snap point), the log gets `REMOCION - Sombrero '<hat>' removido del stand '<stand>'`, `    Progreso: N/5 ...` (one less, never below 0) and a blank line. A wrong hat leaving logs nothing. **[run]** On Desktop the stand is told when the hat is picked up, so the `REMOCION` is written at that moment (section 6). | `HatStandTrigger.OnTriggerExit`, `RemoveHatIfOnStand`, `RegistrarRemoverSombrero` |
 | 11 | The same event for the same hat (and stand) within 0.5 s is not logged twice. This applies to every line type above. | `PuzzleLogsManager` cooldown |
 | 12 | The check button is pressed on Desktop with a click or `E` (a ray of 4 m from the camera), in VR by touching it (short) or with the trigger on a ray (long). It has a 0.5 s cooldown and flashes green for 0.3 s. **[run]** (Desktop) | `DesktopButtonInteractor`, `CheckHatsOnTouch`, `VRRayPuzzleButtonClick` |
 | 13 | A press counts the correct hats by physics: a stand counts if its zone holds a collider tagged `Hat` named like the stand's `correctHatName`. The board shows `N/5`. **[run]** | `CheckHatsOnTouch.GetCorrectHatsCount` |
@@ -57,7 +61,7 @@ None of these has been changed. Each is a candidate for a later, separate step, 
 | # | Observation | Evidence |
 |---|---|---|
 | A | **Fixed on 4 December (`5cffef6`).** Both Desktop grabbers threw a `NullReferenceException` whenever a hat was placed through a stand: `HatStandTrigger.ForcePlaceHat` makes the grabber let go, which sets its `held` to null, and the next line failed (`DesktopLongDistanceGrabber.cs:147`, `DesktopGrabber.cs:136`). The placement, the clue and the log worked anyway. Both grabbers now return after the stand takes the hat. | Seen in both variants before the fix (the short one once a stand was closer than the held hat). After the fix a replay of the long run has the same log shape (74 lines) and no exception. |
-| B | **In the short Desktop variant the stand ray is usually blocked by the hat in the hand.** The held hat is 1.1 m in front of the camera, in the middle of the view, so a stand farther than 1.1 m is not found. The hat is then simply dropped and the stand accepts it when it falls into the zone. Both ways log the same lines. | Short run: a drop aimed at a stand 1.5 m away only dropped the hat on the floor. Seen in a scripted run, not with a person. |
+| B | **Fixed on 5 December (`26e266b`): both Desktop grabbers now aim with a ray that only sees the stand layer, so nothing in front of the camera can block it.** Before: **in the short Desktop variant the stand ray was usually blocked by the hat in the hand.** The held hat is 1.1 m in front of the camera, in the middle of the view, so a stand farther than 1.1 m is not found. The hat is then simply dropped and the stand accepts it when it falls into the zone. Both ways log the same lines. | Short run: a drop aimed at a stand 1.5 m away only dropped the hat on the floor. Seen in a scripted run, not with a person. |
 | C | `Tiempo desde primer agarre` counts from the first pickup ever, also if that hat was dropped on the floor or sent back by the button. | Short run: 53.13 s and 124.69 s for hats picked up for 0.35 s. |
 | D | A hat placed again after a `REMOCION` counts as another attempt, which lowers the accuracy: 5 correct and 1 wrong gave 71.4% (7 attempts) in the short run and 83.3% (6 attempts) in the long run, where nothing was removed. | Both runs. |
 | E | The log has no participant ID, and every session is appended to one file (76 sessions, 31 completed, in the current file). Texts are Spanish. The `5` is written into the text. | `Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt` |
@@ -150,8 +154,36 @@ Same line shapes as run 1, with these differences:
 ## 5. Not covered
 
 - VR in a headset (short and long). With the simulator the VR rig has not been run in this scene either.
-- The real keys and mouse. The grabbers' own methods were called, not the input actions.
+- The real keys and mouse in the runs of section 4: the grabbers' own methods were called, not the input actions. The Desktop feel of section 6 was played by the project owner (long variant); the short variant was checked by script only (the short rig swapped in for the long one in Play mode).
+- VR with the placement preview: it does not exist yet (the planned VR step, section 6).
 - A built player, and the menu path into the scene (the runs set `ObjectToActivate` directly).
 - What the Game Over scene shows for the Puzzle (no `SceneTracker`).
 
 Logic tests are added when the logic is extracted.
+
+## 6. Desktop interaction since 5 December 2026
+
+What changed is how the Desktop player carries and places a hat. The text of the log and rules 1 to 18 are unchanged:
+a whole game in instant mode (fly and glide times set to 0) wrote the same 71 log lines as the run before the changes,
+once the times were removed, in the long variant. **VR is not changed.** The code is `Assets/Scripts/Puzzle/DesktopHatGrabber.cs`
+(shared), `Assets/DesktopLongDistanceGrabber.cs` (long: the crosshair colour), `DesktopGrabber.cs` (short: nothing of its
+own) and `HatStandTrigger.cs`; the steps are in [changes.md](changes.md).
+
+| # | Rule | Where |
+|---|---|---|
+| D1 | The same key does both: `E` or the left click picks up the hat aimed at, and the second press places or drops it. | `DesktopHatGrabber.HandleInteract` |
+| D2 | The picked-up hat flies to the hold point in 0.15 s and is held in the centre of the view, upright and facing the player (the camera's left-right turn plus 180 degrees, no tilt). That is the turn a stand gives it, so it is not spun when placed. | `StartFlyingToHand`, `FlyToHand`, `HeldRotation` |
+| D3 | If the hat was on a stand, the stand is told at the moment of pickup: the `REMOCION` of rule 10 is written then, not when the hat is 0.20 m away. | `TryPickup`, `HatStandTrigger.RemoveHatIfOnStand` |
+| D4 | The stand being aimed at is found with a ray from the camera that only sees the stand layer (`HatStand`): 50 m in the long variant, 3 m in the short one (settings on the grabber). Hitting a stand's invisible zone or its body counts as that stand. | `FindStandInFront`, `StandOf` |
+| D5 | While a hat is held, the aimed stand shows a see-through copy of it (every part of the hat) at its snap point and with its turn, only if the stand is free. The copy is the same for every stand and every hat: it does not say whether the hat belongs there, the answer only comes after placing (rules 7 and 8). Only one stand shows it at a time. | `StandGhostHover`, `HatStandTrigger.ShowGhost` |
+| D6 | The hat in the hand is hidden while a copy shows, and visible again when the player looks away, the stand is taken, or the hat is being placed. | `SetHeldVisible` |
+| D7 | Pressing the key with a free stand aimed at: the hat glides to the stand's snap point in 0.2 s, still in the hand, and then the stand takes it. `SUELTA` and `ACIERTO` or `ERROR` are written when it arrives, about 0.2 s after the press. A second press during the glide does nothing. | `TryDropOrPlace`, `GlideToStand`, `LetGo` |
+| D8 | Pressing the key with no stand aimed at, or a stand that is taken: the hat is let go where it is and falls (no throw). A stand that refuses the hat (cooling down, 0.9 s) leaves it falling at the snap point. | `LetGo` |
+| D9 | On Desktop a stand does not take a hat that is in the player's hand by touch, only when the key is pressed. In VR the stand still takes a hat that enters its zone (rule 6). | `HatStandTrigger.TryAcceptHat`, `IsHeldByDesktopPlayer` |
+| D10 | The crosshair stays visible while holding. In the long variant it turns yellow when a stand is aimed at. | `DesktopLongDistanceGrabber` |
+| D11 | Settings on the grabber (all rigs): `flyToHandSeconds` and `glideToStandSeconds` (0 = instant), `pickupRange`, `standMaxDistance`, `standLayerMask`. | `DesktopHatGrabber` |
+
+Planned next, not built (the VR step): the same preview in VR, shown when the held hat is inside a stand's zone, the hat
+committed when the player lets go and removed when it is grabbed again, using the toolkit's events. After that the
+trigger code of the stand (`OnTriggerStay`, `OnTriggerExit`, the debounce, the cooldown and `IsInsideHoldArea`) can go.
+Rules 9 to 11 describe that trigger code and will change with it.
