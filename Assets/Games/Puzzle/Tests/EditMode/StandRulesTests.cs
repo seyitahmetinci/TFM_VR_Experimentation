@@ -74,5 +74,30 @@ namespace TFM.Puzzle.Tests
             //Assert
             Assert.AreEqual(PlacementResult.Correct, result);
         }
+
+        [Test]
+        public void Remove_OtherHat_ReturnsFalse()
+        {
+            //Arrange
+            var stand = new StandRules("Crown");
+            stand.Place("Crown");
+            //Act
+            var result = stand.Remove("PoliceCap");
+            //Assert
+            Assert.IsFalse(result);
+        }
+
+        [Test]
+        public void Remove_OtherHat_KeepsTheStandUsed()
+        {
+            //Arrange
+            var stand = new StandRules("Crown");
+            stand.Place("Crown");
+            //Act
+            stand.Remove("PoliceCap");
+            var result = stand.Place("Crown");
+            //Assert
+            Assert.AreEqual(PlacementResult.Ignored, result);
+        }
     }
 }

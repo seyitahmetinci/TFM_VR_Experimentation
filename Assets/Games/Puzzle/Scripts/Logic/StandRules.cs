@@ -21,6 +21,8 @@ namespace TFM.Puzzle
             return PlacementResult.Correct;
         }
 
+        // A hat is identified by its name, because the names of the hats in the scene are unique.
+        // Returns true if the hat that was counted on this stand is the one taken off, and frees the stand.
         public bool Remove(string hatName)
         {
             bool wasCounted = hatName == correctHatName && hatAlreadyPlaced;
