@@ -1,35 +1,17 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-public class DesktopGrabber : MonoBehaviour
+// Desktop grabber for the short-distance Puzzle: the hat and the stand must be close to the camera.
+// The pick-up, drop and release are in DesktopHatGrabber; this one adds the stand ray and shows or hides the cross-aim object.
+public class DesktopGrabber : DesktopHatGrabber
 {
-    [Header("Input")]
-    public InputActionReference interactAction; // Player/Interact
-
-    [Header("References")]
-    public Camera cam;
-    public Transform holdPoint;
-
     [Tooltip("Assign your crosshair/cross-aim object (e.g., the sphere under the camera).")]
     public GameObject crossAim;
 
-    [Header("Pickup")]
-    public float pickupRange = 3f;
-    public LayerMask pickupMask = ~0;
+    private const float standMaxDistance = 3f;
 
-    [Header("Drop")]
-    public float dropForwardBoost = 0f;
-
-    // the hat we're currently holding
-    private XRGrabInteractable held;
-
-    // shows where the held hat would go on the stand being aimed at
-    private readonly StandGhostHover ghostHover = new StandGhostHover();
-
-    void Awake()
+    protected override void Awake()
     {
-        if (cam == null) cam = Camera.main;
+        base.Awake();
 
         // Optional auto-find if you didn't drag it in:
         if (crossAim == null && cam != null)
@@ -39,191 +21,29 @@ public class DesktopGrabber : MonoBehaviour
         }
     }
 
-    void OnEnable()
+    protected override void OnDisable()
     {
-        if (interactAction != null)
-            interactAction.action.performed += OnInteract;
-    }
-
-    void OnDisable()
-    {
-        if (interactAction != null)
-            interactAction.action.performed -= OnInteract;
+        base.OnDisable();
 
         // Safety: if we disable mid-hold, re-show crosshair
         SetCrossAimVisible(true);
-
-        ghostHover.Clear();
     }
 
-    void Update()
+    protected override void OnHatPickedUp() => SetCrossAimVisible(false);
+
+    protected override void OnHatReleased() => SetCrossAimVisible(true);
+
+    protected override HatStandTrigger FindStandInFront()
     {
-        if (held != null)
-            ghostHover.Update(FindStandInFront(), held.gameObject);
-    }
-
-    void OnInteract(InputAction.CallbackContext ctx)
-    {
-        if (held == null) TryPickup();
-        else TryDropOrPlace();
-    }
-
-    void TryPickup()
-    {
-        if (cam == null) return;
-
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, pickupRange, pickupMask, QueryTriggerInteraction.Ignore))
-        {
-            if (!hit.collider.CompareTag("Hat"))
-                return;
-
-            var grab = hit.collider.GetComponentInParent<XRGrabInteractable>();
-            if (grab == null)
-                return;
-
-            // disable XR grabbing so desktop owns it
-            grab.enabled = false;
-
-            Rigidbody rb = grab.GetComponent<Rigidbody>();
-            if (rb != null)
-            {
-                rb.isKinematic = true;
-                rb.useGravity = false;
-                rb.constraints = RigidbodyConstraints.None; // free while held
-            }
-
-            // parent to hold point
-            grab.transform.SetParent(holdPoint, worldPositionStays: false);
-            grab.transform.localPosition = Vector3.zero;
-            grab.transform.localRotation = Quaternion.identity;
-
-            // show clue (if you have it)
-            var clue = grab.GetComponent<ShowClueOnGrab>();
-            if (clue != null) clue.HandleGrab();
-
-            // If the hat was on a stand, tell the stands it was taken off (only that stand reacts)
-            foreach (var stand in FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Exclude))
-                stand.RemoveHatIfOnStand(grab.gameObject);
-
-            held = grab;
-
-            // 🔻 Hide cross-aim while holding
-            SetCrossAimVisible(false);
-        }
-    }
-
-    void TryDropOrPlace()
-    {
-        if (held == null) return;
-
-        ghostHover.Clear();
-
-        GameObject hatGO = held.gameObject;
-        Rigidbody rb = hatGO.GetComponent<Rigidbody>();
-
-        // check if we're aiming at a stand
-        HatStandTrigger stand = FindStandInFront();
-
-        // Detach from hand
-        held.transform.SetParent(null);
-
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-            rb.useGravity = true;
-            rb.constraints = RigidbodyConstraints.None;
-        }
-
-        if (stand != null)
-        {
-            // ask the stand to claim, snap, and evaluate correctness
-            stand.ForcePlaceHat(hatGO);
-
-            // A stand that takes the hat makes this grabber let go of it (ForceFullReleaseIfHolding),
-            // which already did everything below. A stand that refuses it leaves the hat in the hand.
-            if (held == null) return;
-        }
-        else
-        {
-            // normal free drop
-            if (rb != null && cam != null && dropForwardBoost > 0f)
-            {
-                rb.linearVelocity = cam.transform.forward * dropForwardBoost;
-            }
-        }
-
-        // hide clue
-        var clueDrop = held.GetComponent<ShowClueOnGrab>();
-        if (clueDrop != null) clueDrop.HandleRelease();
-
-        // re-enable XR grabbing so VR can grab later
-        held.enabled = true;
-        held = null;
-
-        // 🔺 Show cross-aim again after release
-        SetCrossAimVisible(true);
-    }
-
-    HatStandTrigger FindStandInFront()
-    {
-        if (cam == null) cam = Camera.main;
         if (cam == null) return null;
 
-        float maxDistance = 3f;
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, maxDistance, ~0, QueryTriggerInteraction.Collide))
+        if (Physics.Raycast(ray, out RaycastHit hit, standMaxDistance, ~0, QueryTriggerInteraction.Collide))
         {
-            HatStandTrigger stand = hit.collider.GetComponent<HatStandTrigger>();
-            if (stand != null) return stand;
-
-            stand = hit.collider.GetComponentInParent<HatStandTrigger>();
-            if (stand != null) return stand;
+            return hit.collider.GetComponentInParent<HatStandTrigger>();
         }
 
         return null;
-    }
-
-    // The stands ask this to ignore a hat that is in the player's hand
-    public bool IsHolding(GameObject hatGO)
-    {
-        return held != null && held.gameObject == hatGO;
-    }
-
-    // Called by HatStandTrigger when it auto-steals the hat on trigger
-    public void ForceFullReleaseIfHolding(GameObject hatGO)
-    {
-        if (held == null) return;
-        if (held.gameObject != hatGO) return;
-
-        ghostHover.Clear();
-
-        // unparent
-        held.transform.SetParent(null);
-
-        // restore physics
-        Rigidbody rb = held.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-            rb.useGravity = true;
-            rb.constraints = RigidbodyConstraints.None;
-        }
-
-        // allow VR grabbing again
-        held.enabled = true;
-
-        // hide clue UI
-        var clueDrop = held.GetComponent<ShowClueOnGrab>();
-        if (clueDrop != null) clueDrop.HandleRelease();
-
-        // clear ref
-        held = null;
-
-        // 🔺 Show cross-aim again because we're no longer holding
-        SetCrossAimVisible(true);
     }
 
     void SetCrossAimVisible(bool visible)

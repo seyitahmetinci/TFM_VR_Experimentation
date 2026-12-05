@@ -151,11 +151,8 @@ public class HatStandTrigger : MonoBehaviour
 
     bool IsHeldByDesktopPlayer(GameObject hatRoot)
     {
-        var closeGrabber = FindAnyObjectByType<DesktopGrabber>();
-        var longGrabber = FindAnyObjectByType<DesktopLongDistanceGrabber>();
-
-        return (closeGrabber != null && closeGrabber.IsHolding(hatRoot))
-            || (longGrabber != null && longGrabber.IsHolding(hatRoot));
+        var grabber = FindAnyObjectByType<DesktopHatGrabber>();
+        return grabber != null && grabber.IsHolding(hatRoot);
     }
 
     GameObject GetHatRoot(Collider col)
@@ -210,14 +207,9 @@ public class HatStandTrigger : MonoBehaviour
 
     void ForceHandReleaseDesktop(GameObject hatRoot)
     {
-        var closeGrabber = FindAnyObjectByType<DesktopGrabber>();
-        if (closeGrabber != null)
-            closeGrabber.ForceFullReleaseIfHolding(hatRoot);
-
-        // Long-distance desktop grabber
-        var longGrabber = FindAnyObjectByType<DesktopLongDistanceGrabber>();
-        if (longGrabber != null)
-            longGrabber.ForceFullReleaseIfHolding(hatRoot);
+        var grabber = FindAnyObjectByType<DesktopHatGrabber>();
+        if (grabber != null)
+            grabber.ForceFullReleaseIfHolding(hatRoot);
     }
 
     public void ForcePlaceHat(GameObject hatRoot)
