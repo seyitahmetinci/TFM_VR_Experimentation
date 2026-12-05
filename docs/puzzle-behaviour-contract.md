@@ -212,13 +212,14 @@ The stand's trigger code (`OnTriggerEnter`, `OnTriggerStay`, `OnTriggerExit`, th
 placing is always on purpose now, in VR and on Desktop. The zone is still a trigger collider, used to aim at the stand
 (layer `HatStand`) and by the check button, which counts hats by overlapping it (rule 13), see 3.K.
 
-## 8. Feedback since 5 December 2026 (sounds)
+## 8. Feedback since 5 December 2026 (sounds and particles)
 
-Sounds only; nothing here is written to the log and no rule of sections 2, 6 and 7 changes except the short wait of rule 14.
+Sounds and particles only; nothing here is written to the log and no rule of sections 2, 6 and 7 changes except the short wait of rule 14.
 The player must **not** learn whether a hat is right when placing it: the verdict comes only from the check button.
 
 | # | Rule | Where |
 |---|---|---|
 | F1 | Placing a hat on a stand plays the same knock for every hat, right or wrong. | `PuzzleFeedback.OnHatPlaced`, `HatStandTrigger.HatPlaced` |
 | F2 | Pressing the check button plays a click, and then the verdict: for each hat that sits on a stand, a chime at the hat if it is on its own stand and a bonk if it is on another stand, and a rising arpeggio (all five right) or two falling notes (not all right) at the button. | `PuzzleFeedback`, `CheckHatsOnTouch.HatChecked`, `CheckPassed`, `CheckFailed` |
-| F3 | The sounds are in `Assets/Games/Puzzle/Audio/` (placeholders made by a script, replaceable by files with the same names). The volume is a setting on the `PuzzleFeedback` object. | `PuzzleFeedback` |
+| F3 | At the same moment as the chime or the bonk of F2, a burst of green and gold sparkles rises at each hat that is on its own stand, and a puff of red smoke at each hat that is on another stand (prefabs `CorrectBurst` and `WrongPuff`, about 15 cm high, gone after 3 s). There is nothing of this at placement. | `PuzzleFeedback.OnHatChecked`, `Assets/Games/Puzzle/Effects/` |
+| F4 | The sounds are in `Assets/Games/Puzzle/Audio/` (placeholders made by a script, replaceable by files with the same names). The volume is a setting on the `PuzzleFeedback` object. | `PuzzleFeedback` |

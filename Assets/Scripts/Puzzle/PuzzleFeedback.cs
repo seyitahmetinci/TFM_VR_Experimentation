@@ -15,6 +15,14 @@ public class PuzzleFeedback : MonoBehaviour
     public AudioClip checkPassed;
     public AudioClip checkFailed;
 
+    [Header("Particles at each hat when the check button gives its verdict")]
+    public GameObject correctEffect;
+    public GameObject wrongEffect;
+    [Tooltip("How far above the hat's position the particles appear (metres)")]
+    public float effectHeight = 0.08f;
+    [Tooltip("Seconds before a finished effect is removed")]
+    public float effectLifetime = 3f;
+
     [Range(0f, 1f)]
     public float volume = 0.8f;
 
@@ -74,6 +82,7 @@ public class PuzzleFeedback : MonoBehaviour
     void OnHatChecked(GameObject hat, bool isOnItsOwnStand)
     {
         Play(isOnItsOwnStand ? hatIsCorrect : hatIsWrong, hat.transform.position);
+        ShowEffect(isOnItsOwnStand ? correctEffect : wrongEffect, hat.transform.position + Vector3.up * effectHeight);
     }
 
     void OnButtonPressed()
@@ -101,6 +110,14 @@ public class PuzzleFeedback : MonoBehaviour
         }
 
         return transform.position;
+    }
+
+    void ShowEffect(GameObject effect, Vector3 position)
+    {
+        if (effect == null) return;
+
+        var instance = Instantiate(effect, position, Quaternion.identity);
+        Destroy(instance, effectLifetime);
     }
 
     void Play(AudioClip clip, Vector3 position)

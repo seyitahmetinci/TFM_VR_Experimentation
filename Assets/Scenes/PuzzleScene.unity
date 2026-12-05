@@ -14539,6 +14539,10 @@ MonoBehaviour:
   buttonPressed: {fileID: 8300000, guid: 4ccc91a21722b3a40a33bf3f1a25fac9, type: 3}
   checkPassed: {fileID: 8300000, guid: 77cc443ab5d0c8d4d9d3741a090b97d2, type: 3}
   checkFailed: {fileID: 8300000, guid: 755251f323955034e9e692b556b1a091, type: 3}
+  correctEffect: {fileID: 1784405340590908654, guid: 582c3ff2d7d6dc64cb17a6144da0a171, type: 3}
+  wrongEffect: {fileID: 4889329224553857930, guid: 55b286f498d0c8742971d68e1fcd8e4d, type: 3}
+  effectHeight: 0.08
+  effectLifetime: 3
   volume: 0.8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
