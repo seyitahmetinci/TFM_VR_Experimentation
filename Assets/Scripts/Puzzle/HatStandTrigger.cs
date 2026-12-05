@@ -12,12 +12,8 @@ public class HatStandTrigger : MonoBehaviour
 
     private StandRules rules;
 
-    [Header("Cooldown & Debounce")]
-    public float regrabCooldownSeconds = 2f;    // after removal
-    public float occupyDebounceSeconds = 0.15f; // ignore trig events right after snap
+    [Header("Occupancy")]
     public float releaseDistance = 0.20f;       // how far from SnapPoint to consider "really left"
-    private float cooldownUntil = 0f;
-    private float ignoreEventsUntil = 0f;
 
     [Header("Snapping")]
     public GameObject SnapPoint;
@@ -123,27 +119,6 @@ public class HatStandTrigger : MonoBehaviour
         if (col) col.isTrigger = true;
     }
 
-    void OnTriggerEnter(Collider other) => TryAcceptHat(other, false);
-    void OnTriggerStay(Collider other) => TryAcceptHat(other, true);
-
-    void OnTriggerExit(Collider other)
-    {
-        var root = GetHatRoot(other);
-        if (root == null) return;
-
-        // Ignore noisy exits during debounce window
-        if (Time.time < ignoreEventsUntil) return;
-
-        // Only clear if this exact occupant is truly away from the snap area
-        if (currentOccupant != null && root == currentOccupant)
-        {
-            if (!IsInsideHoldArea(root))
-            {
-                RemoveHat(root);
-            }
-        }
-    }
-
     public void RemoveHat(GameObject hatRoot)
     {
         if (rules.Remove(HatNames.Clean(hatRoot.name)))
@@ -152,7 +127,6 @@ public class HatStandTrigger : MonoBehaviour
             PuzzleLogsManager.Instance?.RegistrarRemoverSombrero(HatNames.Clean(hatRoot.name), correctHatName);
         }
         currentOccupant = null;
-        cooldownUntil = Time.time + regrabCooldownSeconds;
     }
 
     // The Desktop grabbers call this on every stand when a hat is picked up; only the stand holding it reacts
@@ -161,45 +135,6 @@ public class HatStandTrigger : MonoBehaviour
         if (currentOccupant != hatRoot) return;
 
         RemoveHat(hatRoot);
-    }
-
-    void TryAcceptHat(Collider other, bool fromStay)
-    {
-        if (Time.time < cooldownUntil) return;
-
-        var hatRoot = GetHatRoot(other);
-        if (hatRoot == null) return;
-
-        // Must be tagged on the root OR collider
-        if (!(other.CompareTag("Hat") || hatRoot.CompareTag("Hat"))) return;
-
-        // If stand looks occupied (occupant still inside hold area), refuse any other hat
-        if (IsOccupiedByAnother(hatRoot)) return;
-
-        // If same hat already registered as occupant (extra colliders firing), ignore
-        if (currentOccupant == hatRoot) return;
-
-        // In VR a hat is only placed on purpose, when the player lets go of it (VRHatPlacement calls ForcePlaceHat),
-        // never by touching the zone
-        if (!IsDesktop()) return;
-
-        // On Desktop a hat in the player's hand is only placed when the player presses the key (ForcePlaceHat)
-        if (IsHeldByDesktopPlayer(hatRoot)) return;
-
-        // Accept & snap
-        AcceptHat(hatRoot, !fromStay);
-    }
-
-    bool IsHeldByDesktopPlayer(GameObject hatRoot)
-    {
-        var grabber = FindAnyObjectByType<DesktopHatGrabber>();
-        return grabber != null && grabber.IsHolding(hatRoot);
-    }
-
-    GameObject GetHatRoot(Collider col)
-    {
-        var rb = col.attachedRigidbody ?? col.GetComponentInParent<Rigidbody>();
-        return rb ? rb.gameObject : null;
     }
 
     bool IsOccupiedByAnother(GameObject incomingRoot)
@@ -256,15 +191,14 @@ public class HatStandTrigger : MonoBehaviour
     public void ForcePlaceHat(GameObject hatRoot)
     {
         if (!hatRoot) return;
-        if (Time.time < cooldownUntil) return;
         if (IsOccupiedByAnother(hatRoot)) return;
-        AcceptHat(hatRoot, true);
+        AcceptHat(hatRoot);
     }
-    void AcceptHat(GameObject hatRoot, bool logWrongHat)
+
+    void AcceptHat(GameObject hatRoot)
     {
         SnapAndSettle(hatRoot);
         currentOccupant = hatRoot;
-        ignoreEventsUntil = Time.time + occupyDebounceSeconds;
 
         if (IsDesktop())
             ForceHandReleaseDesktop(hatRoot);
@@ -277,8 +211,7 @@ public class HatStandTrigger : MonoBehaviour
                 PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
                 break;
             case PlacementResult.Wrong:
-                if (logWrongHat)
-                    PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
+                PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
                 break;
             case PlacementResult.Ignored:
             default:

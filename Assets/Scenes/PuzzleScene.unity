@@ -736,8 +736,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   correctHatName: PoliceCap
-  regrabCooldownSeconds: 0.9
-  occupyDebounceSeconds: 0.15
   releaseDistance: 0.2
   SnapPoint: {fileID: 313735990}
   settleKinematicTime: 0.15
@@ -3461,8 +3459,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   correctHatName: MagicianHat
-  regrabCooldownSeconds: 0.9
-  occupyDebounceSeconds: 0.15
   releaseDistance: 0.2
   SnapPoint: {fileID: 427244238}
   settleKinematicTime: 0.15
@@ -6811,8 +6807,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   correctHatName: VikingHelmet
-  regrabCooldownSeconds: 0.9
-  occupyDebounceSeconds: 0.15
   releaseDistance: 0.2
   SnapPoint: {fileID: 109305712}
   settleKinematicTime: 0.15
@@ -7093,8 +7087,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   correctHatName: Crown
-  regrabCooldownSeconds: 0.9
-  occupyDebounceSeconds: 0.15
   releaseDistance: 0.2
   SnapPoint: {fileID: 874084459}
   settleKinematicTime: 0.15
@@ -11738,8 +11730,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   correctHatName: CowboyHat
-  regrabCooldownSeconds: 0.9
-  occupyDebounceSeconds: 0.15
   releaseDistance: 0.2
   SnapPoint: {fileID: 769989917}
   settleKinematicTime: 0.15
