@@ -124,9 +124,13 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // The stand the camera is aimed at, or null
     protected abstract HatStandTrigger FindStandInFront();
 
-    // Each grabber shows or hides its crosshair here
-    protected virtual void OnHatPickedUp() { }
-    protected virtual void OnHatReleased() { }
+    // The stand a collider belongs to. The script is on the stand's invisible zone, a child of the stand's body,
+    // so a ray that hits the body (the pole, the base) has to look down to find it.
+    protected static HatStandTrigger StandOf(Collider collider)
+    {
+        var stand = collider.GetComponentInParent<HatStandTrigger>();
+        return stand != null ? stand : collider.GetComponentInChildren<HatStandTrigger>();
+    }
 
     void OnInteract(InputAction.CallbackContext ctx)
     {
@@ -181,8 +185,6 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         // If the hat was on a stand, tell the stands it was taken off (only that stand reacts)
         foreach (var stand in FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Exclude))
             stand.RemoveHatIfOnStand(grab.gameObject);
-
-        OnHatPickedUp();
     }
 
     protected void TryDropOrPlace()
@@ -272,7 +274,5 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (clue != null) clue.HandleRelease();
 
         held = null;
-
-        OnHatReleased();
     }
 }

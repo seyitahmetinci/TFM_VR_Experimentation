@@ -35,10 +35,6 @@ public class DesktopLongDistanceGrabber : DesktopHatGrabber
         base.Update();
     }
 
-    protected override void OnHatPickedUp() => SetCrosshairVisible(false);
-
-    protected override void OnHatReleased() => SetCrosshairVisible(true);
-
     // ─────────────────────────────────────
     // Stand detection from camera forward
     // ─────────────────────────────────────
@@ -49,7 +45,7 @@ public class DesktopLongDistanceGrabber : DesktopHatGrabber
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, standMaxDistance, standLayerMask))
         {
-            return hit.collider.GetComponentInParent<HatStandTrigger>();
+            return StandOf(hit.collider);
         }
 
         return null;
@@ -74,11 +70,5 @@ public class DesktopLongDistanceGrabber : DesktopHatGrabber
         HatStandTrigger stand = FindStandInFront();
         crosshairRenderer.material.color =
             (stand != null) ? crosshairTargetColor : crosshairOriginalColor;
-    }
-
-    void SetCrosshairVisible(bool visible)
-    {
-        if (!hasCrosshair) return;
-        crosshairRenderer.enabled = visible;
     }
 }
