@@ -87,5 +87,29 @@ namespace TFM.Puzzle.Tests
             // Nothing to get wrong: the old check (correct >= total) passed here too
             Assert.IsTrue(CheckRules.AllHatsCorrect(0, 0));
         }
+
+        [Test]
+        public void AccuracyPercent_EveryPlacementRight_Returns100()
+        {
+            Assert.AreEqual(100f, CheckRules.AccuracyPercent(5, 5), 0.001f);
+        }
+
+        [Test]
+        public void AccuracyPercent_FourRightInFiveTries_Returns80()
+        {
+            Assert.AreEqual(80f, CheckRules.AccuracyPercent(5, 4), 0.001f);
+        }
+
+        [Test]
+        public void AccuracyPercent_FiveRightInTenTries_Returns50()
+        {
+            Assert.AreEqual(50f, CheckRules.AccuracyPercent(10, 5), 0.001f);
+        }
+
+        [Test]
+        public void AccuracyPercent_NothingPlaced_ReturnsZeroWithoutDividingByZero()
+        {
+            Assert.AreEqual(0f, CheckRules.AccuracyPercent(0, 0), 0.001f);
+        }
     }
 }

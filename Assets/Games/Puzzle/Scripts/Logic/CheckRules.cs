@@ -28,5 +28,11 @@ namespace TFM.Puzzle
         {
             return correctHats >= totalHats;
         }
+
+        // The accuracy the Game Over screen shows: the share of placements that were right. 0 if nothing was placed.
+        public static float AccuracyPercent(int attempts, int correctPlacements)
+        {
+            return attempts > 0 ? (float)correctPlacements / attempts * 100 : 0;
+        }
     }
 }

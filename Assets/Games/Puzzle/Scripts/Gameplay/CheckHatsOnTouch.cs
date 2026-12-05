@@ -115,8 +115,7 @@ public class CheckHatsOnTouch : MonoBehaviour
                 PuzzleLogsManager.Instance.ObtenerEstadisticas(
                     out totalIntentos, out totalAciertos, out totalErrores, out tiempoTotal);
 
-                float accuracy = totalIntentos > 0 ? (float)totalAciertos / totalIntentos * 100 : 0;
-                SceneTracker.Instance.SetPuzzleResults(tiempoTotal, accuracy);
+                SceneTracker.Instance.SetPuzzleResults(tiempoTotal, CheckRules.AccuracyPercent(totalIntentos, totalAciertos));
             }
 
             CheckPassed?.Invoke();
