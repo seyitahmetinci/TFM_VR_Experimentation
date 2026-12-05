@@ -23,13 +23,6 @@ public class CheckHatsOnTouch : MonoBehaviour
     [Tooltip("Seconds the wrong hats stay on their stands, so the player sees the result, before they go back to where they started (0 = at once)")]
     public float wrongHatsReturnDelay = 1.5f;
 
-    [Header("Button Materials")]
-    [Tooltip("Renderer of the moving/top part of the 3D button (e.g. 'Press' mesh).")]
-    public Renderer pressRenderer;          // drag 'Press' mesh renderer here
-    public Color normalColor = Color.red;   // will be overwritten by material color at Start
-    public Color pressedColor = Color.green;
-    public float colorResetDelay = 0.3f;
-
     // Announcements for whoever wants to react (sounds, lights, particles, ...)
     public event System.Action Pressed;                  // every press that is accepted (not during the cooldown)
     public event System.Action CheckPassed;              // all hats are right
@@ -61,10 +54,6 @@ public class CheckHatsOnTouch : MonoBehaviour
                 initialHatRotations[hat] = hat.transform.rotation;
             }
         }
-
-        // Capture initial button color
-        if (pressRenderer != null)
-            normalColor = pressRenderer.material.color;
     }
 
     // ───────────── VR trigger path ─────────────
@@ -75,7 +64,6 @@ public class CheckHatsOnTouch : MonoBehaviour
         {
             lastCheckTime = Time.time;
             Pressed?.Invoke();
-            StartCoroutine(FlashButtonColor());
             CheckAndUpdateHats();
         }
     }
@@ -88,7 +76,6 @@ public class CheckHatsOnTouch : MonoBehaviour
 
         lastCheckTime = Time.time;
         Pressed?.Invoke();
-        StartCoroutine(FlashButtonColor());
         CheckAndUpdateHats();
     }
 
@@ -266,16 +253,5 @@ public class CheckHatsOnTouch : MonoBehaviour
             SceneTracker.Instance.PreviousGame = GameType.Puzzle;
         }
         SceneManager.LoadScene(GameScenes.GameOver);
-    }
-
-    // ───────────── Button color feedback ─────────────
-    private IEnumerator FlashButtonColor()
-    {
-        if (pressRenderer == null)
-            yield break;
-
-        pressRenderer.material.color = pressedColor;
-        yield return new WaitForSeconds(colorResetDelay);
-        pressRenderer.material.color = normalColor;
     }
 }
