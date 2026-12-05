@@ -17,10 +17,27 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     public LayerMask pickupMask = ~0;
     public float dropForwardBoost = 0f;
 
+    [Header("Feel")]
+    [Tooltip("Seconds the hat takes to fly to the hand when picked up. 0 = it appears in the hand at once.")]
+    public float flyToHandSeconds = 0.15f;
+    [Tooltip("Seconds the hat takes to glide onto the stand when placed. 0 = it is placed at once.")]
+    public float glideToStandSeconds = 0.2f;
+
     protected XRGrabInteractable held;
 
     // shows where the held hat would go on the stand being aimed at
     private readonly StandGhostHover ghostHover = new StandGhostHover();
+
+    // flying to the hand: how far along (0 to 1) and where the hat started, in the hold point's space
+    private float flyProgress = 1f;
+    private Vector3 flyStartPosition;
+    private Quaternion flyStartRotation;
+
+    // gliding to a stand: the stand, how far along (0 to 1) and where the hat started, in the world
+    private HatStandTrigger glideStand;
+    private float glideProgress;
+    private Vector3 glideStartPosition;
+    private Quaternion glideStartRotation;
 
     protected virtual void Awake()
     {
@@ -39,13 +56,62 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (interactAction != null)
             interactAction.action.performed -= OnInteract;
 
+        glideStand = null;
         ghostHover.Clear();
     }
 
     protected virtual void Update()
     {
-        if (held != null)
-            ghostHover.Update(FindStandInFront(), held.gameObject);
+        if (held == null) return;
+
+        if (glideStand != null)
+        {
+            GlideToStand();
+            return;
+        }
+
+        FlyToHand();
+        ghostHover.Update(FindStandInFront(), held.gameObject);
+    }
+
+    // The hat moves from where it was picked up to the hold point, instead of appearing there
+    void StartFlyingToHand(Vector3 worldPosition, Quaternion worldRotation)
+    {
+        flyStartPosition = holdPoint.InverseTransformPoint(worldPosition);
+        flyStartRotation = Quaternion.Inverse(holdPoint.rotation) * worldRotation;
+        flyProgress = flyToHandSeconds > 0f ? 0f : 1f;
+
+        held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, flyProgress);
+        held.transform.localRotation = Quaternion.Slerp(flyStartRotation, Quaternion.identity, flyProgress);
+    }
+
+    void FlyToHand()
+    {
+        if (flyProgress >= 1f) return;
+
+        flyProgress = Mathf.Min(1f, flyProgress + Time.deltaTime / flyToHandSeconds);
+        float eased = Mathf.SmoothStep(0f, 1f, flyProgress);
+
+        held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, eased);
+        held.transform.localRotation = Quaternion.Slerp(flyStartRotation, Quaternion.identity, eased);
+    }
+
+    // The hat stays in the hand (so the stands ignore it on the way) until it arrives at the stand
+    void GlideToStand()
+    {
+        glideProgress = Mathf.Min(1f, glideProgress + Time.deltaTime / glideToStandSeconds);
+        float eased = Mathf.SmoothStep(0f, 1f, glideProgress);
+
+        held.transform.SetPositionAndRotation(
+            Vector3.Lerp(glideStartPosition, glideStand.SnapPosition, eased),
+            Quaternion.Slerp(glideStartRotation, glideStand.SnapRotation, eased));
+
+        if (glideProgress >= 1f)
+        {
+            var stand = glideStand;
+            glideStand = null;
+            LetGo(stand);
+        }
     }
 
     // The stand the camera is aimed at, or null
@@ -93,11 +159,13 @@ public abstract class DesktopHatGrabber : MonoBehaviour
 
         grab.enabled = false;
 
-        grab.transform.SetParent(holdPoint, worldPositionStays: false);
-        grab.transform.localPosition = Vector3.zero;
-        grab.transform.localRotation = Quaternion.identity;
+        Vector3 startPosition = grab.transform.position;
+        Quaternion startRotation = grab.transform.rotation;
 
+        grab.transform.SetParent(holdPoint, worldPositionStays: false);
         held = grab;
+
+        StartFlyingToHand(startPosition, startRotation);
 
         // show the clue and write AGARRE / PISTA, same as in VR
         var clue = grab.GetComponent<ShowClueOnGrab>();
@@ -114,11 +182,30 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     {
         if (held == null) return;
 
+        // the hat is already gliding to a stand
+        if (glideStand != null) return;
+
         ghostHover.Clear();
 
         // Try to find stand in front
         HatStandTrigger stand = FindStandInFront();
 
+        // A free stand: the hat glides there first and is let go when it arrives
+        if (stand != null && stand.IsFree && glideToStandSeconds > 0f)
+        {
+            glideStand = stand;
+            glideProgress = 0f;
+            glideStartPosition = held.transform.position;
+            glideStartRotation = held.transform.rotation;
+            return;
+        }
+
+        LetGo(stand);
+    }
+
+    // Let go of the hat: on the stand if there is one (it snaps and scores the hat), otherwise in the world
+    void LetGo(HatStandTrigger stand)
+    {
         GiveHatBackToPhysics();
 
         if (stand != null)
@@ -127,7 +214,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
             stand.ForcePlaceHat(held.gameObject);
 
             // A stand that takes the hat makes this grabber let go of it (ForceFullReleaseIfHolding),
-            // which already did everything below. A stand that refuses it leaves the hat in the hand.
+            // which already did everything below. A stand that refuses it (busy or cooling down)
+            // leaves the hat where it is, and it is let go here.
             if (held == null) return;
         }
         else
