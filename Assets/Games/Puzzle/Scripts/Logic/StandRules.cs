@@ -23,9 +23,9 @@ namespace TFM.Puzzle
 
         public bool Remove(string hatName)
         {
-            bool remove = hatName == correctHatName && hatAlreadyPlaced;
-            if (remove) hatAlreadyPlaced = false;
-            return remove;
+            bool wasCounted = hatName == correctHatName && hatAlreadyPlaced;
+            if (wasCounted) hatAlreadyPlaced = false;
+            return wasCounted;
         }
     }
 

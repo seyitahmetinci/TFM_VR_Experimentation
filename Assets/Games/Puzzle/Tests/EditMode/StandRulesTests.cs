@@ -61,5 +61,18 @@ namespace TFM.Puzzle.Tests
             //Assert
             Assert.IsTrue(result);
         }
+
+        [Test]
+        public void Place_CorrectHatAfterRemoval_ReturnsCorrect()
+        {
+            //Arrange
+            var stand = new StandRules("Crown");
+            stand.Place("Crown");
+            stand.Remove("Crown");
+            //Act
+            var result = stand.Place("Crown");
+            //Assert
+            Assert.AreEqual(PlacementResult.Correct, result);
+        }
     }
 }
