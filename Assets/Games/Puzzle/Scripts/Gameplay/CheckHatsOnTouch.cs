@@ -96,7 +96,7 @@ public class CheckHatsOnTouch : MonoBehaviour
 
         AnnounceVerdictOfEachHat();
 
-        if (correctHats >= totalHats)
+        if (CheckRules.AllHatsCorrect(correctHats, totalHats))
         {
             // All hats are correct, change scene
             Debug.Log("🎉 All hats are in the correct place!");
@@ -173,15 +173,9 @@ public class CheckHatsOnTouch : MonoBehaviour
         foreach (HatStandTrigger stand in hatStands)
         {
             // Check if there's a correct hat in this stand
-            Collider[] collidersInTrigger = Physics.OverlapBox(
-                stand.transform.position,
-                stand.GetComponent<Collider>().bounds.size / 2,
-                stand.transform.rotation
-            );
-
-            foreach (Collider col in collidersInTrigger)
+            foreach (Collider col in CollidersInZoneOf(stand))
             {
-                if (col.CompareTag("Hat") && col.name == stand.correctHatName)
+                if (CheckRules.IsCorrectHat(col.CompareTag("Hat"), col.name, stand.correctHatName))
                 {
                     count++;
                     break;
@@ -192,58 +186,68 @@ public class CheckHatsOnTouch : MonoBehaviour
         return count;
     }
 
+    // Everything that overlaps the stand's zone right now (the physics question; what it means is decided in CheckRules)
+    private static Collider[] CollidersInZoneOf(HatStandTrigger stand)
+    {
+        return Physics.OverlapBox(
+            stand.transform.position,
+            stand.GetComponent<Collider>().bounds.size / 2,
+            stand.transform.rotation
+        );
+    }
+
     private void ResetIncorrectHats()
     {
+        string[] correctHatNames = CorrectHatNamesOfTheStands();
+
         foreach (GameObject hat in hats)
         {
             if (hat == null) continue;
 
-            bool isCorrectlyPlaced = false;
-
-            // Check if this hat is in the correct stand
-            foreach (HatStandTrigger stand in hatStands)
-            {
-                if (hat.name == stand.correctHatName)
-                {
-                    // Check if it's in the correct stand's trigger
-                    Collider[] collidersInTrigger = Physics.OverlapBox(
-                        stand.transform.position,
-                        stand.GetComponent<Collider>().bounds.size / 2,
-                        stand.transform.rotation
-                    );
-
-                    foreach (Collider col in collidersInTrigger)
-                    {
-                        if (col.gameObject == hat)
-                        {
-                            isCorrectlyPlaced = true;
-                            break;
-                        }
-                    }
-                    break;
-                }
-            }
-
-            // If not correctly placed, reset position
-            if (!isCorrectlyPlaced)
-            {
-                if (initialHatPositions.ContainsKey(hat) && initialHatRotations.ContainsKey(hat))
-                {
-                    // Temporarily disable physics to avoid interference
-                    Rigidbody rb = hat.GetComponent<Rigidbody>();
-                    if (rb != null)
-                    {
-                        rb.linearVelocity = Vector3.zero;
-                        rb.angularVelocity = Vector3.zero;
-                    }
-
-                    hat.transform.position = initialHatPositions[hat];
-                    hat.transform.rotation = initialHatRotations[hat];
-
-                    Debug.Log($"🔄 Hat '{hat.name}' reset to initial position");
-                }
-            }
+            if (!IsInItsOwnStand(hat, correctHatNames))
+                ReturnToStart(hat);
         }
+    }
+
+    private string[] CorrectHatNamesOfTheStands()
+    {
+        var names = new string[hatStands.Length];
+        for (int i = 0; i < hatStands.Length; i++)
+            names[i] = hatStands[i].correctHatName;
+
+        return names;
+    }
+
+    // A hat with no stand of its own (the Sombrero) is never in its own stand
+    private bool IsInItsOwnStand(GameObject hat, string[] correctHatNames)
+    {
+        int index = CheckRules.OwnStandIndex(hat.name, correctHatNames);
+        if (index < 0) return false;
+
+        foreach (Collider col in CollidersInZoneOf(hatStands[index]))
+        {
+            if (col.gameObject == hat) return true;
+        }
+
+        return false;
+    }
+
+    private void ReturnToStart(GameObject hat)
+    {
+        if (!initialHatPositions.ContainsKey(hat) || !initialHatRotations.ContainsKey(hat)) return;
+
+        // Temporarily disable physics to avoid interference
+        Rigidbody rb = hat.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        hat.transform.position = initialHatPositions[hat];
+        hat.transform.rotation = initialHatRotations[hat];
+
+        Debug.Log($"🔄 Hat '{hat.name}' reset to initial position");
     }
 
     private IEnumerator DelayAndLoadScene()
