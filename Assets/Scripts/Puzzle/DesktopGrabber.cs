@@ -91,6 +91,10 @@ public class DesktopGrabber : MonoBehaviour
             var clue = grab.GetComponent<ShowClueOnGrab>();
             if (clue != null) clue.HandleGrab();
 
+            // If the hat was on a stand, tell the stands it was taken off (only that stand reacts)
+            foreach (var stand in FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Exclude))
+                stand.RemoveHatIfOnStand(grab.gameObject);
+
             held = grab;
 
             // 🔻 Hide cross-aim while holding
