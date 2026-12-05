@@ -53,13 +53,13 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     protected virtual void OnEnable()
     {
         if (interactAction != null)
-            interactAction.action.performed += OnInteract;
+            interactAction.action.performed += HandleInteract;
     }
 
     protected virtual void OnDisable()
     {
         if (interactAction != null)
-            interactAction.action.performed -= OnInteract;
+            interactAction.action.performed -= HandleInteract;
 
         glideStand = null;
         ghostHover.Clear();
@@ -149,7 +149,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         return stand != null ? stand : collider.GetComponentInChildren<HatStandTrigger>();
     }
 
-    void OnInteract(InputAction.CallbackContext ctx)
+    // Not called OnInteract: the rig's PlayerInput sends a message with that name, and Unity cannot call a private method of a base class by name
+    void HandleInteract(InputAction.CallbackContext ctx)
     {
         if (held == null)
             TryPickup();
