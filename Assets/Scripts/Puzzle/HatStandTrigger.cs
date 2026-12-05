@@ -59,6 +59,7 @@ public class HatStandTrigger : MonoBehaviour
         if (ghost == null) CreateGhost();
 
         ghost.GetComponent<MeshFilter>().sharedMesh = hatMesh.sharedMesh;
+        UseGhostMaterialOnEveryPart(hatMesh.sharedMesh.subMeshCount);
         ghost.transform.SetPositionAndRotation(SnapPosition, SnapRotation);
         ghost.transform.localScale = hat.transform.lossyScale;
         ghost.SetActive(true);
@@ -70,6 +71,20 @@ public class HatStandTrigger : MonoBehaviour
     public void HideGhost()
     {
         if (ghost != null) ghost.SetActive(false);
+    }
+
+    // A hat is made of several parts (submeshes), and Unity draws a part only if the renderer has a material for it.
+    // With a single material only the first part of the hat would show, so the ghost gets the ghost material once per part.
+    void UseGhostMaterialOnEveryPart(int partCount)
+    {
+        var ghostRenderer = ghost.GetComponent<MeshRenderer>();
+        if (ghostRenderer.sharedMaterials.Length == partCount) return;
+
+        var materials = new Material[partCount];
+        for (int i = 0; i < partCount; i++)
+            materials[i] = ghostMaterial;
+
+        ghostRenderer.sharedMaterials = materials;
     }
 
     void CreateGhost()
