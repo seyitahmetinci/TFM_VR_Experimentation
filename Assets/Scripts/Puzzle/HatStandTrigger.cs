@@ -22,6 +22,9 @@ public class HatStandTrigger : MonoBehaviour
     [Header("Snapping")]
     public GameObject SnapPoint;
     public float settleKinematicTime = 0.15f;
+    public Vector3 SnapPosition => SnapPoint ? SnapPoint.transform.position : transform.position;
+    // With a SnapPoint the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
+    public Quaternion SnapRotation => SnapPoint ?Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
 
     private void Awake()
     {
@@ -111,11 +114,6 @@ public class HatStandTrigger : MonoBehaviour
         var rb = hatRoot.GetComponent<Rigidbody>();
         if (!rb) return;
 
-        Vector3 pos = SnapPoint ? SnapPoint.transform.position : transform.position;
-        Quaternion rot = SnapPoint
-            ? Quaternion.Euler(0f, 180f, 0f)                  // keep your fixed yaw with SnapPoint
-            : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
-
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = true;
@@ -123,8 +121,8 @@ public class HatStandTrigger : MonoBehaviour
         rb.constraints = RigidbodyConstraints.None;
 
         hatRoot.transform.SetParent(null, true);
-        hatRoot.transform.position = pos;
-        hatRoot.transform.rotation = rot;
+        hatRoot.transform.position = SnapPosition;
+        hatRoot.transform.rotation = SnapRotation;
 
         StartCoroutine(FinishSnap(rb));
     }
