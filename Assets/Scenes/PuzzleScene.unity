@@ -594,7 +594,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 22
   m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -8135,6 +8135,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 897511990}
   m_CullTransparentMesh: 1
+--- !u!1 &900501595 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5252537466847134589, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
+  m_PrefabInstance: {fileID: 1091647198}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &900501599 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1352118617091625762, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
+  m_PrefabInstance: {fileID: 1091647198}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900501595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4253f32900bcc4d499d675566142ded0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &900501601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900501595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6168cf85149cc1c41bf8ad7edb36f6ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SingleHandHatMutex
+  interactors:
+  - {fileID: 900501599}
 --- !u!1 &906294682
 GameObject:
   m_ObjectHideFlags: 0
@@ -10617,6 +10647,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 574291251251584840, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 16161974}
+    - targetCorrespondingSourceObject: {fileID: 6825689982100420693, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1332359057}
+    - targetCorrespondingSourceObject: {fileID: 5252537466847134589, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 900501601}
     - targetCorrespondingSourceObject: {fileID: 4661772475853678409, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2000521262}
@@ -12701,6 +12737,36 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1325201005}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1332359051 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6825689982100420693, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
+  m_PrefabInstance: {fileID: 1091647198}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1332359055 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 829960780152227480, guid: 0c0de3f612b50e44a84e6b97ca26acfc, type: 3}
+  m_PrefabInstance: {fileID: 1091647198}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332359051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4253f32900bcc4d499d675566142ded0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1332359057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332359051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6168cf85149cc1c41bf8ad7edb36f6ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SingleHandHatMutex
+  interactors:
+  - {fileID: 1332359055}
 --- !u!1001 &1343820008
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -3,16 +3,24 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
 /// <summary>
+/// The player holds one hat at a time, in VR as on Desktop. A clue only makes sense for the hat in the hand,
+/// so with two hats there would be one clue and no way to tell which hat it belongs to.
 /// Attach once per hand and assign every interactor on that hand (direct + ray).
-/// When any of them is holding a hat, all the others have allowSelect = false so
-/// they cannot pick up another hat. Hover/visuals remain untouched.
+/// While any interactor of any hand is holding a hat, every other interactor has allowSelect = false,
+/// so no second hat can be picked up, with either hand. Hover/visuals remain untouched.
+/// (The name is from when the lock was per hand only.)
 /// </summary>
 public class SingleHandHatMutex : MonoBehaviour
 {
+    // Every hand's lock, so that a hat in one hand also locks the other hand
+    static readonly List<SingleHandHatMutex> allHands = new List<SingleHandHatMutex>();
+
     [SerializeField] List<UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor> interactors = new List<UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor>();
 
     void OnEnable()
     {
+        allHands.Add(this);
+
         foreach (var interactor in interactors)
         {
             if (interactor == null) continue;
@@ -25,6 +33,8 @@ public class SingleHandHatMutex : MonoBehaviour
 
     void OnDisable()
     {
+        allHands.Remove(this);
+
         foreach (var interactor in interactors)
         {
             if (interactor == null) continue;
@@ -32,6 +42,8 @@ public class SingleHandHatMutex : MonoBehaviour
             interactor.selectExited.RemoveListener(OnRelease);
             interactor.allowSelect = true;
         }
+
+        UpdateLocks();
     }
 
     void OnSelect(SelectEnterEventArgs _)
@@ -44,27 +56,32 @@ public class SingleHandHatMutex : MonoBehaviour
         UpdateLocks();
     }
 
-    void UpdateLocks()
+    static void UpdateLocks()
     {
-        bool handHoldingHat = AnyInteractorHoldingHat();
+        bool playerHoldingHat = AnyHandHoldingHat();
 
-        foreach (var interactor in interactors)
+        foreach (var hand in allHands)
         {
-            if (interactor == null) continue;
+            foreach (var interactor in hand.interactors)
+            {
+                if (interactor == null) continue;
 
-            bool thisInteractorHoldingHat = IsHoldingHat(interactor);
-            // The one currently holding a hat must stay enabled so it keeps control.
-            // The others are disabled if someone else already has a hat.
-            interactor.allowSelect = thisInteractorHoldingHat || !handHoldingHat;
+                // The one currently holding a hat must stay enabled so it keeps control.
+                // All the others are disabled while the player has a hat.
+                interactor.allowSelect = IsHoldingHat(interactor) || !playerHoldingHat;
+            }
         }
     }
 
-    bool AnyInteractorHoldingHat()
+    static bool AnyHandHoldingHat()
     {
-        foreach (var interactor in interactors)
+        foreach (var hand in allHands)
         {
-            if (IsHoldingHat(interactor))
-                return true;
+            foreach (var interactor in hand.interactors)
+            {
+                if (IsHoldingHat(interactor))
+                    return true;
+            }
         }
         return false;
     }
@@ -95,10 +112,3 @@ public class SingleHandHatMutex : MonoBehaviour
         return t.CompareTag("Hat");
     }
 }
-
-
-
-
-
-
-
