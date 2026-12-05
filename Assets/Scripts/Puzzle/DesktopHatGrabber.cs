@@ -30,6 +30,9 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // shows where the held hat would go on the stand being aimed at
     private readonly StandGhostHover ghostHover = new StandGhostHover();
 
+    // the hat in the hand is hidden while the ghost shows, so the two are never on screen together
+    private bool heldHidden;
+
     // flying to the hand: how far along (0 to 1) and where the hat started, in the hold point's space
     private float flyProgress = 1f;
     private Vector3 flyStartPosition;
@@ -60,6 +63,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
 
         glideStand = null;
         ghostHover.Clear();
+        SetHeldVisible(true);
     }
 
     protected virtual void Update()
@@ -73,7 +77,20 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         }
 
         FlyToHand();
-        ghostHover.Update(FindStandInFront(), held.gameObject);
+
+        HatStandTrigger aimedStand = FindStandInFront();
+        ghostHover.Update(aimedStand, held.gameObject);
+        SetHeldVisible(aimedStand == null || !aimedStand.IsGhostShowing);
+    }
+
+    void SetHeldVisible(bool visible)
+    {
+        if (held == null || heldHidden == !visible) return;
+
+        foreach (var hatRenderer in held.GetComponentsInChildren<Renderer>())
+            hatRenderer.enabled = visible;
+
+        heldHidden = !visible;
     }
 
     // The hat moves from where it was picked up to the hold point, instead of appearing there
@@ -195,6 +212,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (glideStand != null) return;
 
         ghostHover.Clear();
+        SetHeldVisible(true);
 
         // Try to find stand in front
         HatStandTrigger stand = FindStandInFront();
@@ -266,6 +284,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // The hat is no longer in the hand
     void FinishRelease()
     {
+        SetHeldVisible(true);
+
         // Re-enable XR grab so VR/desktop can pick up later
         held.enabled = true;
 

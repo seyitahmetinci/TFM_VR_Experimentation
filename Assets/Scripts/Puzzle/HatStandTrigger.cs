@@ -64,6 +64,9 @@ public class HatStandTrigger : MonoBehaviour
         ghost.SetActive(true);
     }
 
+    // True while the ghost is on show (the grabber hides the hat in the hand then, so it does not cover the ghost)
+    public bool IsGhostShowing => ghost != null && ghost.activeSelf;
+
     public void HideGhost()
     {
         if (ghost != null) ghost.SetActive(false);
