@@ -19,9 +19,43 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 13564424192
-    m_Localized: 'Grab / Place: E key or Left Mouse Click
+    m_Localized: 'Look: mouse  |  Move: WASD or Arrow keys
 
-      Move: WASD or Arrow keys'
+      Grab / Place a
+      hat: E or Left Click (walk up close to it)
+
+      Check your answer: aim at
+      the red button, E or Left Click'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541157105664
+    m_Localized: 'Look: mouse  |  Move: WASD or Arrow keys
+
+      Grab / Place a
+      hat: aim at it, then E or Left Click
+
+      Check your answer: aim at the red
+      button, E or Left Click'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541203243008
+    m_Localized: 'Move: left stick  |  Turn: right stick
+
+      Grab: hold grip on
+      a hat  |  Place: let go over a stand
+
+      Check your answer: touch the red
+      button'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541203243009
+    m_Localized: 'Turn: right stick  |  Grab: point at a hat, hold grip
+
+      Place:
+      let go while pointing at a stand
+
+      Check your answer: point at the red
+      button, press trigger'
     m_Metadata:
       m_Items: []
   references:

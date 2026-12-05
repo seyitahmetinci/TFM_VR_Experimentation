@@ -19,7 +19,27 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 13564424192
-    m_Localized: "Coger / Colocar: tecla E o clic izquierdo del rat\xF3n\nMoverse: teclas WASD o flechas"
+    m_Localized: "Mirar: rat\xF3n  |  Moverse: WASD o flechas\nCoger / Colocar sombrero:
+      E o clic izquierdo (ac\xE9rcate)\nComprobar: apunta al bot\xF3n rojo, E o clic
+      izquierdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541157105664
+    m_Localized: "Mirar: rat\xF3n  |  Moverse: WASD o flechas\nCoger / Colocar sombrero:
+      apunta a \xE9l y pulsa E o clic izquierdo\nComprobar: apunta al bot\xF3n rojo,
+      E o clic izquierdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541203243008
+    m_Localized: "Moverse: joystick izq.  |  Girar: joystick der.\nCoger: bot\xF3n
+      lateral junto al sombrero  |  Colocar: suelta sobre un soporte\nComprobar:
+      toca el bot\xF3n rojo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541203243009
+    m_Localized: "Girar: joystick der.  |  Coger: apunta al sombrero, mant\xE9n el
+      bot\xF3n lateral\nColocar: suelta apuntando a un soporte\nComprobar: apunta
+      al bot\xF3n rojo y pulsa el gatillo"
     m_Metadata:
       m_Items: []
   references:

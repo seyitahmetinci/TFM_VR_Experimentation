@@ -16,7 +16,19 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: 912be8a4f13b7444c8de4b49a2a1f8c4
   m_Entries:
   - m_Id: 13564424192
-    m_Key: "PuzzleHintIntereaction\t"
+    m_Key: ControlsDesktopShort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541157105664
+    m_Key: ControlsDesktopLong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541203243008
+    m_Key: ControlsVrShort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77287541203243009
+    m_Key: ControlsVrLong
     m_Metadata:
       m_Items: []
   m_Metadata:
