@@ -524,7 +524,7 @@ MonoBehaviour:
   jumpHeight: 0
   gravity: -9.81
   groundedStick: -2
-  mouseSensitivity: 0.12
+  mouseSensitivity: 0.06
   minPitch: -80
   maxPitch: 80
 --- !u!114 &1666705000427212330
@@ -578,5 +578,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   standMaxDistance: 50
+  flyToHandSeconds: 0.15
+  glideToStandSeconds: 0.2
   crosshairRenderer: {fileID: 4644127766692845238}
   crosshairTargetColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

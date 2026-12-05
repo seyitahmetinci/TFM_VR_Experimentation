@@ -13186,9 +13186,10 @@ MonoBehaviour:
   checkFailed: {fileID: 8300000, guid: 755251f323955034e9e692b556b1a091, type: 3}
   correctEffect: {fileID: 1784405340590908654, guid: 582c3ff2d7d6dc64cb17a6144da0a171, type: 3}
   wrongEffect: {fileID: 4889329224553857930, guid: 55b286f498d0c8742971d68e1fcd8e4d, type: 3}
-  effectHeight: 0.08
+  effectHeight: 0.04
   effectLifetime: 3
-  volume: 0.8
+  volume: 1
+  spatialBlend: 0.3
 --- !u!1 &1878422286
 GameObject:
   m_ObjectHideFlags: 0

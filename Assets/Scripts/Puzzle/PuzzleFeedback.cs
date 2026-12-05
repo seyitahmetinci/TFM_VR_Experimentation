@@ -18,13 +18,16 @@ public class PuzzleFeedback : MonoBehaviour
     [Header("Particles at each hat when the check button gives its verdict")]
     public GameObject correctEffect;
     public GameObject wrongEffect;
-    [Tooltip("How far above the hat's position the particles appear (metres)")]
-    public float effectHeight = 0.08f;
+    [Tooltip("How far above the top of the hat the particles appear (metres)")]
+    public float effectHeight = 0.04f;
     [Tooltip("Seconds before a finished effect is removed")]
     public float effectLifetime = 3f;
 
     [Range(0f, 1f)]
-    public float volume = 0.8f;
+    public float volume = 1f;
+    [Tooltip("0 = heard the same everywhere, 1 = fades with distance and comes from the side where it happened")]
+    [Range(0f, 1f)]
+    public float spatialBlend = 0.3f;
 
     private HatStandTrigger[] stands;
     private CheckHatsOnTouch[] checkButtons;
@@ -82,7 +85,7 @@ public class PuzzleFeedback : MonoBehaviour
     void OnHatChecked(GameObject hat, bool isOnItsOwnStand)
     {
         Play(isOnItsOwnStand ? hatIsCorrect : hatIsWrong, hat.transform.position);
-        ShowEffect(isOnItsOwnStand ? correctEffect : wrongEffect, hat.transform.position + Vector3.up * effectHeight);
+        ShowEffect(isOnItsOwnStand ? correctEffect : wrongEffect, AboveTheHat(hat));
     }
 
     void OnButtonPressed()
@@ -112,6 +115,16 @@ public class PuzzleFeedback : MonoBehaviour
         return transform.position;
     }
 
+    // The hat's own position is inside the hat, so the particles would be hidden; start them just above its top instead
+    Vector3 AboveTheHat(GameObject hat)
+    {
+        Bounds bounds = new Bounds(hat.transform.position, Vector3.zero);
+        foreach (var meshRenderer in hat.GetComponentsInChildren<MeshRenderer>())
+            bounds.Encapsulate(meshRenderer.bounds);
+
+        return new Vector3(bounds.center.x, bounds.max.y + effectHeight, bounds.center.z);
+    }
+
     void ShowEffect(GameObject effect, Vector3 position)
     {
         if (effect == null) return;
@@ -122,7 +135,19 @@ public class PuzzleFeedback : MonoBehaviour
 
     void Play(AudioClip clip, Vector3 position)
     {
-        if (clip != null)
-            AudioSource.PlayClipAtPoint(clip, position, volume);
+        if (clip == null) return;
+
+        // Like PlayClipAtPoint, but mostly not fading with distance, so it is heard clearly wherever the player stands
+        var sound = new GameObject("Puzzle sound: " + clip.name);
+        sound.transform.position = position;
+
+        var source = sound.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.volume = volume;
+        source.spatialBlend = spatialBlend;
+        source.minDistance = 2f;
+        source.Play();
+
+        Destroy(sound, clip.length + 0.1f);
     }
 }

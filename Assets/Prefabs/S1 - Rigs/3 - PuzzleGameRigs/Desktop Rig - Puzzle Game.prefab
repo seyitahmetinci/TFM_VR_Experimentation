@@ -525,7 +525,7 @@ MonoBehaviour:
   jumpHeight: 1.1
   gravity: -9.81
   groundedStick: -2
-  mouseSensitivity: 0.12
+  mouseSensitivity: 0.06
   minPitch: -80
   maxPitch: 80
 --- !u!114 &1409343858059553150
@@ -561,12 +561,17 @@ MonoBehaviour:
   interactAction: {fileID: 8189621524469189278, guid: b14599109a100481582b81f39d36f356, type: 3}
   cam: {fileID: 2323526667234873488}
   holdPoint: {fileID: 2166032916740944808}
-  crossAim: {fileID: 3997739417144904893}
   pickupRange: 1.7
   pickupMask:
     serializedVersion: 2
     m_Bits: 4294967295
   dropForwardBoost: 0
+  standLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  standMaxDistance: 3
+  flyToHandSeconds: 0.15
+  glideToStandSeconds: 0.2
 --- !u!114 &1666705000427212330
 MonoBehaviour:
   m_ObjectHideFlags: 0
