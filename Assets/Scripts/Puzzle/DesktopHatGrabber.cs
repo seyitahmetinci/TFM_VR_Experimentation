@@ -91,15 +91,22 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         heldHidden = !visible;
     }
 
+    // How the hat is turned in the hand: upright, facing the player, the same as it will sit on a stand
+    // (a stand turns it 180 degrees), so placing it does not spin it. It follows where the player looks left and right.
+    Quaternion HeldRotation()
+    {
+        return Quaternion.Euler(0f, cam.transform.eulerAngles.y + 180f, 0f);
+    }
+
     // The hat moves from where it was picked up to the hold point, instead of appearing there
     void StartFlyingToHand(Vector3 worldPosition, Quaternion worldRotation)
     {
         flyStartPosition = holdPoint.InverseTransformPoint(worldPosition);
-        flyStartRotation = Quaternion.Inverse(holdPoint.rotation) * worldRotation;
+        flyStartRotation = worldRotation;
         flyProgress = flyToHandSeconds > 0f ? 0f : 1f;
 
         held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, flyProgress);
-        held.transform.localRotation = Quaternion.Slerp(flyStartRotation, Quaternion.identity, flyProgress);
+        held.transform.rotation = Quaternion.Slerp(flyStartRotation, HeldRotation(), flyProgress);
     }
 
     void FlyToHand()
@@ -108,6 +115,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (flyProgress >= 1f)
         {
             held.transform.localPosition = Vector3.zero;
+            held.transform.rotation = HeldRotation();
             return;
         }
 
@@ -115,7 +123,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         float eased = Mathf.SmoothStep(0f, 1f, flyProgress);
 
         held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, eased);
-        held.transform.localRotation = Quaternion.Slerp(flyStartRotation, Quaternion.identity, eased);
+        held.transform.rotation = Quaternion.Slerp(flyStartRotation, HeldRotation(), eased);
     }
 
     // The hat stays in the hand (so the stands ignore it on the way) until it arrives at the stand
