@@ -162,12 +162,12 @@ public class HatStandTrigger : MonoBehaviour
 
     void ForceHandReleaseDesktop(GameObject hatRoot)
     {
-        var closeGrabber = FindObjectOfType<DesktopGrabber>();
+        var closeGrabber = FindAnyObjectByType<DesktopGrabber>();
         if (closeGrabber != null)
             closeGrabber.ForceFullReleaseIfHolding(hatRoot);
 
         // Long-distance desktop grabber
-        var longGrabber = FindObjectOfType<DesktopLongDistanceGrabber>();
+        var longGrabber = FindAnyObjectByType<DesktopLongDistanceGrabber>();
         if (longGrabber != null)
             longGrabber.ForceFullReleaseIfHolding(hatRoot);
     }
