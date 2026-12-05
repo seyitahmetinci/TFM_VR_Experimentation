@@ -5345,9 +5345,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 722325062}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.25790066, y: -0, z: -0, w: 0.9661715}
-  m_LocalPosition: {x: -0.069, y: 1.013, z: 0.366}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.069, y: 1.019, z: 0.414}
+  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 721809622}
@@ -5417,6 +5417,8 @@ MonoBehaviour:
   pressDepth: 0.006
   pressSeconds: 0.06
   releaseSeconds: 0.2
+  redDome: {r: 0.75, g: 0.03, b: 0.03, a: 1}
+  greenDome: {r: 0.05, g: 0.65, b: 0.12, a: 1}
   idleDomeGlow: {r: 1.1, g: 0.06, b: 0.04, a: 1}
   idleRingGlow: {r: 0.55, g: 0.3, b: 0.05, a: 1}
   passedGlow: {r: 0.15, g: 1.6, b: 0.3, a: 1}
@@ -5559,7 +5561,7 @@ Transform:
   m_GameObject: {fileID: 748873837}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: -0.069, y: 0.5910001, z: 0.4790001}
+  m_LocalPosition: {x: -0.069, y: 0.5910001, z: 0.52}
   m_LocalScale: {x: 5.9321, y: 5.9321003, z: 5.9321003}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5586,6 +5588,8 @@ MonoBehaviour:
   pressDepth: 0.006
   pressSeconds: 0.06
   releaseSeconds: 0.2
+  redDome: {r: 0.75, g: 0.03, b: 0.03, a: 1}
+  greenDome: {r: 0.05, g: 0.65, b: 0.12, a: 1}
   idleDomeGlow: {r: 1.1, g: 0.06, b: 0.04, a: 1}
   idleRingGlow: {r: 0.55, g: 0.3, b: 0.05, a: 1}
   passedGlow: {r: 0.15, g: 1.6, b: 0.3, a: 1}
