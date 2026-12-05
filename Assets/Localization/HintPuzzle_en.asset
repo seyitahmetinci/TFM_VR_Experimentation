@@ -19,9 +19,9 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 13564424192
-    m_Localized: 'To Grap/Place: E key/Left Mouse Click
+    m_Localized: 'Grab / Place: E key or Left Mouse Click
 
-      To Move: WASD or Arrowkeys'
+      Move: WASD or Arrow keys'
     m_Metadata:
       m_Items: []
   references:

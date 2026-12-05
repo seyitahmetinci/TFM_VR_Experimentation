@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -9,6 +10,9 @@ public class CronometerScore : MonoBehaviour
     private float tiempo;
 
     public static CronometerScore Instance; // Singleton para acceso desde otros scripts
+
+    // Announced every time the number of correct hats is shown, so the board can react to it
+    public event Action<int> HatsChanged;
 
     private void Awake()
     {
@@ -29,5 +33,7 @@ public class CronometerScore : MonoBehaviour
         {
             textoSombreros.text = $"{cantidad}/5";
         }
+
+        HatsChanged?.Invoke(cantidad);
     }
 }
