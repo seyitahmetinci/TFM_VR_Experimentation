@@ -79,30 +79,7 @@ public class HatStandTrigger : MonoBehaviour
         if (currentOccupant == hatRoot) return;
 
         // Accept & snap
-        SnapAndSettle(hatRoot);
-        currentOccupant = hatRoot;
-        ignoreEventsUntil = Time.time + occupyDebounceSeconds;
-
-        // Auto release ONLY for Desktop
-        if (IsDesktop())
-            ForceHandReleaseDesktop(hatRoot);
-
-        // Scoring
-        string incoming = HatNames.Clean(hatRoot.name);
-        var result = rules.Place(incoming);
-        switch (result)
-        {
-            case PlacementResult.Correct:
-                PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
-                break;
-            case PlacementResult.Wrong:
-                if (!fromStay)
-                    PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
-                break;
-            case PlacementResult.Ignored:
-            default:
-                break;
-        }
+        AcceptHat(hatRoot, !fromStay);
     }
 
     GameObject GetHatRoot(Collider col)
@@ -177,7 +154,10 @@ public class HatStandTrigger : MonoBehaviour
         if (!hatRoot) return;
         if (Time.time < cooldownUntil) return;
         if (IsOccupiedByAnother(hatRoot)) return;
-
+        AcceptHat(hatRoot, true);
+    }
+    void AcceptHat(GameObject hatRoot, bool logWrongHat)
+    {
         SnapAndSettle(hatRoot);
         currentOccupant = hatRoot;
         ignoreEventsUntil = Time.time + occupyDebounceSeconds;
@@ -193,7 +173,8 @@ public class HatStandTrigger : MonoBehaviour
                 PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
                 break;
             case PlacementResult.Wrong:
-                PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
+                if(logWrongHat)
+                    PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
                 break;
             case PlacementResult.Ignored:
             default:
