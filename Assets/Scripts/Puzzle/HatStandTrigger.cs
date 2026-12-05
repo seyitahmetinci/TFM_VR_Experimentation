@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using TFM.Puzzle;
 
 public class HatStandTrigger : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class HatStandTrigger : MonoBehaviour
     // occupancy state
     private GameObject currentOccupant = null;
 
+    private StandRules rules;
+
     [Header("Cooldown & Debounce")]
     public float regrabCooldownSeconds = 2f;    // after removal
     public float occupyDebounceSeconds = 0.15f; // ignore trig events right after snap
@@ -23,6 +26,11 @@ public class HatStandTrigger : MonoBehaviour
     [Header("Snapping")]
     public GameObject SnapPoint;
     public float settleKinematicTime = 0.15f;
+
+    private void Awake()
+    {
+        rules = new StandRules(correctHatName);
+    }
 
     void Reset()
     {
