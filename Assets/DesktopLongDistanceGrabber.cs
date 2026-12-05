@@ -29,9 +29,6 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     private Color _crosshairOriginalColor;
     private bool _hasCrosshair;
 
-    // cache clue component for current hat
-    private ShowClueOnGrab heldClue;
-
     // shows where the held hat would go on the stand being aimed at
     private readonly StandGhostHover ghostHover = new StandGhostHover();
 
@@ -111,8 +108,9 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
         held = grab;
         heldGO = grab.gameObject;
 
-        // 🔸 mimic VR clue behaviour
-        HandleClueOnGrab(heldGO);
+        // show the clue and write AGARRE / PISTA, same as in VR
+        var clue = heldGO.GetComponent<ShowClueOnGrab>();
+        if (clue != null) clue.HandleGrab();
 
         // If the hat was on a stand, tell the stands it was taken off (only that stand reacts)
         foreach (var stand in FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Exclude))
@@ -164,8 +162,9 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
         // Re-enable XR grab so VR/desktop can pick up later
         held.enabled = true;
 
-        // 🔸 hide clue like VR release
-        HandleClueOnRelease(heldGO);
+        // hide the clue and write SUELTA, same as in VR
+        var clueDrop = heldGO.GetComponent<ShowClueOnGrab>();
+        if (clueDrop != null) clueDrop.HandleRelease();
 
         held = null;
         heldGO = null;
@@ -200,8 +199,9 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
 
         held.enabled = true;
 
-        // 🔸 hide clue on forced release too
-        HandleClueOnRelease(heldGO);
+        // hide the clue and write SUELTA here too
+        var clueDrop = heldGO.GetComponent<ShowClueOnGrab>();
+        if (clueDrop != null) clueDrop.HandleRelease();
 
         held = null;
         heldGO = null;
@@ -250,44 +250,5 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     {
         if (!_hasCrosshair) return;
         crosshairRenderer.enabled = visible;
-    }
-
-    // ─────────────────────────────────────
-    // CLUES (simulate ShowClueOnGrab behaviour)
-    // ─────────────────────────────────────
-    void HandleClueOnGrab(GameObject hat)
-    {
-        heldClue = hat.GetComponent<ShowClueOnGrab>();
-        if (heldClue == null) return;
-
-        // Same idea as HideAllClues()
-        GameObject cluesParent = GameObject.Find("CluesPanels");
-        if (cluesParent != null)
-        {
-            foreach (Transform child in cluesParent.transform)
-                child.gameObject.SetActive(false);
-        }
-
-        if (heldClue.clueToShow != null)
-            heldClue.clueToShow.SetActive(true);
-
-        if (PuzzleLogsManager.Instance != null)
-        {
-            PuzzleLogsManager.Instance.RegistrarAgarreSombrero(hat.name);
-            if (heldClue.clueToShow != null)
-                PuzzleLogsManager.Instance.RegistrarMostrarPista(hat.name);
-        }
-    }
-
-    void HandleClueOnRelease(GameObject hat)
-    {
-        var clueComp = heldClue != null ? heldClue : hat.GetComponent<ShowClueOnGrab>();
-        if (clueComp != null && clueComp.clueToShow != null)
-            clueComp.clueToShow.SetActive(false);
-
-        if (PuzzleLogsManager.Instance != null)
-            PuzzleLogsManager.Instance.RegistrarSueltaSombrero(hat.name);
-
-        heldClue = null;
     }
 }
