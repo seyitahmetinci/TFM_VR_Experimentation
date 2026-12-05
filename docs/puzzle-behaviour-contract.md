@@ -9,8 +9,9 @@ outside this repository may read it).
 Code references are to the code as it was on 4 December 2026, before any change to the Puzzle scene.
 
 Section 6 describes the Desktop interaction as it is since 5 December 2026 (a preview of where the hat will go, and the
-hat flying to the hand and gliding to the stand). The rules of sections 2 and 4 describe the code as it was; where a Desktop
-rule has changed it says so.
+hat flying to the hand and gliding to the stand), and section 7 the VR interaction (the same preview and the same
+placement rules, grabbing with the grip, a hat that falls goes back). The rules of sections 2 and 4 describe the code as
+it was; where a rule has changed it says so.
 
 For every change made since the Unity 6 upgrade, see [changes.md](changes.md). The Shooter equivalent of this file is
 [shooter-behaviour-contract.md](shooter-behaviour-contract.md).
@@ -27,7 +28,7 @@ Variants, chosen by the menu (`ObjectToActivate`, read by `ActivateObjectOnStart
 | Variant | `ObjectToActivate` | Desktop rig | Pickup range | VR |
 |---|---|---|---|---|
 | Short distance | `V1_Corta_Distancia` | `Desktop Rig - Puzzle Game` with `DesktopGrabber` | 1.7 m | VR rig in the scene, toolkit grabbing |
-| Long distance | `V2_Larga_Distancia` | `Desktop Rig - Puzzle Game - Long Distance` with `DesktopLongDistanceGrabber` | 40 m | VR rig, ray, `PlaceHatWithRaycast` enabled |
+| Long distance | `V2_Larga_Distancia` | `Desktop Rig - Puzzle Game - Long Distance` with `DesktopLongDistanceGrabber` | 40 m | VR rig, ray (`PlaceHatWithRaycast` was removed, section 7) |
 
 ## 2. Behaviour contract
 
@@ -40,15 +41,15 @@ Rules marked **[run]** were observed in the Desktop runs of section 4. The other
 | 3 | Picking up a hat logs `AGARRE - Sombrero '<name>' agarrado` and, if the hat has a clue, `PISTA - ...`. All clue panels are hidden and only that hat's panel is shown. **[run]** | `ShowClueOnGrab.HandleGrab`, the two Desktop grabbers |
 | 4 | The first pickup time of each hat is remembered once and never replaced. | `PuzzleLogsManager.RegistrarAgarreSombrero` |
 | 5 | Letting go logs `SUELTA - Sombrero '<name>' soltado` and hides the clue panel. **[run]** | `ShowClueOnGrab.HandleRelease` |
-| 6 | A hat that enters a stand's zone is moved to the stand's snap point (turned to yaw 180 degrees), held still for 0.15 s and then frozen. On Desktop the grabber lets go of it. **[run]** On Desktop a hat in the player's hand is no longer taken by touching the zone, only by pressing the key (section 6). | `HatStandTrigger.TryAcceptHat`, `SnapAndSettle` |
+| 6 | A hat that enters a stand's zone is moved to the stand's snap point (turned to yaw 180 degrees), held still for 0.15 s and then frozen. On Desktop the grabber lets go of it. **[run]** Since 5 December a hat in the player's hand is no longer taken by touching the zone, on Desktop only by pressing the key (section 6) and in VR only by letting go of it (section 7); in VR touching the zone never places a hat. | `HatStandTrigger.TryAcceptHat`, `SnapAndSettle` |
 | 7 | If the hat's name (without `(Clone)`) is the stand's `correctHatName`, the log gets `ACIERTO - Sombrero '<hat>' colocado correctamente en stand '<stand>'`, then the lines `    Progreso: N/5 sombreros correctos`, `    Intentos para este sombrero: K`, `    Tiempo desde primer agarre: X.XXs`, and a blank line. **[run]** | `RegistrarColocacionCorrecta` |
 | 8 | Otherwise (only when the hat enters, not while it stays) the log gets `ERROR - Sombrero '<hat>' colocado incorrectamente en stand '<stand>'`, `    Intentos para este sombrero: K`, and a blank line. **[run]** | `RegistrarColocacionIncorrecta` |
-| 9 | A stand holds one hat. Another hat is refused while the first is within 0.20 m of the snap point. After a hat leaves, the stand refuses everything for 0.9 s (`regrabCooldownSeconds` in the scene, on all five stands; the script's own default is 2 s, which was written here before by mistake). | `HatStandTrigger` |
-| 10 | When the correct hat on a stand leaves it (more than 0.20 m from the snap point), the log gets `REMOCION - Sombrero '<hat>' removido del stand '<stand>'`, `    Progreso: N/5 ...` (one less, never below 0) and a blank line. A wrong hat leaving logs nothing. **[run]** On Desktop the stand is told when the hat is picked up, so the `REMOCION` is written at that moment (section 6). | `HatStandTrigger.OnTriggerExit`, `RemoveHatIfOnStand`, `RegistrarRemoverSombrero` |
+| 9 | A stand holds one hat. Another hat is refused while the first is within 0.20 m of the snap point. After a hat leaves, the stand refuses everything for 0.9 s (`regrabCooldownSeconds` in the scene, on all five stands; the script's own default is 2 s, which was written here before by mistake). In VR placing goes through the same checks (`ForcePlaceHat`), so a hat let go during the cooldown or over a taken stand is not placed. | `HatStandTrigger` |
+| 10 | When the correct hat on a stand leaves it (more than 0.20 m from the snap point), the log gets `REMOCION - Sombrero '<hat>' removido del stand '<stand>'`, `    Progreso: N/5 ...` (one less, never below 0) and a blank line. A wrong hat leaving logs nothing. **[run]** On Desktop and in VR the stand is told when the hat is picked up, so the `REMOCION` is written at that moment (sections 6 and 7). | `HatStandTrigger.OnTriggerExit`, `RemoveHatIfOnStand`, `RegistrarRemoverSombrero` |
 | 11 | The same event for the same hat (and stand) within 0.5 s is not logged twice. This applies to every line type above. | `PuzzleLogsManager` cooldown |
 | 12 | The check button is pressed on Desktop with a click or `E` (a ray of 4 m from the camera), in VR by touching it (short) or with the trigger on a ray (long). It has a 0.5 s cooldown and flashes green for 0.3 s. **[run]** (Desktop) | `DesktopButtonInteractor`, `CheckHatsOnTouch`, `VRRayPuzzleButtonClick` |
 | 13 | A press counts the correct hats by physics: a stand counts if its zone holds a collider tagged `Hat` named like the stand's `correctHatName`. The board shows `N/5`. **[run]** | `CheckHatsOnTouch.GetCorrectHatsCount` |
-| 14 | If not all stands are correct, every hat that is not correctly placed goes back to its start position and rotation, with its speed set to zero. This happens twice, the second time after one physics step. **Nothing is written to the log for a failed check.** Correct hats stay. **[run]** | `ResetIncorrectHats`, `SecondPassReset` |
+| 14 | If not all stands are correct, every hat that is not correctly placed goes back to its start position and rotation, with its speed set to zero. This happens twice, the second time after one physics step. **Nothing is written to the log for a failed check.** Correct hats stay. **[run]** A hat that lies on the floor also goes back by itself after 2 s, without the button (rule V9). | `ResetIncorrectHats`, `SecondPassReset` |
 | 15 | If all stands are correct, the log gets the completion block (section 4), the time and accuracy are stored in `SceneTracker` (if it exists), and after 2 s `PreviousGame` is set to `Puzzle` and `GameOverScene` is loaded. **[run]** | `CheckAndUpdateHats`, `DelayAndLoadScene` |
 | 16 | Accuracy = `aciertos / intentos * 100`. `intentos` counts every `ACIERTO` and every `ERROR` line; `aciertos` goes up with each `ACIERTO` and down with each `REMOCION`. The time is `Time.time` since the log manager started, not the chronometer on the board. **[run]** | `PuzzleLogsManager.ObtenerEstadisticas` |
 | 17 | The Game Over scene shows `Time: mm:ss` and `Accuracy: X.X%` from `SceneTracker`. | `GameOverScreen` |
@@ -153,9 +154,8 @@ Same line shapes as run 1, with these differences:
 
 ## 5. Not covered
 
-- VR in a headset (short and long). With the simulator the VR rig has not been run in this scene either.
+- VR in a headset was only tried by the project owner during the changes of section 7, and was not run as a whole game. What was checked by script in Play mode (VR rig, short and long) is listed there; the log of a whole VR game was not compared with the golden master.
 - The real keys and mouse in the runs of section 4: the grabbers' own methods were called, not the input actions. The Desktop feel of section 6 was played by the project owner (long variant); the short variant was checked by script only (the short rig swapped in for the long one in Play mode).
-- VR with the placement preview: it does not exist yet (the planned VR step, section 6).
 - A built player, and the menu path into the scene (the runs set `ObjectToActivate` directly).
 - What the Game Over scene shows for the Puzzle (no `SceneTracker`).
 
@@ -165,7 +165,7 @@ Logic tests are added when the logic is extracted.
 
 What changed is how the Desktop player carries and places a hat. The text of the log and rules 1 to 18 are unchanged:
 a whole game in instant mode (fly and glide times set to 0) wrote the same 71 log lines as the run before the changes,
-once the times were removed, in the long variant. **VR is not changed.** The code is `Assets/Scripts/Puzzle/DesktopHatGrabber.cs`
+once the times were removed, in the long variant. VR changed later the same day, with the same rules (section 7). The code is `Assets/Scripts/Puzzle/DesktopHatGrabber.cs`
 (shared), `Assets/DesktopLongDistanceGrabber.cs` (long: the crosshair colour), `DesktopGrabber.cs` (short: nothing of its
 own) and `HatStandTrigger.cs`; the steps are in [changes.md](changes.md).
 
@@ -179,11 +179,35 @@ own) and `HatStandTrigger.cs`; the steps are in [changes.md](changes.md).
 | D6 | The hat in the hand is hidden while a copy shows, and visible again when the player looks away, the stand is taken, or the hat is being placed. | `SetHeldVisible` |
 | D7 | Pressing the key with a free stand aimed at: the hat glides to the stand's snap point in 0.2 s, still in the hand, and then the stand takes it. `SUELTA` and `ACIERTO` or `ERROR` are written when it arrives, about 0.2 s after the press. A second press during the glide does nothing. | `TryDropOrPlace`, `GlideToStand`, `LetGo` |
 | D8 | Pressing the key with no stand aimed at, or a stand that is taken: the hat is let go where it is and falls (no throw). A stand that refuses the hat (cooling down, 0.9 s) leaves it falling at the snap point. | `LetGo` |
-| D9 | On Desktop a stand does not take a hat that is in the player's hand by touch, only when the key is pressed. In VR the stand still takes a hat that enters its zone (rule 6). | `HatStandTrigger.TryAcceptHat`, `IsHeldByDesktopPlayer` |
+| D9 | On Desktop a stand does not take a hat that is in the player's hand by touch, only when the key is pressed. In VR the stand does not take a hat by touch either, only when it is let go of (rule V6). | `HatStandTrigger.TryAcceptHat`, `IsHeldByDesktopPlayer` |
 | D10 | The crosshair stays visible while holding. In the long variant it turns yellow when a stand is aimed at. | `DesktopLongDistanceGrabber` |
 | D11 | Settings on the grabber (all rigs): `flyToHandSeconds` and `glideToStandSeconds` (0 = instant), `pickupRange`, `standMaxDistance`, `standLayerMask`. | `DesktopHatGrabber` |
 
-Planned next, not built (the VR step): the same preview in VR, shown when the held hat is inside a stand's zone, the hat
-committed when the player lets go and removed when it is grabbed again, using the toolkit's events. After that the
-trigger code of the stand (`OnTriggerStay`, `OnTriggerExit`, the debounce, the cooldown and `IsInsideHoldArea`) can go.
-Rules 9 to 11 describe that trigger code and will change with it.
+## 7. VR interaction since 5 December 2026
+
+VR now follows the same placement rules as Desktop (sections 2 and 6), so the log lines of rules 3 to 11 are written the
+same way; only how the hat is held and let go differs. The old VR placement code (`PlaceHatWithRaycast`, `VRHatRaycastToggle`,
+`VRRayStandHighlighter`, the magnetism and the highlight of the stand) was removed. The steps are in [changes.md](changes.md).
+All of this was checked by script in Play mode on the VR rig (a fake controller and manual grabs); **the feel on a headset is
+the project owner's to confirm**, and the thresholds marked below are choices to tune there.
+
+Code: `VR_ModeScripts/VRHatPlacement.cs`, `HandInputAnimator.cs`, `HatAwareSnapTurnProvider.cs`, `FallenHatRecovery.cs`,
+`HatStandTrigger.cs`; plain logic and tests in `Assets/Games/Puzzle/` (`FallenHatRule`, `HeldHatTurnRule`).
+
+| # | Rule | Where |
+|---|---|---|
+| V1 | A hat is grabbed with the **grip** button (not the index trigger), in short and long distance. | `Select` action of the rig's controllers |
+| V2 | Short distance: the hand takes the hat by touch (direct interactor). Long distance: the ray takes it, the hat **stays where it is** (it does not jump to the hand), and the thumbstick up and down brings it nearer or further. Walking is off in the long variant, so the thumbstick is free for this. | `XRRayInteractor` (`useForceGrab` off, `manipulateAttachTransform` on), `DisableLocomotionForLongVR` |
+| V3 | The long ray is always visible and thin (5 mm), white with a blue tint when it points at something it can use. The hands close with the grip and point with the trigger (both hands, the right one mirrored). Cosmetic only. | `XRInteractorLineVisual`, `HandInputAnimator` |
+| V4 | While a hat is held the player only turns on a firm push of the thumbstick (at least 0.7) within 25 degrees of sideways, and never turns around; without a held hat the snap turn is the toolkit's. This keeps bringing the hat nearer or further from turning the player. **Thresholds to confirm on the headset.** | `HatAwareSnapTurnProvider`, `HeldHatTurnRule` |
+| V5 | While a hat is held, the stand it would go on shows the see-through copy (rule D5) if the stand is free. Long distance: the stand the ray points at (a ray of 50 m that only sees the stand layer; the stand's zone or body counts). Short distance: the stand whose snap point is nearest to the hat, if within 0.25 m. Only one stand shows it at a time. | `VRHatPlacement.FindStand`, `StandGhostHover` |
+| V6 | Letting go with a stand chosen as in V5: the copy goes, and one frame later, if the hat was not grabbed again and the stand is free, the stand takes the hat (rules 6 to 8: snap, `ACIERTO` or `ERROR`). With no stand, or a taken stand, the hat is let go and falls, with the speed the toolkit gives it (it can be thrown). A stand never takes a hat by touch in VR. | `VRHatPlacement.OnReleased`, `PlaceOnStand`, `HatStandTrigger.TryAcceptHat` |
+| V7 | Grabbing a hat tells every stand: the one holding it frees itself and writes the `REMOCION` of rule 10 at that moment. | `VRHatPlacement.OnGrabbed`, `RemoveHatIfOnStand` |
+| V8 | A hand that holds a hat cannot pick up a second one (each hand's interactors lock until it lets go). | `SingleHandHatMutex` |
+| V9 | **Both VR and Desktop.** A hat that nobody holds, that is not on a stand and that has been below 0.5 m (on the floor) for 2 s goes back to its start position and rotation, with its speed set to zero, as the button does for a loose hat. A hat in the hand (VR or Desktop) or on a stand is never sent back, however low. **Nothing is written to the log.** Settings on the `Stands` object: `lowestOkHeight`, `secondsBeforeReturn`. | `FallenHatRecovery`, `FallenHatRule` |
+| V10 | The VR rig's collider is a thin capsule (radius 0.1 m, skin 0.08 m) so the body can get close to the stands and the table. | `CharacterController` of the rig |
+
+Still open: the stand's own trigger code (`OnTriggerStay`, `OnTriggerExit`, the debounce, the cooldown and `IsInsideHoldArea`)
+is not used for VR placement any more. On Desktop it still takes a hat that is let go and falls into the zone (3.B) and frees
+the stand when a hat leaves it, and the check button counts hats by the zone (rule 13). It can go once those three are done
+another way (rules 9 to 11 describe that code and will change with it).
