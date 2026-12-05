@@ -31,6 +31,7 @@ public class VRRayPuzzleButtonClick : MonoBehaviour
     public bool debugMode = true;
 
     private bool wasPressed = false;
+    private CheckButtonVisuals aimedAt;
 
     void Awake()
     {
@@ -56,6 +57,9 @@ public class VRRayPuzzleButtonClick : MonoBehaviour
 
     void OnDisable()
     {
+        if (aimedAt != null) aimedAt.SetHovered(false);
+        aimedAt = null;
+
         if (triggerAction != null && triggerAction.action != null)
             triggerAction.action.Disable();
     }
@@ -64,6 +68,8 @@ public class VRRayPuzzleButtonClick : MonoBehaviour
     {
         if (rayInteractor == null)
             return;
+
+        ShowWhichButtonIsAimedAt();
 
         // Check for trigger press
         bool isPressed = false;
@@ -111,6 +117,21 @@ public class VRRayPuzzleButtonClick : MonoBehaviour
         {
             Debug.Log("[VRRayPuzzleButtonClick] No raycast hit detected.");
         }
+    }
+
+    // The button the ray points at lights up, so the player knows it can be pressed
+    void ShowWhichButtonIsAimedAt()
+    {
+        CheckButtonVisuals now = null;
+
+        if (rayInteractor.TryGetCurrent3DRaycastHit(out RaycastHit hit))
+            now = hit.collider.GetComponentInParent<CheckButtonVisuals>();
+
+        if (now == aimedAt) return;
+
+        if (aimedAt != null) aimedAt.SetHovered(false);
+        if (now != null) now.SetHovered(true);
+        aimedAt = now;
     }
 
     bool TryPressButton(Collider hitCollider)
