@@ -23,8 +23,11 @@ public class HatStandTrigger : MonoBehaviour
     public GameObject SnapPoint;
     public float settleKinematicTime = 0.15f;
     public Vector3 SnapPosition => SnapPoint ? SnapPoint.transform.position : transform.position;
+    
     // With a SnapPoint the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
     public Quaternion SnapRotation => SnapPoint ?Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+
+    public bool IsFree => currentOccupant == null || !IsInsideHoldArea(currentOccupant);
 
     private void Awake()
     {
