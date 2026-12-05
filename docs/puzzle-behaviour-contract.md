@@ -49,7 +49,7 @@ Rules marked **[run]** were observed in the Desktop runs of section 4. The other
 | 11 | The same event for the same hat (and stand) within 0.5 s is not logged twice. This applies to every line type above. | `PuzzleLogsManager` cooldown |
 | 12 | The check button is pressed on Desktop with a click or `E` (a ray of 4 m from the camera), in VR by touching it (short) or with the trigger on a ray (long). It has a 0.5 s cooldown and flashes green for 0.3 s. **[run]** (Desktop) | `DesktopButtonInteractor`, `CheckHatsOnTouch`, `VRRayPuzzleButtonClick` |
 | 13 | A press counts the correct hats by physics: a stand counts if its zone holds a collider tagged `Hat` named like the stand's `correctHatName`. The board shows `N/5`. **[run]** | `CheckHatsOnTouch.GetCorrectHatsCount` |
-| 14 | If not all stands are correct, every hat that is not correctly placed goes back to its start position and rotation, with its speed set to zero. This happens twice, the second time after one physics step. **Nothing is written to the log for a failed check.** Correct hats stay. **[run]** A hat that lies on the floor also goes back by itself after 2 s, without the button (rule V9). | `ResetIncorrectHats`, `SecondPassReset` |
+| 14 | If not all stands are correct, every hat that is not correctly placed goes back to its start position and rotation, with its speed set to zero. This happens twice, the second time after one physics step. **Nothing is written to the log for a failed check.** Correct hats stay. **[run]** Since 5 December the hats first stay on their stands for `wrongHatsReturnDelay` (1.5 s, a setting on the button) so the player sees each hat's verdict (a sound at each hat, see section 8), and presses of the button during that wait are ignored. A hat that lies on the floor also goes back by itself after 2 s, without the button (rule V9). | `ResetIncorrectHats`, `SecondPassReset` |
 | 15 | If all stands are correct, the log gets the completion block (section 4), the time and accuracy are stored in `SceneTracker` (if it exists), and after 2 s `PreviousGame` is set to `Puzzle` and `GameOverScene` is loaded. **[run]** | `CheckAndUpdateHats`, `DelayAndLoadScene` |
 | 16 | Accuracy = `aciertos / intentos * 100`. `intentos` counts every `ACIERTO` and every `ERROR` line; `aciertos` goes up with each `ACIERTO` and down with each `REMOCION`. The time is `Time.time` since the log manager started, not the chronometer on the board. **[run]** | `PuzzleLogsManager.ObtenerEstadisticas` |
 | 17 | The Game Over scene shows `Time: mm:ss` and `Accuracy: X.X%` from `SceneTracker`. | `GameOverScreen` |
@@ -211,3 +211,14 @@ Code: `VR_ModeScripts/VRHatPlacement.cs`, `HandInputAnimator.cs`, `HatAwareSnapT
 The stand's trigger code (`OnTriggerEnter`, `OnTriggerStay`, `OnTriggerExit`, the debounce and the cooldown) was removed on 5 December:
 placing is always on purpose now, in VR and on Desktop. The zone is still a trigger collider, used to aim at the stand
 (layer `HatStand`) and by the check button, which counts hats by overlapping it (rule 13), see 3.K.
+
+## 8. Feedback since 5 December 2026 (sounds)
+
+Sounds only; nothing here is written to the log and no rule of sections 2, 6 and 7 changes except the short wait of rule 14.
+The player must **not** learn whether a hat is right when placing it: the verdict comes only from the check button.
+
+| # | Rule | Where |
+|---|---|---|
+| F1 | Placing a hat on a stand plays the same knock for every hat, right or wrong. | `PuzzleFeedback.OnHatPlaced`, `HatStandTrigger.HatPlaced` |
+| F2 | Pressing the check button plays a click, and then the verdict: for each hat that sits on a stand, a chime at the hat if it is on its own stand and a bonk if it is on another stand, and a rising arpeggio (all five right) or two falling notes (not all right) at the button. | `PuzzleFeedback`, `CheckHatsOnTouch.HatChecked`, `CheckPassed`, `CheckFailed` |
+| F3 | The sounds are in `Assets/Games/Puzzle/Audio/` (placeholders made by a script, replaceable by files with the same names). The volume is a setting on the `PuzzleFeedback` object. | `PuzzleFeedback` |

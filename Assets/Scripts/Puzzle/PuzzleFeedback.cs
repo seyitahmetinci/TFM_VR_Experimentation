@@ -5,13 +5,13 @@ using UnityEngine;
 // It does not decide anything about the game and does not write to the Puzzle log.
 public class PuzzleFeedback : MonoBehaviour
 {
-    [Header("A hat is put on a stand")]
+    [Header("A hat is put on a stand (the same for every hat: the player does not learn yet whether it is right)")]
     public AudioClip hatPlaced;
-    public AudioClip placedCorrect;
-    public AudioClip placedWrong;
 
     [Header("The check button")]
     public AudioClip buttonPressed;
+    public AudioClip hatIsCorrect;   // played at each hat that is on its own stand
+    public AudioClip hatIsWrong;     // played at each hat that is on another hat's stand
     public AudioClip checkPassed;
     public AudioClip checkFailed;
 
@@ -34,6 +34,7 @@ public class PuzzleFeedback : MonoBehaviour
             button.Pressed += OnButtonPressed;
             button.CheckPassed += OnCheckPassed;
             button.CheckFailed += OnCheckFailed;
+            button.HatChecked += OnHatChecked;
         }
     }
 
@@ -56,18 +57,23 @@ public class PuzzleFeedback : MonoBehaviour
                 button.Pressed -= OnButtonPressed;
                 button.CheckPassed -= OnCheckPassed;
                 button.CheckFailed -= OnCheckFailed;
+                button.HatChecked -= OnHatChecked;
             }
         }
     }
 
-    // The hat has just been snapped to the stand, so its position is where the sound belongs
+    // The hat has just been snapped to the stand, so its position is where the sound belongs.
+    // Right or wrong is not told here: the player only finds out when pressing the check button.
     void OnHatPlaced(GameObject hat, PlacementResult result)
     {
         if (result == PlacementResult.Ignored) return;
 
-        Vector3 position = hat.transform.position;
-        Play(hatPlaced, position);
-        Play(result == PlacementResult.Correct ? placedCorrect : placedWrong, position);
+        Play(hatPlaced, hat.transform.position);
+    }
+
+    void OnHatChecked(GameObject hat, bool isOnItsOwnStand)
+    {
+        Play(isOnItsOwnStand ? hatIsCorrect : hatIsWrong, hat.transform.position);
     }
 
     void OnButtonPressed()

@@ -1,3 +1,4 @@
+using TFM.Puzzle;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -19,6 +20,9 @@ public class CheckHatsOnTouch : MonoBehaviour
     [Tooltip("Cooldown in seconds between checks")]
     public float checkCooldown = 0.5f;
 
+    [Tooltip("Seconds the wrong hats stay on their stands, so the player sees the result, before they go back to where they started (0 = at once)")]
+    public float wrongHatsReturnDelay = 1.5f;
+
     [Header("Button Materials")]
     [Tooltip("Renderer of the moving/top part of the 3D button (e.g. 'Press' mesh).")]
     public Renderer pressRenderer;          // drag 'Press' mesh renderer here
@@ -30,10 +34,12 @@ public class CheckHatsOnTouch : MonoBehaviour
     public event System.Action Pressed;                  // every press that is accepted (not during the cooldown)
     public event System.Action CheckPassed;              // all hats are right
     public event System.Action<int, int> CheckFailed;    // correct hats, total hats
+    public event System.Action<GameObject, bool> HatChecked;  // for each hat on a stand: the hat and whether it is on its own stand
 
     private Dictionary<GameObject, Vector3> initialHatPositions;
     private Dictionary<GameObject, Quaternion> initialHatRotations;
     private float lastCheckTime = 0f;
+    private bool wrongHatsAreReturning;
 
     void Reset()
     {
@@ -65,7 +71,7 @@ public class CheckHatsOnTouch : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if ((other.CompareTag("Player") || other.name.Contains("Hand") || other.name.Contains("Controller")) &&
-            Time.time - lastCheckTime >= checkCooldown)
+            Time.time - lastCheckTime >= checkCooldown && !wrongHatsAreReturning)
         {
             lastCheckTime = Time.time;
             Pressed?.Invoke();
@@ -77,7 +83,7 @@ public class CheckHatsOnTouch : MonoBehaviour
     // ───────────── Desktop path (called from DesktopButtonInteractor) ─────────────
     public void ManualPress()
     {
-        if (Time.time - lastCheckTime < checkCooldown)
+        if (Time.time - lastCheckTime < checkCooldown || wrongHatsAreReturning)
             return;
 
         lastCheckTime = Time.time;
@@ -99,6 +105,8 @@ public class CheckHatsOnTouch : MonoBehaviour
         }
 
         Debug.Log($"Correct hats: {correctHats}/{totalHats}");
+
+        AnnounceVerdictOfEachHat();
 
         if (correctHats >= totalHats)
         {
@@ -129,13 +137,38 @@ public class CheckHatsOnTouch : MonoBehaviour
         else
         {
             CheckFailed?.Invoke(correctHats, totalHats);
-
-            // FIRST PASS: same as original
-            ResetIncorrectHats();
-
-            // SECOND PASS: simulate “second press” after physics has had a frame to update
-            StartCoroutine(SecondPassReset());
+            StartCoroutine(ReturnWrongHats());
         }
+    }
+
+    // Each hat that sits on a stand gets its verdict: right if it is the stand's own hat
+    private void AnnounceVerdictOfEachHat()
+    {
+        foreach (HatStandTrigger stand in hatStands)
+        {
+            foreach (GameObject hat in hats)
+            {
+                if (hat != null && stand.HoldsHat(hat))
+                    HatChecked?.Invoke(hat, HatNames.Clean(hat.name) == stand.correctHatName);
+            }
+        }
+    }
+
+    // The wrong hats stay where they are for a moment, so the player sees which ones were wrong, and then go back
+    private IEnumerator ReturnWrongHats()
+    {
+        if (wrongHatsReturnDelay > 0f)
+        {
+            wrongHatsAreReturning = true;
+            yield return new WaitForSeconds(wrongHatsReturnDelay);
+        }
+
+        // FIRST PASS: same as original
+        ResetIncorrectHats();
+
+        // SECOND PASS: simulate “second press” after physics has had a frame to update
+        yield return SecondPassReset();
+        wrongHatsAreReturning = false;
     }
 
     private IEnumerator SecondPassReset()

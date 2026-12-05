@@ -14534,8 +14534,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hatPlaced: {fileID: 8300000, guid: 9d4a3eeb2a291f140820a892a78d5a56, type: 3}
-  placedCorrect: {fileID: 8300000, guid: ded13ceec3debf546a0684737bc90f67, type: 3}
-  placedWrong: {fileID: 8300000, guid: d76ff7ad372040045b7fae44fee9fa1a, type: 3}
+  hatIsCorrect: {fileID: 8300000, guid: ded13ceec3debf546a0684737bc90f67, type: 3}
+  hatIsWrong: {fileID: 8300000, guid: d76ff7ad372040045b7fae44fee9fa1a, type: 3}
   buttonPressed: {fileID: 8300000, guid: 4ccc91a21722b3a40a33bf3f1a25fac9, type: 3}
   checkPassed: {fileID: 8300000, guid: 77cc443ab5d0c8d4d9d3741a090b97d2, type: 3}
   checkFailed: {fileID: 8300000, guid: 755251f323955034e9e692b556b1a091, type: 3}
