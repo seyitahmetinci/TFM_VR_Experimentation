@@ -164,6 +164,12 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
         SetCrosshairVisible(true);
     }
 
+    // The stands ask this to ignore a hat that is in the player's hand
+    public bool IsHolding(GameObject go)
+    {
+        return heldGO != null && heldGO == go;
+    }
+
     // Called by HatStandTrigger.ForceHandReleaseDesktop()
     public void ForceFullReleaseIfHolding(GameObject go)
     {

@@ -96,8 +96,20 @@ public class HatStandTrigger : MonoBehaviour
         // If same hat already registered as occupant (extra colliders firing), ignore
         if (currentOccupant == hatRoot) return;
 
+        // On Desktop a hat in the player's hand is only placed when the player presses the key (ForcePlaceHat)
+        if (IsDesktop() && IsHeldByDesktopPlayer(hatRoot)) return;
+
         // Accept & snap
         AcceptHat(hatRoot, !fromStay);
+    }
+
+    bool IsHeldByDesktopPlayer(GameObject hatRoot)
+    {
+        var closeGrabber = FindAnyObjectByType<DesktopGrabber>();
+        var longGrabber = FindAnyObjectByType<DesktopLongDistanceGrabber>();
+
+        return (closeGrabber != null && closeGrabber.IsHolding(hatRoot))
+            || (longGrabber != null && longGrabber.IsHolding(hatRoot));
     }
 
     GameObject GetHatRoot(Collider col)

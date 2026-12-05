@@ -173,6 +173,12 @@ public class DesktopGrabber : MonoBehaviour
         return null;
     }
 
+    // The stands ask this to ignore a hat that is in the player's hand
+    public bool IsHolding(GameObject hatGO)
+    {
+        return held != null && held.gameObject == hatGO;
+    }
+
     // Called by HatStandTrigger when it auto-steals the hat on trigger
     public void ForceFullReleaseIfHolding(GameObject hatGO)
     {
