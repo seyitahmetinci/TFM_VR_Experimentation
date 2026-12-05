@@ -106,6 +106,10 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
         // 🔸 mimic VR clue behaviour
         HandleClueOnGrab(heldGO);
 
+        // If the hat was on a stand, tell the stands it was taken off (only that stand reacts)
+        foreach (var stand in FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Exclude))
+            stand.RemoveHatIfOnStand(heldGO);
+
         // 🔸 hide crosshair while holding
         SetCrosshairVisible(false);
     }

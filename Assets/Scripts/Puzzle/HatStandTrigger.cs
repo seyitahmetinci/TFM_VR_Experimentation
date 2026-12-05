@@ -72,6 +72,13 @@ public class HatStandTrigger : MonoBehaviour
         cooldownUntil = Time.time + regrabCooldownSeconds;
     }
 
+    // The Desktop grabbers call this on every stand when a hat is picked up; only the stand holding it reacts
+    public void RemoveHatIfOnStand(GameObject hatRoot)
+    {
+        if (currentOccupant != hatRoot) return;
+
+        RemoveHat(hatRoot);
+    }
 
     void TryAcceptHat(Collider other, bool fromStay)
     {
