@@ -1,6 +1,6 @@
 using System.Collections;
-using UnityEngine;
 using TFM.Puzzle;
+using UnityEngine;
 
 public class HatStandTrigger : MonoBehaviour
 {
@@ -23,9 +23,9 @@ public class HatStandTrigger : MonoBehaviour
     public GameObject SnapPoint;
     public float settleKinematicTime = 0.15f;
     public Vector3 SnapPosition => SnapPoint ? SnapPoint.transform.position : transform.position;
-    
+
     // With a SnapPoint the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
-    public Quaternion SnapRotation => SnapPoint ?Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+    public Quaternion SnapRotation => SnapPoint ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
 
     public bool IsFree => currentOccupant == null || !IsInsideHoldArea(currentOccupant);
 
@@ -56,17 +56,22 @@ public class HatStandTrigger : MonoBehaviour
         {
             if (!IsInsideHoldArea(root))
             {
-                if (rules.Remove(HatNames.Clean(root.name)))
-                {
-                    Debug.Log($"[Stand {name}] Correct hat REMOVED.");
-                    PuzzleLogsManager.Instance?.RegistrarRemoverSombrero(HatNames.Clean(root.name), correctHatName);
-                }
-
-                currentOccupant = null;
-                cooldownUntil = Time.time + regrabCooldownSeconds;
+                RemoveHat(root);
             }
         }
     }
+
+    public void RemoveHat(GameObject hatRoot)
+    {
+        if (rules.Remove(HatNames.Clean(hatRoot.name)))
+        {
+            Debug.Log($"[Stand {name}] Correct hat REMOVED.");
+            PuzzleLogsManager.Instance?.RegistrarRemoverSombrero(HatNames.Clean(hatRoot.name), correctHatName);
+        }
+        currentOccupant = null;
+        cooldownUntil = Time.time + regrabCooldownSeconds;
+    }
+
 
     void TryAcceptHat(Collider other, bool fromStay)
     {
@@ -174,7 +179,7 @@ public class HatStandTrigger : MonoBehaviour
                 PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
                 break;
             case PlacementResult.Wrong:
-                if(logWrongHat)
+                if (logWrongHat)
                     PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
                 break;
             case PlacementResult.Ignored:
