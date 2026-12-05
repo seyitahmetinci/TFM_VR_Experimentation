@@ -20,6 +20,13 @@ namespace TFM.Puzzle
             hatAlreadyPlaced = true;
             return PlacementResult.Correct;
         }
+
+        public bool Remove(string hatName)
+        {
+            bool remove = hatName == correctHatName && hatAlreadyPlaced;
+            if (remove) hatAlreadyPlaced = false;
+            return remove;
+        }
     }
 
     public enum PlacementResult

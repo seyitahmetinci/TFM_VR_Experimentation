@@ -1,7 +1,4 @@
-using System.Collections;
 using NUnit.Framework;
-using UnityEngine;
-using UnityEngine.TestTools;
 
 namespace TFM.Puzzle.Tests
 {
@@ -17,6 +14,7 @@ namespace TFM.Puzzle.Tests
             //Assert
             Assert.AreEqual(PlacementResult.Correct, result);
         }
+
         [Test]
         public void Place_CorrectHatAgain_ReturnsIgnored()
         {
@@ -28,6 +26,7 @@ namespace TFM.Puzzle.Tests
             //Assert
             Assert.AreEqual(PlacementResult.Ignored, result);
         }
+
         [Test]
         public void Place_OtherHat_ReturnsWrong()
         {
@@ -38,6 +37,7 @@ namespace TFM.Puzzle.Tests
             //Assert
             Assert.AreEqual(PlacementResult.Wrong, result);
         }
+
         [Test]
         public void Place_CorrectHatAfterAWrongOne_ReturnsCorrect()
         {
@@ -48,6 +48,18 @@ namespace TFM.Puzzle.Tests
             var result = stand.Place("Crown");
             //Assert
             Assert.AreEqual(PlacementResult.Correct, result);
+        }
+
+        [Test]
+        public void Remove_CountedHat_ReturnsTrue()
+        {
+            //Arrange
+            var stand = new StandRules("Crown");
+            stand.Place("Crown");
+            //Act
+            var result = stand.Remove("Crown");
+            //Assert
+            Assert.IsTrue(result);
         }
     }
 }
