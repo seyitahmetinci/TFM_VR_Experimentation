@@ -18,6 +18,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     public float dropForwardBoost = 0f;
 
     [Header("Feel")]
+    [Tooltip("Where the hat is held, from the hold point (x = right, y = up, z = forward). Off-centre, so the hat does not cover the stand the player is aiming at or its ghost.")]
+    public Vector3 holdOffset = new Vector3(0.3f, -0.25f, 0f);
     [Tooltip("Seconds the hat takes to fly to the hand when picked up. 0 = it appears in the hand at once.")]
     public float flyToHandSeconds = 0.15f;
     [Tooltip("Seconds the hat takes to glide onto the stand when placed. 0 = it is placed at once.")]
@@ -81,18 +83,23 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         flyStartRotation = Quaternion.Inverse(holdPoint.rotation) * worldRotation;
         flyProgress = flyToHandSeconds > 0f ? 0f : 1f;
 
-        held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, flyProgress);
+        held.transform.localPosition = Vector3.Lerp(flyStartPosition, holdOffset, flyProgress);
         held.transform.localRotation = Quaternion.Slerp(flyStartRotation, Quaternion.identity, flyProgress);
     }
 
     void FlyToHand()
     {
-        if (flyProgress >= 1f) return;
+        // arrived: stay at the hold offset (set every frame, so changing it in the inspector shows at once)
+        if (flyProgress >= 1f)
+        {
+            held.transform.localPosition = holdOffset;
+            return;
+        }
 
         flyProgress = Mathf.Min(1f, flyProgress + Time.deltaTime / flyToHandSeconds);
         float eased = Mathf.SmoothStep(0f, 1f, flyProgress);
 
-        held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, eased);
+        held.transform.localPosition = Vector3.Lerp(flyStartPosition, holdOffset, eased);
         held.transform.localRotation = Quaternion.Slerp(flyStartRotation, Quaternion.identity, eased);
     }
 
