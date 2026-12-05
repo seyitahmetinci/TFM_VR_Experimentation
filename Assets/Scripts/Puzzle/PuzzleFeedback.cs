@@ -1,3 +1,4 @@
+using System.Collections;
 using TFM.Puzzle;
 using UnityEngine;
 
@@ -23,6 +24,14 @@ public class PuzzleFeedback : MonoBehaviour
     [Tooltip("Seconds before a finished effect is removed")]
     public float effectLifetime = 3f;
 
+    [Header("Order of the verdict (so that each sound can be heard on its own)")]
+    [Tooltip("Seconds after the press before the first hat's verdict")]
+    public float firstVerdictDelay = 0.25f;
+    [Tooltip("Seconds between the verdicts of two hats")]
+    public float secondsBetweenHats = 0.15f;
+    [Tooltip("Seconds between the last hat's verdict and the overall result")]
+    public float resultDelayAfterHats = 0.2f;
+
     [Range(0f, 1f)]
     public float volume = 1f;
     [Tooltip("0 = heard the same everywhere, 1 = fades with distance and comes from the side where it happened")]
@@ -31,6 +40,7 @@ public class PuzzleFeedback : MonoBehaviour
 
     private HatStandTrigger[] stands;
     private CheckHatsOnTouch[] checkButtons;
+    private int hatsAnnouncedThisPress;
 
     void Start()
     {
@@ -82,25 +92,50 @@ public class PuzzleFeedback : MonoBehaviour
         Play(hatPlaced, hat.transform.position);
     }
 
+    // The button announces everything in the same moment (the press, each hat, the result), and sounds that start together
+    // cover each other, so they are spread out in time: the press, then the hats one after the other, then the result
     void OnHatChecked(GameObject hat, bool isOnItsOwnStand)
     {
+        float delay = firstVerdictDelay + hatsAnnouncedThisPress * secondsBetweenHats;
+        hatsAnnouncedThisPress++;
+        StartCoroutine(AnnounceHat(hat, isOnItsOwnStand, delay));
+    }
+
+    IEnumerator AnnounceHat(GameObject hat, bool isOnItsOwnStand, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (hat == null) yield break;
+
         Play(isOnItsOwnStand ? hatIsCorrect : hatIsWrong, hat.transform.position);
         ShowEffect(isOnItsOwnStand ? correctEffect : wrongEffect, AboveTheHat(hat));
     }
 
     void OnButtonPressed()
     {
+        hatsAnnouncedThisPress = 0;
         Play(buttonPressed, ActiveButtonPosition());
     }
 
     void OnCheckPassed()
     {
-        Play(checkPassed, ActiveButtonPosition());
+        StartCoroutine(PlayAfter(checkPassed, ResultDelay()));
     }
 
     void OnCheckFailed(int correctHats, int totalHats)
     {
-        Play(checkFailed, ActiveButtonPosition());
+        StartCoroutine(PlayAfter(checkFailed, ResultDelay()));
+    }
+
+    float ResultDelay()
+    {
+        return firstVerdictDelay + hatsAnnouncedThisPress * secondsBetweenHats + resultDelayAfterHats;
+    }
+
+    IEnumerator PlayAfter(AudioClip clip, float delay)
+    {
+        Vector3 position = ActiveButtonPosition();
+        yield return new WaitForSeconds(delay);
+        Play(clip, position);
     }
 
     // The events do not say which button was pressed, but only the active one can be
