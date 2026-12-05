@@ -14489,10 +14489,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lowestOkHeight: 0.5
   secondsBeforeReturn: 2
+--- !u!1 &1853732201
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1853732202}
+  - component: {fileID: 1853732203}
+  m_Layer: 0
+  m_Name: PuzzleFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1853732202
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853732201}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportions: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1853732203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853732201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84bf3a6cb356ae24bb44f483f8112ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hatPlaced: {fileID: 8300000, guid: 9d4a3eeb2a291f140820a892a78d5a56, type: 3}
+  placedCorrect: {fileID: 8300000, guid: ded13ceec3debf546a0684737bc90f67, type: 3}
+  placedWrong: {fileID: 8300000, guid: d76ff7ad372040045b7fae44fee9fa1a, type: 3}
+  buttonPressed: {fileID: 8300000, guid: 4ccc91a21722b3a40a33bf3f1a25fac9, type: 3}
+  checkPassed: {fileID: 8300000, guid: 77cc443ab5d0c8d4d9d3741a090b97d2, type: 3}
+  checkFailed: {fileID: 8300000, guid: 755251f323955034e9e692b556b1a091, type: 3}
+  volume: 0.8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1853732202}
   - {fileID: 1725532813}
   - {fileID: 1818688392}
   - {fileID: 350262294}
