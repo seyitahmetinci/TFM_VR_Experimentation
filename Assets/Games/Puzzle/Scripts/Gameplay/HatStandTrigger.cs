@@ -29,7 +29,7 @@ public class HatStandTrigger : MonoBehaviour
     // With a snap point the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
     public Quaternion SnapRotation => snapPoint ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
 
-    public bool IsFree => currentOccupant == null || !IsInsideHoldArea(currentOccupant);
+    public bool IsFree => StandOccupancy.IsFree(currentOccupant != null, OccupantIsInsideHoldArea());
 
     [Header("Placement preview")]
     [Tooltip("Translucent material of the ghost that shows where the hat in the player's hand would go. The same for every stand, so it does not tell which hat belongs here.")]
@@ -146,20 +146,26 @@ public class HatStandTrigger : MonoBehaviour
 
     bool IsOccupiedByAnother(GameObject incomingRoot)
     {
-        if (currentOccupant == null) return false;
-        // Treat as occupied only if the current occupant is still inside the hold area
-        if (IsInsideHoldArea(currentOccupant) && currentOccupant != incomingRoot)
-            return true;
-        // If occupant drifted out, free it
-        if (!IsInsideHoldArea(currentOccupant))
+        bool hasOccupant = currentOccupant != null;
+        bool occupantIsInside = OccupantIsInsideHoldArea();
+        bool occupantIsIncoming = currentOccupant == incomingRoot;
+
+        // If the occupant drifted out, the stand forgets it
+        if (StandOccupancy.ShouldForgetOccupant(hasOccupant, occupantIsInside))
             currentOccupant = null;
-        return false;
+
+        return StandOccupancy.IsOccupiedByAnother(hasOccupant, occupantIsInside, occupantIsIncoming);
+    }
+
+    bool OccupantIsInsideHoldArea()
+    {
+        return currentOccupant != null && IsInsideHoldArea(currentOccupant);
     }
 
     bool IsInsideHoldArea(GameObject hatRoot)
     {
         var refPos = (snapPoint ? snapPoint.transform.position : transform.position);
-        return Vector3.Distance(hatRoot.transform.position, refPos) <= releaseDistance;
+        return StandOccupancy.IsInsideHoldArea(Vector3.Distance(hatRoot.transform.position, refPos), releaseDistance);
     }
 
     void SnapAndSettle(GameObject hatRoot)
