@@ -4,7 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 // What the two Desktop grabbers have in common: pick up the hat in front of the camera, carry it,
 // then let it go or place it on the stand being aimed at.
-// Each grabber only says how it finds that stand and what its crosshair does.
+// The short and the long grabber only differ in their settings (pick-up range, stand distance) and in the long one's crosshair.
 public abstract class DesktopHatGrabber : MonoBehaviour
 {
     [Header("Input")]
@@ -16,6 +16,12 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     public float pickupRange = 8f;
     public LayerMask pickupMask = ~0;
     public float dropForwardBoost = 0f;
+
+    [Header("Stand aiming")]
+    [Tooltip("Layer of the stands (HatStand). Empty = the HatStand layer. The aim ray only sees this layer, so the hat in the hand, walls and statues never block it.")]
+    public LayerMask standLayerMask;
+    [Tooltip("How far away a stand can be aimed at.")]
+    public float standMaxDistance = 3f;
 
     [Header("Feel")]
     [Tooltip("Seconds the hat takes to fly to the hand when picked up. 0 = it appears in the hand at once.")]
@@ -46,6 +52,9 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     {
         if (cam == null)
             cam = Camera.main;
+
+        if (standLayerMask.value == 0)
+            standLayerMask = LayerMask.GetMask("HatStand");
     }
 
     protected virtual void OnEnable()
@@ -145,7 +154,16 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     }
 
     // The stand the camera is aimed at, or null
-    protected abstract HatStandTrigger FindStandInFront();
+    protected HatStandTrigger FindStandInFront()
+    {
+        if (cam == null) return null;
+
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, standMaxDistance, standLayerMask, QueryTriggerInteraction.Collide))
+            return StandOf(hit.collider);
+
+        return null;
+    }
 
     // The stand a collider belongs to. The script is on the stand's invisible zone, a child of the stand's body,
     // so a ray that hits the body (the pole, the base) has to look down to find it.
@@ -156,12 +174,6 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     }
 
     // Not called OnInteract: the rig's PlayerInput sends a message with that name, and Unity cannot call a private method of a base class by name
-    // The hat in the hand has colliders too; a ray from the camera has to look past it
-    protected bool IsPartOfHeldHat(Collider collider)
-    {
-        return held != null && collider.transform.IsChildOf(held.transform);
-    }
-
     void HandleInteract(InputAction.CallbackContext ctx)
     {
         if (held == null)

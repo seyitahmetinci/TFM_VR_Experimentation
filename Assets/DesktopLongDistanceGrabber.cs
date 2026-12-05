@@ -1,14 +1,10 @@
 ﻿using UnityEngine;
 
 // Desktop grabber that picks up hats and places them on stands from far away.
-// The pick-up, drop and release are in DesktopHatGrabber; this one adds the stand ray and a crosshair that changes colour.
+// The pick-up, drop, release and stand aiming are in DesktopHatGrabber; this one adds a crosshair that changes colour.
+// Its long ranges (pick-up 40, stand distance 50) are the settings on the prefab.
 public class DesktopLongDistanceGrabber : DesktopHatGrabber
 {
-    [Header("Stand placing")]
-    [Tooltip("LayerMask for HatStandTrigger objects (HatStand layer).")]
-    public LayerMask standLayerMask;
-    public float standMaxDistance = 50f;
-
     [Header("Crosshair")]
     [Tooltip("Renderer of your crosshair sphere/quad under the camera.")]
     public Renderer crosshairRenderer;
@@ -33,22 +29,6 @@ public class DesktopLongDistanceGrabber : DesktopHatGrabber
         UpdateCrosshairHighlight();
 
         base.Update();
-    }
-
-    // ─────────────────────────────────────
-    // Stand detection from camera forward
-    // ─────────────────────────────────────
-    protected override HatStandTrigger FindStandInFront()
-    {
-        if (cam == null) return null;
-
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, standMaxDistance, standLayerMask))
-        {
-            return StandOf(hit.collider);
-        }
-
-        return null;
     }
 
     // ─────────────────────────────────────
