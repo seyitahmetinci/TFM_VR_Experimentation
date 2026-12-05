@@ -76,6 +76,12 @@ public class HatStandTrigger : MonoBehaviour
         return stand != null ? stand : collider.GetComponentInChildren<HatStandTrigger>();
     }
 
+    // True while this hat is the one sitting on this stand
+    public bool HoldsHat(GameObject hatRoot)
+    {
+        return currentOccupant == hatRoot && IsInsideHoldArea(hatRoot);
+    }
+
     public float DistanceToSnapPoint(Vector3 position)
     {
         return Vector3.Distance(position, SnapPosition);

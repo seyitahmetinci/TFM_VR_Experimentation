@@ -12695,6 +12695,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1853732167}
   - component: {fileID: 1853732190}
+  - component: {fileID: 1853732191}
   m_Layer: 6
   m_Name: Stands
   m_TagString: Untagged
@@ -14484,6 +14485,20 @@ MonoBehaviour:
     m_Bits: 0
   rayDistance: 50
   handReach: 0.25
+--- !u!114 &1853732191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853732166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecc58ae591c9d294e8ee3c188e90d046, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lowestOkHeight: 0.5
+  secondsBeforeReturn: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
