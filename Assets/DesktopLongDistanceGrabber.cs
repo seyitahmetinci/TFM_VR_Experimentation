@@ -1,19 +1,9 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-public class DesktopLongDistanceGrabber : MonoBehaviour
+// Desktop grabber that picks up hats and places them on stands from far away.
+// The pick-up, drop and release are in DesktopHatGrabber; this one adds the stand ray and a crosshair that changes colour.
+public class DesktopLongDistanceGrabber : DesktopHatGrabber
 {
-    [Header("Input")]
-    public InputActionReference interactAction;   // same Interact action as other rigs
-
-    [Header("References")]
-    public Camera cam;
-    public Transform holdPoint;
-    public float pickupRange = 8f;
-    public LayerMask pickupMask = ~0;
-    public float dropForwardBoost = 0f;
-
     [Header("Stand placing")]
     [Tooltip("LayerMask for HatStandTrigger objects (HatStand layer).")]
     public LayerMask standLayerMask;
@@ -24,195 +14,35 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     public Renderer crosshairRenderer;
     public Color crosshairTargetColor = Color.yellow;
 
-    private XRGrabInteractable held;
-    private GameObject heldGO;
-    private Color _crosshairOriginalColor;
-    private bool _hasCrosshair;
+    private Color crosshairOriginalColor;
+    private bool hasCrosshair;
 
-    // shows where the held hat would go on the stand being aimed at
-    private readonly StandGhostHover ghostHover = new StandGhostHover();
-
-    void Awake()
+    protected override void Awake()
     {
-        if (cam == null)
-            cam = Camera.main;
+        base.Awake();
 
         if (crosshairRenderer != null)
         {
-            _crosshairOriginalColor = crosshairRenderer.material.color;
-            _hasCrosshair = true;
+            crosshairOriginalColor = crosshairRenderer.material.color;
+            hasCrosshair = true;
         }
     }
 
-    void OnEnable()
-    {
-        if (interactAction != null)
-            interactAction.action.performed += OnInteract;
-    }
-
-    void OnDisable()
-    {
-        if (interactAction != null)
-            interactAction.action.performed -= OnInteract;
-
-        ghostHover.Clear();
-    }
-
-    void Update()
+    protected override void Update()
     {
         UpdateCrosshairHighlight();
 
-        if (held != null)
-            ghostHover.Update(FindStandInFront(), heldGO);
+        base.Update();
     }
 
-    void OnInteract(InputAction.CallbackContext ctx)
-    {
-        if (held == null)
-            TryPickup();
-        else
-            TryDropOrPlace();
-    }
+    protected override void OnHatPickedUp() => SetCrosshairVisible(false);
 
-    // ─────────────────────────────────────
-    // PICKUP (long distance)
-    // ─────────────────────────────────────
-    void TryPickup()
-    {
-        if (cam == null) return;
-
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-        if (!Physics.Raycast(ray, out RaycastHit hit, pickupRange, pickupMask, QueryTriggerInteraction.Ignore))
-            return;
-
-        if (!hit.collider.CompareTag("Hat")) return;
-
-        var grab = hit.collider.GetComponentInParent<XRGrabInteractable>();
-        if (grab == null) return;
-
-        // Take manual control
-        var rb = grab.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = true;
-            rb.useGravity = false;
-            rb.constraints = RigidbodyConstraints.None;
-        }
-
-        grab.enabled = false;
-
-        grab.transform.SetParent(holdPoint, worldPositionStays: false);
-        grab.transform.localPosition = Vector3.zero;
-        grab.transform.localRotation = Quaternion.identity;
-
-        held = grab;
-        heldGO = grab.gameObject;
-
-        // show the clue and write AGARRE / PISTA, same as in VR
-        var clue = heldGO.GetComponent<ShowClueOnGrab>();
-        if (clue != null) clue.HandleGrab();
-
-        // If the hat was on a stand, tell the stands it was taken off (only that stand reacts)
-        foreach (var stand in FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Exclude))
-            stand.RemoveHatIfOnStand(heldGO);
-
-        // 🔸 hide crosshair while holding
-        SetCrosshairVisible(false);
-    }
-
-    // ─────────────────────────────────────
-    // DROP or PLACE on stand
-    // ─────────────────────────────────────
-    void TryDropOrPlace()
-    {
-        if (held == null) return;
-
-        ghostHover.Clear();
-
-        // Try to find stand in front
-        HatStandTrigger stand = FindStandInFront();
-
-        // Always detach from hand first
-        held.transform.SetParent(null, true);
-
-        var rb = held.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-            rb.useGravity = true;
-            rb.constraints = RigidbodyConstraints.None;
-        }
-
-        if (stand != null)
-        {
-            // Let stand snap + handle scoring
-            stand.ForcePlaceHat(held.gameObject);
-
-            // A stand that takes the hat makes this grabber let go of it (ForceFullReleaseIfHolding),
-            // which already did everything below. A stand that refuses it leaves the hat in the hand.
-            if (held == null) return;
-        }
-        else
-        {
-            // Normal drop in world with optional forward boost
-            if (rb != null && cam != null && dropForwardBoost > 0f)
-                rb.linearVelocity = cam.transform.forward * dropForwardBoost;
-        }
-
-        // Re-enable XR grab so VR/desktop can pick up later
-        held.enabled = true;
-
-        // hide the clue and write SUELTA, same as in VR
-        var clueDrop = heldGO.GetComponent<ShowClueOnGrab>();
-        if (clueDrop != null) clueDrop.HandleRelease();
-
-        held = null;
-        heldGO = null;
-
-        // 🔸 show crosshair again
-        SetCrosshairVisible(true);
-    }
-
-    // The stands ask this to ignore a hat that is in the player's hand
-    public bool IsHolding(GameObject go)
-    {
-        return heldGO != null && heldGO == go;
-    }
-
-    // Called by HatStandTrigger.ForceHandReleaseDesktop()
-    public void ForceFullReleaseIfHolding(GameObject go)
-    {
-        if (held == null || heldGO == null) return;
-        if (heldGO != go) return;
-
-        ghostHover.Clear();
-
-        held.transform.SetParent(null, true);
-
-        var rb = held.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-            rb.useGravity = true;
-            rb.constraints = RigidbodyConstraints.None;
-        }
-
-        held.enabled = true;
-
-        // hide the clue and write SUELTA here too
-        var clueDrop = heldGO.GetComponent<ShowClueOnGrab>();
-        if (clueDrop != null) clueDrop.HandleRelease();
-
-        held = null;
-        heldGO = null;
-
-        SetCrosshairVisible(true);
-    }
+    protected override void OnHatReleased() => SetCrosshairVisible(true);
 
     // ─────────────────────────────────────
     // Stand detection from camera forward
     // ─────────────────────────────────────
-    HatStandTrigger FindStandInFront()
+    protected override HatStandTrigger FindStandInFront()
     {
         if (cam == null) return null;
 
@@ -230,25 +60,25 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     // ─────────────────────────────────────
     void UpdateCrosshairHighlight()
     {
-        if (!_hasCrosshair) return;
+        if (!hasCrosshair) return;
         if (!crosshairRenderer.enabled) return;
 
         // Not holding a hat → always base color
         if (held == null)
         {
-            crosshairRenderer.material.color = _crosshairOriginalColor;
+            crosshairRenderer.material.color = crosshairOriginalColor;
             return;
         }
 
         // Holding a hat → yellow if a stand is in front
         HatStandTrigger stand = FindStandInFront();
         crosshairRenderer.material.color =
-            (stand != null) ? crosshairTargetColor : _crosshairOriginalColor;
+            (stand != null) ? crosshairTargetColor : crosshairOriginalColor;
     }
 
     void SetCrosshairVisible(bool visible)
     {
-        if (!_hasCrosshair) return;
+        if (!hasCrosshair) return;
         crosshairRenderer.enabled = visible;
     }
 }
