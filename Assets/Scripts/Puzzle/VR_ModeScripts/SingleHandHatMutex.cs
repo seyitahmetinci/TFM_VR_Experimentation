@@ -92,10 +92,7 @@ public class SingleHandHatMutex : MonoBehaviour
         if (t == null)
             return false;
 
-        if (t.CompareTag("Hat"))
-            return true;
-
-        return t.GetComponent<PlaceHatWithRaycast>() != null;
+        return t.CompareTag("Hat");
     }
 }
 

@@ -160,17 +160,9 @@ public abstract class DesktopHatGrabber : MonoBehaviour
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, standMaxDistance, standLayerMask, QueryTriggerInteraction.Collide))
-            return StandOf(hit.collider);
+            return HatStandTrigger.FromCollider(hit.collider);
 
         return null;
-    }
-
-    // The stand a collider belongs to. The script is on the stand's invisible zone, a child of the stand's body,
-    // so a ray that hits the body (the pole, the base) has to look down to find it.
-    protected static HatStandTrigger StandOf(Collider collider)
-    {
-        var stand = collider.GetComponentInParent<HatStandTrigger>();
-        return stand != null ? stand : collider.GetComponentInChildren<HatStandTrigger>();
     }
 
     // Not called OnInteract: the rig's PlayerInput sends a message with that name, and Unity cannot call a private method of a base class by name

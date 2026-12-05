@@ -68,6 +68,19 @@ public class HatStandTrigger : MonoBehaviour
     // True while the ghost is on show (the grabber hides the hat in the hand then, so it does not cover the ghost)
     public bool IsGhostShowing => ghost != null && ghost.activeSelf;
 
+    // The stand a collider belongs to. The script is on the stand's invisible zone, a child of the stand's body,
+    // so a ray that hits the body (the pole, the base) has to look down to find it.
+    public static HatStandTrigger FromCollider(Collider collider)
+    {
+        var stand = collider.GetComponentInParent<HatStandTrigger>();
+        return stand != null ? stand : collider.GetComponentInChildren<HatStandTrigger>();
+    }
+
+    public float DistanceToSnapPoint(Vector3 position)
+    {
+        return Vector3.Distance(position, SnapPosition);
+    }
+
     public void HideGhost()
     {
         if (ghost != null) ghost.SetActive(false);
@@ -160,8 +173,12 @@ public class HatStandTrigger : MonoBehaviour
         // If same hat already registered as occupant (extra colliders firing), ignore
         if (currentOccupant == hatRoot) return;
 
+        // In VR a hat is only placed on purpose, when the player lets go of it (VRHatPlacement calls ForcePlaceHat),
+        // never by touching the zone
+        if (!IsDesktop()) return;
+
         // On Desktop a hat in the player's hand is only placed when the player presses the key (ForcePlaceHat)
-        if (IsDesktop() && IsHeldByDesktopPlayer(hatRoot)) return;
+        if (IsHeldByDesktopPlayer(hatRoot)) return;
 
         // Accept & snap
         AcceptHat(hatRoot, !fromStay);
