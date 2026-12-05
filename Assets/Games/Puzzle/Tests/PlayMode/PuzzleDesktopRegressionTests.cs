@@ -127,6 +127,40 @@ namespace TFM.Puzzle.Tests.PlayMode
             Assert.AreEqual(vikingBefore, hats["VikingHelmet"].transform.position, "the refused hat stays where it was");
         }
 
+        // The player's way: pick the hat up with the grabber, aim at the stand, place it. The order of these lines is
+        // what the experiments rely on: the hat is let go (SUELTA) before the placement is scored (ACIERTO).
+        [UnityTest]
+        public IEnumerator PlacingAHatFromTheHand_LogsAGARREPISTASUELTAAndACIERTOInThatOrder()
+        {
+            var grabber = PuzzleSceneProbe.ActiveComponent("DesktopGrabber");
+            var cam = PuzzleSceneProbe.Get<Camera>(grabber, "cam");
+
+            // Look at the Crown from 30 cm and pick it up
+            Vector3 hat = hats["Crown"].transform.position + Vector3.up * 0.05f;
+            Vector3 beside = new Vector3(0.3f, 0.1f, 0f);
+            cam.transform.SetPositionAndRotation(hat + beside, Quaternion.LookRotation(-beside));
+            PuzzleSceneProbe.Call(grabber, "TryPickup");
+            yield return new WaitForSeconds(0.4f); // the hat flies to the hand
+
+            // Look at the Crown's stand from 50 cm and place the hat
+            Vector3 snap = PuzzleSceneProbe.Get<Vector3>(stands["Crown"], "SnapPosition");
+            Vector3 before = new Vector3(0f, 0.15f, -0.5f);
+            cam.transform.SetPositionAndRotation(snap + before, Quaternion.LookRotation(-before));
+            PuzzleSceneProbe.Call(grabber, "TryDropOrPlace");
+            yield return new WaitForSeconds(0.6f); // the hat glides onto the stand and the stand takes it
+
+            Assert.IsTrue(StandHolds("Crown", "Crown"), "the stand took the hat from the hand");
+            string log = LogOfThisRun();
+            int grabbed = log.IndexOf("AGARRE - Sombrero 'Crown' agarrado");
+            int clue = log.IndexOf("PISTA - Pista mostrada para sombrero 'Crown'");
+            int released = log.IndexOf("SUELTA - Sombrero 'Crown' soltado");
+            int scored = log.IndexOf("ACIERTO - Sombrero 'Crown' colocado correctamente en stand 'Crown'");
+            Assert.GreaterOrEqual(grabbed, 0, "AGARRE is written");
+            Assert.Greater(clue, grabbed, "PISTA comes after AGARRE");
+            Assert.Greater(released, clue, "SUELTA comes after PISTA");
+            Assert.Greater(scored, released, "ACIERTO comes after SUELTA");
+        }
+
         [UnityTest]
         public IEnumerator Check_WithARightAndAWrongHat_SendsTheWrongOneBackAndKeepsTheRightOne()
         {
