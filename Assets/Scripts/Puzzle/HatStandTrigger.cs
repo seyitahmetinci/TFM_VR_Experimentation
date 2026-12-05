@@ -29,9 +29,55 @@ public class HatStandTrigger : MonoBehaviour
 
     public bool IsFree => currentOccupant == null || !IsInsideHoldArea(currentOccupant);
 
+    [Header("Placement preview")]
+    [Tooltip("Translucent material of the ghost that shows where the hat in the player's hand would go. The same for every stand, so it does not tell which hat belongs here.")]
+    public Material ghostMaterial;
+    private GameObject ghost;
+
     private void Awake()
     {
         rules = new StandRules(correctHatName);
+    }
+
+    private void OnDestroy()
+    {
+        if (ghost != null) Destroy(ghost);
+    }
+
+    // Shows a see-through copy of the hat at the snap point, exactly where the hat would end up
+    public void ShowGhost(GameObject hat)
+    {
+        if (!IsFree || ghostMaterial == null)
+        {
+            HideGhost();
+            return;
+        }
+
+        var hatMesh = hat.GetComponent<MeshFilter>();
+        if (hatMesh == null) return;
+
+        if (ghost == null) CreateGhost();
+
+        ghost.GetComponent<MeshFilter>().sharedMesh = hatMesh.sharedMesh;
+        ghost.transform.SetPositionAndRotation(SnapPosition, SnapRotation);
+        ghost.transform.localScale = hat.transform.lossyScale;
+        ghost.SetActive(true);
+    }
+
+    public void HideGhost()
+    {
+        if (ghost != null) ghost.SetActive(false);
+    }
+
+    void CreateGhost()
+    {
+        ghost = new GameObject("HatGhost");
+        ghost.AddComponent<MeshFilter>();
+
+        var ghostRenderer = ghost.AddComponent<MeshRenderer>();
+        ghostRenderer.sharedMaterial = ghostMaterial;
+        ghostRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        ghostRenderer.receiveShadows = false;
     }
 
     void Reset()

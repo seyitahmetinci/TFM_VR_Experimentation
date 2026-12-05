@@ -741,6 +741,7 @@ MonoBehaviour:
   releaseDistance: 0.2
   SnapPoint: {fileID: 313735990}
   settleKinematicTime: 0.15
+  ghostMaterial: {fileID: 2100000, guid: fb279f3fba3feff4fbb7f9edc68a48ed, type: 2}
 --- !u!65 &57833728
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3517,6 +3518,7 @@ MonoBehaviour:
   releaseDistance: 0.2
   SnapPoint: {fileID: 427244238}
   settleKinematicTime: 0.15
+  ghostMaterial: {fileID: 2100000, guid: fb279f3fba3feff4fbb7f9edc68a48ed, type: 2}
 --- !u!65 &505273084
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6892,6 +6894,7 @@ MonoBehaviour:
   releaseDistance: 0.2
   SnapPoint: {fileID: 109305712}
   settleKinematicTime: 0.15
+  ghostMaterial: {fileID: 2100000, guid: fb279f3fba3feff4fbb7f9edc68a48ed, type: 2}
 --- !u!65 &995509171
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7199,6 +7202,7 @@ MonoBehaviour:
   releaseDistance: 0.2
   SnapPoint: {fileID: 874084459}
   settleKinematicTime: 0.15
+  ghostMaterial: {fileID: 2100000, guid: fb279f3fba3feff4fbb7f9edc68a48ed, type: 2}
 --- !u!65 &1003900470
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11961,6 +11965,7 @@ MonoBehaviour:
   releaseDistance: 0.2
   SnapPoint: {fileID: 769989917}
   settleKinematicTime: 0.15
+  ghostMaterial: {fileID: 2100000, guid: fb279f3fba3feff4fbb7f9edc68a48ed, type: 2}
 --- !u!65 &1718681960
 BoxCollider:
   m_ObjectHideFlags: 0

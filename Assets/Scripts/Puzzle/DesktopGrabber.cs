@@ -24,6 +24,9 @@ public class DesktopGrabber : MonoBehaviour
     // the hat we're currently holding
     private XRGrabInteractable held;
 
+    // shows where the held hat would go on the stand being aimed at
+    private readonly StandGhostHover ghostHover = new StandGhostHover();
+
     void Awake()
     {
         if (cam == null) cam = Camera.main;
@@ -49,6 +52,14 @@ public class DesktopGrabber : MonoBehaviour
 
         // Safety: if we disable mid-hold, re-show crosshair
         SetCrossAimVisible(true);
+
+        ghostHover.Clear();
+    }
+
+    void Update()
+    {
+        if (held != null)
+            ghostHover.Update(FindStandInFront(), held.gameObject);
     }
 
     void OnInteract(InputAction.CallbackContext ctx)
@@ -105,6 +116,8 @@ public class DesktopGrabber : MonoBehaviour
     void TryDropOrPlace()
     {
         if (held == null) return;
+
+        ghostHover.Clear();
 
         GameObject hatGO = held.gameObject;
         Rigidbody rb = hatGO.GetComponent<Rigidbody>();
@@ -184,6 +197,8 @@ public class DesktopGrabber : MonoBehaviour
     {
         if (held == null) return;
         if (held.gameObject != hatGO) return;
+
+        ghostHover.Clear();
 
         // unparent
         held.transform.SetParent(null);

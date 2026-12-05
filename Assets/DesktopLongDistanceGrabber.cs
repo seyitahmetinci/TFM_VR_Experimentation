@@ -32,6 +32,9 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     // cache clue component for current hat
     private ShowClueOnGrab heldClue;
 
+    // shows where the held hat would go on the stand being aimed at
+    private readonly StandGhostHover ghostHover = new StandGhostHover();
+
     void Awake()
     {
         if (cam == null)
@@ -54,11 +57,16 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     {
         if (interactAction != null)
             interactAction.action.performed -= OnInteract;
+
+        ghostHover.Clear();
     }
 
     void Update()
     {
         UpdateCrosshairHighlight();
+
+        if (held != null)
+            ghostHover.Update(FindStandInFront(), heldGO);
     }
 
     void OnInteract(InputAction.CallbackContext ctx)
@@ -121,6 +129,8 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     {
         if (held == null) return;
 
+        ghostHover.Clear();
+
         // Try to find stand in front
         HatStandTrigger stand = FindStandInFront();
 
@@ -175,6 +185,8 @@ public class DesktopLongDistanceGrabber : MonoBehaviour
     {
         if (held == null || heldGO == null) return;
         if (heldGO != go) return;
+
+        ghostHover.Clear();
 
         held.transform.SetParent(null, true);
 
