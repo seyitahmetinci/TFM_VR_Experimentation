@@ -2,7 +2,7 @@ using NUnit.Framework;
 
 namespace TFM.Puzzle.Tests
 {
-    public class HatNamesTest
+    public class HatNamesTests
     {
         [Test]
         public void Clean_NameWithClone_RemovesTheClone()
