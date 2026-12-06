@@ -21,6 +21,9 @@ public class ObjetivosManager : MonoBehaviour
     [Tooltip("How far from the player's head the target appears, in metres. Always the same.")]
     [SerializeField] private float targetDistance = 13f;
 
+    [Tooltip("Height of the floor in the scene. The target is never placed lower than this, so it does not go into the floor.")]
+    [SerializeField] private float floorHeight = 0f;
+
     [Tooltip("How far (at least, in degrees) each target must be from the previous one, seen from the player.")]
     [SerializeField] private float minimumDegreesFromPrevious = 45f;
 
@@ -108,14 +111,25 @@ public class ObjetivosManager : MonoBehaviour
     private void OnTargetSpawned()
     {
         // On a circle around the head, at the height of the head, so every target is at eye level
+        // (only a head lower than half the target raises it, so that it does not go into the floor)
         Vector3 head = GetHeadPosition();
         float degrees = directionPicker.Next();
         Vector3 direction = Quaternion.Euler(0f, degrees, 0f) * Vector3.forward;
 
-        target.transform.SetPositionAndRotation(head + direction * targetDistance, Quaternion.LookRotation(direction));
+        Vector3 position = head + direction * targetDistance;
+        position.y = TargetHeight.CentreHeight(head.y, GetTargetHalfHeight(), floorHeight);
+
+        target.transform.SetPositionAndRotation(position, Quaternion.LookRotation(direction));
         target.gameObject.SetActive(true);
         logger.TargetSpawned(target.name); // the line keeps the shape it had when it carried the marker name
         TargetSpawned?.Invoke();
+    }
+
+    // Half the height of the target as it is drawn (its middle is the point that is placed)
+    private float GetTargetHalfHeight()
+    {
+        var targetRenderer = target.GetComponentInChildren<Renderer>(true);
+        return targetRenderer != null ? targetRenderer.bounds.extents.y : 0f;
     }
 
     private static Vector3 GetHeadPosition()
