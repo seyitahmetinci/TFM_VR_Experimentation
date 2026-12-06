@@ -7851,6 +7851,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8409287361680368642, guid: e482f639ac03df94aaca260f1cd0500c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 812642632}
+    - targetCorrespondingSourceObject: {fileID: 8409287361680368642, guid: e482f639ac03df94aaca260f1cd0500c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 812642633}
   m_SourcePrefab: {fileID: 100100000, guid: e482f639ac03df94aaca260f1cd0500c, type: 3}
 --- !u!1 &812642613 stripped
 GameObject:
@@ -7888,6 +7891,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f58754616335d4e996e129d66f9331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &812642633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812642613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff0e59facfb158488c9f1113df7b3a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRHatHoverHighlight
 --- !u!1 &874084459
 GameObject:
   m_ObjectHideFlags: 0
@@ -9300,6 +9315,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1473903423286850181, guid: 1b81ea4c3ad487c4a9e566d70bc3cda4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 997927226}
+    - targetCorrespondingSourceObject: {fileID: 1473903423286850181, guid: 1b81ea4c3ad487c4a9e566d70bc3cda4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 997927227}
   m_SourcePrefab: {fileID: 100100000, guid: 1b81ea4c3ad487c4a9e566d70bc3cda4, type: 3}
 --- !u!1 &997927207 stripped
 GameObject:
@@ -9337,6 +9355,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f58754616335d4e996e129d66f9331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &997927227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997927207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff0e59facfb158488c9f1113df7b3a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRHatHoverHighlight
 --- !u!1 &1003900467
 GameObject:
   m_ObjectHideFlags: 0
@@ -12301,6 +12331,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5550883041969643047, guid: 71ee4771935ab1c45b5ac1d9b8fa1424, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1290372481}
+    - targetCorrespondingSourceObject: {fileID: 5550883041969643047, guid: 71ee4771935ab1c45b5ac1d9b8fa1424, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1290372482}
   m_SourcePrefab: {fileID: 100100000, guid: 71ee4771935ab1c45b5ac1d9b8fa1424, type: 3}
 --- !u!1 &1290372462 stripped
 GameObject:
@@ -12338,6 +12371,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f58754616335d4e996e129d66f9331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1290372482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1290372462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff0e59facfb158488c9f1113df7b3a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRHatHoverHighlight
 --- !u!1001 &1299982893
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12892,6 +12937,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 612534725752228153, guid: 5b94240d0ab45824eb9debad5c99ae4d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1343820028}
+    - targetCorrespondingSourceObject: {fileID: 612534725752228153, guid: 5b94240d0ab45824eb9debad5c99ae4d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1343820029}
   m_SourcePrefab: {fileID: 100100000, guid: 5b94240d0ab45824eb9debad5c99ae4d, type: 3}
 --- !u!1 &1343820009 stripped
 GameObject:
@@ -12929,6 +12977,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f58754616335d4e996e129d66f9331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1343820029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343820009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff0e59facfb158488c9f1113df7b3a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRHatHoverHighlight
 --- !u!1 &1361208036
 GameObject:
   m_ObjectHideFlags: 0
@@ -17241,6 +17301,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6467283452664725150, guid: 26da8f9b290b7dc4981bf1cf3caf8976, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1784911271}
+    - targetCorrespondingSourceObject: {fileID: 6467283452664725150, guid: 26da8f9b290b7dc4981bf1cf3caf8976, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1784911272}
   m_SourcePrefab: {fileID: 100100000, guid: 26da8f9b290b7dc4981bf1cf3caf8976, type: 3}
 --- !u!1 &1784911252 stripped
 GameObject:
@@ -17278,6 +17341,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f58754616335d4e996e129d66f9331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1784911272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784911252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff0e59facfb158488c9f1113df7b3a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRHatHoverHighlight
 --- !u!1001 &1792740119
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19886,6 +19961,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 29988048270505460, guid: 46ba333328f56954ba0bc7ce831a8846, type: 3}
       insertIndex: -1
       addedObject: {fileID: 950939249288935070}
+    - targetCorrespondingSourceObject: {fileID: 29988048270505460, guid: 46ba333328f56954ba0bc7ce831a8846, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 950939249288935071}
   m_SourcePrefab: {fileID: 100100000, guid: 46ba333328f56954ba0bc7ce831a8846, type: 3}
 --- !u!1 &950939249288935051 stripped
 GameObject:
@@ -19923,6 +20001,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f58754616335d4e996e129d66f9331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &950939249288935071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950939249288935051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff0e59facfb158488c9f1113df7b3a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRHatHoverHighlight
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

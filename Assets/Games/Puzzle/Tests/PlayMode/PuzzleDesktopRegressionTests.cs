@@ -197,6 +197,40 @@ namespace TFM.Puzzle.Tests.PlayMode
             Assert.IsTrue(HasNoHighlight(crown), "a hat in the hand is not highlighted");
         }
 
+        // VR: a hand hovering over the hat lights it up; once the hand grabs it, the light goes (the hat is held).
+        // The hover and the grab are asked of the XR interaction manager directly, which is the state a real hand or ray produces.
+        [UnityTest]
+        public IEnumerator VRHand_HoveringAHat_LightsItUpUntilItIsGrabbed()
+        {
+            var crown = hats["Crown"];
+            var crownRenderer = crown.GetComponentInChildren<Renderer>();
+            Assert.IsNotNull(crown.GetComponent("VRHatHoverHighlight"), "the hat has the VR highlight");
+            Color original = crownRenderer.sharedMaterials[0].GetColor("_BaseColor");
+
+            var grab = crown.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+            var hand = new GameObject("Test Hand");
+            var interactor = hand.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor>();
+            interactor.interactionManager = grab.interactionManager; // the same manager as the hats, not one of its own
+
+            var hover = (UnityEngine.XR.Interaction.Toolkit.Interactors.IXRHoverInteractor)interactor;
+            var select = (UnityEngine.XR.Interaction.Toolkit.Interactors.IXRSelectInteractor)interactor;
+            var hovered = (UnityEngine.XR.Interaction.Toolkit.Interactables.IXRHoverInteractable)grab;
+            var selected = (UnityEngine.XR.Interaction.Toolkit.Interactables.IXRSelectInteractable)grab;
+
+            grab.interactionManager.HoverEnter(hover, hovered);
+            yield return new WaitForSeconds(0.4f);
+            Color lit = BaseColorOnTheRenderer(crownRenderer);
+            Assert.Greater(lit.r + lit.g + lit.b, original.r + original.g + original.b, "the hovered hat is brighter");
+
+            grab.interactionManager.SelectEnter(select, selected);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(HasNoHighlight(crownRenderer), "a grabbed hat is not highlighted");
+
+            grab.interactionManager.SelectExit(select, selected);
+            grab.interactionManager.HoverExit(hover, hovered);
+            Object.Destroy(hand);
+        }
+
         [UnityTest]
         public IEnumerator Check_WithARightAndAWrongHat_SendsTheWrongOneBackAndKeepsTheRightOne()
         {
