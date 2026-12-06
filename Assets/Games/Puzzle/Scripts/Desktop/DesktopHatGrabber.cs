@@ -215,13 +215,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (grab == null) return;
 
         // Take manual control: the Desktop player carries the hat, not the XR interactor
-        var rb = grab.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = true;
-            rb.useGravity = false;
-            rb.constraints = RigidbodyConstraints.None;
-        }
+        HatBody.SwitchPhysicsOff(grab.gameObject);
 
         grab.enabled = false;
 
@@ -307,14 +301,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     void GiveHatBackToPhysics()
     {
         held.transform.SetParent(null, true);
-
-        var rb = held.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-            rb.useGravity = true;
-            rb.constraints = RigidbodyConstraints.None;
-        }
+        HatBody.SwitchPhysicsOn(held.gameObject);
     }
 
     // The hat is no longer in the hand
