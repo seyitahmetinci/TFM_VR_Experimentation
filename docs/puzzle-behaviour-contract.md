@@ -1,6 +1,6 @@
 # Puzzle scene: behaviour contract and golden master
 
-Written before refactoring the Puzzle scene (`Assets/Scenes/PuzzleScene.unity`, scripts in `Assets/Scripts/Puzzle/`
+Written before refactoring the Puzzle scene (`Assets/Scenes/PuzzleScene.unity`, **since 6 December in `Assets/Games/Puzzle/Scenes/`**; scripts in `Assets/Scripts/Puzzle/`
 plus `Assets/DesktopLongDistanceGrabber.cs` and `Assets/VRRayPuzzleButtonClick.cs`; **since 6 December all of them are in `Assets/Games/Puzzle/Scripts/`**, in the folders `Gameplay`, `Desktop`, `VR`, `Effects`, `UI` and `Logic`). The refactor must change the
 structure of the code without changing what the game does or what it writes to the log, so that data from past and
 future experiments stays comparable. The text of the Puzzle log is **frozen** for now, like the Shooter log (a script
