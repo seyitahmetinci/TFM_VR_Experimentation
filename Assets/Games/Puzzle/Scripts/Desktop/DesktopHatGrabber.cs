@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TFM.Puzzle;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 // What the two Desktop grabbers have in common: pick up the hat in front of the camera, carry it,
@@ -40,16 +41,12 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // the stands this grabber listens to (HatSnapped) while it is enabled
     private HatStandTrigger[] listenedStands = new HatStandTrigger[0];
 
-    // flying to the hand: how far along (0 to 1) and where the hat started, in the hold point's space
-    private float flyProgress = 1f;
-    private Vector3 flyStartPosition;
-    private Quaternion flyStartRotation;
+    // flying to the hand (positions in the hold point's space)
+    private readonly HatFlight handFlight = new HatFlight();
 
-    // gliding to a stand: the stand, how far along (0 to 1) and where the hat started, in the world
+    // gliding onto a stand (positions in the world)
+    private readonly HatFlight standGlide = new HatFlight();
     private HatStandTrigger glideStand;
-    private float glideProgress;
-    private Vector3 glideStartPosition;
-    private Quaternion glideStartRotation;
 
     protected virtual void Awake()
     {
@@ -124,42 +121,39 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // The hat moves from where it was picked up to the hold point, instead of appearing there
     void StartFlyingToHand(Vector3 worldPosition, Quaternion worldRotation)
     {
-        flyStartPosition = holdPoint.InverseTransformPoint(worldPosition);
-        flyStartRotation = worldRotation;
-        flyProgress = flyToHandSeconds > 0f ? 0f : 1f;
+        handFlight.Begin(holdPoint.InverseTransformPoint(worldPosition), worldRotation, flyToHandSeconds);
 
-        held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, flyProgress);
-        held.transform.rotation = Quaternion.Slerp(flyStartRotation, HeldRotation(), flyProgress);
+        handFlight.Evaluate(Vector3.zero, HeldRotation(), out Vector3 position, out Quaternion rotation);
+        held.transform.localPosition = position;
+        held.transform.rotation = rotation;
     }
 
     void FlyToHand()
     {
         // arrived: stay at the hold point
-        if (flyProgress >= 1f)
+        if (handFlight.IsDone)
         {
             held.transform.localPosition = Vector3.zero;
             held.transform.rotation = HeldRotation();
             return;
         }
 
-        flyProgress = Mathf.Min(1f, flyProgress + Time.deltaTime / flyToHandSeconds);
-        float eased = Mathf.SmoothStep(0f, 1f, flyProgress);
+        handFlight.Advance(Time.deltaTime);
 
-        held.transform.localPosition = Vector3.Lerp(flyStartPosition, Vector3.zero, eased);
-        held.transform.rotation = Quaternion.Slerp(flyStartRotation, HeldRotation(), eased);
+        handFlight.Evaluate(Vector3.zero, HeldRotation(), out Vector3 position, out Quaternion rotation);
+        held.transform.localPosition = position;
+        held.transform.rotation = rotation;
     }
 
     // The hat stays in the hand (so the stands ignore it on the way) until it arrives at the stand
     void GlideToStand()
     {
-        glideProgress = Mathf.Min(1f, glideProgress + Time.deltaTime / glideToStandSeconds);
-        float eased = Mathf.SmoothStep(0f, 1f, glideProgress);
+        standGlide.Advance(Time.deltaTime);
 
-        held.transform.SetPositionAndRotation(
-            Vector3.Lerp(glideStartPosition, glideStand.SnapPosition, eased),
-            Quaternion.Slerp(glideStartRotation, glideStand.SnapRotation, eased));
+        standGlide.Evaluate(glideStand.SnapPosition, glideStand.SnapRotation, out Vector3 position, out Quaternion rotation);
+        held.transform.SetPositionAndRotation(position, rotation);
 
-        if (glideProgress >= 1f)
+        if (standGlide.IsDone)
         {
             var stand = glideStand;
             glideStand = null;
@@ -252,9 +246,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (stand != null && stand.IsFree && glideToStandSeconds > 0f)
         {
             glideStand = stand;
-            glideProgress = 0f;
-            glideStartPosition = held.transform.position;
-            glideStartRotation = held.transform.rotation;
+            standGlide.Begin(held.transform.position, held.transform.rotation, glideToStandSeconds);
             return;
         }
 
