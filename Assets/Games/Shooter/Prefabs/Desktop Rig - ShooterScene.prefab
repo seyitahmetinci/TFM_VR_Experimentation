@@ -425,8 +425,8 @@ MonoBehaviour:
   cameraToShake: {fileID: 701807570875191214}
   pushBackMetres: 0.05
   widenDegrees: 1.5
-  wobblesPerSecond: 9
-  damping: 0.18
+  speedHz: 3.2
+  damping: 1
 --- !u!1 &332354560657428581
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,12 +1,13 @@
 using TFM.Shooter;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
-/// A shake of the view with every shot (any gun of the rig): the camera is pushed back along the way it looks,
-/// springs forward past where it was, and wobbles a few times until it is still.
+/// A recoil of the view with every shot (any gun of the rig): the camera is pushed back along the way it looks
+/// and returns to where it was. With the damping below 1 it also springs forward past where it was and wobbles.
 /// Only for the desktop rig, where there are no controllers to vibrate.
 /// The world is far away, so moving the camera a few centimetres would hardly show; the view also widens a little
-/// when the camera is pushed back and narrows when it springs forward, which makes the shake easy to see.
+/// when the camera is pushed back, which makes the recoil easy to see.
 /// Neither of the two turns the camera, so the direction of the shots never changes.
 /// It starts after the bullet has left, so the first shot is never affected.
 /// When the shake is over, the camera is put back exactly as it was before it.
@@ -19,15 +20,16 @@ public class CameraRecoil : MonoBehaviour
     [Tooltip("How far back the camera is pushed at first, in metres.")]
     [SerializeField] private float pushBackMetres = 0.05f;
 
-    [Tooltip("How much wider the view gets at the moment of the biggest push, in degrees. It gets narrower by a part of it when the camera springs forward.")]
+    [Tooltip("How much wider the view gets at the moment of the biggest push, in degrees. It follows the push, so it is narrower than normal if the camera springs forward.")]
     [SerializeField] private float widenDegrees = 1.5f;
 
-    [Tooltip("How many wobbles per second.")]
-    [SerializeField] private float wobblesPerSecond = 9f;
+    [FormerlySerializedAs("wobblesPerSecond")]
+    [Tooltip("How quick the movement is. Higher is quicker. At 3.2 the push reaches its top after 0.05 s and the camera is back after about half a second.")]
+    [SerializeField] private float speedHz = 3.2f;
 
-    [Tooltip("How quickly the wobbles die out. Low gives many wobbles, high gives hardly any (between 0 and 1, not including them).")]
-    [Range(0.05f, 0.95f)]
-    [SerializeField] private float damping = 0.18f;
+    [Tooltip("1 pushes the camera back and returns it to where it was, without going forward past it. Lower than 1 adds a shake: it also springs forward and wobbles, more the lower it is.")]
+    [Range(0.05f, 1f)]
+    [SerializeField] private float damping = 1f;
 
     private Gun[] guns;
     private RecoilSpring spring;
@@ -38,7 +40,7 @@ public class CameraRecoil : MonoBehaviour
     private void Awake()
     {
         guns = transform.root.GetComponentsInChildren<Gun>(true);
-        spring = new RecoilSpring(wobblesPerSecond, damping, pushBackMetres);
+        spring = new RecoilSpring(speedHz, damping, pushBackMetres);
     }
 
     private void OnEnable()
