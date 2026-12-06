@@ -13,10 +13,10 @@ public class ShotHaptics : MonoBehaviour
 {
     [Tooltip("How strong the vibration is, from 0 (nothing) to 1 (the strongest the controller can do).")]
     [Range(0f, 1f)]
-    [SerializeField] private float strength = 0.9f;
+    [SerializeField] private float strength = 1f;
 
-    [Tooltip("How long the vibration lasts, in seconds. A short one feels like a kick.")]
-    [SerializeField] private float seconds = 0.06f;
+    [Tooltip("How long the vibration lasts, in seconds. The motor of a controller needs a moment to reach full power, so a very short one feels weak.")]
+    [SerializeField] private float seconds = 0.12f;
 
     private Gun[] guns;
     private HapticImpulsePlayer player;

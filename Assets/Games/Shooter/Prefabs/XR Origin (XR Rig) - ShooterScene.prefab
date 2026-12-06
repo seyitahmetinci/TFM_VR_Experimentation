@@ -2147,8 +2147,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab39bd6d0193023469b37dd1400d4b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShotHaptics
-  strength: 0.9
-  seconds: 0.06
+  strength: 1
+  seconds: 0.12
 --- !u!1 &4523207016637597134
 GameObject:
   m_ObjectHideFlags: 0
