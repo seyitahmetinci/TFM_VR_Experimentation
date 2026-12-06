@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
 using System;
@@ -99,12 +97,6 @@ public class ObstacleCourseLogger : MonoBehaviour
         AppendToLog(logEntry);
     }
 
-    public void LogEventoPersonalizado(string evento)
-    {
-        string logEntry = $"[{DateTime.Now:HH:mm:ss}] CUSTOM EVENT: {evento}\n";
-        AppendToLog(logEntry);
-    }
-
     private void AppendToLog(string content)
     {
         if (!logReady) return;
@@ -121,12 +113,6 @@ public class ObstacleCourseLogger : MonoBehaviour
         {
             Debug.LogError("Error al escribir en el log: " + ex.Message);
         }
-    }
-
-    public void ReiniciarContadores()
-    {
-        numeroIntentos = 0;
-        numeroReiniciosPorCaida = 0;
     }
 
     void OnApplicationPause(bool pauseStatus)
