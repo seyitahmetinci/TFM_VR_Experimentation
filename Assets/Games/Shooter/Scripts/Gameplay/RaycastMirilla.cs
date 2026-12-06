@@ -3,12 +3,14 @@ using UnityEngine;
 public class RaycastMirilla : MonoBehaviour
 {
     private const float Range = 20f;
-    private const float Width = 0.02f;
+
+    [Tooltip("Thickness of the ray, in metres.")]
+    [SerializeField] private float width = 0.02f;
     [SerializeField] private LineRenderer lineRenderer;
     private void Start()
     {
-        lineRenderer.startWidth = Width;
-        lineRenderer.endWidth = Width;
+        lineRenderer.startWidth = width;
+        lineRenderer.endWidth = width;
         lineRenderer.positionCount = 2;
     }
     private void Update()
