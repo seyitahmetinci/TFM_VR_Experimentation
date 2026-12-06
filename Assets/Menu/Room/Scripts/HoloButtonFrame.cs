@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// touched here, so the choice rows can still colour it.
 /// </summary>
 [RequireComponent(typeof(Selectable))]
-public class HoloButtonFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+public class HoloButtonFrame : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler, IPointerClickHandler, ISubmitHandler
 {
     [SerializeField] private Graphic frame;
     [SerializeField] private Color restColor = new Color(0.25f, 0.75f, 1f, 0.55f);
@@ -69,10 +69,25 @@ public class HoloButtonFrame : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Refresh();
     }
 
-    public void OnPointerEnter(PointerEventData eventData) { pointerOver = true; Refresh(); }
+    public void OnPointerEnter(PointerEventData eventData) { pointerOver = true; Refresh(); PlayHoverSound(); }
     public void OnPointerExit(PointerEventData eventData) { pointerOver = false; Refresh(); }
-    public void OnSelect(BaseEventData eventData) { selected = true; Refresh(); }
+    public void OnSelect(BaseEventData eventData) { selected = true; Refresh(); PlayHoverSound(); }
     public void OnDeselect(BaseEventData eventData) { selected = false; Refresh(); }
+
+    // Pressing with the mouse or the VR ray, or with Enter / Space on the keyboard
+    public void OnPointerClick(PointerEventData eventData) => PlayClickSound();
+    public void OnSubmit(BaseEventData eventData) => PlayClickSound();
+
+    // A button that cannot be pressed yet stays silent
+    private void PlayHoverSound()
+    {
+        if (selectable.IsInteractable() && MenuSounds.Instance != null) MenuSounds.Instance.PlayHover();
+    }
+
+    private void PlayClickSound()
+    {
+        if (selectable.IsInteractable() && MenuSounds.Instance != null) MenuSounds.Instance.PlayClick();
+    }
 
     // Whether the button can be pressed changes from other scripts, so it is looked at every frame (cheap)
     private void Update() => Refresh();
