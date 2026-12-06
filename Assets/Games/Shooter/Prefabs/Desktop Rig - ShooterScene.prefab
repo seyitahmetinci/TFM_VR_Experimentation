@@ -7730,13 +7730,36 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 95217445286241768, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 993565162247252067}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8057460697526235609, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 724250937293569208}
   m_SourcePrefab: {fileID: 100100000, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
 --- !u!4 &992059943266641822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6548879496589514802, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
   m_PrefabInstance: {fileID: 6279929344026738604}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4104771194140167797 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8057460697526235609, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
+  m_PrefabInstance: {fileID: 6279929344026738604}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &724250937293569208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4104771194140167797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e177f02e1e9d14caede721317319dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RevolverCylinder
+  chambers: 7
+  settleSpeed: 18
+  axisPoint: {x: 0.0005, y: 0.0535, z: 0}
 --- !u!4 &6229759990269680196 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 95217445286241768, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
