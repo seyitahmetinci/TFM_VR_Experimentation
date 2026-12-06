@@ -439,6 +439,7 @@ GameObject:
   - component: {fileID: 3525218206410725534}
   - component: {fileID: 3918486343873854578}
   - component: {fileID: 5140840933859840715}
+  - component: {fileID: 2032720704170955553}
   m_Layer: 0
   m_Name: Score_Panel
   m_TagString: Untagged
@@ -544,6 +545,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 2
   m_VerticalFit: 0
+--- !u!114 &2032720704170955553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764463098384450719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbd666143eb40d44a8ebc39c7014604d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScorePulse
+  seconds: 0.3
+  extraScale: 0.2
 --- !u!1 &3064274029192963649
 GameObject:
   m_ObjectHideFlags: 0

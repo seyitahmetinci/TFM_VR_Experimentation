@@ -20,3 +20,5 @@ quarter second), then a shimmering tail made with a small reverb that fades out 
 Plays when a target appears.
 In the spatial sound round it comes from the target (3D); in the other rounds the same sound
 is played flat, at volume 0.5 (see TargetSpawnSounds).
+
+TargetHitDing.wav: made by code for this project (three bell-like tones at 1568, 2349 and 3136 Hz, 0.5 s, fast decay). No external sounds or licences involved. Plays together with TargetHit.wav when a target is hit.
