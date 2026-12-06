@@ -43,11 +43,10 @@ public class GameOverScreen : MonoBehaviour
                 };
                 navigationRoundResults.StringChanged += ShowNavigationResults;
                 break;
-            case GameType.None:
-                Debug.LogError($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
-                break;
+
+            // None (a game forgot to set PreviousGame) or a new game that has no panel here yet
             default:
-                Debug.LogWarning($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
+                Debug.LogError($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
                 break;
         }
     }
