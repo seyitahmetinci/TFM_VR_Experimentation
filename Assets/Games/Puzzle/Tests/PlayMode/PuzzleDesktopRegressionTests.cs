@@ -204,14 +204,24 @@ namespace TFM.Puzzle.Tests.PlayMode
             yield return new WaitForSeconds(0.3f); // the placed hats settle
             Physics.SyncTransforms();
 
+            Vector3 onTheStand = hats["PoliceCap"].transform.position;
+            Vector3 start = startPositions["PoliceCap"];
             PuzzleSceneProbe.Call(button, "ManualPress");
 
-            // The wrong hat waits 1.5 s on its stand so the player sees it, and then goes back to where it started
-            yield return new WaitForSeconds(2.5f);
+            // The wrong hat waits 1.5 s on its stand so the player sees it, and then glides back (0.6 s) to where it started
+            yield return new WaitForSeconds(1.8f);
+
+            Vector3 halfway = hats["PoliceCap"].transform.position;
+            Assert.Greater(Vector3.Distance(halfway, onTheStand), 0.05f, "half way, the hat has left the stand");
+            Assert.Greater(Vector2.Distance(new Vector2(halfway.x, halfway.z), new Vector2(start.x, start.z)), 0.05f, "half way, the hat has not arrived yet");
+            Assert.IsFalse(hats["PoliceCap"].GetComponentInChildren<Collider>().enabled, "a gliding hat cannot be grabbed or bump the others");
+
+            yield return new WaitForSeconds(1.0f);
 
             Vector3 police = hats["PoliceCap"].transform.position;
-            Vector3 start = startPositions["PoliceCap"];
             Assert.Less(Vector2.Distance(new Vector2(police.x, police.z), new Vector2(start.x, start.z)), 0.05f, "the wrong hat is back at its start");
+            Assert.IsTrue(hats["PoliceCap"].GetComponentInChildren<Collider>().enabled, "the hat can be grabbed again once it is back");
+            Assert.IsFalse(hats["PoliceCap"].GetComponent<Rigidbody>().isKinematic, "the hat is under physics again");
             Assert.IsTrue(StandHolds("Crown", "Crown"), "the right hat stays on its stand");
             StringAssert.DoesNotContain("PUZZLE COMPLETADO", LogOfThisRun());
         }

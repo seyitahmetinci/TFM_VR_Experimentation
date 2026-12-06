@@ -23,6 +23,9 @@ public class CheckHatsOnTouch : MonoBehaviour
     [Tooltip("Seconds the wrong hats stay on their stands, so the player sees the result, before they go back to where they started (0 = at once)")]
     public float wrongHatsReturnDelay = 1.5f;
 
+    [Tooltip("Seconds the wrong hats take to glide back to where they started (0 = they jump there at once)")]
+    public float wrongHatsGlideSeconds = 0.6f;
+
     // Announcements for whoever wants to react (sounds, lights, particles, ...)
     public event System.Action Pressed;                  // every press that is accepted (not during the cooldown)
     public event System.Action CheckPassed;              // all hats are right
@@ -33,6 +36,7 @@ public class CheckHatsOnTouch : MonoBehaviour
     private Dictionary<GameObject, Quaternion> initialHatRotations;
     private readonly CheckPressRule pressRule = new CheckPressRule();
     private bool wrongHatsAreReturning;
+    private readonly HatGlideHome glideHome = new HatGlideHome();
 
     void Reset()
     {
@@ -144,10 +148,18 @@ public class CheckHatsOnTouch : MonoBehaviour
     // The wrong hats stay where they are for a moment, so the player sees which ones were wrong, and then go back
     private IEnumerator ReturnWrongHats()
     {
+        // Presses are ignored from now until the hats are back
+        wrongHatsAreReturning = true;
+
         if (wrongHatsReturnDelay > 0f)
-        {
-            wrongHatsAreReturning = true;
             yield return new WaitForSeconds(wrongHatsReturnDelay);
+
+        // The hats nobody is holding glide back; the others (and every hat, when the glide is 0) jump in the first pass
+        if (wrongHatsGlideSeconds > 0f)
+        {
+            StartGlidingWrongHatsHome();
+            while (glideHome.Advance(Time.deltaTime))
+                yield return null;
         }
 
         // FIRST PASS: same as original
@@ -205,6 +217,21 @@ public class CheckHatsOnTouch : MonoBehaviour
 
             if (!IsInItsOwnStand(hat, correctHatNames))
                 ReturnToStart(hat);
+        }
+    }
+
+    private void StartGlidingWrongHatsHome()
+    {
+        string[] correctHatNames = CorrectHatNamesOfTheStands();
+
+        foreach (GameObject hat in hats)
+        {
+            if (hat == null) continue;
+            if (!initialHatPositions.ContainsKey(hat) || !initialHatRotations.ContainsKey(hat)) continue;
+            if (IsInItsOwnStand(hat, correctHatNames)) continue;
+            if (HatGlideHome.IsHeld(hat)) continue;
+
+            glideHome.Begin(hat, initialHatPositions[hat], initialHatRotations[hat], wrongHatsGlideSeconds);
         }
     }
 
