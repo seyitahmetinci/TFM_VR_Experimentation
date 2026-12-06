@@ -274,9 +274,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         else
         {
             // Normal drop in world with optional forward boost
-            var rb = held.GetComponent<Rigidbody>();
-            if (rb != null && cam != null && dropForwardBoost > 0f)
-                rb.linearVelocity = cam.transform.forward * dropForwardBoost;
+            if (cam != null && dropForwardBoost > 0f)
+                HatBody.Push(held.gameObject, cam.transform.forward * dropForwardBoost);
         }
 
         FinishRelease();
