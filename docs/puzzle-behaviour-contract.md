@@ -38,7 +38,7 @@ Rules marked **[run]** were observed in the Desktop runs of section 4. The other
 
 | # | Rule | Where |
 |---|---|---|
-| 1 | At scene start `PuzzleLogsManager` opens `Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt` (name and folder are set in the scene). If the file exists, it appends `--- NUEVA SESION ---` and the date; if not, it writes a header. Then it writes `=== INICIO DEL PUZZLE ===`, the start time, `Objetivo: Colocar 5 sombreros en sus stands correctos` and a blank line. **[run]** | `PuzzleLogsManager.Start`, `CrearArchivoLog`, `IniciarJuego` |
+| 1 | At scene start `PuzzleLogsManager` opens `Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt` (name and folder are set in the scene). If the file exists, it appends `--- NUEVA SESION ---` and the date; if not, it writes a header. Then it writes `=== INICIO DEL PUZZLE ===`, the start time, `Objetivo: Colocar 5 sombreros en sus stands correctos` and a blank line. **[run]** | `PuzzleLogsManager.Start`, `CreateLogFile`, `StartGame` |
 | 2 | The rig is chosen after one frame: VR uses the rig already in the scene; Desktop with `V2_Larga_Distancia` active uses the long-distance Desktop rig; any other Desktop case uses the short one. **[run]** | `SceneRigInstaller_Puzzle` |
 | 3 | Picking up a hat logs `AGARRE - Sombrero '<name>' agarrado` and, if the hat has a clue, `PISTA - ...`. All clue panels are hidden and only that hat's panel is shown. **[run]** | `ShowClueOnGrab.HandleGrab`, the two Desktop grabbers |
 | 4 | The first pickup time of each hat is remembered once and never replaced. | `PuzzleLogsManager.RegistrarAgarreSombrero` |
