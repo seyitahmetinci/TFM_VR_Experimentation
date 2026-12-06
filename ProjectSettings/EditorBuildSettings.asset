@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Games/Puzzle/Scenes/PuzzleScene.unity
     guid: 02a6ed3335870e4428eaa0473ba61dfb
   - enabled: 1
-    path: Assets/Scenes/GameOverScene.unity
+    path: Assets/Menu/GameOver/GameOverScene.unity
     guid: d65fc8c87883ddd46b9b7785c92df98e
   - enabled: 1
     path: Assets/Scenes/ExperimenterClientScene.unity
