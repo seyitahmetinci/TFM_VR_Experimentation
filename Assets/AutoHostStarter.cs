@@ -13,9 +13,12 @@ public class AutoHostStarter : MonoBehaviour
             transport.ConnectionData.Address = "0.0.0.0";
             transport.ConnectionData.Port = 7777;
 
-            NetworkManager.Singleton.StartHost();
+            bool started = NetworkManager.Singleton.StartHost();
 
-            Debug.Log("LAN Host started automatically.");
+            if (started)
+                Debug.Log("LAN Host started automatically.");
+            else
+                Debug.LogError("LAN Host could not start (is port 7777 used by another program?). No player will be created.");
         }
     }
 }

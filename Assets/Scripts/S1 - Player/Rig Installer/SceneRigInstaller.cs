@@ -12,7 +12,10 @@ public class SceneRigInstaller : NetworkBehaviour
     void Install()
     {
         if (!NetworkManager.Singleton.IsHost)
+        {
+            Debug.LogError("No player rig was created because the network host is not running.");
             return;
+        }
 
         var mode = GameSettings.Instance.CurrentMode;
 
