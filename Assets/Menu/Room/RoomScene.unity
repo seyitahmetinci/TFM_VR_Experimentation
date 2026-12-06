@@ -21023,6 +21023,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1607182231250362894, guid: 326a13103f95f7549bbe88807709218f, type: 3}
+      propertyPath: desktopScreenHeight
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 1651939640456914827, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -21170,6 +21174,10 @@ PrefabInstance:
     - target: {fileID: 1972807035261322604, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2104844879606379987, guid: 326a13103f95f7549bbe88807709218f, type: 3}
+      propertyPath: desktopScreenHeight
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 2230918625490603977, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -22779,6 +22787,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7229533036711154792, guid: 326a13103f95f7549bbe88807709218f, type: 3}
+      propertyPath: desktopScreenHeight
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 7269127948814198834, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_fontSize
       value: 7.5
@@ -22914,6 +22926,10 @@ PrefabInstance:
     - target: {fileID: 7758589316394516304, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_PixelsPerUnitMultiplier
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7837927585017308966, guid: 326a13103f95f7549bbe88807709218f, type: 3}
+      propertyPath: desktopScreenHeight
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 7871602404623139255, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_AnchorMax.x
