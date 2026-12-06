@@ -165,6 +165,38 @@ namespace TFM.Puzzle.Tests.PlayMode
             Assert.Greater(scored, released, "ACIERTO comes after SUELTA");
         }
 
+        // The hat that can be picked up lights up; it goes back to normal when the player looks away or takes it
+        [UnityTest]
+        public IEnumerator AimingAtAHat_BrightensItAndLookingAwayOrPickingItUpRestoresIt()
+        {
+            var grabber = PuzzleSceneProbe.ActiveComponent("DesktopGrabber");
+            var cam = PuzzleSceneProbe.Get<Camera>(grabber, "cam");
+            var crown = hats["Crown"].GetComponentInChildren<Renderer>();
+
+            // the first-person controller puts the camera back every frame, so it is switched off while the test aims the camera
+            ((Behaviour)PuzzleSceneProbe.ActiveComponent("DesktopFirstPersonController")).enabled = false;
+
+            Color original = crown.sharedMaterials[0].GetColor("_BaseColor");
+
+            Vector3 hat = hats["Crown"].transform.position + Vector3.up * 0.05f;
+            Vector3 beside = new Vector3(0.3f, 0.1f, 0f);
+            cam.transform.SetPositionAndRotation(hat + beside, Quaternion.LookRotation(-beside));
+            yield return new WaitForSeconds(0.4f);
+
+            Color lit = BaseColorOnTheRenderer(crown);
+            Assert.Greater(lit.r + lit.g + lit.b, original.r + original.g + original.b, "the aimed-at hat is brighter");
+
+            cam.transform.rotation = Quaternion.LookRotation(Vector3.up);
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsTrue(HasNoHighlight(crown), "looking away restores the hat");
+
+            cam.transform.SetPositionAndRotation(hat + beside, Quaternion.LookRotation(-beside));
+            yield return new WaitForSeconds(0.3f);
+            PuzzleSceneProbe.Call(grabber, "TryPickup");
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(HasNoHighlight(crown), "a hat in the hand is not highlighted");
+        }
+
         [UnityTest]
         public IEnumerator Check_WithARightAndAWrongHat_SendsTheWrongOneBackAndKeepsTheRightOne()
         {
@@ -212,6 +244,27 @@ namespace TFM.Puzzle.Tests.PlayMode
         private bool StandHolds(string standOfHat, string hatName)
         {
             return (bool)PuzzleSceneProbe.Call(stands[standOfHat], "HoldsHat", hats[hatName]);
+        }
+
+        // The colour the highlight puts on the first material of a renderer
+        private static Color BaseColorOnTheRenderer(Renderer target)
+        {
+            var block = new MaterialPropertyBlock();
+            target.GetPropertyBlock(block, 0);
+            return block.GetColor("_BaseColor");
+        }
+
+        // True when no material of the renderer carries a colour override
+        private static bool HasNoHighlight(Renderer target)
+        {
+            var block = new MaterialPropertyBlock();
+            for (int i = 0; i < target.sharedMaterials.Length; i++)
+            {
+                target.GetPropertyBlock(block, i);
+                if (!block.isEmpty) return false;
+            }
+
+            return true;
         }
 
         // The names of the clue panels that are on now (the children of CluesPanels)

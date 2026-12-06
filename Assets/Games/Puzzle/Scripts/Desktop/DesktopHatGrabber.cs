@@ -35,6 +35,9 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // shows where the held hat would go on the stand being aimed at
     private readonly StandGhostHover ghostHover = new StandGhostHover();
 
+    // lights up the hat that can be picked up
+    private readonly HatAimHighlight hatHighlight = new HatAimHighlight();
+
     // the hat in the hand is hidden while the ghost shows, so the two are never on screen together
     private bool heldHidden;
 
@@ -80,12 +83,16 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         listenedStands = new HatStandTrigger[0];
 
         glideStand = null;
+        hatHighlight.Clear();
         ghostHover.Clear();
         SetHeldVisible(true);
     }
 
     protected virtual void Update()
     {
+        // with the hands empty, the hat that can be picked up lights up
+        hatHighlight.Update(held == null ? FindHatInFront()?.gameObject : null, Time.time, Time.deltaTime);
+
         if (held == null) return;
 
         if (glideStand != null)
@@ -188,17 +195,23 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         return held != null && held.gameObject == hat;
     }
 
-    protected void TryPickup()
+    // The hat the camera is aimed at and could pick up, or null
+    protected XRGrabInteractable FindHatInFront()
     {
-        if (cam == null) return;
+        if (cam == null) return null;
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
         if (!Physics.Raycast(ray, out RaycastHit hit, pickupRange, pickupMask, QueryTriggerInteraction.Ignore))
-            return;
+            return null;
 
-        if (!hit.collider.CompareTag("Hat")) return;
+        if (!hit.collider.CompareTag("Hat")) return null;
 
-        var grab = hit.collider.GetComponentInParent<XRGrabInteractable>();
+        return hit.collider.GetComponentInParent<XRGrabInteractable>();
+    }
+
+    protected void TryPickup()
+    {
+        var grab = FindHatInFront();
         if (grab == null) return;
 
         // Take manual control: the Desktop player carries the hat, not the XR interactor

@@ -186,6 +186,7 @@ own) and `HatStandTrigger.cs`; the steps are in [changes.md](changes.md).
 | D10 | The crosshair stays visible while holding. In the long variant it turns yellow when a stand is aimed at. | `DesktopLongDistanceGrabber` |
 | D11 | Settings on the grabber (all rigs): `flyToHandSeconds` and `glideToStandSeconds` (0 = instant), `pickupRange`, `standMaxDistance`, `standLayerMask`. | `DesktopHatGrabber` |
 | D12 | Since 6 December the short-distance Desktop player walks at 2.0 m/s and sprints at 3.5 m/s (it was 3.5 and 6.0, which felt too fast in the small room). The long-distance Desktop player does not walk (speed 0). Mouse sensitivity is 0.06 in both. Settings on `Desktop Rig - Puzzle Game.prefab`. **Walking time to a hat or the table is longer than in data recorded before 6 December.** | `DesktopFirstPersonController` (`walkSpeed`, `sprintSpeed`) |
+| D13 | With the hands empty, the hat the camera is aimed at and could pick up (inside the pick-up range) gets brighter, with a soft pulse, so it is clear it can be taken. It goes back to normal when the player looks away or picks it up. Only the look changes: nothing is written to the log and no material asset is edited. | `HatAimHighlight`, `DesktopHatGrabber.FindHatInFront` |
 
 ## 7. VR interaction since 5 December 2026
 
