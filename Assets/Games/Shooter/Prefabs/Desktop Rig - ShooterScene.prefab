@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 5038476666523663422}
   - component: {fileID: 4514998015484419750}
   - component: {fileID: 4497872447437042726}
+  - component: {fileID: 388060262276738601}
   m_Layer: 0
   m_Name: Desktop Rig - ShooterScene
   m_TagString: Player
@@ -409,6 +410,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &388060262276738601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109950894710080233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55b6c23a90fe0ed4ab04a3f7c688e236, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraRecoil
+  cameraToKick: {fileID: 936408822729585898}
+  kickDegrees: 1.5
+  kickSeconds: 0.03
+  returnSeconds: 0.22
 --- !u!1 &332354560657428581
 GameObject:
   m_ObjectHideFlags: 0
