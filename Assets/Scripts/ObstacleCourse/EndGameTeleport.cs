@@ -10,11 +10,11 @@ public class EndGameTeleport : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Asegurarse de que el objeto que entra es el XR Rig o un Controlador VR
+        // Only the player (XR rig or a VR controller) counts
         if ((other.CompareTag("Player") || other.GetComponent<XRController>()) && !isTeleporting)
         {
-            // Detener cronómetro y registrar finalización
-            Cronometer cronometer = FindObjectOfType<Cronometer>();
+            // Stop the timer; it also writes the end of the course to the log
+            Cronometer cronometer = FindFirstObjectByType<Cronometer>();
             if (cronometer != null)
             {
                 cronometer.DetenerCronometro();
@@ -22,7 +22,7 @@ public class EndGameTeleport : MonoBehaviour
 
             if (!string.IsNullOrEmpty(sceneToLoad))
             {
-                StartCoroutine(TeleportAfterDelay(1f)); // Espera 1 segundo antes de teletransportar
+                StartCoroutine(TeleportAfterDelay(1f)); // Wait 1 second before loading the next scene
             }
         }
     }
