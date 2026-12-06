@@ -1,8 +1,6 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class GameOverScreen : MonoBehaviour
 {
@@ -10,14 +8,8 @@ public class GameOverScreen : MonoBehaviour
     [SerializeField] TMP_Text scoreText;            // today's hidden Score_text
     [SerializeField] TMP_Text navigationResultText; // the label inside the Navigation panel
 
-    [Header("Navigation round labels (table Text_Contens)")]
-    [SerializeField] LocalizedString guidedRoundLabel = new LocalizedString("Text_Contens", "NavigationGuidedRound");
-    [SerializeField] LocalizedString unguidedRoundLabel = new LocalizedString("Text_Contens", "NavigationUnguidedRound");
-
-    string guidedRoundText = "Guided round";
-    string unguidedRoundText = "Unguided round";
-    string guidedRoundTime;
-    string unguidedRoundTime;
+    // The table entry reads "Guided round: {0}" and "Unguided round: {1}" on two lines; the two times fill {0} and {1}
+    [SerializeField] LocalizedString navigationRoundResults = new LocalizedString("Text_Contens", "NavigationRoundResults");
 
     void Start()
     {
@@ -44,11 +36,12 @@ public class GameOverScreen : MonoBehaviour
 
             case GameType.Navigation:
                 navigationPanel.SetActive(true);
-                guidedRoundTime = FormatNavigationDuration(tracker.navigationRound1Seconds);
-                unguidedRoundTime = FormatNavigationDuration(tracker.navigationRound2Seconds);
-                ShowNavigationResults();
-                LoadLabel(guidedRoundLabel, text => guidedRoundText = text);
-                LoadLabel(unguidedRoundLabel, text => unguidedRoundText = text);
+                navigationRoundResults.Arguments = new object[]
+                {
+                    FormatNavigationDuration(tracker.navigationRound1Seconds),
+                    FormatNavigationDuration(tracker.navigationRound2Seconds)
+                };
+                navigationRoundResults.StringChanged += ShowNavigationResults;
                 break;
             case GameType.None:
                 Debug.LogError($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
@@ -59,27 +52,15 @@ public class GameOverScreen : MonoBehaviour
         }
     }
 
-    void ShowNavigationResults()
+    // Called by the localization system when the text is ready, and again whenever the language changes
+    void ShowNavigationResults(string text)
     {
-        navigationResultText.text =
-            $"{guidedRoundText}: {guidedRoundTime}\n" +
-            $"{unguidedRoundText}: {unguidedRoundTime}";
+        navigationResultText.text = text;
     }
 
-    /// <summary>
-    /// Asks the table for a label; when it arrives the results are shown again with it.
-    /// If the table has no answer, the English text above stays.
-    /// </summary>
-    void LoadLabel(LocalizedString source, Action<string> store)
+    void OnDestroy()
     {
-        var handle = source.GetLocalizedStringAsync();
-        handle.Completed += op =>
-        {
-            if (op.Status != AsyncOperationStatus.Succeeded || string.IsNullOrEmpty(op.Result)) return;
-
-            store(op.Result);
-            ShowNavigationResults();
-        };
+        navigationRoundResults.StringChanged -= ShowNavigationResults;
     }
 
     /// <summary>mm:ss</summary>

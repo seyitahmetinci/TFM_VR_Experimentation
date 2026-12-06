@@ -119,12 +119,8 @@ MonoBehaviour:
     m_Key: Eye_Control_Text
     m_Metadata:
       m_Items: []
-  - m_Id: 204508555627958272
-    m_Key: NavigationGuidedRound
-    m_Metadata:
-      m_Items: []
-  - m_Id: 204508555682484224
-    m_Key: NavigationUnguidedRound
+  - m_Id: 204518235750240256
+    m_Key: NavigationRoundResults
     m_Metadata:
       m_Items: []
   m_Metadata:

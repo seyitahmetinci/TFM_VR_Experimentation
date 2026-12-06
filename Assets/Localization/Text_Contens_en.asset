@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: a026a915677ead84085f5c652bb332e7, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 4089832662371926118
   m_TableData:
   - m_Id: 2149378555904
     m_Localized: Basic Version
@@ -129,14 +130,19 @@ MonoBehaviour:
     m_Localized: Eye Control
     m_Metadata:
       m_Items: []
-  - m_Id: 204508555627958272
-    m_Localized: Guided round
+  - m_Id: 204518235750240256
+    m_Localized: 'Guided round: {0}
+
+      Unguided round: {1}'
     m_Metadata:
-      m_Items: []
-  - m_Id: 204508555682484224
-    m_Localized: Unguided round
-    m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 4089832662371926118
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 4089832662371926118
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 204518235750240256
