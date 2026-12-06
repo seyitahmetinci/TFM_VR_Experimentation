@@ -127,6 +127,14 @@ MonoBehaviour:
     m_Localized: Control por Mirada
     m_Metadata:
       m_Items: []
+  - m_Id: 204508555627958272
+    m_Localized: Ronda guiada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 204508555682484224
+    m_Localized: "Ronda sin gu\xEDa"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

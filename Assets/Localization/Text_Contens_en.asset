@@ -129,6 +129,14 @@ MonoBehaviour:
     m_Localized: Eye Control
     m_Metadata:
       m_Items: []
+  - m_Id: 204508555627958272
+    m_Localized: Guided round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 204508555682484224
+    m_Localized: Unguided round
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

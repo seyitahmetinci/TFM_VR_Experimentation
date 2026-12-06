@@ -1,11 +1,23 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class GameOverScreen : MonoBehaviour
 {
     [SerializeField] GameObject shootGamePanel, obstacleCoursePanel, puzzlePanel, navigationPanel;
     [SerializeField] TMP_Text scoreText;            // today's hidden Score_text
     [SerializeField] TMP_Text navigationResultText; // the label inside the Navigation panel
+
+    [Header("Navigation round labels (table Text_Contens)")]
+    [SerializeField] LocalizedString guidedRoundLabel = new LocalizedString("Text_Contens", "NavigationGuidedRound");
+    [SerializeField] LocalizedString unguidedRoundLabel = new LocalizedString("Text_Contens", "NavigationUnguidedRound");
+
+    string guidedRoundText = "Guided round";
+    string unguidedRoundText = "Unguided round";
+    string guidedRoundTime;
+    string unguidedRoundTime;
 
     void Start()
     {
@@ -32,9 +44,11 @@ public class GameOverScreen : MonoBehaviour
 
             case GameType.Navigation:
                 navigationPanel.SetActive(true);
-                navigationResultText.text =
-                    $"Guided round: {FormatNavigationDuration(tracker.navigationRound1Seconds)}\n" +
-                    $"Unguided round: {FormatNavigationDuration(tracker.navigationRound2Seconds)}";
+                guidedRoundTime = FormatNavigationDuration(tracker.navigationRound1Seconds);
+                unguidedRoundTime = FormatNavigationDuration(tracker.navigationRound2Seconds);
+                ShowNavigationResults();
+                LoadLabel(guidedRoundLabel, text => guidedRoundText = text);
+                LoadLabel(unguidedRoundLabel, text => unguidedRoundText = text);
                 break;
             case GameType.None:
                 Debug.LogError($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
@@ -43,6 +57,29 @@ public class GameOverScreen : MonoBehaviour
                 Debug.LogWarning($"[GameOverScreen] Unknown previous scene: '{tracker.PreviousGame}'");
                 break;
         }
+    }
+
+    void ShowNavigationResults()
+    {
+        navigationResultText.text =
+            $"{guidedRoundText}: {guidedRoundTime}\n" +
+            $"{unguidedRoundText}: {unguidedRoundTime}";
+    }
+
+    /// <summary>
+    /// Asks the table for a label; when it arrives the results are shown again with it.
+    /// If the table has no answer, the English text above stays.
+    /// </summary>
+    void LoadLabel(LocalizedString source, Action<string> store)
+    {
+        var handle = source.GetLocalizedStringAsync();
+        handle.Completed += op =>
+        {
+            if (op.Status != AsyncOperationStatus.Succeeded || string.IsNullOrEmpty(op.Result)) return;
+
+            store(op.Result);
+            ShowNavigationResults();
+        };
     }
 
     /// <summary>mm:ss</summary>
