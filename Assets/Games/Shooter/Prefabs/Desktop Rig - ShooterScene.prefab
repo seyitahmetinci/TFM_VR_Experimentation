@@ -7735,6 +7735,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8057460697526235609, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 724250937293569208}
+    - targetCorrespondingSourceObject: {fileID: 3354079399026712615, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5208788242757894517}
   m_SourcePrefab: {fileID: 100100000, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
 --- !u!4 &992059943266641822 stripped
 Transform:
@@ -7766,6 +7769,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 95217445286241768, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
   m_PrefabInstance: {fileID: 6279929344026738604}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8767064841798197131 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3354079399026712615, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
+  m_PrefabInstance: {fileID: 6279929344026738604}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5208788242757894517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8767064841798197131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2a4711537c60b14586c162024faeeac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RevolverHammer
+  cockedDegrees: -35
+  fallSeconds: 0.04
+  holdSeconds: 0.05
+  cockSeconds: 0.16
+  hingePoint: {x: 0.0012, y: 0.03, z: -0.04}
 --- !u!1001 &6333046304821755270
 PrefabInstance:
   m_ObjectHideFlags: 0
