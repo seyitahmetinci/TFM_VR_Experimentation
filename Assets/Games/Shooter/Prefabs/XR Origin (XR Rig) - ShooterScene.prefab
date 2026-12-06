@@ -889,14 +889,14 @@ MonoBehaviour:
   m_text: Time Left
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
-  m_sharedMaterial: {fileID: 4765412932135755916, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
+  m_sharedMaterial: {fileID: -8177447533800417070, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.99, g: 0.91, b: 0.7, a: 1}
+  m_fontColor: {r: 1, g: 0.94, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -913,8 +913,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.5
-  m_fontSizeBase: 13.5
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1051,14 +1051,14 @@ MonoBehaviour:
   m_text: 'To Shoot: Look at the Target'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
-  m_sharedMaterial: {fileID: 4765412932135755916, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
+  m_sharedMaterial: {fileID: -8177447533800417070, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.99, g: 0.91, b: 0.7, a: 1}
+  m_fontColor: {r: 1, g: 0.94, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1075,8 +1075,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.5
-  m_fontSizeBase: 13.5
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2679,14 +2679,14 @@ MonoBehaviour:
   m_text: 'To Shoot: Press the Trigger Button'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
-  m_sharedMaterial: {fileID: 4765412932135755916, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
+  m_sharedMaterial: {fileID: -8177447533800417070, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.99, g: 0.91, b: 0.7, a: 1}
+  m_fontColor: {r: 1, g: 0.94, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2703,8 +2703,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.5
-  m_fontSizeBase: 13.5
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7751,14 +7751,14 @@ MonoBehaviour:
   m_text: 'To Shoot: Say "Shoot"'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
-  m_sharedMaterial: {fileID: 4765412932135755916, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
+  m_sharedMaterial: {fileID: -8177447533800417070, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.99, g: 0.91, b: 0.7, a: 1}
+  m_fontColor: {r: 1, g: 0.94, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7775,8 +7775,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.5
-  m_fontSizeBase: 13.5
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7962,14 +7962,14 @@ MonoBehaviour:
   m_text: Score
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
-  m_sharedMaterial: {fileID: 4765412932135755916, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
+  m_sharedMaterial: {fileID: -8177447533800417070, guid: 32e7ffbe93acdbb46a20faa0bca00d66, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.99, g: 0.91, b: 0.7, a: 1}
+  m_fontColor: {r: 1, g: 0.94, b: 0.76, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7986,8 +7986,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.5
-  m_fontSizeBase: 13.5
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
