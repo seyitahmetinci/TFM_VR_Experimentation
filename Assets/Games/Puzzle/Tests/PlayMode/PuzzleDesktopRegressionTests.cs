@@ -101,6 +101,33 @@ namespace TFM.Puzzle.Tests.PlayMode
             Assert.Greater(scored, released, "ACIERTO comes after SUELTA");
         }
 
+        // The hat in the hand is hidden while a free stand is aimed at (the stand shows its ghost instead), and visible again when looking away
+        [UnityTest]
+        public IEnumerator HatInTheHand_IsHiddenWhileAimingAtAFreeStandAndVisibleAgainWhenLookingAway()
+        {
+            var grabber = PuzzleSceneProbe.ActiveComponent("DesktopGrabber");
+            var cam = PuzzleSceneProbe.Get<Camera>(grabber, "cam");
+            ((Behaviour)PuzzleSceneProbe.ActiveComponent("DesktopFirstPersonController")).enabled = false;
+            var crownRenderer = hats["Crown"].GetComponentInChildren<Renderer>();
+
+            Vector3 hat = hats["Crown"].transform.position + Vector3.up * 0.05f;
+            Vector3 beside = new Vector3(0.3f, 0.1f, 0f);
+            cam.transform.SetPositionAndRotation(hat + beside, Quaternion.LookRotation(-beside));
+            PuzzleSceneProbe.Call(grabber, "TryPickup");
+            yield return new WaitForSeconds(0.4f); // the hat flies to the hand
+            Assert.IsTrue(crownRenderer.enabled, "the hat in the hand is visible while no stand is aimed at");
+
+            Vector3 snap = PuzzleSceneProbe.Get<Vector3>(stands["Crown"], "SnapPosition");
+            Vector3 before = new Vector3(0f, 0.15f, -0.5f);
+            cam.transform.SetPositionAndRotation(snap + before, Quaternion.LookRotation(-before));
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(crownRenderer.enabled, "the hat in the hand is hidden while the stand shows its ghost");
+
+            cam.transform.rotation = Quaternion.LookRotation(Vector3.up);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(crownRenderer.enabled, "the hat is visible again when looking away from the stand");
+        }
+
         // The hat that can be picked up lights up; it goes back to normal when the player looks away or takes it
         [UnityTest]
         public IEnumerator AimingAtAHat_BrightensItAndLookingAwayOrPickingItUpRestoresIt()

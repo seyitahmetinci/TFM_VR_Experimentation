@@ -39,7 +39,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     private readonly HatAimHighlight hatHighlight = new HatAimHighlight();
 
     // the hat in the hand is hidden while the ghost shows, so the two are never on screen together
-    private bool heldHidden;
+    private readonly HatVisibility heldVisibility = new HatVisibility();
 
     // the stands this grabber listens to (HatSnapped) while it is enabled
     private HatStandTrigger[] listenedStands = new HatStandTrigger[0];
@@ -110,12 +110,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
 
     void SetHeldVisible(bool visible)
     {
-        if (held == null || heldHidden == !visible) return;
-
-        foreach (var hatRenderer in held.GetComponentsInChildren<Renderer>())
-            hatRenderer.enabled = visible;
-
-        heldHidden = !visible;
+        if (held == null) return;
+        heldVisibility.Set(held.gameObject, visible);
     }
 
     // How the hat is turned in the hand: upright, facing the player, the same as it will sit on a stand
