@@ -1,2 +1,0 @@
-GroundDirt.png and GroundTracks.png: drawn by code for this project (soft dust patch and two wheel ruts from noise). No external pictures or licences involved.
-Used by the flat ground decals around the shooting plaza (see GroundDetail in ShooterScene).
