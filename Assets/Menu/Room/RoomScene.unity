@@ -191,7 +191,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -364,7 +365,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6599998, guid: 777d150aa6d8e1d48bcaea831bed7072, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -446,7 +448,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6587012, guid: 8b5797a18349fb546be8acddc71151ff, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -565,7 +568,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -742,7 +746,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1001,7 +1006,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1416,7 +1422,10 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6528180, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6525426, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6590858, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1494,7 +1503,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1859,6 +1869,7 @@ MonoBehaviour:
   frame: {fileID: 931499784}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &178224590
 PrefabInstance:
@@ -2297,7 +2308,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6554534, guid: e15828603e27c5e42b39860e4f55da70, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -2726,7 +2738,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2928,7 +2941,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6594656, guid: d78f2ba16003e6e4681b4702d6dcb72e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2994,7 +3008,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6586086, guid: 0759e5b8616fa854dbb807a3ac19ec2b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3143,6 +3158,7 @@ MonoBehaviour:
   frame: {fileID: 588479989}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &372115364
 GameObject:
@@ -3400,7 +3416,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -4029,6 +4046,7 @@ MonoBehaviour:
   frame: {fileID: 424835450}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &445200746
 GameObject:
@@ -4637,7 +4655,16 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6528180, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6454614, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6462062, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6426982, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6416876, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6427548, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6514390, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6525426, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
+    - {fileID: 6590858, guid: 3fb07e96bb0cae643a28994c86ddc64e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -4707,7 +4734,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6586086, guid: 0759e5b8616fa854dbb807a3ac19ec2b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5099,7 +5127,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5177,7 +5206,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6482166, guid: ce9f6338cd38cc242ae7ba54eb5ca686, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5255,7 +5285,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5408,7 +5439,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5486,7 +5518,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6587012, guid: 8b5797a18349fb546be8acddc71151ff, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -5605,7 +5638,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -5893,6 +5927,7 @@ MonoBehaviour:
   frame: {fileID: 321685026}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &583703444
 PrefabInstance:
@@ -5962,7 +5997,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6389,7 +6425,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6459,7 +6496,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6516002, guid: 1759eacdee08e12408d757d50755a6d0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6529,7 +6567,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6571476, guid: 7e2e8028213a4834fa8f2991bdefe708, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6674,7 +6713,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6571476, guid: 7e2e8028213a4834fa8f2991bdefe708, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6839,7 +6879,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -6992,7 +7033,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -7248,7 +7290,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -7410,6 +7453,7 @@ MonoBehaviour:
   frame: {fileID: 145804536}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &758145538 stripped
 GameObject:
@@ -7436,6 +7480,7 @@ MonoBehaviour:
   frame: {fileID: 1676616040}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &758946445
 PrefabInstance:
@@ -7623,7 +7668,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6593864, guid: 814f2f52d8dd87948a0fba9364aa412b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -7824,7 +7870,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6430656, guid: 104703105626daa4f8b3f24af487d01d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -7906,7 +7953,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -8169,6 +8217,7 @@ MonoBehaviour:
   frame: {fileID: 838894092}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &841970082
 PrefabInstance:
@@ -8230,7 +8279,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6586086, guid: 0759e5b8616fa854dbb807a3ac19ec2b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -8422,7 +8472,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -9019,7 +9070,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6580194, guid: 6456a4784f31cab439d29b7e3bb286a4, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -9274,7 +9326,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -9765,7 +9818,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6586086, guid: 0759e5b8616fa854dbb807a3ac19ec2b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -9800,6 +9854,7 @@ MonoBehaviour:
   frame: {fileID: 967721693}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &1045454617 stripped
 GameObject:
@@ -9826,6 +9881,7 @@ MonoBehaviour:
   frame: {fileID: 630299529}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &1045720412
 GameObject:
@@ -9949,7 +10005,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -10015,7 +10072,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6519788, guid: 9d79238e340446545b920b58f2cd9574, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -10238,7 +10296,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6593864, guid: 814f2f52d8dd87948a0fba9364aa412b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -10459,7 +10518,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -10557,7 +10617,9 @@ PrefabInstance:
       propertyPath: character
       value: 
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6599258, guid: 2d927feb0fbf1a7429c095369d395de7, type: 3}
+    - {fileID: 6554958, guid: 2d927feb0fbf1a7429c095369d395de7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -10821,7 +10883,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6554534, guid: e15828603e27c5e42b39860e4f55da70, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -10924,7 +10987,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6419088, guid: cd918f355f278d740a893b9a8b49a85c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -10990,7 +11054,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -11145,6 +11210,7 @@ MonoBehaviour:
   frame: {fileID: 2021685444}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &1294313524
 GameObject:
@@ -11599,7 +11665,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6581012, guid: 9c0a6df65fcfba243abb2cf9260b869f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -11858,7 +11925,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -11924,7 +11992,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -11994,7 +12063,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6586086, guid: 0759e5b8616fa854dbb807a3ac19ec2b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -12159,7 +12229,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6455062, guid: 496fa247adc61d44ebaeaf9d72671287, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -12389,7 +12460,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -12960,7 +13032,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13034,7 +13107,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6587012, guid: 8b5797a18349fb546be8acddc71151ff, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -13195,7 +13269,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6583746, guid: 83a919b0e630c394780833b59a51ab4f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13230,6 +13305,7 @@ MonoBehaviour:
   frame: {fileID: 445200748}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &1525694183
 PrefabInstance:
@@ -13287,7 +13363,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6519788, guid: 9d79238e340446545b920b58f2cd9574, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13365,7 +13442,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13443,7 +13521,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6565700, guid: 2e1b886e9f18d9e43bf1d35ceab0b368, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13560,6 +13639,7 @@ MonoBehaviour:
   frame: {fileID: 2089590751}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &1543483363
 PrefabInstance:
@@ -13613,7 +13693,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6580194, guid: 6456a4784f31cab439d29b7e3bb286a4, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13648,6 +13729,7 @@ MonoBehaviour:
   frame: {fileID: 817271116}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1 &1548251155
 GameObject:
@@ -13783,7 +13865,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -13925,7 +14008,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6501128, guid: 27b528ce18adf6f48bd23431f0fd8f26, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -14072,7 +14156,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6587012, guid: 8b5797a18349fb546be8acddc71151ff, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -14530,6 +14615,7 @@ MonoBehaviour:
   frame: {fileID: 859665535}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &1688370704
 PrefabInstance:
@@ -14779,7 +14865,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6516002, guid: 1759eacdee08e12408d757d50755a6d0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -14845,7 +14932,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15104,7 +15192,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6419088, guid: cd918f355f278d740a893b9a8b49a85c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15474,7 +15563,11 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6583416, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
+    - {fileID: 6574196, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
+    - {fileID: 6550116, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
+    - {fileID: 6504258, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15665,7 +15758,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6586086, guid: 0759e5b8616fa854dbb807a3ac19ec2b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -15735,7 +15829,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6594656, guid: d78f2ba16003e6e4681b4702d6dcb72e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -16334,7 +16429,11 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6583416, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
+    - {fileID: 6574196, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
+    - {fileID: 6550116, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
+    - {fileID: 6504258, guid: d2eb17f175564e84c8ad78ac03232e29, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -16522,7 +16621,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6580194, guid: 6456a4784f31cab439d29b7e3bb286a4, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -16604,7 +16704,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -16740,7 +16841,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6519788, guid: 9d79238e340446545b920b58f2cd9574, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -16917,6 +17019,7 @@ MonoBehaviour:
   frame: {fileID: 395624961}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!1001 &1875189768
 PrefabInstance:
@@ -17051,7 +17154,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6501128, guid: 27b528ce18adf6f48bd23431f0fd8f26, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17117,7 +17221,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6580194, guid: 6456a4784f31cab439d29b7e3bb286a4, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17320,7 +17425,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17417,7 +17523,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6516002, guid: 1759eacdee08e12408d757d50755a6d0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17499,7 +17606,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17774,7 +17882,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6583746, guid: 83a919b0e630c394780833b59a51ab4f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17852,7 +17961,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6574006, guid: ef77650fcc7dfd64a8d614922d90c382, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -17910,7 +18020,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6427996, guid: db49253e161c21440b7ccf6d59865098, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -18054,7 +18165,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -18656,6 +18768,7 @@ MonoBehaviour:
   frame: {fileID: 2123105223}
   restColor: {r: 0.25, g: 0.75, b: 1, a: 0.55}
   litColor: {r: 0.7, g: 1, b: 1, a: 1}
+  litFillColor: {r: 0.7, g: 0.9, b: 1, a: 0.3}
   disabledAlpha: 0.4
 --- !u!224 &2044728189 stripped
 RectTransform:
@@ -18804,7 +18917,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6554534, guid: e15828603e27c5e42b39860e4f55da70, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -18977,7 +19091,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6594656, guid: d78f2ba16003e6e4681b4702d6dcb72e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -19138,7 +19253,8 @@ PrefabInstance:
       propertyPath: m_Shadows.m_Type
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6554534, guid: e15828603e27c5e42b39860e4f55da70, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -19241,7 +19357,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6594656, guid: d78f2ba16003e6e4681b4702d6dcb72e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -19446,7 +19563,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6503652, guid: 548a40efc092c6f408cc4d1691b171cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -19810,7 +19928,8 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596322, guid: 2216270888a4ced48b33b7b5641611e6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
