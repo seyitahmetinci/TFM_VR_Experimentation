@@ -7738,6 +7738,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3354079399026712615, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5208788242757894517}
+    - targetCorrespondingSourceObject: {fileID: 483227593400030367, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4435075457299999254}
   m_SourcePrefab: {fileID: 100100000, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
 --- !u!4 &992059943266641822 stripped
 Transform:
@@ -7764,6 +7767,30 @@ MonoBehaviour:
   chambers: 7
   settleSpeed: 18
   axisPoint: {x: 0.0005, y: 0.0535, z: 0}
+--- !u!1 &5877776513411410739 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 483227593400030367, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
+  m_PrefabInstance: {fileID: 6279929344026738604}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4435075457299999254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877776513411410739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2a4711537c60b14586c162024faeeac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunPartSwing
+  restDegrees: 0
+  shotDegrees: 15
+  toShotSeconds: 0.03
+  holdSeconds: 0.04
+  backSeconds: 0.12
+  hingePoint: {x: 0.0015, y: 0.02297, z: 0.00607}
+  hingeDirection: {x: 1, y: 0, z: 0}
 --- !u!4 &6229759990269680196 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 95217445286241768, guid: 3d6c7430bd21a564489df266ea8864e1, type: 3}
@@ -7786,11 +7813,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a4711537c60b14586c162024faeeac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RevolverHammer
-  cockedDegrees: -35
-  fallSeconds: 0.04
+  restDegrees: -35
+  shotDegrees: 0
+  toShotSeconds: 0.04
   holdSeconds: 0.05
-  cockSeconds: 0.16
+  backSeconds: 0.16
   hingePoint: {x: 0.0012, y: 0.03, z: -0.04}
+  hingeDirection: {x: 1, y: 0, z: 0}
 --- !u!1001 &6333046304821755270
 PrefabInstance:
   m_ObjectHideFlags: 0
