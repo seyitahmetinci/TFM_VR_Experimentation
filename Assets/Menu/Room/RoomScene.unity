@@ -22829,7 +22829,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7229533036711154792, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: desktopScreenHeight
-      value: 0.7
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 7269127948814198834, guid: 326a13103f95f7549bbe88807709218f, type: 3}
       propertyPath: m_fontSize
