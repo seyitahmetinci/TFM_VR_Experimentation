@@ -71,11 +71,12 @@ public class ChoiceRow
         return style.normalColor;
     }
 
+    // An outline (a shadow in all four directions) glows evenly around the button
     private Shadow GetOrAddGlow(GameObject button)
     {
         var glow = button.GetComponent<Shadow>();
         if (glow == null)
-            glow = button.AddComponent<Shadow>();
+            glow = button.AddComponent<UnityEngine.UI.Outline>();
 
         glow.effectColor = style.glowColor;
         glow.effectDistance = style.glowDistance;
