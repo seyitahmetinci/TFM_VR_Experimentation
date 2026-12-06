@@ -1,38 +1,28 @@
 using UnityEngine;
 
+/// <summary>
+/// Sits on the fall zone under the course. When the player falls into it, the fall is logged
+/// and the player is put back at the respawn point.
+/// </summary>
 public class ReturnToStart : MonoBehaviour
 {
-    private Vector3 initialPosition;
-    private Quaternion initialRotation;
-
-    void Start()
-    {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
-        {
-            initialPosition = player.transform.position;
-
-            // Guarda una rotación de 180 grados en Y respecto a la inicial
-            initialRotation = Quaternion.Euler(0, 180, 0);
-        }
-        else
-        {
-            Debug.LogError("No se encontró un objeto con el tag 'Player'.");
-        }
-    }
+    [Tooltip("Where the player is put back after a fall (the spawn point of the scene).")]
+    [SerializeField] private Transform respawnPoint;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player")) return;
+
+        if (respawnPoint == null)
         {
-            // Registrar la caída en el log antes de teletransportar
-            if (ObstacleCourseLogger.Instance != null)
-            {
-                ObstacleCourseLogger.Instance.LogCaidaYReinicio(other.transform.position);
-            }
-            
-            other.transform.position = initialPosition;
-            other.transform.rotation = initialRotation;
+            Debug.LogError("[ReturnToStart] No respawn point assigned.", this);
+            return;
         }
+
+        // Logged before the move, so the log keeps the place where the player fell
+        if (ObstacleCourseLogger.Instance != null)
+            ObstacleCourseLogger.Instance.LogCaidaYReinicio(other.transform.position);
+
+        other.transform.SetPositionAndRotation(respawnPoint.position, respawnPoint.rotation);
     }
 }
