@@ -142,7 +142,7 @@ public class HandWalkingLocomotion : MonoBehaviour
         // Find XR Rig
         if (xrRig == null)
         {
-            GameObject[] allObjects = FindObjectsOfType<GameObject>();
+            GameObject[] allObjects = FindObjectsByType<GameObject>(FindObjectsSortMode.None);
             foreach (var obj in allObjects)
             {
                 if (obj.name.Contains("XR Origin") || obj.name.Contains("XR Rig"))
@@ -206,7 +206,7 @@ public class HandWalkingLocomotion : MonoBehaviour
         if (characterController == null)
         {
             // Last resort: find any CharacterController in scene
-            characterController = FindObjectOfType<CharacterController>();
+            characterController = FindFirstObjectByType<CharacterController>();
         }
             
         if (characterController != null)
@@ -228,7 +228,7 @@ public class HandWalkingLocomotion : MonoBehaviour
             var providerList = new System.Collections.Generic.List<Behaviour>();
             
             // Method 1: Find ContinuousMoveProviderBase
-            var continuousProviders = FindObjectsOfType<ContinuousMoveProviderBase>(true);
+            var continuousProviders = FindObjectsByType<ContinuousMoveProviderBase>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             if (continuousProviders != null)
             {
                 foreach (var p in continuousProviders)
@@ -236,7 +236,7 @@ public class HandWalkingLocomotion : MonoBehaviour
             }
             
             // Method 2: Find any LocomotionProvider with "Move" in name (but not "Grab Move")
-            var allProviders = FindObjectsOfType<UnityEngine.XR.Interaction.Toolkit.Locomotion.LocomotionProvider>(true);
+            var allProviders = FindObjectsByType<UnityEngine.XR.Interaction.Toolkit.Locomotion.LocomotionProvider>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             if (allProviders != null)
             {
                 foreach (var p in allProviders)
