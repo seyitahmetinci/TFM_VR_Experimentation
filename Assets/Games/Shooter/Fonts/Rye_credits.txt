@@ -1,0 +1,3 @@
+Rye-Regular.ttf: Rye by Sorkin Type Co, from Google Fonts (github.com/google/fonts, ofl/rye).
+Licence: SIL Open Font Licence 1.1 (see Rye-OFL.txt). Free to use and embed in the game.
+Used for the Western score, timer and hint signs of the Shooter.

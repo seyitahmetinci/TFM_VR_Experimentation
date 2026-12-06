@@ -1,0 +1,2 @@
+WoodSign.png: drawn by code for this project (two planks, grain from noise, four nails). No external pictures or licences involved.
+Used as the sprite of the Shooter score, timer and hint signs (9-sliced, border 28).
