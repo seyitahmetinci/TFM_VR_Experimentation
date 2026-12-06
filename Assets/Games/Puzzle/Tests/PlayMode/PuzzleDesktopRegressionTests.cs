@@ -78,8 +78,10 @@ namespace TFM.Puzzle.Tests.PlayMode
             PuzzleSceneProbe.Call(grabber, "TryPickup");
             yield return new WaitForSeconds(0.4f); // the hat flies to the hand
 
-            // Only the Crown's clue is on while the Crown is in the hand
+            // Only the Crown's clue is on while the Crown is in the hand, and the hat has flown to the hold point
             CollectionAssert.AreEqual(new[] { "Clue1" }, CluesShown(), "the clue of the hat in the hand");
+            var holdPoint = PuzzleSceneProbe.Get<Transform>(grabber, "holdPoint");
+            Assert.Less(Vector3.Distance(hats["Crown"].transform.position, holdPoint.position), 0.02f, "the hat is at the hold point");
 
             // Look at the Crown's stand from 50 cm and place the hat
             Vector3 snap = PuzzleSceneProbe.Get<Vector3>(stands["Crown"], "SnapPosition");
