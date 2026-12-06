@@ -142,6 +142,9 @@ namespace TFM.Puzzle.Tests.PlayMode
             PuzzleSceneProbe.Call(grabber, "TryPickup");
             yield return new WaitForSeconds(0.4f); // the hat flies to the hand
 
+            // Only the Crown's clue is on while the Crown is in the hand
+            CollectionAssert.AreEqual(new[] { "Clue1" }, CluesShown(), "the clue of the hat in the hand");
+
             // Look at the Crown's stand from 50 cm and place the hat
             Vector3 snap = PuzzleSceneProbe.Get<Vector3>(stands["Crown"], "SnapPosition");
             Vector3 before = new Vector3(0f, 0.15f, -0.5f);
@@ -150,6 +153,7 @@ namespace TFM.Puzzle.Tests.PlayMode
             yield return new WaitForSeconds(0.6f); // the hat glides onto the stand and the stand takes it
 
             Assert.IsTrue(StandHolds("Crown", "Crown"), "the stand took the hat from the hand");
+            CollectionAssert.IsEmpty(CluesShown(), "no clue once the hat is let go");
             string log = LogOfThisRun();
             int grabbed = log.IndexOf("AGARRE - Sombrero 'Crown' agarrado");
             int clue = log.IndexOf("PISTA - Pista mostrada para sombrero 'Crown'");
@@ -208,6 +212,21 @@ namespace TFM.Puzzle.Tests.PlayMode
         private bool StandHolds(string standOfHat, string hatName)
         {
             return (bool)PuzzleSceneProbe.Call(stands[standOfHat], "HoldsHat", hats[hatName]);
+        }
+
+        // The names of the clue panels that are on now (the children of CluesPanels)
+        private static List<string> CluesShown()
+        {
+            var shown = new List<string>();
+            var panels = GameObject.Find("CluesPanels");
+            Assert.IsNotNull(panels, "the scene has CluesPanels");
+
+            foreach (Transform clue in panels.transform)
+            {
+                if (clue.gameObject.activeSelf) shown.Add(clue.name);
+            }
+
+            return shown;
         }
 
         // What this run added to the Puzzle log

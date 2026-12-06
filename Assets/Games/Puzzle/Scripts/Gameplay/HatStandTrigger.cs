@@ -17,6 +17,10 @@ public class HatStandTrigger : MonoBehaviour
     public event System.Action<GameObject, PlacementResult> HatPlaced;  // after the hat was snapped and scored
     public event System.Action<GameObject> HatRemoved;                  // after a hat was taken off this stand
 
+    // The hat has just been snapped to the stand and is not scored yet. The Desktop grabber listens to let go of the hat
+    // (SUELTA), which has to be written before the placement is scored (ACIERTO or ERROR).
+    public event System.Action<GameObject> HatSnapped;
+
     [Header("Occupancy")]
     public float releaseDistance = 0.20f;       // how far from the snap point to consider "really left"
 
@@ -194,13 +198,6 @@ public class HatStandTrigger : MonoBehaviour
         rb.constraints = RigidbodyConstraints.FreezeAll; // your HatGrabPhysicsReset frees on grab
     }
 
-    void ForceHandReleaseDesktop(GameObject hatRoot)
-    {
-        var grabber = FindAnyObjectByType<DesktopHatGrabber>();
-        if (grabber != null)
-            grabber.ForceFullReleaseIfHolding(hatRoot);
-    }
-
     public void ForcePlaceHat(GameObject hatRoot)
     {
         if (!hatRoot) return;
@@ -213,8 +210,7 @@ public class HatStandTrigger : MonoBehaviour
         SnapAndSettle(hatRoot);
         currentOccupant = hatRoot;
 
-        if (IsDesktop())
-            ForceHandReleaseDesktop(hatRoot);
+        HatSnapped?.Invoke(hatRoot);
 
         string incoming = HatNames.Clean(hatRoot.name);
         var result = rules.Place(incoming);
@@ -233,7 +229,4 @@ public class HatStandTrigger : MonoBehaviour
 
         HatPlaced?.Invoke(hatRoot, result);
     }
-
-    static bool IsDesktop() =>
-        GameSettings.Instance != null && GameSettings.Instance.CurrentMode == GameMode.Desktop;
 }

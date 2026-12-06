@@ -37,6 +37,9 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // the hat in the hand is hidden while the ghost shows, so the two are never on screen together
     private bool heldHidden;
 
+    // the stands this grabber listens to (HatSnapped) while it is enabled
+    private HatStandTrigger[] listenedStands = new HatStandTrigger[0];
+
     // flying to the hand: how far along (0 to 1) and where the hat started, in the hold point's space
     private float flyProgress = 1f;
     private Vector3 flyStartPosition;
@@ -61,12 +64,23 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     {
         if (interactAction != null)
             interactAction.action.performed += HandleInteract;
+
+        // A stand that takes the hat tells us, so that the hat leaves the hand
+        listenedStands = FindObjectsByType<HatStandTrigger>(FindObjectsInactive.Include);
+        foreach (var stand in listenedStands)
+            stand.HatSnapped += ForceFullReleaseIfHolding;
     }
 
     protected virtual void OnDisable()
     {
         if (interactAction != null)
             interactAction.action.performed -= HandleInteract;
+
+        foreach (var stand in listenedStands)
+        {
+            if (stand != null) stand.HatSnapped -= ForceFullReleaseIfHolding;
+        }
+        listenedStands = new HatStandTrigger[0];
 
         glideStand = null;
         ghostHover.Clear();
@@ -273,7 +287,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         FinishRelease();
     }
 
-    // Called by HatStandTrigger.ForceHandReleaseDesktop() when a stand takes the hat
+    // Called when a stand takes the hat (the stand's HatSnapped event)
     public void ForceFullReleaseIfHolding(GameObject hat)
     {
         if (held == null) return;

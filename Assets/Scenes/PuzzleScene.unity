@@ -7870,6 +7870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clueToShow: {fileID: 277018941}
+  cluesParent: {fileID: 1191020}
 --- !u!4 &812642620 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8409287361680406562, guid: e482f639ac03df94aaca260f1cd0500c, type: 3}
@@ -9318,6 +9319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clueToShow: {fileID: 1076797589}
+  cluesParent: {fileID: 1191020}
 --- !u!4 &997927214 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1473903423286488741, guid: 1b81ea4c3ad487c4a9e566d70bc3cda4, type: 3}
@@ -12318,6 +12320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clueToShow: {fileID: 185715322}
+  cluesParent: {fileID: 1191020}
 --- !u!4 &1290372469 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5550883041969209863, guid: 71ee4771935ab1c45b5ac1d9b8fa1424, type: 3}
@@ -12908,6 +12911,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clueToShow: {fileID: 456883279}
+  cluesParent: {fileID: 1191020}
 --- !u!4 &1343820016 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 612534725752001817, guid: 5b94240d0ab45824eb9debad5c99ae4d, type: 3}
@@ -17256,6 +17260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clueToShow: {fileID: 403278614}
+  cluesParent: {fileID: 1191020}
 --- !u!4 &1784911259 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6467283452664226494, guid: 26da8f9b290b7dc4981bf1cf3caf8976, type: 3}
@@ -19900,6 +19905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clueToShow: {fileID: 182774466}
+  cluesParent: {fileID: 1191020}
 --- !u!4 &950939249288935058 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 29988048270535124, guid: 46ba333328f56954ba0bc7ce831a8846, type: 3}

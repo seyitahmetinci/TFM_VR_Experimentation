@@ -7,6 +7,9 @@ public class ShowClueOnGrab : MonoBehaviour
     [Tooltip("El Clue correspondiente a este sombrero")]
     public GameObject clueToShow;
 
+    [Tooltip("The object whose children are all the clue panels (CluesPanels). They are all hidden before this hat's clue is shown")]
+    [SerializeField] private Transform cluesParent;
+
     private XRGrabInteractable grab;
 
     void Awake()
@@ -67,10 +70,9 @@ public class ShowClueOnGrab : MonoBehaviour
 
     private void HideAllClues()
     {
-        var cluesParent = GameObject.Find("CluesPanels"); // make sure this name matches your hierarchy
         if (cluesParent == null) return;
 
-        foreach (Transform t in cluesParent.transform)
-            t.gameObject.SetActive(false);
+        foreach (Transform clue in cluesParent)
+            clue.gameObject.SetActive(false);
     }
 }
