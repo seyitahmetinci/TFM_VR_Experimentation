@@ -32,14 +32,8 @@ public abstract class DesktopHatGrabber : MonoBehaviour
 
     protected XRGrabInteractable held;
 
-    // shows where the held hat would go on the stand being aimed at
-    private readonly StandGhostHover ghostHover = new StandGhostHover();
-
-    // lights up the hat that can be picked up
-    private readonly HatAimHighlight hatHighlight = new HatAimHighlight();
-
-    // the hat in the hand is hidden while the ghost shows, so the two are never on screen together
-    private readonly HatVisibility heldVisibility = new HatVisibility();
+    // what the player sees while aiming: the hat that can be picked up lights up, the aimed stand shows a ghost of the held hat
+    private readonly HatAimFeedback feedback = new HatAimFeedback();
 
     // the stands this grabber listens to (HatSnapped) while it is enabled
     private HatStandTrigger[] listenedStands = new HatStandTrigger[0];
@@ -83,15 +77,13 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         listenedStands = new HatStandTrigger[0];
 
         glideStand = null;
-        hatHighlight.Clear();
-        ghostHover.Clear();
-        SetHeldVisible(true);
+        feedback.SwitchOff(held != null ? held.gameObject : null);
     }
 
     protected virtual void Update()
     {
         // with the hands empty, the hat that can be picked up lights up
-        hatHighlight.Update(held == null ? FindHatInFront()?.gameObject : null, Time.time, Time.deltaTime);
+        feedback.HatToPickUp(held == null ? FindHatInFront()?.gameObject : null);
 
         if (held == null) return;
 
@@ -103,15 +95,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
 
         FlyToHand();
 
-        HatStandTrigger aimedStand = FindStandInFront();
-        ghostHover.Update(aimedStand, held.gameObject);
-        SetHeldVisible(aimedStand == null || !aimedStand.IsGhostShowing);
-    }
-
-    void SetHeldVisible(bool visible)
-    {
-        if (held == null) return;
-        heldVisibility.Set(held.gameObject, visible);
+        feedback.HeldHatAimedAt(held.gameObject, FindStandInFront());
     }
 
     // How the hat is turned in the hand: upright, facing the player, the same as it will sit on a stand
@@ -239,8 +223,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         // the hat is already gliding to a stand
         if (glideStand != null) return;
 
-        ghostHover.Clear();
-        SetHeldVisible(true);
+        feedback.HeldHatLetGo(held.gameObject);
 
         // Try to find stand in front
         HatStandTrigger stand = FindStandInFront();
@@ -287,7 +270,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
         if (held == null) return;
         if (held.gameObject != hat) return;
 
-        ghostHover.Clear();
+        feedback.HideGhost();
         GiveHatBackToPhysics();
         FinishRelease();
     }
@@ -302,7 +285,7 @@ public abstract class DesktopHatGrabber : MonoBehaviour
     // The hat is no longer in the hand
     void FinishRelease()
     {
-        SetHeldVisible(true);
+        feedback.HeldHatLetGo(held.gameObject);
 
         // Re-enable XR grab so VR/desktop can pick up later
         held.enabled = true;
