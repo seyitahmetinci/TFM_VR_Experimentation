@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Redraws some course pieces as building-site objects: flat platforms as scaffold decks, and bars
-/// across the path as steel girders with warning stripes. The original pieces stay where they are and
+/// Redraws the course pieces as building-site objects: flat platforms as scaffold decks, sloping
+/// sheets as plank ramps, blocks as crates, upright slabs as formwork panels and bars as steel girders. The original pieces stay where they are and
 /// keep their colliders, they are only not drawn, so the course plays exactly as before.
 /// Everything is built inside the space of the original piece.
 /// </summary>
@@ -18,6 +18,10 @@ public class CourseDressing : GeneratedScenery
 
     [SerializeField] private MeshRenderer[] decks;
     [SerializeField] private MeshRenderer[] girders;
+    [Tooltip("Flat sheets, sloping or level. Their mesh must allow reading (Read/Write).")]
+    [SerializeField] private MeshRenderer[] ramps;
+    [SerializeField] private MeshRenderer[] crates;
+    [SerializeField] private MeshRenderer[] panels;
 
     [SerializeField] private Material boardMaterial;
     [SerializeField] private Material steelMaterial;
@@ -34,6 +38,15 @@ public class CourseDressing : GeneratedScenery
         foreach (var girder in girders)
             if (girder != null) AddGirder(mesh, LocalBounds(girder));
 
+        foreach (var ramp in ramps)
+            if (ramp != null) AddRamps(mesh, ramp, random);
+
+        foreach (var crate in crates)
+            if (crate != null) AddCrate(mesh, LocalBounds(crate), random);
+
+        foreach (var panel in panels)
+            if (panel != null) AddPanel(mesh, LocalBounds(panel));
+
         AddPart("Dressed Pieces", mesh.ToMesh(), new[] { boardMaterial, steelMaterial, stripeMaterial },
             true, true);
         ShowOriginals(false);
@@ -48,11 +61,9 @@ public class CourseDressing : GeneratedScenery
     // Not saved with the scene, so removing this component brings the plain pieces back
     private void ShowOriginals(bool show)
     {
-        foreach (var piece in decks)
-            if (piece != null) piece.forceRenderingOff = !show;
-
-        foreach (var piece in girders)
-            if (piece != null) piece.forceRenderingOff = !show;
+        foreach (var kind in new[] { decks, girders, ramps, crates, panels })
+            foreach (var piece in kind)
+                if (piece != null) piece.forceRenderingOff = !show;
     }
 
     private Bounds LocalBounds(Renderer piece) =>
@@ -142,5 +153,135 @@ public class CourseDressing : GeneratedScenery
 
         for (float from = start + 0.35f; from + sleeve < end - plate; from += spacing)
             Piece(from, from + sleeve, halfWidth, min.y, max.y, Stripes, StripeTile);
+    }
+
+    // A sheet mesh is a list of four-cornered faces; each one becomes a solid plank ramp
+    private void AddRamps(BoxMeshBuilder mesh, MeshRenderer sheet, System.Random random)
+    {
+        Mesh source = sheet.GetComponent<MeshFilter>().sharedMesh;
+        Vector3[] vertices = source.vertices;
+        int[] triangles = source.triangles;
+        var corners = new System.Collections.Generic.List<Vector3>(4);
+
+        for (int face = 0; face + 5 < triangles.Length; face += 6)
+        {
+            corners.Clear();
+            for (int i = 0; i < 6; i++)
+            {
+                Vector3 point = sheet.transform.TransformPoint(vertices[triangles[face + i]]) - transform.position;
+                if (!corners.Exists(other => (other - point).sqrMagnitude < 0.0001f)) corners.Add(point);
+            }
+
+            if (corners.Count == 4) AddRamp(mesh, corners, random);
+        }
+    }
+
+    // Boards across the way you walk, a striped strip along both sides and a steel beam under each.
+    // The walking surface stays where the sheet was; the thickness goes downwards
+    private static void AddRamp(BoxMeshBuilder mesh, System.Collections.Generic.List<Vector3> corners,
+        System.Random random)
+    {
+        const float thickness = 0.07f;
+        const float boardLength = 0.28f;
+        const float gap = 0.018f;
+        const float rim = 0.08f;
+        const float lift = 0.004f; // just above a platform it rests on, so the two do not flicker
+
+        // The corner furthest from the first one is its diagonal; the other two give the two edges
+        Vector3 first = corners[0];
+        corners.Sort((a, b) => (a - first).sqrMagnitude.CompareTo((b - first).sqrMagnitude));
+        Vector3 along = corners[1] - first;
+        Vector3 across = corners[2] - first;
+        Vector3 centre = (corners[0] + corners[1] + corners[2] + corners[3]) / 4f;
+
+        // Walk up the slope; on a level sheet walk the long way
+        float climbAlong = Mathf.Abs(along.y);
+        float climbAcross = Mathf.Abs(across.y);
+        bool level = climbAlong < 0.05f && climbAcross < 0.05f;
+        if (level ? across.sqrMagnitude > along.sqrMagnitude : climbAcross > climbAlong)
+            (along, across) = (across, along);
+
+        Vector3 normal = Vector3.Cross(along, across).normalized;
+        if (normal.y < 0f) normal = -normal;
+        Quaternion turn = Quaternion.LookRotation(along.normalized, normal);
+        Vector3 right = turn * Vector3.right;
+        Vector3 forward = turn * Vector3.forward;
+
+        float length = along.magnitude;
+        float width = across.magnitude;
+        Vector3 surface = centre + normal * lift;
+
+        int count = Mathf.Max(1, Mathf.RoundToInt(length / boardLength));
+        float pitch = length / count;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 middle = surface + forward * (-length / 2f + (i + 0.5f) * pitch) - normal * (thickness / 2f);
+            mesh.AddTurnedBlock(middle, turn, new Vector3(width - 2f * rim, thickness, pitch - gap), Boards, WoodTile,
+                new Vector2(Range(random, 0f, 1f), Range(random, 0f, 1f)));
+        }
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            Vector3 edge = surface + right * (side * (width - rim) / 2f);
+            mesh.AddTurnedBlock(edge - normal * (thickness / 2f), turn, new Vector3(rim, thickness, length),
+                Stripes, StripeTile);
+            mesh.AddTurnedBlock(edge - normal * (thickness + 0.08f), turn, new Vector3(rim, 0.16f, length),
+                Steel, SteelTile);
+        }
+    }
+
+    // A stack of timber in a steel cage, with a striped top edge
+    private static void AddCrate(BoxMeshBuilder mesh, Bounds space, System.Random random)
+    {
+        const float bar = 0.09f;
+        Vector3 min = space.min;
+        Vector3 max = space.max;
+        Vector3 inset = new Vector3(0.04f, 0f, 0.04f);
+
+        const int layers = 4;
+        float height = space.size.y / layers;
+        for (int i = 0; i < layers; i++)
+            mesh.AddBlock(new Vector3(min.x + inset.x, min.y + i * height + 0.008f, min.z + inset.z),
+                new Vector3(max.x - inset.x, min.y + (i + 1) * height - 0.008f, max.z - inset.z), Boards, WoodTile,
+                new Vector2(Range(random, 0f, 1f), Range(random, 0f, 1f)));
+
+        AddFrame(mesh, min, max, max.y - bar, max.y, bar, Stripes, StripeTile);
+        AddFrame(mesh, min, max, min.y, min.y + bar, bar, Steel, SteelTile);
+
+        foreach (float x in new[] { min.x, max.x - bar })
+            foreach (float z in new[] { min.z, max.z - bar })
+                mesh.AddBlock(new Vector3(x, min.y + bar, z), new Vector3(x + bar, max.y - bar, z + bar), Steel, SteelTile);
+    }
+
+    // An upright formwork panel: plywood in a steel frame with ribs, and a warning band at the bottom
+    private static void AddPanel(BoxMeshBuilder mesh, Bounds space)
+    {
+        const float bar = 0.1f;
+        const float band = 0.35f;
+
+        bool thinZ = space.size.z < space.size.x;
+        Vector3 min = space.min;
+        Vector3 max = space.max;
+        float left = thinZ ? min.x : min.z;
+        float right = thinZ ? max.x : max.z;
+        float front = thinZ ? min.z : min.x;
+        float back = thinZ ? max.z : max.x;
+
+        void Piece(float from, float to, float bottom, float top, float inset, int subMesh, float tile)
+        {
+            Vector3 low = thinZ ? new Vector3(from, bottom, front + inset) : new Vector3(front + inset, bottom, from);
+            Vector3 high = thinZ ? new Vector3(to, top, back - inset) : new Vector3(back - inset, top, to);
+            mesh.AddBlock(low, high, subMesh, tile);
+        }
+
+        float depth = back - front;
+        Piece(left + bar, right - bar, min.y + band, max.y - bar, depth * 0.3f, Boards, WoodTile);
+        Piece(left, right, min.y, min.y + band, 0f, Stripes, StripeTile);
+        Piece(left, right, max.y - bar, max.y, 0f, Steel, SteelTile);
+        Piece(left, left + bar, min.y + band, max.y - bar, 0f, Steel, SteelTile);
+        Piece(right - bar, right, min.y + band, max.y - bar, 0f, Steel, SteelTile);
+
+        for (float y = min.y + band + 0.9f; y < max.y - 0.4f; y += 0.9f)
+            Piece(left + bar, right - bar, y, y + 0.07f, 0f, Steel, SteelTile);
     }
 }

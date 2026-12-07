@@ -43,17 +43,24 @@ public class BoxMeshBuilder
     /// A closed box with all six sides, for things seen from below too. Shifting the texture keeps
     /// neighbouring boxes from looking like copies.
     /// </summary>
-    public void AddBlock(Vector3 min, Vector3 max, int subMesh, float tileMeters, Vector2 shift = default)
-    {
-        Vector3 centre = (min + max) / 2f;
-        Vector3 half = (max - min) / 2f;
+    public void AddBlock(Vector3 min, Vector3 max, int subMesh, float tileMeters, Vector2 shift = default) =>
+        AddTurnedBlock((min + max) / 2f, Quaternion.identity, max - min, subMesh, tileMeters, shift);
 
-        AddFace(subMesh, centre + Vector3.right * half.x, Vector3.right, Vector3.up, half.z, half.y, tileMeters, shift);
-        AddFace(subMesh, centre + Vector3.left * half.x, Vector3.left, Vector3.up, half.z, half.y, tileMeters, shift);
-        AddFace(subMesh, centre + Vector3.forward * half.z, Vector3.forward, Vector3.up, half.x, half.y, tileMeters, shift);
-        AddFace(subMesh, centre + Vector3.back * half.z, Vector3.back, Vector3.up, half.x, half.y, tileMeters, shift);
-        AddFace(subMesh, centre + Vector3.up * half.y, Vector3.up, Vector3.forward, half.x, half.z, tileMeters, shift);
-        AddFace(subMesh, centre + Vector3.down * half.y, Vector3.down, Vector3.forward, half.x, half.z, tileMeters, shift);
+    /// <summary>The same box turned any way, for sloping pieces.</summary>
+    public void AddTurnedBlock(Vector3 centre, Quaternion turn, Vector3 size, int subMesh, float tileMeters,
+        Vector2 shift = default)
+    {
+        Vector3 half = size / 2f;
+        Vector3 right = turn * Vector3.right;
+        Vector3 up = turn * Vector3.up;
+        Vector3 forward = turn * Vector3.forward;
+
+        AddFace(subMesh, centre + right * half.x, right, up, half.z, half.y, tileMeters, shift);
+        AddFace(subMesh, centre - right * half.x, -right, up, half.z, half.y, tileMeters, shift);
+        AddFace(subMesh, centre + forward * half.z, forward, up, half.x, half.y, tileMeters, shift);
+        AddFace(subMesh, centre - forward * half.z, -forward, up, half.x, half.y, tileMeters, shift);
+        AddFace(subMesh, centre + up * half.y, up, forward, half.x, half.z, tileMeters, shift);
+        AddFace(subMesh, centre - up * half.y, -up, forward, half.x, half.z, tileMeters, shift);
     }
 
     /// <summary>A square bar between two points, in any direction.</summary>
