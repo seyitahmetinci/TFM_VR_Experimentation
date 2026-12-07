@@ -144,9 +144,15 @@ public class CourseDressing : GeneratedScenery
             mesh.AddBlock(low, high, subMesh, tile);
         }
 
-        Piece(start, end, halfWidth, max.y - flange, max.y, Steel, SteelTile);
-        Piece(start, end, halfWidth, min.y, min.y + flange, Steel, SteelTile);
-        Piece(start, end, halfWidth * 0.2f, min.y + flange, max.y - flange, Steel, SteelTile);
+        // The steel sits a little inside the sleeves: two surfaces on the same plane flicker
+        const float recess = 0.01f;
+        float inner = halfWidth - recess;
+        float bottomY = min.y + recess;
+        float topY = max.y - recess;
+
+        Piece(start + plate, end - plate, inner, topY - flange, topY, Steel, SteelTile);
+        Piece(start + plate, end - plate, inner, bottomY, bottomY + flange, Steel, SteelTile);
+        Piece(start + plate, end - plate, halfWidth * 0.2f, bottomY + flange, topY - flange, Steel, SteelTile);
 
         Piece(start, start + plate, halfWidth, min.y, max.y, Steel, SteelTile);
         Piece(end - plate, end, halfWidth, min.y, max.y, Steel, SteelTile);
@@ -200,6 +206,9 @@ public class CourseDressing : GeneratedScenery
         bool level = climbAlong < 0.05f && climbAcross < 0.05f;
         if (level ? across.sqrMagnitude > along.sqrMagnitude : climbAcross > climbAlong)
             (along, across) = (across, along);
+
+        // Square off a sheet whose sides run at a slant, keeping its two ends level
+        along = Vector3.ProjectOnPlane(along, across.normalized);
 
         Vector3 normal = Vector3.Cross(along, across).normalized;
         if (normal.y < 0f) normal = -normal;
