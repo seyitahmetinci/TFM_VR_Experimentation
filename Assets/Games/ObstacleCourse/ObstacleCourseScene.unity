@@ -5821,7 +5821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aa1d7e32fa49be4fb2627c24a722210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  desktopRigPrefab: {fileID: 109950894710080233, guid: c8b45505bf594f04288971e9576848b3, type: 3}
+  desktopRigPrefab: {fileID: 3107259620389783435, guid: a7c276b655b6d974ca1ebafba9853af7, type: 3}
   vrRigInScene: {fileID: 491781704918994463}
   spawnPoint: {fileID: 1933958094}
 --- !u!64 &1963432311
