@@ -6,9 +6,13 @@ using UnityEngine.XR.Interaction.Toolkit;
 /// Detects up/down arm swinging motion and converts it to forward movement.
 /// Works with Quest, Vive, or any VR controller.
 /// Disables joystick movement when active (but allows rotation).
+/// With foot trackers it leaves the walking to FootWalkingLocomotion.
 /// </summary>
 public class HandWalkingLocomotion : MonoBehaviour
 {
+    // While the course loads, the rig and the controllers jump into place, which is not a swing
+    private const float SettlingSeconds = 1f;
+
     [Header("Walk Mode Activation")]
     [Tooltip("Leave empty to use this GameObject.")]
     public GameObject walkModeObject;
@@ -58,9 +62,13 @@ public class HandWalkingLocomotion : MonoBehaviour
     private bool isInitialized;
     private float initRetryTime;
     private bool joystickWasDisabled;
+    private bool feetDoTheWalking;
 
     void Start()
     {
+        // Decided once, so that the way of walking never changes in the middle of a run
+        feetDoTheWalking = FootInput.Method != WalkMethod.ArmSwing;
+
         if (walkModeObject == null)
             walkModeObject = this.gameObject;
             
@@ -91,7 +99,7 @@ public class HandWalkingLocomotion : MonoBehaviour
         }
 
         // Only process swing if active
-        if (!shouldBeActive)
+        if (!shouldBeActive || feetDoTheWalking)
         {
             currentSpeed = 0f;
             return;
@@ -329,6 +337,9 @@ public class HandWalkingLocomotion : MonoBehaviour
         if (leftController != null && rightController != null)
             totalSwingSpeed *= 0.5f;
 
+        if (Time.timeSinceLevelLoad < SettlingSeconds)
+            totalSwingSpeed = 0f;
+
         // Check if swinging fast enough
         if (totalSwingSpeed > minSwingSpeed)
         {
@@ -372,7 +383,7 @@ public class HandWalkingLocomotion : MonoBehaviour
             movement.y = gravity.Fall(characterController, Time.deltaTime);
             CollisionFlags flags = characterController.Move(movement);
 
-            if (showDebugInfo)
+            if (showDebugInfo && currentSpeed > 0.01f)
                 Debug.Log($"[HandWalking] CC Move: {movement.x:F3}, {movement.z:F3} | Flags: {flags}");
         }
         else if (xrRig != null)

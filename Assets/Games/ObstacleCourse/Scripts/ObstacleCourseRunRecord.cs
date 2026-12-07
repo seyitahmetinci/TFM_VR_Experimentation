@@ -3,19 +3,20 @@ using System.Globalization;
 using System.IO;
 using UnityEngine;
 
-// One line per Obstacle Course run: when, who, which version and in which mode.
+// One line per Obstacle Course run: when, who, which version and in which mode, and for the
+// Walk version in the headset how it was walked.
 // It is a separate file so that the text of the course log stays the same.
 public static class ObstacleCourseRunRecord
 {
     private const string FileName = "ObstacleCourse-runs.txt";
-    private const string Header = "date and time | participant | version | mode\n";
+    private const string Header = "date and time | participant | version | mode | walking method (Walk in VR)\n";
     private const string Unknown = "Unknown";
 
     public static void Write()
     {
         string path = Path.Combine(Application.dataPath, FileName);
         string time = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-        string line = $"{time} | {Participant()} | {Version()} | {Mode()}\n";
+        string line = $"{time} | {Participant()} | {Version()} | {Mode()}{WalkingMethod()}\n";
 
         try
         {
@@ -39,6 +40,18 @@ public static class ObstacleCourseRunRecord
     {
         string version = PlayerPrefs.GetString("ObjectToActivate", "");
         return version.Length > 0 ? version : Unknown;
+    }
+
+    private static string WalkingMethod()
+    {
+        if (Version() != "V3_Walk" || Mode() != "VR") return "";
+
+        return FootInput.Method switch
+        {
+            WalkMethod.FootTrackers => " | foot trackers",
+            WalkMethod.ControllersAsFeet => " | controllers as feet (test)",
+            _ => " | arm swing"
+        };
     }
 
     private static string Mode()

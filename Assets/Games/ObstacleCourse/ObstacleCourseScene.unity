@@ -3311,6 +3311,7 @@ GameObject:
   m_Component:
   - component: {fileID: 539573282}
   - component: {fileID: 539573283}
+  - component: {fileID: 539573284}
   m_Layer: 0
   m_Name: V3_Walk
   m_TagString: Untagged
@@ -3359,6 +3360,18 @@ MonoBehaviour:
   disableJoystickMove: 1
   showDebugInfo: 1
   showFrameDebug: 1
+--- !u!114 &539573284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539573281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 402e8a1843a9bf94c902e4146a5ca038, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootWalkingLocomotion
 --- !u!64 &547843068
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5942,6 +5955,15 @@ MonoBehaviour:
       m_TableCollectionName: GUID:5959d856672e7724299ec139fd339f9a
     m_TableEntryReference:
       m_KeyId: 77920931023654913
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  footWalkVersion:
+    m_TableReference:
+      m_TableCollectionName: GUID:5959d856672e7724299ec139fd339f9a
+    m_TableEntryReference:
+      m_KeyId: 77962033760014336
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

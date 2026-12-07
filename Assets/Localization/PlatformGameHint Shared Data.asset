@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: MoveVRWalk
     m_Metadata:
       m_Items: []
+  - m_Id: 77962033760014336
+    m_Key: MoveVRFeet
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -57,6 +57,15 @@ MonoBehaviour:
       right stick, left or right'
     m_Metadata:
       m_Items: []
+  - m_Id: 77962033760014336
+    m_Localized: 'Walk: march on the spot, lifting your feet
+
+      You go where
+      you look
+
+      Turn: right stick, left or right'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

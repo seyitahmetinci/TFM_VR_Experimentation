@@ -52,6 +52,15 @@ MonoBehaviour:
       Girar: joystick derecho a los lados'
     m_Metadata:
       m_Items: []
+  - m_Id: 77962033760014336
+    m_Localized: 'Caminar: marcha en el sitio levantando los pies
+
+      Avanzas
+      hacia donde miras
+
+      Girar: joystick derecho a los lados'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

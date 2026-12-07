@@ -13,6 +13,7 @@ public class StartSignText : MonoBehaviour
     [SerializeField] private LocalizedString controllerVersion;
     [SerializeField] private LocalizedString teleportVersion;
     [SerializeField] private LocalizedString walkVersion;
+    [SerializeField] private LocalizedString footWalkVersion;
 
     // Start, not Awake: the chosen mode is only known once every object has woken up
     private void Start()
@@ -25,7 +26,7 @@ public class StartSignText : MonoBehaviour
         GetComponent<LocalizeStringEvent>().StringReference = version switch
         {
             "V2_Teleport" => teleportVersion,
-            "V3_Walk" => walkVersion,
+            "V3_Walk" => FootInput.Method == WalkMethod.ArmSwing ? walkVersion : footWalkVersion,
             _ => controllerVersion
         };
     }
