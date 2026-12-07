@@ -1,13 +1,13 @@
-// Mist that lies over the ground and thins out going up. It is drawn over the whole view and works out,
-// for every pixel, how much of this mist the line of sight passes through.
+// A sea of mist far below: it thickens quickly under its surface and thins out quickly above it. It is drawn
+// over the whole view and works out, for every pixel, how much mist the line of sight passes through.
 Shader "ObstacleCourse/GroundMist"
 {
     Properties
     {
         _Colour ("Mist colour", Color) = (0.74, 0.78, 0.85, 1)
-        _Density ("Density at ground level", Float) = 0.05
+        _Density ("Density at the surface", Float) = 0.05
         _Falloff ("How quickly it thins going up", Float) = 0.07
-        _GroundHeight ("Ground height", Float) = -80
+        _SurfaceHeight ("Height of the surface of the mist", Float) = -145
         _MaxAmount ("Most it can hide", Range(0, 1)) = 0.93
         _PatchSize ("Size of the cloud patches in metres", Float) = 40
         _Patchiness ("How patchy it is", Range(0, 1)) = 0.8
@@ -50,7 +50,7 @@ Shader "ObstacleCourse/GroundMist"
                 float4 _Drift;
                 float _Density;
                 float _Falloff;
-                float _GroundHeight;
+                float _SurfaceHeight;
                 float _MaxAmount;
                 float _PatchSize;
                 float _Patchiness;
@@ -100,14 +100,14 @@ Shader "ObstacleCourse/GroundMist"
                 float3 dir = ray / max(dist, 0.001);
 
                 // Mist whose density falls off exponentially with height, summed along the ray
-                float atCamera = _Density * exp(-_Falloff * (_WorldSpaceCameraPos.y - _GroundHeight));
+                float atCamera = _Density * exp(-_Falloff * (_WorldSpaceCameraPos.y - _SurfaceHeight));
                 float climb = _Falloff * dir.y * dist;
                 float average = abs(climb) > 0.001 ? (1.0 - exp(-climb)) / climb : 1.0;
                 float thickness = atCamera * dist * average;
 
-                // Break it into drifting patches, where the ray goes down through the cloud layer
-                float layer = _GroundHeight + 25.0;
-                float below = saturate((layer - surface.y) / 15.0);
+                // Break the surface into drifting patches, where the ray goes down through it
+                float layer = _SurfaceHeight;
+                float below = saturate((layer + 15.0 - surface.y) / 15.0);
                 if (below > 0.0 && dir.y < -0.001)
                 {
                     float3 crossing = _WorldSpaceCameraPos + dir * ((layer - _WorldSpaceCameraPos.y) / dir.y);
