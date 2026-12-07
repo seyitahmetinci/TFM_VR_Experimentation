@@ -7,131 +7,133 @@ namespace TFM.ObstacleCourse.Tests
     public class MarchDetectorTests
     {
         private const float Frame = 1f / 90f;
+        private const float OnTheFloor = 0.08f; // a tracker strapped to a foot that is standing
+        private const float Lifted = 0.3f;
 
         private MarchDetector detector;
         private float time;
-        private float leftRest;
-        private float rightRest;
 
         [SetUp]
         public void SetUp()
         {
             detector = new MarchDetector();
             time = 0f;
-            leftRest = rightRest = 0.1f;
-            Stand(1f);
         }
 
         [Test]
-        public void StandingStillTakesNoStep()
+        public void TheOtherFootAfterTheFirstIsAStep()
         {
-            Assert.AreEqual(0, Stand(10f));
+            Assert.AreEqual(0, Lift(Lifted, OnTheFloor));
+            Assert.AreEqual(1, Lift(OnTheFloor, Lifted));
         }
 
         [Test]
-        public void EveryLiftAfterTheFirstIsAStep()
-        {
-            Assert.AreEqual(9, March(10));
-        }
-
-        [Test]
-        public void LiftingTheSameFootAgainAndAgainDoesNotMove()
+        public void LiftingTheSameFootAgainDoesNotMove()
         {
             int steps = 0;
-            for (int i = 0; i < 6; i++) steps += Lift(0.15f, 0f);
+            for (int i = 0; i < 6; i++) steps += Lift(Lifted, OnTheFloor);
 
             Assert.AreEqual(0, steps);
         }
 
         [Test]
-        public void ShufflingTheFeetDoesNotMove()
-        {
-            Assert.AreEqual(0, March(10, 0.04f));
-        }
-
-        [Test]
-        public void JumpingWithBothFeetDoesNotMove()
+        public void AFootBelowTwentyCentimetresIsNotRaised()
         {
             int steps = 0;
-            for (int i = 0; i < 6; i++) steps += Lift(0.2f, 0.2f);
+            for (int i = 0; i < 6; i++) steps += i % 2 == 0 ? Lift(0.19f, OnTheFloor) : Lift(OnTheFloor, 0.19f);
 
             Assert.AreEqual(0, steps);
         }
 
-        [Test]
-        public void AfterAPauseTheFirstLiftOnlyStartsTheWalkAgain()
-        {
-            March(3); // left, right, left
-            Stand(3f);
-
-            Assert.AreEqual(0, Lift(0f, 0.15f));
-            Assert.AreEqual(1, Lift(0.15f, 0f));
-        }
-
-        [Test]
-        public void WorksWhereverTheTrackersAreStrapped()
-        {
-            leftRest = 0.45f;  // up the shin
-            rightRest = 0.08f; // on the foot
-            Stand(5f);
-
-            Assert.AreEqual(9, March(10));
-        }
-
-        [Test]
-        public void ForgetsABadReadingAfterAFewSeconds()
-        {
-            detector.Update(time += Frame, -2f, -2f); // the tracking jumped for one frame
-            Stand(5f);
-
-            Assert.AreEqual(9, March(10));
-        }
-
-        [Test]
-        public void CountsQuickMarchingWhereOneFootLiftsBeforeTheOtherIsDown()
+        // As in the original: at a brisk march a step is still going on when the next foot comes down,
+        // so only every second lift moves the player
+        [TestCase(0.35f, 10)]
+        [TestCase(0.5f, 10)]
+        [TestCase(0.7f, 19)]
+        [TestCase(1f, 19)]
+        public void StepsInTwentyLiftsDependOnThePaceAsTheyDidOriginally(float secondsPerLift, int expected)
         {
             int steps = 0;
-            // Each foot starts to rise while the other is still on the way down
-            for (float t = 0f; t < 3f; t += Frame)
+            for (int lift = 0; lift < 20; lift++)
             {
-                float phase = (float)Math.Sin(t * Math.PI / 0.35f);
-                float left = Math.Max(0f, phase + 0.2f) * 0.13f;
-                float right = Math.Max(0f, -phase + 0.2f) * 0.13f;
-                if (detector.Update(time += Frame, leftRest + left, rightRest + right)) steps++;
+                float height = Lifted - OnTheFloor;
+                steps += lift % 2 == 0
+                    ? Lift(OnTheFloor + height, OnTheFloor, secondsPerLift)
+                    : Lift(OnTheFloor, OnTheFloor + height, secondsPerLift);
             }
 
-            Assert.GreaterOrEqual(steps, 6);
+            Assert.AreEqual(expected, steps);
         }
 
-        private int Stand(float seconds)
+        [Test]
+        public void DecidesLikeTheOriginalForAnyFootMovement()
         {
+            var random = new Random(1);
+            var original = new OriginalRule();
+            float left = OnTheFloor, right = OnTheFloor;
+
+            for (int frame = 0; frame < 200000; frame++)
+            {
+                if (random.Next(20) == 0) left = (float)random.NextDouble() * 0.4f;
+                if (random.Next(20) == 0) right = (float)random.NextDouble() * 0.4f;
+                time = frame * Frame;
+
+                Assert.AreEqual(original.Update(time, left, right), detector.Update(time, left, right),
+                    "frame " + frame);
+            }
+        }
+
+        // One foot (or both) goes up and down over three quarters of the time, then both stand
+        private int Lift(float leftPeak, float rightPeak, float seconds = 0.8f)
+        {
+            float moving = seconds * 0.75f;
             int steps = 0;
-            for (float t = 0f; t < seconds; t += Frame)
-                if (detector.Update(time += Frame, leftRest, rightRest)) steps++;
+            for (float t = 0f; t < seconds - Frame / 2f; t += Frame)
+            {
+                float part = t < moving ? (float)Math.Sin(t / moving * Math.PI) : 0f;
+                float left = OnTheFloor + (leftPeak - OnTheFloor) * part;
+                float right = OnTheFloor + (rightPeak - OnTheFloor) * part;
+                if (detector.Update(time += Frame, left, right)) steps++;
+            }
             return steps;
         }
 
-        // Left, right, left, right ...
-        private int March(int lifts, float height = 0.15f)
+        // FakeWalkingController.DetectSteps from the SteamVR branch with the values saved in its scene,
+        // kept here word for word as far as possible, to compare against
+        private class OriginalRule
         {
-            int steps = 0;
-            for (int i = 0; i < lifts; i++)
-                steps += i % 2 == 0 ? Lift(height, 0f) : Lift(0f, height);
-            return steps;
-        }
+            private const float stepThreshold = 0.2f;
+            private const float cooldownTime = 0.001f;
+            private const float stepDuration = 0.3f;
 
-        // Raises and lowers the feet over 0.4 seconds, then stands for a moment
-        private int Lift(float leftHeight, float rightHeight)
-        {
-            const float duration = 0.4f;
-            int steps = 0;
-            for (float t = 0f; t < duration; t += Frame)
+            private bool leftStepReady;
+            private bool rightStepReady;
+            private float lastStepTime = -1f;
+            private bool isMoving;
+            private float moveStartTime;
+
+            public bool Update(float now, float leftY, float rightY)
             {
-                float part = (float)Math.Sin(t / duration * Math.PI);
-                if (detector.Update(time += Frame, leftRest + leftHeight * part, rightRest + rightHeight * part))
-                    steps++;
+                if (isMoving && (now - moveStartTime) >= stepDuration) isMoving = false;
+                if (isMoving) return false;
+
+                bool leftUp = leftY > stepThreshold;
+                bool rightUp = rightY > stepThreshold;
+
+                if (leftUp && !leftStepReady && now - lastStepTime > cooldownTime) leftStepReady = true;
+                if (rightUp && !rightStepReady && now - lastStepTime > cooldownTime) rightStepReady = true;
+
+                bool step = (leftStepReady && rightUp && !leftUp) || (rightStepReady && leftUp && !rightUp);
+                if (step)
+                {
+                    isMoving = true;
+                    moveStartTime = now;
+                    lastStepTime = now;
+                    leftStepReady = false;
+                    rightStepReady = false;
+                }
+                return step;
             }
-            return steps + Stand(0.1f);
         }
     }
 }

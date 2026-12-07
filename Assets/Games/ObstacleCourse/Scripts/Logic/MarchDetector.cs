@@ -1,86 +1,49 @@
-using System.Collections.Generic;
-
 namespace TFM.ObstacleCourse
 {
     /// <summary>
-    /// Recognises marching on the spot from the height of two feet. A step is counted when one foot is
-    /// lifted after the other, so lifting a single foot or jumping with both does not move the player.
+    /// Recognises marching on the spot from the height of two foot trackers. It follows the rule of the
+    /// original SteamVR version (FakeWalkingController), so walking behaves as it did there and results
+    /// stay comparable.
     /// </summary>
     public class MarchDetector
     {
-        // How far back it looks for the height of a foot that is standing on the floor
-        private const float RestMemorySeconds = 4f;
+        private readonly float raisedHeight;
+        private readonly float stepSeconds;
 
-        private readonly float liftHeight;
-        private readonly float setDownHeight;
-        private readonly float longestPause;
+        private bool leftWasRaised;
+        private bool rightWasRaised;
+        private float stepStarted = float.MinValue;
 
-        private readonly Foot left = new Foot();
-        private readonly Foot right = new Foot();
-        private Foot lastLifted;
-        private float lastLiftTime;
-
-        /// <param name="liftHeight">Metres a foot must rise to count as lifted.</param>
-        /// <param name="setDownHeight">Metres above the floor below which it counts as down again.</param>
-        /// <param name="longestPause">Seconds between two lifts after which the walk has stopped.</param>
-        public MarchDetector(float liftHeight = 0.1f, float setDownHeight = 0.05f, float longestPause = 1.5f)
+        /// <param name="raisedHeight">A foot higher above the floor than this, in metres, is raised.</param>
+        /// <param name="stepSeconds">How long a step takes. The feet are not looked at during one.</param>
+        public MarchDetector(float raisedHeight = 0.2f, float stepSeconds = 0.3f)
         {
-            this.liftHeight = liftHeight;
-            this.setDownHeight = setDownHeight;
-            this.longestPause = longestPause;
+            this.raisedHeight = raisedHeight;
+            this.stepSeconds = stepSeconds;
         }
 
         /// <summary>
-        /// Call every frame with the time in seconds and the height of each foot in metres. Where the
-        /// height is measured from does not matter, so a tracker can sit on the foot or on the ankle.
-        /// Returns true in the frame where a step is taken.
+        /// Call every frame with the time in seconds and the height of each tracker above the floor in
+        /// metres. Returns true in the frame where a step starts.
         /// </summary>
         public bool Update(float time, float leftHeight, float rightHeight)
         {
-            bool leftLifted = left.Update(time, leftHeight, liftHeight, setDownHeight);
-            bool rightLifted = right.Update(time, rightHeight, liftHeight, setDownHeight);
+            if (time - stepStarted < stepSeconds) return false;
 
-            // Both in the air at once is a jump, not a step
-            if (leftLifted && right.Raised < liftHeight) return CountLift(left, time);
-            if (rightLifted && left.Raised < liftHeight) return CountLift(right, time);
-            return false;
-        }
+            bool leftRaised = leftHeight > raisedHeight;
+            bool rightRaised = rightHeight > raisedHeight;
+            if (leftRaised) leftWasRaised = true;
+            if (rightRaised) rightWasRaised = true;
 
-        // The first lift only starts the walk; each lift of the other foot after it is a step
-        private bool CountLift(Foot foot, float time)
-        {
-            bool isStep = lastLifted != null && lastLifted != foot && time - lastLiftTime <= longestPause;
-            lastLifted = foot;
-            lastLiftTime = time;
-            return isStep;
-        }
+            // One foot has been raised, and now the other one is up while that one is down
+            bool isStep = leftWasRaised && rightRaised && !leftRaised
+                       || rightWasRaised && leftRaised && !rightRaised;
+            if (!isStep) return false;
 
-        private class Foot
-        {
-            // Recent heights, lowest first: the first one is where the foot stands on the floor
-            private readonly LinkedList<(float time, float height)> lows = new LinkedList<(float, float)>();
-            private bool isUp;
-
-            public float Raised { get; private set; }
-
-            // True in the frame where the foot is lifted
-            public bool Update(float time, float height, float liftHeight, float setDownHeight)
-            {
-                while (lows.Count > 0 && lows.Last.Value.height >= height) lows.RemoveLast();
-                lows.AddLast((time, height));
-                while (lows.First.Value.time < time - RestMemorySeconds) lows.RemoveFirst();
-
-                Raised = height - lows.First.Value.height;
-
-                if (!isUp && Raised >= liftHeight)
-                {
-                    isUp = true;
-                    return true;
-                }
-
-                if (isUp && Raised <= setDownHeight) isUp = false;
-                return false;
-            }
+            leftWasRaised = false;
+            rightWasRaised = false;
+            stepStarted = time;
+            return true;
         }
     }
 }
