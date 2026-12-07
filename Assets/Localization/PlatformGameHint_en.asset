@@ -19,9 +19,14 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 5016432640
-    m_Localized: 'To move: WASD or Arrowkeys
+    m_Localized: 'Move: W A S D or arrow keys
 
-      Speed: Shift key'
+      Look: mouse
+
+      Jump: Space
+
+      Run:
+      hold left Shift'
     m_Metadata:
       m_Items: []
   - m_Id: 77917835497279488
@@ -29,22 +34,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77920930964934656
-    m_Localized: 'To move: left stick
+    m_Localized: 'Move: left stick
 
-      To turn: right stick'
+      Turn: right stick, left or right'
     m_Metadata:
       m_Items: []
   - m_Id: 77920931023654912
-    m_Localized: 'To teleport: push the right stick forward, point at a platform,
-      let go
+    m_Localized: 'Teleport: push the right stick forward
 
-      To turn: right stick sideways'
+      Aim at a platform,
+      then let go
+
+      Turn: right stick, left or right'
     m_Metadata:
       m_Items: []
   - m_Id: 77920931023654913
-    m_Localized: 'To walk: swing your arms up and down
+    m_Localized: 'Walk: swing your arms up and down
 
-      To turn: right stick'
+      You go where you look
+
+      Turn:
+      right stick, left or right'
     m_Metadata:
       m_Items: []
   references:

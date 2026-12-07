@@ -19,8 +19,8 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 5016432640
-    m_Localized: "Para moverse: teclas WASD o teclas de flecha\r\nVelocidad: tecla
-      May\xFAs"
+    m_Localized: "Moverse: W A S D o flechas\nMirar: rat\xF3n\nSaltar: Espacio\nCorrer:
+      mant\xE9n May\xFAs izquierda"
     m_Metadata:
       m_Items: []
   - m_Id: 77917835497279488
@@ -28,24 +28,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77920930964934656
-    m_Localized: 'Para moverse: joystick izquierdo
+    m_Localized: 'Moverse: joystick izquierdo
 
-      Para girar: joystick derecho'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 77920931023654912
-    m_Localized: 'Para teletransportarse: empuja el joystick derecho hacia delante,
-      apunta a una plataforma y suelta
-
-      Para girar: joystick derecho a los
+      Girar: joystick derecho a los
       lados'
     m_Metadata:
       m_Items: []
-  - m_Id: 77920931023654913
-    m_Localized: 'Para caminar: mueve los brazos arriba y abajo
+  - m_Id: 77920931023654912
+    m_Localized: 'Teletransporte: joystick derecho adelante
 
-      Para girar:
-      joystick derecho'
+      Apunta a una plataforma
+      y suelta
+
+      Girar: joystick derecho a los lados'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77920931023654913
+    m_Localized: 'Caminar: mueve los brazos arriba y abajo
+
+      Avanzas hacia donde
+      miras
+
+      Girar: joystick derecho a los lados'
     m_Metadata:
       m_Items: []
   references:
