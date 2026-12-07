@@ -48,9 +48,10 @@ public class HandWalkingLocomotion : MonoBehaviour
     public bool showFrameDebug = false;
 
     // Internal state
-    private Vector3 leftLastPos;
-    private Vector3 rightLastPos;
+    private float leftLastHeight;
+    private float rightLastHeight;
     private float currentSpeed;
+    private readonly WalkingGravity gravity = new WalkingGravity();
     
     private CharacterController characterController;
     private Behaviour[] moveProviders; // Using Behaviour to support different provider types
@@ -285,10 +286,10 @@ public class HandWalkingLocomotion : MonoBehaviour
         }
 
         // Initialize positions
-        if (leftController != null)
-            leftLastPos = leftController.position;
-        if (rightController != null)
-            rightLastPos = rightController.position;
+        if (leftController != null && xrRig != null)
+            leftLastHeight = HeightInRig(leftController);
+        if (rightController != null && xrRig != null)
+            rightLastHeight = HeightInRig(rightController);
 
         isInitialized = (leftController != null || rightController != null) && xrRig != null && headTransform != null;
 
@@ -303,11 +304,10 @@ public class HandWalkingLocomotion : MonoBehaviour
         // Measure left hand vertical speed
         if (leftController != null)
         {
-            Vector3 currentPos = leftController.position;
-            float deltaY = Mathf.Abs(currentPos.y - leftLastPos.y);
-            float speed = deltaY / Time.deltaTime;
+            float height = HeightInRig(leftController);
+            float speed = Mathf.Abs(height - leftLastHeight) / Time.deltaTime;
             totalSwingSpeed += speed;
-            leftLastPos = currentPos;
+            leftLastHeight = height;
 
             if (showFrameDebug && speed > 0.1f)
                 Debug.Log($"[Left] Speed: {speed:F2} m/s");
@@ -316,11 +316,10 @@ public class HandWalkingLocomotion : MonoBehaviour
         // Measure right hand vertical speed
         if (rightController != null)
         {
-            Vector3 currentPos = rightController.position;
-            float deltaY = Mathf.Abs(currentPos.y - rightLastPos.y);
-            float speed = deltaY / Time.deltaTime;
+            float height = HeightInRig(rightController);
+            float speed = Mathf.Abs(height - rightLastHeight) / Time.deltaTime;
             totalSwingSpeed += speed;
-            rightLastPos = currentPos;
+            rightLastHeight = height;
 
             if (showFrameDebug && speed > 0.1f)
                 Debug.Log($"[Right] Speed: {speed:F2} m/s");
@@ -346,11 +345,13 @@ public class HandWalkingLocomotion : MonoBehaviour
             currentSpeed = Mathf.Lerp(currentSpeed, 0f, Time.deltaTime * movementDecay);
         }
 
-        // Apply movement
-        if (currentSpeed > 0.01f)
-        {
-            ApplyMovement();
-        }
+        ApplyMovement();
+    }
+
+    // Measured inside the rig, so that climbing or falling with the whole body does not count as swinging
+    float HeightInRig(Transform hand)
+    {
+        return xrRig.InverseTransformPoint(hand.position).y;
     }
 
     void ApplyMovement()
@@ -362,14 +363,13 @@ public class HandWalkingLocomotion : MonoBehaviour
         forward.y = 0f;
         forward.Normalize();
 
-        // Only horizontal movement - let XR system handle gravity
-        Vector3 movement = forward * currentSpeed * Time.deltaTime;
+        Vector3 movement = currentSpeed > 0.01f ? forward * currentSpeed * Time.deltaTime : Vector3.zero;
 
         // ALWAYS try to use CharacterController for collision
         if (characterController != null && characterController.enabled)
         {
-            // Don't add our own gravity - the XR locomotion system handles it
-            // Just do horizontal movement
+            // Moved every frame, also when standing, so that the player falls off edges
+            movement.y = gravity.Fall(characterController, Time.deltaTime);
             CollisionFlags flags = characterController.Move(movement);
 
             if (showDebugInfo)

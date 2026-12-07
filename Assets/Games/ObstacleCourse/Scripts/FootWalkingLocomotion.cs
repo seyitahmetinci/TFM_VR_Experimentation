@@ -7,9 +7,6 @@ using UnityEngine;
 /// </summary>
 public class FootWalkingLocomotion : MonoBehaviour
 {
-    // A gentle push down while standing keeps the feet on the ground, also down a ramp
-    private const float GroundedFallSpeed = -1f;
-
     [Tooltip("Follows the left foot. Its local height must be its height above the real floor.")]
     [SerializeField] private Transform leftFoot;
     [Tooltip("Follows the right foot. Its local height must be its height above the real floor.")]
@@ -20,8 +17,8 @@ public class FootWalkingLocomotion : MonoBehaviour
 
     private readonly MarchDetector march = new MarchDetector();
     private readonly StepGlide glide = new StepGlide();
+    private readonly WalkingGravity gravity = new WalkingGravity();
     private Vector3 direction;
-    private float fallSpeed;
 
     private void Update()
     {
@@ -33,11 +30,7 @@ public class FootWalkingLocomotion : MonoBehaviour
             glide.Start(Time.time);
         }
 
-        // The rig's gravity comes with the stick movement, which is off while walking this way
-        if (body.isGrounded) fallSpeed = GroundedFallSpeed;
-        fallSpeed += Physics.gravity.y * Time.deltaTime;
-        motion.y = fallSpeed * Time.deltaTime;
-
+        motion.y = gravity.Fall(body, Time.deltaTime);
         body.Move(motion);
     }
 }
