@@ -6,6 +6,14 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class EndGameTeleport : MonoBehaviour
 {
     public string sceneToLoad = "";
+
+    [Tooltip("Optional sound for reaching the end.")]
+    [SerializeField] private AudioSource finishSound;
+    [Tooltip("Optional. Darkens the picture before the next scene appears.")]
+    [SerializeField] private ScreenBlackout blackout;
+    [Tooltip("Seconds between reaching the end and the next scene.")]
+    [SerializeField] private float leaveTime = 1f;
+
     private bool isTeleporting = false;
 
     private void OnTriggerEnter(Collider other)
@@ -22,22 +30,34 @@ public class EndGameTeleport : MonoBehaviour
 
             if (!string.IsNullOrEmpty(sceneToLoad))
             {
-                StartCoroutine(TeleportAfterDelay(1f)); // Wait 1 second before loading the next scene
+                if (finishSound != null) finishSound.Play();
+                StartCoroutine(LeaveCourse());
             }
         }
     }
 
-    private IEnumerator TeleportAfterDelay(float delay)
+    // The next scene loads in the background while the picture fades out, so the player never sees it stick
+    private IEnumerator LeaveCourse()
     {
         isTeleporting = true;
-        yield return new WaitForSeconds(delay);
 
         if (SceneTracker.Instance != null)
         {
             SceneTracker.Instance.PreviousGame = GameType.ObstacleCourse;
         }
 
-        SceneManager.LoadScene(sceneToLoad);
-    }
+        AsyncOperation load = SceneManager.LoadSceneAsync(sceneToLoad);
+        load.allowSceneActivation = false;
 
+        for (float time = 0f; time < leaveTime; time += Time.deltaTime)
+        {
+            if (blackout != null) blackout.SetDarkness(time / leaveTime);
+            yield return null;
+        }
+
+        if (blackout != null) blackout.SetDarkness(1f);
+        yield return null; // draw the black picture before the scene changes
+
+        load.allowSceneActivation = true;
+    }
 }
