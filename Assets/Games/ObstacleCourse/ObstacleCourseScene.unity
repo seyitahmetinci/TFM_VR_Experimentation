@@ -5740,6 +5740,7 @@ GameObject:
   - component: {fileID: 1046948348}
   - component: {fileID: 1046948347}
   - component: {fileID: 1046948350}
+  - component: {fileID: 8800000001}
   m_Layer: 0
   m_Name: HintInteraction
   m_TagString: Untagged
@@ -10801,6 +10802,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4538169285424341117, guid: 00630232d662f054085b8e5232a0be95, type: 3}
   m_PrefabInstance: {fileID: 491781704918994462}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8800000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046948344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579d2cafeb56c5c44afc7907d9c9dd23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  labelColor: {r: 0.651, g: 0.2275, b: 0.0, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

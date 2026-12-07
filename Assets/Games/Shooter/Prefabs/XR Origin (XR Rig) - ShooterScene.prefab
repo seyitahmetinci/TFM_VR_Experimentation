@@ -1010,6 +1010,7 @@ GameObject:
   - component: {fileID: 3376255858423913518}
   - component: {fileID: 6934958434509154094}
   - component: {fileID: 9065769143250974648}
+  - component: {fileID: 8800000001}
   m_Layer: 0
   m_Name: Hint_TMP
   m_TagString: Untagged
@@ -2680,6 +2681,7 @@ GameObject:
   - component: {fileID: 8093856810464782016}
   - component: {fileID: 663774892526400693}
   - component: {fileID: 2224392956374291366}
+  - component: {fileID: 8800000002}
   m_Layer: 0
   m_Name: Hint_TMP
   m_TagString: Untagged
@@ -7752,6 +7754,7 @@ GameObject:
   - component: {fileID: 205226091031877159}
   - component: {fileID: 4207739734580225238}
   - component: {fileID: 8106486815003893527}
+  - component: {fileID: 8800000003}
   m_Layer: 0
   m_Name: Hint_TMP
   m_TagString: Untagged
@@ -9071,3 +9074,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 794965158903345902, guid: b7ae10a17e67dc74eade85509a3d702f, type: 3}
   m_PrefabInstance: {fileID: 9130404393630706544}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8800000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3992239923774266318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579d2cafeb56c5c44afc7907d9c9dd23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  labelColor: {r: 1.0, g: 0.6588, b: 0.149, a: 1}
+--- !u!114 &8800000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5450530000903075815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579d2cafeb56c5c44afc7907d9c9dd23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  labelColor: {r: 1.0, g: 0.6588, b: 0.149, a: 1}
+--- !u!114 &8800000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6808235554788888497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579d2cafeb56c5c44afc7907d9c9dd23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  labelColor: {r: 1.0, g: 0.6588, b: 0.149, a: 1}
