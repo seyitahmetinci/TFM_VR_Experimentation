@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// The building site the course belongs to: a steel column under each platform, a tower crane beside
-/// the course and the site ground far below. Scenery only (see GeneratedScenery).
+/// The building site the course belongs to: a steel column under each platform, a tower crane past the
+/// finish that holds up the timer board, and the site ground far below. Scenery only (see GeneratedScenery).
 /// </summary>
 [ExecuteAlways]
 public class ConstructionSite : GeneratedScenery
@@ -40,6 +40,8 @@ public class ConstructionSite : GeneratedScenery
     [SerializeField] private float craneHeight = 27f;
     [Tooltip("Length of the arm, which points towards the course.")]
     [SerializeField] private float armLength = 18f;
+    [Tooltip("Hung from the crane. The mast must have the same x, because the arm only reaches along z.")]
+    [SerializeField] private RectTransform hangingBoard;
 
     [SerializeField] private int seed = 11;
 
@@ -147,7 +149,7 @@ public class ConstructionSite : GeneratedScenery
         mesh.AddBeam(peak, armEnd + new Vector3(0f, 1f, armLength * 0.2f), 0.1f, steel, CourseTile);
         mesh.AddBeam(peak, tailEnd + Vector3.up * 0.2f, 0.1f, steel, CourseTile);
 
-        BuildHangingLoad(mesh, armStart + Vector3.back * (armLength * 0.72f), paint, steel);
+        if (hangingBoard != null) BuildBoardHanger(mesh, armStart, paint, steel);
 
         AddPart("Crane", mesh.ToMesh(),
             new[] { craneMaterial, steelMaterial, concreteMaterial, glassMaterial }, true);
@@ -210,24 +212,29 @@ public class ConstructionSite : GeneratedScenery
         }
     }
 
-    // A bundle of steel beams on a cable: it stays still, so it does not draw the participant's attention
-    private static void BuildHangingLoad(BoxMeshBuilder mesh, Vector3 trolley, int paint, int steel)
+    // The frame behind the board and what holds it. All of it stays still, so only the digits change
+    private void BuildBoardHanger(BoxMeshBuilder mesh, Vector3 armStart, int paint, int steel)
     {
-        var hook = new Vector3(trolley.x, 14f, trolley.z);
-        var load = new Vector3(trolley.x, 11.5f, trolley.z);
+        var corners = new Vector3[4]; // bottom left, top left, top right, bottom right
+        hangingBoard.GetWorldCorners(corners);
+        for (int i = 0; i < 4; i++) corners[i] = transform.InverseTransformPoint(corners[i]);
+
+        Vector3 centre = (corners[0] + corners[2]) / 2f;
+        Vector3 topMiddle = (corners[1] + corners[2]) / 2f;
+        var trolley = new Vector3(armStart.x, armStart.y, centre.z);
+        Vector3 hook = topMiddle + Vector3.up * 2f;
+
+        // Just behind the board, so the two never share a surface
+        var frame = new Vector3(Vector3.Distance(corners[1], corners[2]) + 0.4f,
+            Vector3.Distance(corners[0], corners[1]) + 0.4f, 0.3f);
+        Quaternion facing = Quaternion.Inverse(transform.rotation) * hangingBoard.rotation;
+        mesh.AddTurnedBlock(centre + facing * Vector3.forward * 0.25f, facing, frame, paint, CourseTile);
 
         AddBoxAt(mesh, trolley + Vector3.down * 0.25f, new Vector3(1.4f, 0.4f, 1f), paint);
-        mesh.AddBeam(trolley, hook, 0.08f, steel, CourseTile);
+        mesh.AddBeam(trolley, hook, 0.1f, steel, CourseTile);
         AddBoxAt(mesh, hook, new Vector3(0.5f, 0.7f, 0.3f), paint);
-
-        for (int i = -1; i <= 1; i++)
-        {
-            var offset = Vector3.forward * (i * 0.4f);
-            mesh.AddBeam(load + offset + Vector3.left * 3f, load + offset + Vector3.right * 3f, 0.3f, steel, CourseTile);
-        }
-
-        mesh.AddBeam(hook, load + Vector3.left * 2f, 0.06f, steel, CourseTile);
-        mesh.AddBeam(hook, load + Vector3.right * 2f, 0.06f, steel, CourseTile);
+        mesh.AddBeam(hook, Vector3.Lerp(corners[1], corners[2], 0.15f), 0.08f, steel, CourseTile);
+        mesh.AddBeam(hook, Vector3.Lerp(corners[1], corners[2], 0.85f), 0.08f, steel, CourseTile);
     }
 
     private static void AddBoxAt(BoxMeshBuilder mesh, Vector3 centre, Vector3 size, int subMesh) =>

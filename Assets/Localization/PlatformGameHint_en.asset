@@ -31,28 +31,20 @@ MonoBehaviour:
   - m_Id: 77920930964934656
     m_Localized: 'To move: left stick
 
-      To turn: right stick
-
-      Time: on
-      your left wrist'
+      To turn: right stick'
     m_Metadata:
       m_Items: []
   - m_Id: 77920931023654912
     m_Localized: 'To teleport: push the right stick forward, point at a platform,
       let go
 
-      To turn: right stick sideways
-
-      Time: on your left wrist'
+      To turn: right stick sideways'
     m_Metadata:
       m_Items: []
   - m_Id: 77920931023654913
     m_Localized: 'To walk: swing your arms up and down
 
-      To turn: right stick
-
-      Time:
-      on your left wrist'
+      To turn: right stick'
     m_Metadata:
       m_Items: []
   references:
