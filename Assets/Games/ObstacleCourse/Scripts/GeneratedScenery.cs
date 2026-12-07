@@ -14,14 +14,15 @@ public abstract class GeneratedScenery : MonoBehaviour
 
     private void OnEnable() => Build();
 
-    private void OnDisable() => Clear();
+    protected virtual void OnDisable() => Clear();
 
     protected abstract void Build();
 
     /// <summary>Destroys this object together with the scenery.</summary>
     protected void Keep(Object item) => built.Add(item);
 
-    protected void AddPart(string partName, Mesh mesh, Material[] materials, bool receiveShadows = false)
+    protected void AddPart(string partName, Mesh mesh, Material[] materials, bool receiveShadows = false,
+        bool castShadows = false)
     {
         var part = new GameObject(partName) { hideFlags = HideFlags.DontSave };
         part.transform.SetParent(transform, false);
@@ -29,8 +30,9 @@ public abstract class GeneratedScenery : MonoBehaviour
 
         var meshRenderer = part.AddComponent<MeshRenderer>();
         meshRenderer.sharedMaterials = materials;
-        // Casting shadows would cost frame time and darken the course the participant has to judge
-        meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+        // Off for background scenery: shadows cost frame time and would darken the course.
+        // On for pieces that stand in for course pieces, which had shadows
+        meshRenderer.shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
         meshRenderer.receiveShadows = receiveShadows;
 
         Keep(part);

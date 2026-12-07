@@ -39,6 +39,23 @@ public class BoxMeshBuilder
             Vector3.up, Vector2.zero, topSize);
     }
 
+    /// <summary>
+    /// A closed box with all six sides, for things seen from below too. Shifting the texture keeps
+    /// neighbouring boxes from looking like copies.
+    /// </summary>
+    public void AddBlock(Vector3 min, Vector3 max, int subMesh, float tileMeters, Vector2 shift = default)
+    {
+        Vector3 centre = (min + max) / 2f;
+        Vector3 half = (max - min) / 2f;
+
+        AddFace(subMesh, centre + Vector3.right * half.x, Vector3.right, Vector3.up, half.z, half.y, tileMeters, shift);
+        AddFace(subMesh, centre + Vector3.left * half.x, Vector3.left, Vector3.up, half.z, half.y, tileMeters, shift);
+        AddFace(subMesh, centre + Vector3.forward * half.z, Vector3.forward, Vector3.up, half.x, half.y, tileMeters, shift);
+        AddFace(subMesh, centre + Vector3.back * half.z, Vector3.back, Vector3.up, half.x, half.y, tileMeters, shift);
+        AddFace(subMesh, centre + Vector3.up * half.y, Vector3.up, Vector3.forward, half.x, half.z, tileMeters, shift);
+        AddFace(subMesh, centre + Vector3.down * half.y, Vector3.down, Vector3.forward, half.x, half.z, tileMeters, shift);
+    }
+
     /// <summary>A square bar between two points, in any direction.</summary>
     public void AddBeam(Vector3 from, Vector3 to, float thickness, int subMesh, float tileMeters)
     {
@@ -59,7 +76,7 @@ public class BoxMeshBuilder
     }
 
     private void AddFace(int subMesh, Vector3 centre, Vector3 normal, Vector3 up, float halfWidth,
-        float halfHeight, float tileMeters)
+        float halfHeight, float tileMeters, Vector2 shift = default)
     {
         // "right" as seen by someone looking at the face from outside
         Vector3 right = Vector3.Cross(up, -normal);
@@ -67,7 +84,7 @@ public class BoxMeshBuilder
         Vector3 y = up * halfHeight;
 
         AddQuad(subMesh, centre - x - y, centre - x + y, centre + x + y, centre + x - y, normal,
-            Vector2.zero, new Vector2(halfWidth, halfHeight) * 2f / tileMeters);
+            shift, shift + new Vector2(halfWidth, halfHeight) * 2f / tileMeters);
     }
 
     private void AddWall(int subMesh, Vector3 left, Vector3 right, float topY, Vector3 normal,
