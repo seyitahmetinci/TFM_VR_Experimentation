@@ -8,6 +8,8 @@ public class ReturnToStart : MonoBehaviour
 {
     [Tooltip("Where the player is put back after a fall (the spawn point of the scene).")]
     [SerializeField] private Transform respawnPoint;
+    [Tooltip("Optional: the blackout and sound shown after a fall.")]
+    [SerializeField] private FallFeedback fallFeedback;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -24,5 +26,7 @@ public class ReturnToStart : MonoBehaviour
             ObstacleCourseLogger.Instance.LogCaidaYReinicio(other.transform.position);
 
         other.transform.SetPositionAndRotation(respawnPoint.position, respawnPoint.rotation);
+
+        if (fallFeedback != null) fallFeedback.Play();
     }
 }
