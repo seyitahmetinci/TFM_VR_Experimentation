@@ -361,6 +361,28 @@ MonoBehaviour:
   m_hasMigratedMultiviewRenderRegionSetting: 1
   m_foveatedRenderingApi: 1
   m_useOpenXRPredictedTime: 1
+--- !u!114 &-6479401662006300745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a039d392b9771d45aa1cc871fa78375, type: 3}
+  m_Name: ViveFootTrackerProfile Standalone
+  m_EditorClassIdentifier: Assembly-CSharp::ViveFootTrackerProfile
+  m_enabled: 1
+  nameUi: Vive Foot Trackers (TFM)
+  version: 0.0.1
+  featureIdInternal: com.tfm.openxr.feature.input.vivefoottrackers
+  openxrExtensionStrings: XR_HTCX_vive_tracker_interaction
+  company: TFM
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-6393694775671241655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -737,6 +759,7 @@ MonoBehaviour:
   - {fileID: -4731438336562001402}
   - {fileID: 4890582492822650874}
   - {fileID: 2220871646205782247}
+  - {fileID: -6479401662006300745}
   - {fileID: 922660913004689071}
   customLoaderName: 
   m_renderMode: 1

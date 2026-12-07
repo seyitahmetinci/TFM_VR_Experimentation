@@ -21,7 +21,7 @@ public class FootWalkingLocomotion : MonoBehaviour
     private void Start()
     {
         bool isVR = GameSettings.Instance == null || GameSettings.Instance.CurrentMode == GameMode.VR;
-        XROrigin origin = FindFirstObjectByType<XROrigin>();
+        XROrigin origin = FindAnyObjectByType<XROrigin>();
         WalkMethod method = FootInput.Method;
 
         if (!isVR || origin == null || method == WalkMethod.ArmSwing)

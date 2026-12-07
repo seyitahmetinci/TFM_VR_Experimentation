@@ -19,8 +19,8 @@ public class FootInput
     // Switched on from the TFM menu of the editor
     public const string ControllersAsFeetSetting = "TFM.ControllersAsFeet";
 
-    private const string LeftTracker = "<XRViveTracker>{LeftFoot}/devicePosition";
-    private const string RightTracker = "<XRViveTracker>{RightFoot}/devicePosition";
+    private const string LeftTracker = "<" + ViveFootTrackerProfile.LeftLayout + ">/devicePose/position";
+    private const string RightTracker = "<" + ViveFootTrackerProfile.RightLayout + ">/devicePose/position";
     private const string LeftController = "<XRController>{LeftHand}/devicePosition";
     private const string RightController = "<XRController>{RightHand}/devicePosition";
 
@@ -34,7 +34,7 @@ public class FootInput
     {
         get
         {
-            if (Find(LeftTracker) != null && Find(RightTracker) != null) return WalkMethod.FootTrackers;
+            if (IsTracked(LeftTracker) && IsTracked(RightTracker)) return WalkMethod.FootTrackers;
 #if UNITY_EDITOR
             if (UnityEditor.EditorPrefs.GetBool(ControllersAsFeetSetting)
                 && Find(LeftController) != null && Find(RightController) != null) return WalkMethod.ControllersAsFeet;
@@ -46,8 +46,8 @@ public class FootInput
     public FootInput(WalkMethod method)
     {
         bool areControllers = method == WalkMethod.ControllersAsFeet;
-        left = new Foot(Find(areControllers ? LeftController : LeftTracker), areControllers);
-        right = new Foot(Find(areControllers ? RightController : RightTracker), areControllers);
+        left = new Foot(areControllers ? LeftController : LeftTracker, areControllers);
+        right = new Foot(areControllers ? RightController : RightTracker, areControllers);
     }
 
     public float LeftHeight(float time) => left.Height(time);
@@ -56,23 +56,36 @@ public class FootInput
 
     private static InputControl<Vector3> Find(string path) => InputSystem.FindControl(path) as InputControl<Vector3>;
 
+    // A tracker that is listed but not seen reports no position at all
+    private static bool IsTracked(string path)
+    {
+        InputControl<Vector3> position = Find(path);
+        return position != null && position.ReadValue() != Vector3.zero;
+    }
+
     private class Foot
     {
         // A controller is held far above the floor, so its lowest recent height stands for the floor
         private const float RestMemorySeconds = 3f;
 
-        private readonly InputControl<Vector3> position;
+        private readonly string path;
+        private InputControl<Vector3> position;
         private readonly bool isHeldInTheHand;
         private readonly Queue<(float time, float height)> recent = new Queue<(float, float)>();
 
-        public Foot(InputControl<Vector3> position, bool isHeldInTheHand)
+        public Foot(string path, bool isHeldInTheHand)
         {
-            this.position = position;
+            this.path = path;
             this.isHeldInTheHand = isHeldInTheHand;
+            position = Find(path);
         }
 
         public float Height(float time)
         {
+            // A device can drop out in the middle of a run: that foot counts as down until it is back
+            if (position == null || !position.device.added) position = Find(path);
+            if (position == null) return 0f;
+
             float height = position.ReadValue().y;
             if (!isHeldInTheHand) return height;
 
