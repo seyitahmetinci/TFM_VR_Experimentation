@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Components;
@@ -14,12 +15,14 @@ public class SingleDesktopButton : MonoBehaviour
     [SerializeField] private Vector2 desktopPosition;
 
     private RectTransform rect;
+    private TMP_Text labelText;
     private LocalizedString vrText;
     private Vector2 vrPosition;
 
     private void Awake()
     {
         rect = (RectTransform)transform;
+        labelText = label.GetComponent<TMP_Text>();
         vrText = label.StringReference;
         vrPosition = rect.anchoredPosition;
     }
@@ -30,5 +33,9 @@ public class SingleDesktopButton : MonoBehaviour
 
         rect.anchoredPosition = isDesktop ? desktopPosition : vrPosition;
         label.StringReference = isDesktop ? desktopText : vrText;
+
+        // The first time, the translation arrives a few frames late and the old word would show,
+        // so this fetches it before the menu is drawn
+        if (isDesktop) labelText.text = desktopText.GetLocalizedString();
     }
 }
