@@ -4284,8 +4284,8 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 5ab5ef8531b8121459ee99dc427ea3d4, type: 2}
   - {fileID: 2100000, guid: 5078da34152758f4ba398351ec1a16e3, type: 2}
   seed: 7
-  depth: 80
-  radius: 600
+  depth: 170
+  radius: 850
   blockSize: 40
   streetWidth: 12
   siteCentre: {x: -27, y: -2}

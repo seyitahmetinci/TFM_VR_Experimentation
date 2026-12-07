@@ -25,9 +25,9 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Density: 0.045
-    - _Falloff: 0.07
-    - _GroundHeight: -80
+    - _Density: 0.012
+    - _Falloff: 0.04
+    - _GroundHeight: -170
     - _MaxAmount: 0.9
     - _PatchSize: 40
     - _Patchiness: 0.8
