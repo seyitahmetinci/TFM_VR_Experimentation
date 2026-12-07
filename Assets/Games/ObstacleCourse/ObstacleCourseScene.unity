@@ -2027,6 +2027,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4882881585197009898, guid: 81db4ff5da6fe284697560445d666e4e, type: 3}
+--- !u!4 &296409118 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2008053993594592973, guid: 00630232d662f054085b8e5232a0be95, type: 3}
+  m_PrefabInstance: {fileID: 491781704918994462}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &319551548
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3031,7 +3036,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 491691991}
-  - component: {fileID: 491691990}
   m_Layer: 0
   m_Name: Start Sign
   m_TagString: Untagged
@@ -3039,20 +3043,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &491691990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 491691989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4e8c2a91b5d4e7f9c0a1b2d3e4f5a6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModeVisibility
-  showIn: 0
-  fallbackMode: 0
 --- !u!4 &491691991
 Transform:
   m_ObjectHideFlags: 0
@@ -5229,8 +5219,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CourseTimerDisplay
   panel: {fileID: 1641941488}
-  headsetPosition: {x: 0.22, y: 0.17, z: 1}
-  headsetScale: 0.001
+  leftHand: {fileID: 296409118}
+  wristPosition: {x: -0.05, y: -0.02, z: -0.15}
+  wristRotation: {x: 0, y: 90, z: 180}
+  wristScale: 0.0005
+  viewingAngle: 60
 --- !u!114 &938288412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5540,7 +5533,7 @@ GameObject:
   - component: {fileID: 1046948349}
   - component: {fileID: 1046948348}
   - component: {fileID: 1046948347}
-  - component: {fileID: 1046948346}
+  - component: {fileID: 1046948350}
   m_Layer: 0
   m_Name: HintInteraction
   m_TagString: Untagged
@@ -5567,20 +5560,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -40, y: -40}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1046948346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1046948344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4e8c2a91b5d4e7f9c0a1b2d3e4f5a6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  showIn: 0
-  fallbackMode: 0
 --- !u!114 &1046948347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5672,7 +5651,7 @@ MonoBehaviour:
   m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 24
+  m_fontSizeMin: 30
   m_fontSizeMax: 60
   m_fontStyle: 1
   m_HorizontalAlignment: 2
@@ -5721,6 +5700,48 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1046948344}
   m_CullTransparentMesh: 1
+--- !u!114 &1046948350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046948344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e428a70c4f1d346b3eef4452abef16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartSignText
+  controllerVersion:
+    m_TableReference:
+      m_TableCollectionName: GUID:5959d856672e7724299ec139fd339f9a
+    m_TableEntryReference:
+      m_KeyId: 77920930964934656
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  teleportVersion:
+    m_TableReference:
+      m_TableCollectionName: GUID:5959d856672e7724299ec139fd339f9a
+    m_TableEntryReference:
+      m_KeyId: 77920931023654912
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  walkVersion:
+    m_TableReference:
+      m_TableCollectionName: GUID:5959d856672e7724299ec139fd339f9a
+    m_TableEntryReference:
+      m_KeyId: 77920931023654913
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &1086272718
 PrefabInstance:
   m_ObjectHideFlags: 0

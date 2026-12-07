@@ -23,6 +23,18 @@ MonoBehaviour:
     m_Key: TimerLabel
     m_Metadata:
       m_Items: []
+  - m_Id: 77920930964934656
+    m_Key: MoveVRController
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77920931023654912
+    m_Key: MoveVRTeleport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77920931023654913
+    m_Key: MoveVRWalk
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

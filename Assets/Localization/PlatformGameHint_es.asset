@@ -27,6 +27,22 @@ MonoBehaviour:
     m_Localized: TIEMPO
     m_Metadata:
       m_Items: []
+  - m_Id: 77920930964934656
+    m_Localized: "Para moverse: joystick izquierdo\nPara girar: joystick derecho\nTiempo:
+      en la mu\xF1eca izquierda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77920931023654912
+    m_Localized: "Para teletransportarse: empuja el joystick derecho hacia delante,
+      apunta a una plataforma y suelta\nPara girar: joystick derecho a los lados\nTiempo:
+      en la mu\xF1eca izquierda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77920931023654913
+    m_Localized: "Para caminar: mueve los brazos arriba y abajo\nPara girar: joystick
+      derecho\nTiempo: en la mu\xF1eca izquierda"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
