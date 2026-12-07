@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: mouseSensitivity
       value: 0.06
       objectReference: {fileID: 0}
+    - target: {fileID: 7963675616846018713, guid: c8b45505bf594f04288971e9576848b3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
