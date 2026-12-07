@@ -1,0 +1,9 @@
+Models from Poly Haven, https://polyhaven.com
+Licence: CC0 (public domain). 1k FBX and colour texture only.
+
+barrel_03
+cement_bag
+propane_tank
+wooden_crate_02
+metal_toolbox
+portable_generator
