@@ -658,6 +658,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1565887663814566041, guid: 3e07eccb5e6f459d886de95044adb1d9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2030478275}
+    - targetCorrespondingSourceObject: {fileID: 1565887663814566041, guid: 3e07eccb5e6f459d886de95044adb1d9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1013679066}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3e07eccb5e6f459d886de95044adb1d9, type: 3}
 --- !u!64 &148883187
@@ -2296,6 +2299,7 @@ MonoBehaviour:
   finishSound: {fileID: 0}
   blackout: {fileID: 0}
   leaveTime: 1
+  portalGlow: {fileID: 0}
 --- !u!1 &715290960
 GameObject:
   m_ObjectHideFlags: 0
@@ -3100,6 +3104,107 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1565887663814566041, guid: 3e07eccb5e6f459d886de95044adb1d9, type: 3}
   m_PrefabInstance: {fileID: 136284612}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1013679065
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 962994378}
+    m_Modifications:
+    - target: {fileID: 3368538468505827908, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_Name
+      value: Finish Portal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4029455850602813724, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: color.g
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4029455850602813724, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: idleIntensity
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4029455850602813724, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: activeIntensity
+      value: 2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.0025722
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.0025722
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.0025722
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.24480247
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.48799086
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899380303951414504, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 426ff0f7bcc80ad4d9825d9fcd0d50dd, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+--- !u!4 &1013679066 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4805108652478220148, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+  m_PrefabInstance: {fileID: 1013679065}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1013679067 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4029455850602813724, guid: 2678a79b9e70c7b4e935e9c3c2cd0384, type: 3}
+  m_PrefabInstance: {fileID: 1013679065}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53e83afe258dfc440aab0efdc4d82856, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortalGlow
 --- !u!1 &1046948344
 GameObject:
   m_ObjectHideFlags: 0
@@ -4217,6 +4322,7 @@ MonoBehaviour:
   finishSound: {fileID: 0}
   blackout: {fileID: 0}
   leaveTime: 1
+  portalGlow: {fileID: 0}
 --- !u!64 &1323688175
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6246,6 +6352,7 @@ MonoBehaviour:
   finishSound: {fileID: 0}
   blackout: {fileID: 0}
   leaveTime: 1
+  portalGlow: {fileID: 0}
 --- !u!64 &2012372878
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6556,6 +6663,10 @@ PrefabInstance:
       propertyPath: m_ProvidesContacts
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 19900000, guid: 60ea8a8ee79fc564294d0a35f8b0ae4a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6585,6 +6696,7 @@ MonoBehaviour:
   finishSound: {fileID: 1149208146}
   blackout: {fileID: 1149208147}
   leaveTime: 1
+  portalGlow: {fileID: 1013679067}
 --- !u!4 &2030478275 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 60ea8a8ee79fc564294d0a35f8b0ae4a, type: 3}

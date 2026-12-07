@@ -13,6 +13,8 @@ public class EndGameTeleport : MonoBehaviour
     [SerializeField] private ScreenBlackout blackout;
     [Tooltip("Seconds between reaching the end and the next scene.")]
     [SerializeField] private float leaveTime = 1f;
+    [Tooltip("Optional. The beam over the pad brightens when the player arrives.")]
+    [SerializeField] private PortalGlow portalGlow;
 
     private bool isTeleporting = false;
 
@@ -31,6 +33,7 @@ public class EndGameTeleport : MonoBehaviour
             if (!string.IsNullOrEmpty(sceneToLoad))
             {
                 if (finishSound != null) finishSound.Play();
+                if (portalGlow != null) portalGlow.SetPlayerOnPad(true);
                 StartCoroutine(LeaveCourse());
             }
         }
