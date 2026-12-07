@@ -1,10 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// Redraws the course pieces as building-site objects: flat platforms as scaffold decks, sloping
 /// sheets as plank ramps, blocks as crates, upright slabs as formwork panels and bars as steel girders. The original pieces stay where they are and
 /// keep their colliders, they are only not drawn, so the course plays exactly as before.
-/// Everything is built inside the space of the original piece.
+/// Everything is built inside the space of the original piece. Odd-shaped timber pieces stay drawn and
+/// only get trim along their edges.
 /// </summary>
 public class CourseDressing : GeneratedScenery
 {
@@ -22,6 +24,8 @@ public class CourseDressing : GeneratedScenery
     [SerializeField] private MeshRenderer[] ramps;
     [SerializeField] private MeshRenderer[] crates;
     [SerializeField] private MeshRenderer[] panels;
+    [Tooltip("Odd-shaped timber pieces: drawn as they are, with trim on their edges. Needs Read/Write.")]
+    [SerializeField] private MeshRenderer[] trimmed = new MeshRenderer[0];
 
     [SerializeField] private Material boardMaterial;
     [SerializeField] private Material steelMaterial;
@@ -46,6 +50,9 @@ public class CourseDressing : GeneratedScenery
 
         foreach (var panel in panels)
             if (panel != null) AddPanel(mesh, LocalBounds(panel));
+
+        foreach (var piece in trimmed)
+            if (piece != null) AddTrim(mesh, piece);
 
         AddPart("Dressed Pieces", mesh.ToMesh(), new[] { boardMaterial, steelMaterial, stripeMaterial },
             true, true);
@@ -293,4 +300,69 @@ public class CourseDressing : GeneratedScenery
         for (float y = min.y + band + 0.9f; y < max.y - 0.4f; y += 0.9f)
             Piece(left + bar, right - bar, y, y + 0.07f, 0f, Steel, SteelTile);
     }
+
+    // A striped strip along the top edges and steel along the others, the same finish as the rest
+    private void AddTrim(BoxMeshBuilder mesh, MeshRenderer piece)
+    {
+        const float width = 0.07f;
+
+        foreach (var edge in CornerEdges(piece))
+        {
+            Vector3 first = edge.Value[0];
+            Vector3 second = edge.Value[1];
+            bool top = first.y > 0.9f || second.y > 0.9f;
+
+            // Sticks out a few millimetres so it does not flicker against the wood; the stripes a bit
+            // more than the steel, so those two do not flicker against each other either
+            float proud = top ? 0.008f : 0.004f;
+
+            (Vector3 from, Vector3 to) = edge.Key;
+            Vector3 middle = (from + to) / 2f - (first + second) * (width / 2f - proud);
+            mesh.AddTurnedBlock(middle, Quaternion.LookRotation(to - from, first),
+                new Vector3(width, width, Vector3.Distance(from, to) + 2f * proud),
+                top ? Stripes : Steel, top ? StripeTile : SteelTile);
+        }
+    }
+
+    // The edges where two sides of a piece meet at an angle, with the direction each side faces
+    private List<KeyValuePair<(Vector3, Vector3), List<Vector3>>> CornerEdges(MeshRenderer piece)
+    {
+        Mesh source = piece.GetComponent<MeshFilter>().sharedMesh;
+        Vector3[] vertices = source.vertices;
+        int[] triangles = source.triangles;
+        bool mirrored = piece.transform.localToWorldMatrix.determinant < 0f;
+
+        var edges = new Dictionary<(Vector3, Vector3), List<Vector3>>();
+        var corners = new Vector3[3];
+
+        for (int face = 0; face + 2 < triangles.Length; face += 3)
+        {
+            for (int i = 0; i < 3; i++)
+                corners[i] = Rounded(piece.transform.TransformPoint(vertices[triangles[face + i]]) - transform.position);
+
+            Vector3 facing = Vector3.Cross(corners[1] - corners[0], corners[2] - corners[0]).normalized;
+            if (facing == Vector3.zero) continue;
+            if (mirrored) facing = -facing;
+
+            for (int i = 0; i < 3; i++)
+            {
+                Vector3 a = corners[i];
+                Vector3 b = corners[(i + 1) % 3];
+                // The same edge must give the same key from either side
+                var key = a.x < b.x || a.x == b.x && (a.y < b.y || a.y == b.y && a.z < b.z) ? (a, b) : (b, a);
+
+                if (!edges.TryGetValue(key, out var faces)) edges[key] = faces = new List<Vector3>(2);
+                if (!faces.Exists(other => Vector3.Dot(other, facing) > 0.9f)) faces.Add(facing);
+            }
+        }
+
+        var result = new List<KeyValuePair<(Vector3, Vector3), List<Vector3>>>();
+        foreach (var edge in edges)
+            if (edge.Value.Count == 2) result.Add(edge);
+        return result;
+    }
+
+    // To the millimetre, so corners that belong together compare as equal
+    private static Vector3 Rounded(Vector3 point) => new Vector3(Mathf.Round(point.x * 1000f) / 1000f,
+        Mathf.Round(point.y * 1000f) / 1000f, Mathf.Round(point.z * 1000f) / 1000f);
 }
