@@ -45,6 +45,7 @@ public class ConstructionSite : GeneratedScenery
     private const float CourseTile = 0.5f;
 
     private const float JointSpacing = 6f;
+    private const float JointPlate = 0.08f;
     private const float TieSpacing = 18f;
     private const float TieReach = 7.5f;
     private const float MastWidth = 2f;
@@ -70,14 +71,16 @@ public class ConstructionSite : GeneratedScenery
 
         foreach (var top in supports)
         {
-            // An I-shaped steel column: two flat sides and a thin middle
-            AddSteel(mesh, top, new Vector2(0f, -0.16f), new Vector2(0.4f, 0.08f), Ground, top.y, steel);
-            AddSteel(mesh, top, new Vector2(0f, 0.16f), new Vector2(0.4f, 0.08f), Ground, top.y, steel);
-            AddSteel(mesh, top, Vector2.zero, new Vector2(0.08f, 0.24f), Ground, top.y, steel);
+            // An I-shaped steel column: two flat sides and a thin middle. They stop under the head
+            // plate, because two surfaces on the same plane flicker
+            float head = top.y - JointPlate;
+            AddSteel(mesh, top, new Vector2(0f, -0.16f), new Vector2(0.4f, 0.08f), Ground, head, steel);
+            AddSteel(mesh, top, new Vector2(0f, 0.16f), new Vector2(0.4f, 0.08f), Ground, head, steel);
+            AddSteel(mesh, top, Vector2.zero, new Vector2(0.08f, 0.24f), Ground, head, steel);
 
             // Plates at regular distances help the eye to judge how far down the column goes
             for (float y = top.y; y > Ground; y -= JointSpacing)
-                AddSteel(mesh, top, Vector2.zero, new Vector2(0.5f, 0.5f), y - 0.08f, y, steel);
+                AddSteel(mesh, top, Vector2.zero, new Vector2(0.5f, 0.5f), y - JointPlate, y, steel);
         }
 
         BuildTies(mesh, steel);

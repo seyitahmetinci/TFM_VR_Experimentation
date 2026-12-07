@@ -2411,7 +2411,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CourseDressing
   decks:
-  - {fileID: 1451195367}
   - {fileID: 617312854}
   - {fileID: 1455384934}
   - {fileID: 189562724}
@@ -2422,7 +2421,6 @@ MonoBehaviour:
   - {fileID: 1301355322}
   - {fileID: 1673077057}
   - {fileID: 812975790}
-  - {fileID: 755100221}
   girders:
   - {fileID: 1568685364}
   - {fileID: 109127046}
@@ -4464,11 +4462,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4266640295717640281, guid: beb4e2871579447497fe41dfb108e2cd, type: 3}
   m_PrefabInstance: {fileID: 735797516}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &755100221 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2824863224212843076, guid: 3e07eccb5e6f459d886de95044adb1d9, type: 3}
-  m_PrefabInstance: {fileID: 278851068}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &759481392
 GameObject:
@@ -7527,11 +7520,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3279533534570359355, guid: 81db4ff5da6fe284697560445d666e4e, type: 3}
---- !u!23 &1451195367 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3084300495437852339, guid: 3e07eccb5e6f459d886de95044adb1d9, type: 3}
-  m_PrefabInstance: {fileID: 278851068}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &1455384934 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 306423734865422085, guid: beb4e2871579447497fe41dfb108e2cd, type: 3}
@@ -10624,6 +10612,19 @@ MonoBehaviour:
   paintMaterial: {fileID: 2100000, guid: c79aa33c009ec144c8e9233d94f71c7f, type: 2}
   steelMaterial: {fileID: 2100000, guid: b865449ded48b9c49bbd5b9785ce9e76, type: 2}
   timberMaterial: {fileID: 2100000, guid: 3b88cd7a02b92e94f8393965f0222b86, type: 2}
+--- !u!114 &8800000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046948344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 579d2cafeb56c5c44afc7907d9c9dd23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  labelColor: {r: 0.651, g: 0.2275, b: 0, a: 1}
 --- !u!1001 &491781704918994462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10802,19 +10803,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4538169285424341117, guid: 00630232d662f054085b8e5232a0be95, type: 3}
   m_PrefabInstance: {fileID: 491781704918994462}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8800000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1046948344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 579d2cafeb56c5c44afc7907d9c9dd23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  labelColor: {r: 0.651, g: 0.2275, b: 0.0, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

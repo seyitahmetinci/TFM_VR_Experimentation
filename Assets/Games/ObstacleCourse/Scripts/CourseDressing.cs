@@ -103,8 +103,10 @@ public class CourseDressing : GeneratedScenery
 
         AddFrame(mesh, min, max, top - rimHeight, top, rim, Stripes, StripeTile);
 
-        // I-shaped side girders: a thin upright plate on a wider foot
-        AddFrame(mesh, min, max, min.y, min.y + 0.05f, 0.14f, Steel, SteelTile);
+        // I-shaped side girders: a thin upright plate on a wider foot. The foot stays a few millimetres
+        // inside the space, where a neighbouring piece may end on exactly the same plane
+        Vector3 clear = new Vector3(0.004f, 0f, 0.004f);
+        AddFrame(mesh, min + clear, max - clear, min.y + 0.004f, min.y + 0.05f, 0.14f, Steel, SteelTile);
         Vector3 inset = new Vector3(0.04f, 0f, 0.04f);
         AddFrame(mesh, min + inset, max - inset, min.y + 0.05f, top - rimHeight, 0.04f, Steel, SteelTile);
 
@@ -164,7 +166,8 @@ public class CourseDressing : GeneratedScenery
         Piece(start, start + plate, halfWidth, min.y, max.y, Steel, SteelTile);
         Piece(end - plate, end, halfWidth, min.y, max.y, Steel, SteelTile);
 
-        for (float from = start + 0.35f; from + sleeve < end - plate; from += spacing)
+        // 0.33 keeps the sleeve ends clear of the column heads and ramps that reach into some girders
+        for (float from = start + 0.33f; from + sleeve < end - plate; from += spacing)
             Piece(from, from + sleeve, halfWidth, min.y, max.y, Stripes, StripeTile);
     }
 
@@ -241,7 +244,8 @@ public class CourseDressing : GeneratedScenery
             Vector3 edge = surface + right * (side * (width - rim) / 2f);
             mesh.AddTurnedBlock(edge - normal * (thickness / 2f), turn, new Vector3(rim, thickness, length),
                 Stripes, StripeTile);
-            mesh.AddTurnedBlock(edge - normal * (thickness + 0.08f), turn, new Vector3(rim, 0.16f, length),
+            // A little narrower than the strip, so it is not flush with the boards of a ramp next to it
+            mesh.AddTurnedBlock(edge - normal * (thickness + 0.08f), turn, new Vector3(rim - 0.008f, 0.16f, length),
                 Steel, SteelTile);
         }
     }
@@ -312,13 +316,17 @@ public class CourseDressing : GeneratedScenery
             Vector3 second = edge.Value[1];
             bool top = first.y > 0.9f || second.y > 0.9f;
 
-            // Sticks out a few millimetres so it does not flicker against the wood; the stripes a bit
-            // more than the steel, so those two do not flicker against each other either
-            float proud = top ? 0.008f : 0.004f;
-
             (Vector3 from, Vector3 to) = edge.Key;
+
+            // Sticks out a few millimetres so it does not flicker against the wood. Strips overlap at the
+            // corners, so each direction sticks out differently, and the stripes further than the steel
+            Vector3 run = to - from;
+            float x = Mathf.Abs(run.x), y = Mathf.Abs(run.y), z = Mathf.Abs(run.z);
+            int direction = x >= y && x >= z ? 0 : y >= z ? 1 : 2;
+            float proud = (top ? 0.01f : 0.003f) + direction * 0.002f;
+
             Vector3 middle = (from + to) / 2f - (first + second) * (width / 2f - proud);
-            mesh.AddTurnedBlock(middle, Quaternion.LookRotation(to - from, first),
+            mesh.AddTurnedBlock(middle, Quaternion.LookRotation(run, first),
                 new Vector3(width, width, Vector3.Distance(from, to) + 2f * proud),
                 top ? Stripes : Steel, top ? StripeTile : SteelTile);
         }

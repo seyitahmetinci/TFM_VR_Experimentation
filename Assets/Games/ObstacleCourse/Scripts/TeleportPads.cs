@@ -87,16 +87,18 @@ public class TeleportPads : GeneratedScenery
 
         forward = Vector3.ProjectOnPlane(forward, Vector3.up).normalized;
         Vector3 right = Vector3.Cross(Vector3.up, forward);
-        Vector3 surface = top + Vector3.up * (paint / 2f);
 
         foreach (float tip in new[] { 0.28f, 0.04f })
         {
             for (int side = -1; side <= 1; side += 2)
             {
+                // The two strokes cross at the tip, so one is painted a little thicker than the other
+                float thickness = side < 0 ? paint : paint * 1.3f;
+                Vector3 surface = top + Vector3.up * (thickness / 2f);
                 Vector3 from = surface + forward * tip;
                 Vector3 to = surface + forward * (tip - length) + right * (side * halfWidth);
                 mesh.AddTurnedBlock((from + to) / 2f, Quaternion.LookRotation(to - from),
-                    new Vector3(0.085f, paint, Vector3.Distance(from, to) + 0.04f), Arrow, SteelTile);
+                    new Vector3(0.085f, thickness, Vector3.Distance(from, to) + 0.04f), Arrow, SteelTile);
             }
         }
     }

@@ -68,13 +68,13 @@ public class WorkLanding : GeneratedScenery
             for (int i = 0; i < spans; i++)
             {
                 Vector3 post = Vector3.Lerp(from, to, (float)i / spans);
-                mesh.AddBeam(post, post + Vector3.up * height, 0.07f, Paint, Tile);
+                mesh.AddBeam(post, post + Vector3.up * (height + 0.04f), 0.08f, Paint, Tile); // thicker than the rails, to cover the joints
             }
 
             mesh.AddBeam(from + Vector3.up * height, to + Vector3.up * height, 0.07f, Paint, Tile);
             mesh.AddBeam(from + Vector3.up * 0.55f, to + Vector3.up * 0.55f, 0.05f, Paint, Tile);
             // A board along the floor, so tools cannot roll off
-            mesh.AddBeam(from + Vector3.up * 0.07f, to + Vector3.up * 0.07f, 0.1f, Timber, Tile);
+            mesh.AddBeam(from + Vector3.up * 0.07f, to + Vector3.up * 0.07f, 0.075f, Timber, Tile);
         }
     }
 
