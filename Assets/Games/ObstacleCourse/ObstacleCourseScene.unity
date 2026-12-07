@@ -2404,6 +2404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 249726542b06c70498e5134a9b3364eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respawnPoint: {fileID: 1933958094}
 --- !u!64 &730069394
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2417,7 +2418,6 @@ MeshCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-  respawnPoint: {fileID: 1933958094}
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
