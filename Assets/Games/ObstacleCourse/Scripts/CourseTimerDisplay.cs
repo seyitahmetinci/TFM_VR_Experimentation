@@ -2,8 +2,8 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Keeps the course timer small and in view. The scene sets it up for the screen (top right corner);
-/// in the headset there is no screen corner, so it is fixed a little up and to the right of the eyes.
+/// Keeps the course timer small and in view. The scene sets it up for the screen (top centre);
+/// in the headset there is no screen edge, so it is fixed a little above where the eyes look.
 /// </summary>
 [RequireComponent(typeof(Canvas))]
 public class CourseTimerDisplay : MonoBehaviour
@@ -11,9 +11,9 @@ public class CourseTimerDisplay : MonoBehaviour
     [SerializeField] private RectTransform panel;
 
     [Tooltip("Where the timer sits in front of the eyes in the headset, in metres.")]
-    [SerializeField] private Vector3 headsetPosition = new Vector3(0.22f, 0.17f, 1f);
+    [SerializeField] private Vector3 headsetPosition = new Vector3(0f, 0.22f, 1f);
     [Tooltip("Size of one canvas unit in the headset, in metres.")]
-    [SerializeField] private float headsetScale = 0.001f;
+    [SerializeField] private float headsetScale = 0.0008f;
 
     private IEnumerator Start()
     {
