@@ -82,6 +82,28 @@ public class BoxMeshBuilder
         AddFace(subMesh, from, -along, side, half, half, tileMeters);
     }
 
+    /// <summary>A ten-sided drum with a pointed lid, such as a water tank.</summary>
+    public void AddDrum(Vector3 foot, float radius, float height, float lid, int subMesh, float tileMeters)
+    {
+        const int sides = 10;
+        Vector3 apex = foot + Vector3.up * (height + lid);
+
+        for (int i = 0; i < sides; i++)
+        {
+            Vector3 from = Around(i * 2f * Mathf.PI / sides) * radius;
+            Vector3 to = Around((i + 1) * 2f * Mathf.PI / sides) * radius;
+            Vector3 outwards = (from + to).normalized;
+            Vector3 lift = Vector3.up * height;
+
+            AddQuad(subMesh, foot + from, foot + from + lift, foot + to + lift, foot + to, outwards,
+                Vector2.zero, new Vector2(Vector3.Distance(from, to), height) / tileMeters);
+            AddQuad(subMesh, foot + from + lift, apex, apex, foot + to + lift, (outwards + Vector3.up).normalized,
+                Vector2.zero, Vector2.one);
+        }
+    }
+
+    private static Vector3 Around(float angle) => new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+
     private void AddFace(int subMesh, Vector3 centre, Vector3 normal, Vector3 up, float halfWidth,
         float halfHeight, float tileMeters, Vector2 shift = default)
     {

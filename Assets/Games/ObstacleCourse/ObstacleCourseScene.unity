@@ -1675,12 +1675,6 @@ MonoBehaviour:
   craneMaterial: {fileID: 2100000, guid: c79aa33c009ec144c8e9233d94f71c7f, type: 2}
   concreteMaterial: {fileID: 2100000, guid: d1768ab761846604a951d1a4e7f4bb08, type: 2}
   glassMaterial: {fileID: 2100000, guid: 5ab5ef8531b8121459ee99dc427ea3d4, type: 2}
-  groundMaterial: {fileID: 2100000, guid: 9b37d85d4dbb7214aa70b0415cf6a5fb, type: 2}
-  containerMaterials:
-  - {fileID: 2100000, guid: 5078da34152758f4ba398351ec1a16e3, type: 2}
-  - {fileID: 2100000, guid: b32c62b42a6dbe9429eb49e1fd57dc38, type: 2}
-  - {fileID: 2100000, guid: 0121d75a74cbdf84db776792f7fcdec8, type: 2}
-  - {fileID: 2100000, guid: cc66731aebb8dca4fb241e230c32c97f, type: 2}
   supports:
   - {x: 0.3, y: -0.34, z: -2.5}
   - {x: 0.3, y: -0.34, z: 0.6}
@@ -1702,7 +1696,6 @@ MonoBehaviour:
   craneHeight: 27
   armLength: 24
   hangingBoard: {fileID: 938288414}
-  seed: 11
 --- !u!4 &249352577
 Transform:
   m_ObjectHideFlags: 0
@@ -4509,23 +4502,29 @@ MonoBehaviour:
     tileMeters: 32
   - material: {fileID: 2100000, guid: 94046282f36dc5c4e9fa1c138c3ab200, type: 2}
     tileMeters: 32
+  - material: {fileID: 2100000, guid: 2ef02ac8cdc562044af7a19a039aad27, type: 2}
+    tileMeters: 32
+  - material: {fileID: 2100000, guid: 7fc7fb90419e7e649a53569c133350d2, type: 2}
+    tileMeters: 32
   - material: {fileID: 2100000, guid: 178467ceb7091e249b80ccb80e780867, type: 2}
     tileMeters: 19.2
   - material: {fileID: 2100000, guid: 3a37d83a996dfdf4787eee392eb19588, type: 2}
     tileMeters: 19.2
+  - material: {fileID: 2100000, guid: 1f507ae3d20062e41ad15186202a1d66, type: 2}
+    tileMeters: 19.2
+  - material: {fileID: 2100000, guid: be3de26804a42ff4c852aee6fd9a6a6b, type: 2}
+    tileMeters: 19.2
   roofMaterial: {fileID: 2100000, guid: e831ca59b15376a4a9092debf00cc2af, type: 2}
-  streetMaterial: {fileID: 2100000, guid: ab3408df0c9ff144d9b267a044c4f77c, type: 2}
-  carMaterials:
-  - {fileID: 2100000, guid: b32c62b42a6dbe9429eb49e1fd57dc38, type: 2}
-  - {fileID: 2100000, guid: 5ab5ef8531b8121459ee99dc427ea3d4, type: 2}
-  - {fileID: 2100000, guid: 5078da34152758f4ba398351ec1a16e3, type: 2}
+  stoneMaterial: {fileID: 2100000, guid: b32c62b42a6dbe9429eb49e1fd57dc38, type: 2}
+  metalMaterial: {fileID: 2100000, guid: 5ab5ef8531b8121459ee99dc427ea3d4, type: 2}
   seed: 7
   depth: 170
   radius: 850
   blockSize: 40
   streetWidth: 12
-  siteCentre: {x: -27, y: -2}
-  siteSize: {x: 130, y: 70}
+  detailDistance: 380
+  siteCentre: {x: -27, y: 3}
+  siteSize: {x: 70, y: 40}
 --- !u!4 &792416789
 Transform:
   m_ObjectHideFlags: 0

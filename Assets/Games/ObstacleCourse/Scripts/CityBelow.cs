@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The city seen far below the course. It is built from code, so no big model files are stored.
-/// The same seed always gives the same city, so every participant sees the same one.
+/// The city seen far below the course. Only what rises out of the mist can be seen, so there are no
+/// streets: just buildings, with the detail on their upper parts. It is built from code, so no big model
+/// files are stored. The same seed always gives the same city, so every participant sees the same one.
 /// </summary>
 [ExecuteAlways]
 public class CityBelow : GeneratedScenery
@@ -17,50 +18,49 @@ public class CityBelow : GeneratedScenery
     }
 
     [SerializeField] private Facade[] facades;
+    [Tooltip("The flat roofs.")]
     [SerializeField] private Material roofMaterial;
-    [SerializeField] private Material streetMaterial;
-    [SerializeField] private Material[] carMaterials;
+    [Tooltip("Roof edges, lift rooms and water tanks.")]
+    [SerializeField] private Material stoneMaterial;
+    [Tooltip("Air units, tank legs and antennas.")]
+    [SerializeField] private Material metalMaterial;
 
     [Header("Layout")]
     [SerializeField] private int seed = 7;
-    [Tooltip("How far below the start of the course the streets are, in metres.")]
+    [Tooltip("How far below the start of the course the city stands, in metres.")]
     [SerializeField] private float depth = 80f;
     [SerializeField] private float radius = 600f;
     [SerializeField] private float blockSize = 40f;
     [SerializeField] private float streetWidth = 12f;
+    [Tooltip("Roofs further from the course than this are left plain: their detail cannot be seen.")]
+    [SerializeField] private float detailDistance = 380f;
 
-    [Header("Empty ground under the course (the construction site)")]
-    [SerializeField] private Vector2 siteCentre = new Vector2(-27f, -2f);
-    [SerializeField] private Vector2 siteSize = new Vector2(130f, 70f);
+    [Header("Space kept free for the course and the crane")]
+    [SerializeField] private Vector2 siteCentre = new Vector2(-27f, 3f);
+    [SerializeField] private Vector2 siteSize = new Vector2(70f, 40f);
 
     private const float FloorHeight = 3.2f;
-    private const float Pavement = 2f;
+    private const float EdgeHeight = 1f;
+    private const float EdgeWidth = 0.5f;
 
-    // The construction site is built on the same ground as the city
+    // The crane and the columns stand on the same level as the city
     public float Depth => depth;
-    public Vector2 SiteCentre => siteCentre;
-    public Vector2 SiteSize => siteSize;
+
+    // Sub-meshes after the ones for the facades
+    private int Roof => facades.Length;
+    private int Stone => facades.Length + 1;
+    private int Metal => facades.Length + 2;
 
     protected override void Build()
     {
-        if (facades == null || facades.Length == 0 || roofMaterial == null || streetMaterial == null) return;
+        if (facades == null || facades.Length == 0 || roofMaterial == null || stoneMaterial == null ||
+            metalMaterial == null) return;
 
         var random = new System.Random(seed);
-        BuildStreets();
-        BuildBuildings(random);
-        BuildCars(random);
-    }
-
-    // ---------- Buildings ----------
-
-    private void BuildBuildings(System.Random random)
-    {
-        // One sub-mesh per facade material, and the last one for the roofs
-        var mesh = new BoxMeshBuilder(facades.Length + 1);
-        int roof = facades.Length;
+        var mesh = new BoxMeshBuilder(facades.Length + 3);
 
         var site = new Rect(siteCentre - siteSize / 2f, siteSize);
-        float lotArea = blockSize - streetWidth - 2f * Pavement;
+        float lotArea = blockSize - streetWidth;
         int blocks = Mathf.CeilToInt(radius / blockSize);
 
         for (int ix = -blocks; ix <= blocks; ix++)
@@ -78,139 +78,114 @@ public class CityBelow : GeneratedScenery
             for (int b = 0; b < perSide; b++)
             {
                 var position = centre + new Vector2((a - (perSide - 1) / 2f) * lot, (b - (perSide - 1) / 2f) * lot);
-                float width = lot * Range(random, 0.7f, 0.92f);
-                float length = lot * Range(random, 0.7f, 0.92f);
-                float height = Floors(random, Vector2.Distance(position, siteCentre)) * FloorHeight;
-                int facade = random.Next(facades.Length);
-
-                var min = new Vector3(position.x - width / 2f, -depth, position.y - length / 2f);
-                var max = new Vector3(position.x + width / 2f, -depth + height, position.y + length / 2f);
-                mesh.AddBox(min, max, facade, roof, facades[facade].tileMeters, (float)random.NextDouble());
-
-                // Machines on the roof, which help the eye to judge the distance
-                int units = random.Next(0, 3);
-                for (int u = 0; u < units; u++)
-                {
-                    var size = new Vector3(Range(random, 1.5f, 3f), Range(random, 1f, 2.5f), Range(random, 1.5f, 3f));
-                    var corner = new Vector3(Range(random, min.x, max.x - size.x), max.y, Range(random, min.z, max.z - size.z));
-                    mesh.AddBox(corner, corner + size, roof, roof, 8f);
-                }
+                var footprint = new Vector2(lot * Range(random, 0.7f, 0.92f), lot * Range(random, 0.7f, 0.92f));
+                AddBuilding(mesh, random, position, footprint);
             }
         }
 
         var materials = new List<Material>();
         foreach (var f in facades) materials.Add(f.material);
         materials.Add(roofMaterial);
+        materials.Add(stoneMaterial);
+        materials.Add(metalMaterial);
         AddPart("Buildings", mesh.ToMesh(), materials.ToArray());
     }
 
-    // Mostly low blocks, a few towers; only far from the course may a tower rise above it
+    // Tall buildings often step in towards the top, which breaks up the box shape
+    private void AddBuilding(BoxMeshBuilder mesh, System.Random random, Vector2 position, Vector2 footprint)
+    {
+        float distance = Vector2.Distance(position, siteCentre);
+        int floors = Floors(random, distance);
+        int facade = random.Next(facades.Length);
+        float shift = (float)random.NextDouble();
+        bool detailed = distance < detailDistance;
+
+        bool steps = floors >= 14 && random.NextDouble() < 0.7;
+        float[] shares = steps ? new[] { 0.62f, 0.25f, 0.13f } : new[] { 1f };
+
+        float bottom = -depth;
+        foreach (float share in shares)
+        {
+            float top = bottom + floors * FloorHeight * share;
+            var min = new Vector3(position.x - footprint.x / 2f, bottom, position.y - footprint.y / 2f);
+            var max = new Vector3(position.x + footprint.x / 2f, top, position.y + footprint.y / 2f);
+            mesh.AddBox(min, max, facade, Roof, facades[facade].tileMeters, shift);
+            if (detailed) AddRoofEdge(mesh, min, max);
+
+            bottom = top;
+            footprint *= 0.72f;
+        }
+
+        if (!detailed) return;
+
+        footprint /= 0.72f; // the size of the highest part
+        AddRoofItems(mesh, random, new Vector3(position.x, bottom, position.y), footprint, floors);
+    }
+
+    // A low wall around the roof, so every roof has an edge and a shadow line
+    private void AddRoofEdge(BoxMeshBuilder mesh, Vector3 min, Vector3 max)
+    {
+        float y = max.y;
+        float top = y + EdgeHeight;
+        AddStone(mesh, new Vector3(min.x, y, min.z), new Vector3(max.x, top, min.z + EdgeWidth));
+        AddStone(mesh, new Vector3(min.x, y, max.z - EdgeWidth), new Vector3(max.x, top, max.z));
+        AddStone(mesh, new Vector3(min.x, y, min.z + EdgeWidth), new Vector3(min.x + EdgeWidth, top, max.z - EdgeWidth));
+        AddStone(mesh, new Vector3(max.x - EdgeWidth, y, min.z + EdgeWidth), new Vector3(max.x, top, max.z - EdgeWidth));
+    }
+
+    private void AddRoofItems(BoxMeshBuilder mesh, System.Random random, Vector3 roof, Vector2 size, int floors)
+    {
+        // The lift room, off to one side
+        var lift = new Vector3(size.x * 0.3f, Range(random, 2.5f, 4f), size.y * 0.3f);
+        var corner = roof + new Vector3(-size.x * 0.3f, 0f, -size.y * 0.1f);
+        AddStone(mesh, corner, corner + lift);
+
+        int units = random.Next(2, 6);
+        for (int i = 0; i < units; i++)
+        {
+            var unit = new Vector3(Range(random, 1.2f, 2.8f), Range(random, 0.8f, 1.6f), Range(random, 1.2f, 2.8f));
+            var at = roof + new Vector3(Range(random, 0.05f, 0.4f) * size.x - unit.x / 2f, 0f,
+                Range(random, -0.4f, 0.4f) * size.y - unit.z / 2f);
+            mesh.AddBox(at, at + unit, Metal, Metal, 4f);
+        }
+
+        if (floors >= 16 && random.NextDouble() < 0.6) AddAntenna(mesh, random, roof);
+        else if (floors < 14 && random.NextDouble() < 0.4) AddWaterTank(mesh, roof + new Vector3(0f, 0f, size.y * 0.25f));
+    }
+
+    private void AddAntenna(BoxMeshBuilder mesh, System.Random random, Vector3 foot)
+    {
+        float height = Range(random, 8f, 18f);
+        mesh.AddBeam(foot, foot + Vector3.up * height, 0.45f, Metal, 4f);
+        for (float at = 0.55f; at < 1f; at += 0.2f)
+        {
+            Vector3 level = foot + Vector3.up * (height * at);
+            mesh.AddBeam(level + Vector3.left * 1.2f, level + Vector3.right * 1.2f, 0.2f, Metal, 4f);
+        }
+    }
+
+    private void AddWaterTank(BoxMeshBuilder mesh, Vector3 foot)
+    {
+        const float radiusOfTank = 1.7f;
+        const float legs = 1.8f;
+        for (int x = -1; x <= 1; x += 2)
+        for (int z = -1; z <= 1; z += 2)
+        {
+            var leg = foot + new Vector3(x, 0f, z);
+            mesh.AddBeam(leg, leg + Vector3.up * legs, 0.25f, Metal, 4f);
+        }
+
+        mesh.AddDrum(foot + Vector3.up * legs, radiusOfTank, 2.6f, 0.9f, Stone, 4f);
+    }
+
+    private void AddStone(BoxMeshBuilder mesh, Vector3 min, Vector3 max) => mesh.AddBox(min, max, Stone, Stone, 4f);
+
+    // Mostly medium blocks, some towers; the tallest stand far from the course and all stay below it
     private static int Floors(System.Random random, float distanceFromCourse)
     {
         double chance = random.NextDouble();
-        if (distanceFromCourse > 220f && chance < 0.08) return random.Next(24, 37);
-        if (chance < 0.14) return random.Next(15, 21);
-        return random.Next(3, 13);
-    }
-
-    // ---------- Streets and cars ----------
-
-    private void BuildStreets()
-    {
-        float half = radius * 2f;
-        var mesh = new Mesh { name = "Streets", hideFlags = HideFlags.DontSave };
-        var corners = new[]
-        {
-            new Vector3(-half, -depth, -half), new Vector3(-half, -depth, half),
-            new Vector3(half, -depth, half), new Vector3(half, -depth, -half)
-        };
-        // The texture is one city block; its edges are the middle of the streets
-        var uv = new Vector2[4];
-        for (int i = 0; i < 4; i++)
-            uv[i] = new Vector2(corners[i].x, corners[i].z) / blockSize + Vector2.one * 0.5f;
-        mesh.vertices = corners;
-        mesh.uv = uv;
-        mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
-        mesh.RecalculateNormals();
-
-        var material = new Material(streetMaterial) { hideFlags = HideFlags.DontSave };
-        material.mainTexture = DrawBlockTexture(256);
-        Keep(material);
-
-        AddPart("Streets", mesh, new[] { material });
-    }
-
-    private Texture2D DrawBlockTexture(int pixels)
-    {
-        var texture = new Texture2D(pixels, pixels, TextureFormat.RGB24, true)
-        {
-            wrapMode = TextureWrapMode.Repeat,
-            anisoLevel = 8,
-            hideFlags = HideFlags.DontSave
-        };
-
-        var asphalt = new Color(0.20f, 0.21f, 0.23f);
-        var paint = new Color(0.78f, 0.77f, 0.70f);
-        var pavement = new Color(0.55f, 0.54f, 0.52f);
-        var yard = new Color(0.40f, 0.40f, 0.37f);
-        var random = new System.Random(seed);
-
-        for (int x = 0; x < pixels; x++)
-        for (int z = 0; z < pixels; z++)
-        {
-            float mx = (x + 0.5f) / pixels * blockSize;
-            float mz = (z + 0.5f) / pixels * blockSize;
-            float dx = Mathf.Min(mx, blockSize - mx); // metres to the nearest street middle
-            float dz = Mathf.Min(mz, blockSize - mz);
-            float nearest = Mathf.Min(dx, dz);
-
-            Color colour;
-            if (nearest < streetWidth / 2f)
-            {
-                bool dashAlongZ = dx < 0.2f && dz > streetWidth / 2f && Mathf.Repeat(mz, 6f) < 3f;
-                bool dashAlongX = dz < 0.2f && dx > streetWidth / 2f && Mathf.Repeat(mx, 6f) < 3f;
-                colour = dashAlongZ || dashAlongX ? paint : asphalt;
-            }
-            else
-            {
-                colour = nearest < streetWidth / 2f + Pavement ? pavement : yard;
-            }
-
-            texture.SetPixel(x, z, colour * Range(random, 0.94f, 1.06f));
-        }
-
-        texture.Apply();
-        Keep(texture);
-        return texture;
-    }
-
-    private void BuildCars(System.Random random)
-    {
-        if (carMaterials == null || carMaterials.Length == 0) return;
-
-        var mesh = new BoxMeshBuilder(carMaterials.Length);
-        int streets = Mathf.CeilToInt(radius / blockSize);
-        float lane = streetWidth / 4f;
-
-        for (int s = -streets; s < streets; s++)
-        {
-            float line = (s + 0.5f) * blockSize;
-            for (float along = -radius; along < radius; along += 14f)
-            {
-                if (random.NextDouble() > 0.18) continue;
-
-                bool alongX = random.Next(2) == 0;
-                float side = random.Next(2) == 0 ? -lane : lane;
-                int colour = random.Next(carMaterials.Length);
-
-                var size = alongX ? new Vector3(4.5f, 1.5f, 2f) : new Vector3(2f, 1.5f, 4.5f);
-                var centre = alongX
-                    ? new Vector3(along, -depth + 0.75f, line + side)
-                    : new Vector3(line + side, -depth + 0.75f, along);
-                mesh.AddBox(centre - size / 2f, centre + size / 2f, colour, colour, 4f);
-            }
-        }
-
-        AddPart("Cars", mesh.ToMesh(), carMaterials);
+        if (distanceFromCourse > 220f && chance < 0.08) return random.Next(26, 44);
+        if (chance < 0.2) return random.Next(14, 23);
+        return random.Next(5, 14);
     }
 }

@@ -1,0 +1,2 @@
+Facade001, Facade005, Facade006, Facade018A, Facade019A, Facade020A and Concrete034 are from ambientCG (https://ambientcg.com), licence CC0 1.0 (public domain).
+The *_Shine.png files were packed from their Metalness and Roughness maps (metal in red, smoothness in alpha) at 512 px.

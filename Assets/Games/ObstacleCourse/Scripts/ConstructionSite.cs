@@ -2,12 +2,12 @@ using UnityEngine;
 
 /// <summary>
 /// The building site the course belongs to: a steel column under each platform, a tower crane past the
-/// finish that holds up the timer board, and the site ground far below. Scenery only (see GeneratedScenery).
+/// finish that holds up the timer board. Both reach down into the mist. Scenery only (see GeneratedScenery).
 /// </summary>
 [ExecuteAlways]
 public class ConstructionSite : GeneratedScenery
 {
-    [Tooltip("Gives the depth of the ground and the area of the site.")]
+    [Tooltip("Gives the depth the columns and the crane reach down to.")]
     [SerializeField] private CityBelow city;
 
     [Header("Materials")]
@@ -15,8 +15,6 @@ public class ConstructionSite : GeneratedScenery
     [SerializeField] private Material craneMaterial;
     [SerializeField] private Material concreteMaterial;
     [SerializeField] private Material glassMaterial;
-    [SerializeField] private Material groundMaterial;
-    [SerializeField] private Material[] containerMaterials;
 
     [Header("Columns")]
     [Tooltip("One column under each point. Y is where the column meets the underside of the platform.")]
@@ -43,8 +41,6 @@ public class ConstructionSite : GeneratedScenery
     [Tooltip("Hung from the crane. The mast must have the same x, because the arm only reaches along z.")]
     [SerializeField] private RectTransform hangingBoard;
 
-    [SerializeField] private int seed = 11;
-
     // The course materials expect two texture units per metre, like the course model
     private const float CourseTile = 0.5f;
 
@@ -59,19 +55,18 @@ public class ConstructionSite : GeneratedScenery
     protected override void Build()
     {
         if (city == null || steelMaterial == null || craneMaterial == null || concreteMaterial == null ||
-            glassMaterial == null || groundMaterial == null) return;
+            glassMaterial == null) return;
 
         BuildColumns();
         BuildCrane();
-        BuildGround(new System.Random(seed));
     }
 
     // ---------- Columns ----------
 
     private void BuildColumns()
     {
-        const int steel = 0, concrete = 1;
-        var mesh = new BoxMeshBuilder(2);
+        const int steel = 0;
+        var mesh = new BoxMeshBuilder(1);
 
         foreach (var top in supports)
         {
@@ -83,12 +78,10 @@ public class ConstructionSite : GeneratedScenery
             // Plates at regular distances help the eye to judge how far down the column goes
             for (float y = top.y; y > Ground; y -= JointSpacing)
                 AddSteel(mesh, top, Vector2.zero, new Vector2(0.5f, 0.5f), y - 0.08f, y, steel);
-
-            AddSteel(mesh, top, Vector2.zero, new Vector2(1.6f, 1.6f), Ground, Ground + 1.2f, concrete);
         }
 
         BuildTies(mesh, steel);
-        AddPart("Columns", mesh.ToMesh(), new[] { steelMaterial, concreteMaterial }, true);
+        AddPart("Columns", mesh.ToMesh(), new[] { steelMaterial }, true);
     }
 
     private static void AddSteel(BoxMeshBuilder mesh, Vector3 column, Vector2 offset, Vector2 size,
@@ -239,35 +232,4 @@ public class ConstructionSite : GeneratedScenery
 
     private static void AddBoxAt(BoxMeshBuilder mesh, Vector3 centre, Vector3 size, int subMesh) =>
         mesh.AddBox(centre - size / 2f, centre + size / 2f, subMesh, subMesh, CourseTile, 0f, CourseTile);
-
-    // ---------- Site ground ----------
-
-    private void BuildGround(System.Random random)
-    {
-        const int earth = 0;
-        int containers = containerMaterials != null ? containerMaterials.Length : 0;
-        var mesh = new BoxMeshBuilder(1 + containers);
-
-        var half = city.SiteSize / 2f;
-        var min = new Vector3(city.SiteCentre.x - half.x, Ground, city.SiteCentre.y - half.y);
-        var max = new Vector3(city.SiteCentre.x + half.x, Ground + 0.3f, city.SiteCentre.y + half.y);
-        mesh.AddBox(min, max, earth, earth, 8f);
-
-        // Shipping containers along the two long sides, clear of the columns and the crane mast
-        for (int i = 0; containers > 0 && i < 18; i++)
-        {
-            float x = min.x + 8f + (i % 9) * (max.x - min.x - 16f) / 8f + Range(random, -3f, 3f);
-            float z = i < 9 ? Range(random, min.z + 4f, min.z + 16f) : Range(random, max.z - 14f, max.z - 4f);
-            if (Vector2.Distance(new Vector2(x, z), cranePosition) < 8f) continue;
-
-            int colour = 1 + random.Next(containers);
-            var corner = new Vector3(x - 3f, max.y, z - 1.2f);
-            mesh.AddBox(corner, corner + new Vector3(6f, 2.6f, 2.4f), colour, colour, 4f);
-        }
-
-        var materials = new Material[1 + containers];
-        materials[0] = groundMaterial;
-        for (int i = 0; i < containers; i++) materials[1 + i] = containerMaterials[i];
-        AddPart("Ground", mesh.ToMesh(), materials);
-    }
 }
