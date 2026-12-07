@@ -21,7 +21,7 @@ public abstract class GeneratedScenery : MonoBehaviour
     /// <summary>Destroys this object together with the scenery.</summary>
     protected void Keep(Object item) => built.Add(item);
 
-    protected void AddPart(string partName, Mesh mesh, Material[] materials, bool receiveShadows = false,
+    protected MeshRenderer AddPart(string partName, Mesh mesh, Material[] materials, bool receiveShadows = false,
         bool castShadows = false)
     {
         var part = new GameObject(partName) { hideFlags = HideFlags.DontSave };
@@ -37,6 +37,7 @@ public abstract class GeneratedScenery : MonoBehaviour
 
         Keep(part);
         Keep(mesh);
+        return meshRenderer;
     }
 
     protected static float Range(System.Random random, float min, float max) =>
