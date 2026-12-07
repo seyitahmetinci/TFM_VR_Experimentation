@@ -1,14 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 /// <summary>
-/// The city seen far below the course. It is built from code when the scene loads, so no big model
-/// files are stored. The same seed always gives the same city, so every participant sees the same one.
-/// Scenery only: no colliders, so it cannot change movement, falls or times.
+/// The city seen far below the course. It is built from code, so no big model files are stored.
+/// The same seed always gives the same city, so every participant sees the same one.
 /// </summary>
 [ExecuteAlways]
-public class CityBelow : MonoBehaviour
+public class CityBelow : GeneratedScenery
 {
     [System.Serializable]
     private struct Facade
@@ -38,13 +36,12 @@ public class CityBelow : MonoBehaviour
     private const float FloorHeight = 3.2f;
     private const float Pavement = 2f;
 
-    private readonly List<Object> built = new List<Object>();
+    // The construction site is built on the same ground as the city
+    public float Depth => depth;
+    public Vector2 SiteCentre => siteCentre;
+    public Vector2 SiteSize => siteSize;
 
-    private void OnEnable() => Build();
-
-    private void OnDisable() => Clear();
-
-    private void Build()
+    protected override void Build()
     {
         if (facades == null || facades.Length == 0 || roofMaterial == null || streetMaterial == null) return;
 
@@ -59,7 +56,7 @@ public class CityBelow : MonoBehaviour
     private void BuildBuildings(System.Random random)
     {
         // One sub-mesh per facade material, and the last one for the roofs
-        var mesh = new BoxMesh(facades.Length + 1);
+        var mesh = new BoxMeshBuilder(facades.Length + 1);
         int roof = facades.Length;
 
         var site = new Rect(siteCentre - siteSize / 2f, siteSize);
@@ -96,7 +93,7 @@ public class CityBelow : MonoBehaviour
                 {
                     var size = new Vector3(Range(random, 1.5f, 3f), Range(random, 1f, 2.5f), Range(random, 1.5f, 3f));
                     var corner = new Vector3(Range(random, min.x, max.x - size.x), max.y, Range(random, min.z, max.z - size.z));
-                    mesh.AddBox(corner, corner + size, roof, roof, 8f, 0f);
+                    mesh.AddBox(corner, corner + size, roof, roof, 8f);
                 }
             }
         }
@@ -138,7 +135,7 @@ public class CityBelow : MonoBehaviour
 
         var material = new Material(streetMaterial) { hideFlags = HideFlags.DontSave };
         material.mainTexture = DrawBlockTexture(256);
-        built.Add(material);
+        Keep(material);
 
         AddPart("Streets", mesh, new[] { material });
     }
@@ -183,7 +180,7 @@ public class CityBelow : MonoBehaviour
         }
 
         texture.Apply();
-        built.Add(texture);
+        Keep(texture);
         return texture;
     }
 
@@ -191,7 +188,7 @@ public class CityBelow : MonoBehaviour
     {
         if (carMaterials == null || carMaterials.Length == 0) return;
 
-        var mesh = new BoxMesh(carMaterials.Length);
+        var mesh = new BoxMeshBuilder(carMaterials.Length);
         int streets = Mathf.CeilToInt(radius / blockSize);
         float lane = streetWidth / 4f;
 
@@ -210,115 +207,10 @@ public class CityBelow : MonoBehaviour
                 var centre = alongX
                     ? new Vector3(along, -depth + 0.75f, line + side)
                     : new Vector3(line + side, -depth + 0.75f, along);
-                mesh.AddBox(centre - size / 2f, centre + size / 2f, colour, colour, 4f, 0f);
+                mesh.AddBox(centre - size / 2f, centre + size / 2f, colour, colour, 4f);
             }
         }
 
         AddPart("Cars", mesh.ToMesh(), carMaterials);
-    }
-
-    // ---------- Helpers ----------
-
-    private static float Range(System.Random random, float min, float max) =>
-        min + (float)random.NextDouble() * (max - min);
-
-    private void AddPart(string partName, Mesh mesh, Material[] materials)
-    {
-        var part = new GameObject(partName) { hideFlags = HideFlags.DontSave };
-        part.transform.SetParent(transform, false);
-        part.AddComponent<MeshFilter>().sharedMesh = mesh;
-
-        var meshRenderer = part.AddComponent<MeshRenderer>();
-        meshRenderer.sharedMaterials = materials;
-        // Far below the player: shadows would cost frame time and not be seen
-        meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
-        meshRenderer.receiveShadows = false;
-
-        built.Add(part);
-        built.Add(mesh);
-    }
-
-    private void Clear()
-    {
-        foreach (var item in built)
-        {
-            if (item == null) continue;
-            if (Application.isPlaying) Destroy(item);
-            else DestroyImmediate(item);
-        }
-
-        built.Clear();
-    }
-
-    /// <summary>Collects many boxes into one mesh, so the whole city costs only a few draw calls.</summary>
-    private class BoxMesh
-    {
-        private readonly List<Vector3> vertices = new List<Vector3>();
-        private readonly List<Vector3> normals = new List<Vector3>();
-        private readonly List<Vector2> uvs = new List<Vector2>();
-        private readonly List<int>[] triangles;
-
-        public BoxMesh(int subMeshes)
-        {
-            triangles = new List<int>[subMeshes];
-            for (int i = 0; i < subMeshes; i++) triangles[i] = new List<int>();
-        }
-
-        // The four walls and the top; the bottom is never seen
-        public void AddBox(Vector3 min, Vector3 max, int walls, int top, float tileMeters, float shift)
-        {
-            float width = (max.x - min.x) / tileMeters;
-            float length = (max.z - min.z) / tileMeters;
-            float height = (max.y - min.y) / tileMeters;
-
-            AddWall(walls, new Vector3(min.x, min.y, min.z), new Vector3(max.x, min.y, min.z), max.y, Vector3.back, shift, width, height);
-            AddWall(walls, new Vector3(max.x, min.y, max.z), new Vector3(min.x, min.y, max.z), max.y, Vector3.forward, shift, width, height);
-            AddWall(walls, new Vector3(min.x, min.y, max.z), new Vector3(min.x, min.y, min.z), max.y, Vector3.left, shift, length, height);
-            AddWall(walls, new Vector3(max.x, min.y, min.z), new Vector3(max.x, min.y, max.z), max.y, Vector3.right, shift, length, height);
-
-            var roofSize = new Vector2(max.x - min.x, max.z - min.z) / 8f;
-            AddQuad(top,
-                new Vector3(min.x, max.y, min.z), new Vector3(min.x, max.y, max.z),
-                new Vector3(max.x, max.y, max.z), new Vector3(max.x, max.y, min.z),
-                Vector3.up, Vector2.zero, roofSize);
-        }
-
-        private void AddWall(int subMesh, Vector3 left, Vector3 right, float topY, Vector3 normal,
-            float shift, float uvWidth, float uvHeight)
-        {
-            AddQuad(subMesh,
-                left, new Vector3(left.x, topY, left.z), new Vector3(right.x, topY, right.z), right,
-                normal, new Vector2(shift, 0f), new Vector2(shift + uvWidth, uvHeight));
-        }
-
-        // Corners clockwise as seen from outside: bottom left, top left, top right, bottom right
-        private void AddQuad(int subMesh, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 normal,
-            Vector2 uvMin, Vector2 uvMax)
-        {
-            int first = vertices.Count;
-            vertices.Add(a);
-            vertices.Add(b);
-            vertices.Add(c);
-            vertices.Add(d);
-            for (int i = 0; i < 4; i++) normals.Add(normal);
-            uvs.Add(uvMin);
-            uvs.Add(new Vector2(uvMin.x, uvMax.y));
-            uvs.Add(uvMax);
-            uvs.Add(new Vector2(uvMax.x, uvMin.y));
-
-            triangles[subMesh].AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });
-        }
-
-        public Mesh ToMesh()
-        {
-            var mesh = new Mesh { indexFormat = IndexFormat.UInt32, hideFlags = HideFlags.DontSave };
-            mesh.SetVertices(vertices);
-            mesh.SetNormals(normals);
-            mesh.SetUVs(0, uvs);
-            mesh.subMeshCount = triangles.Length;
-            for (int i = 0; i < triangles.Length; i++) mesh.SetTriangles(triangles[i], i);
-            mesh.RecalculateBounds();
-            return mesh;
-        }
     }
 }

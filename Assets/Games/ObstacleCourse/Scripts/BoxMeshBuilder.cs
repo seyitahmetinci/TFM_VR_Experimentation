@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+/// <summary>
+/// Collects many boxes and beams into one mesh, so a lot of scenery costs only a few draw calls.
+/// There is one sub-mesh per material.
+/// </summary>
+public class BoxMeshBuilder
+{
+    private readonly List<Vector3> vertices = new List<Vector3>();
+    private readonly List<Vector3> normals = new List<Vector3>();
+    private readonly List<Vector2> uvs = new List<Vector2>();
+    private readonly List<int>[] triangles;
+
+    public BoxMeshBuilder(int subMeshes)
+    {
+        triangles = new List<int>[subMeshes];
+        for (int i = 0; i < subMeshes; i++) triangles[i] = new List<int>();
+    }
+
+    /// <summary>An upright box: the four walls and the top. The bottom is never seen.</summary>
+    public void AddBox(Vector3 min, Vector3 max, int walls, int top, float tileMeters, float shift = 0f,
+        float topTileMeters = 8f)
+    {
+        float width = (max.x - min.x) / tileMeters;
+        float length = (max.z - min.z) / tileMeters;
+        float height = (max.y - min.y) / tileMeters;
+
+        AddWall(walls, new Vector3(min.x, min.y, min.z), new Vector3(max.x, min.y, min.z), max.y, Vector3.back, shift, width, height);
+        AddWall(walls, new Vector3(max.x, min.y, max.z), new Vector3(min.x, min.y, max.z), max.y, Vector3.forward, shift, width, height);
+        AddWall(walls, new Vector3(min.x, min.y, max.z), new Vector3(min.x, min.y, min.z), max.y, Vector3.left, shift, length, height);
+        AddWall(walls, new Vector3(max.x, min.y, min.z), new Vector3(max.x, min.y, max.z), max.y, Vector3.right, shift, length, height);
+
+        var topSize = new Vector2(max.x - min.x, max.z - min.z) / topTileMeters;
+        AddQuad(top,
+            new Vector3(min.x, max.y, min.z), new Vector3(min.x, max.y, max.z),
+            new Vector3(max.x, max.y, max.z), new Vector3(max.x, max.y, min.z),
+            Vector3.up, Vector2.zero, topSize);
+    }
+
+    /// <summary>A square bar between two points, in any direction.</summary>
+    public void AddBeam(Vector3 from, Vector3 to, float thickness, int subMesh, float tileMeters)
+    {
+        Vector3 along = (to - from).normalized;
+        Vector3 reference = Mathf.Abs(along.y) > 0.99f ? Vector3.right : Vector3.up;
+        Vector3 side = Vector3.Cross(along, reference).normalized;
+        Vector3 other = Vector3.Cross(along, side);
+
+        Vector3 middle = (from + to) / 2f;
+        float half = thickness / 2f;
+        float halfLength = Vector3.Distance(from, to) / 2f;
+
+        foreach (var normal in new[] { side, -side, other, -other })
+            AddFace(subMesh, middle + normal * half, normal, along, half, halfLength, tileMeters);
+
+        AddFace(subMesh, to, along, side, half, half, tileMeters);
+        AddFace(subMesh, from, -along, side, half, half, tileMeters);
+    }
+
+    private void AddFace(int subMesh, Vector3 centre, Vector3 normal, Vector3 up, float halfWidth,
+        float halfHeight, float tileMeters)
+    {
+        // "right" as seen by someone looking at the face from outside
+        Vector3 right = Vector3.Cross(up, -normal);
+        Vector3 x = right * halfWidth;
+        Vector3 y = up * halfHeight;
+
+        AddQuad(subMesh, centre - x - y, centre - x + y, centre + x + y, centre + x - y, normal,
+            Vector2.zero, new Vector2(halfWidth, halfHeight) * 2f / tileMeters);
+    }
+
+    private void AddWall(int subMesh, Vector3 left, Vector3 right, float topY, Vector3 normal,
+        float shift, float uvWidth, float uvHeight)
+    {
+        AddQuad(subMesh,
+            left, new Vector3(left.x, topY, left.z), new Vector3(right.x, topY, right.z), right,
+            normal, new Vector2(shift, 0f), new Vector2(shift + uvWidth, uvHeight));
+    }
+
+    // Corners clockwise as seen from outside: bottom left, top left, top right, bottom right
+    private void AddQuad(int subMesh, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 normal,
+        Vector2 uvMin, Vector2 uvMax)
+    {
+        int first = vertices.Count;
+        vertices.Add(a);
+        vertices.Add(b);
+        vertices.Add(c);
+        vertices.Add(d);
+        for (int i = 0; i < 4; i++) normals.Add(normal);
+        uvs.Add(uvMin);
+        uvs.Add(new Vector2(uvMin.x, uvMax.y));
+        uvs.Add(uvMax);
+        uvs.Add(new Vector2(uvMax.x, uvMin.y));
+
+        triangles[subMesh].AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });
+    }
+
+    public Mesh ToMesh()
+    {
+        var mesh = new Mesh { indexFormat = IndexFormat.UInt32, hideFlags = HideFlags.DontSave };
+        mesh.SetVertices(vertices);
+        mesh.SetNormals(normals);
+        mesh.SetUVs(0, uvs);
+        mesh.subMeshCount = triangles.Length;
+        for (int i = 0; i < triangles.Length; i++) mesh.SetTriangles(triangles[i], i);
+        mesh.RecalculateTangents(); // needed by materials with a normal map
+        mesh.RecalculateBounds();
+        return mesh;
+    }
+}
