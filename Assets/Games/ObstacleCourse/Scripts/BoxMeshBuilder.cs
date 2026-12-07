@@ -102,6 +102,37 @@ public class BoxMeshBuilder
         }
     }
 
+    /// <summary>A flat ring facing up, or a whole disc when the inner radius is 0.</summary>
+    public void AddRing(Vector3 centre, float inner, float outer, int sides, int subMesh, float tileMeters)
+    {
+        float step = 2f * Mathf.PI / sides;
+        for (int i = 0; i < sides; i++)
+        {
+            Vector3 from = Around(i * step);
+            Vector3 to = Around((i + 1) * step);
+            AddQuad(subMesh, centre + from * inner, centre + to * inner, centre + to * outer, centre + from * outer,
+                Vector3.up, new Vector2(0f, i * step * outer) / tileMeters,
+                new Vector2(outer - inner, (i + 1) * step * outer) / tileMeters);
+        }
+    }
+
+    /// <summary>The side and underside of a round plate; its top is added with AddRing.</summary>
+    public void AddRoundSide(Vector3 foot, float radius, float height, int sides, int side, int under,
+        float tileMeters)
+    {
+        float step = 2f * Mathf.PI / sides;
+        Vector3 lift = Vector3.up * height;
+        for (int i = 0; i < sides; i++)
+        {
+            Vector3 from = Around(i * step) * radius;
+            Vector3 to = Around((i + 1) * step) * radius;
+            AddQuad(side, foot + from, foot + from + lift, foot + to + lift, foot + to, (from + to).normalized,
+                new Vector2(i * step * radius, 0f) / tileMeters,
+                new Vector2((i + 1) * step * radius, height) / tileMeters);
+            AddQuad(under, foot, foot + from, foot + to, foot, Vector3.down, Vector2.zero, Vector2.one);
+        }
+    }
+
     private static Vector3 Around(float angle) => new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
 
     private void AddFace(int subMesh, Vector3 centre, Vector3 normal, Vector3 up, float halfWidth,
