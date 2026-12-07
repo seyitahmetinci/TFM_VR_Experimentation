@@ -28,6 +28,7 @@ public class ObstacleCourseLogger : MonoBehaviour
     {
         CrearArchivoLog();
         LogInicioJuego();
+        ObstacleCourseRunRecord.Write();
     }
 
     public void CrearArchivoLog()
