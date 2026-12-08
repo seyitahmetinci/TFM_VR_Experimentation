@@ -157,6 +157,7 @@ GameObject:
   - component: {fileID: 602973024781678303}
   - component: {fileID: 1199000854663171472}
   - component: {fileID: 4807410354881457016}
+  - component: {fileID: 337601526019458458}
   m_Layer: 0
   m_Name: Desktop Rig - GameOverScene - Long Distance
   m_TagString: Player
@@ -308,6 +309,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   standMaxDistance: 50
+  flyToHandSeconds: 0.15
+  glideToStandSeconds: 0.2
   crosshairRenderer: {fileID: 4945284257156359495}
   crosshairTargetColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &4807410354881457016
@@ -322,6 +325,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bce623170cbb034d87018913fd76280, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &337601526019458458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599829665306934548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb5c34f76ace7b94fb7b668df9e8b1ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrosshairMenuPointer
 --- !u!1 &5217546202050402585
 GameObject:
   m_ObjectHideFlags: 0
