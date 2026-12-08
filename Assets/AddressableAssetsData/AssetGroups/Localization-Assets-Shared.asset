@@ -18,12 +18,12 @@ MonoBehaviour:
   m_GUID: e09362036ba2562418662180ffbcb758
   m_SerializeEntries:
   - m_GUID: a026a915677ead84085f5c652bb332e7
-    m_Address: Assets/Localization/Text_Contens Shared Data.asset
+    m_Address: Assets/Shared/Localization/Text_Contens Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b0e1f38250a856648a1dc38836c9afca
-    m_Address: Assets/Localization/DesktopHintText Shared Data.asset
+    m_Address: Assets/Shared/Localization/DesktopHintText Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -63,27 +63,27 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dee2fc7505b770841a96b43bfc3b5903
-    m_Address: Assets/Localization/Shooting_Hint_Info Shared Data.asset
+    m_Address: Assets/Shared/Localization/Shooting_Hint_Info Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ed0908170cd627c468d47f501cedce88
-    m_Address: Assets/Localization/TimeLEftShooting Shared Data.asset
+    m_Address: Assets/Shared/Localization/TimeLEftShooting Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 77f2542a962deee4c9fb162975e42e5b
-    m_Address: Assets/Localization/ScoreShooting Shared Data.asset
+    m_Address: Assets/Shared/Localization/ScoreShooting Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 912be8a4f13b7444c8de4b49a2a1f8c4
-    m_Address: Assets/Localization/HintPuzzle Shared Data.asset
+    m_Address: Assets/Shared/Localization/HintPuzzle Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5959d856672e7724299ec139fd339f9a
-    m_Address: Assets/Localization/PlatformGameHint Shared Data.asset
+    m_Address: Assets/Shared/Localization/PlatformGameHint Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
