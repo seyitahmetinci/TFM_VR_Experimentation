@@ -123,6 +123,38 @@ MonoBehaviour:
     m_Key: NavigationRoundResults
     m_Metadata:
       m_Items: []
+  - m_Id: 205170478946160640
+    m_Key: Sign_Shooter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686592
+    m_Key: Sign_ObstacleCourse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686593
+    m_Key: Sign_Puzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686594
+    m_Key: Sign_Navigation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686595
+    m_Key: Nav_LoadingSettings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686596
+    m_Key: Nav_RoundDone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686597
+    m_Key: Nav_LoadingNextRound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686598
+    m_Key: Nav_SessionDone
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

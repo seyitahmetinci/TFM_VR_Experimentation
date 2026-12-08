@@ -137,6 +137,40 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4089832662371926118
+  - m_Id: 205170478946160640
+    m_Localized: SHOOTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686592
+    m_Localized: OBSTACLE COURSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686593
+    m_Localized: PUZZLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686594
+    m_Localized: NAVIGATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686595
+    m_Localized: Settings are loading, wait!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686596
+    m_Localized: "You reached the destination.\nNext round starts soon\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686597
+    m_Localized: "Loading next round\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686598
+    m_Localized: 'You reached the destination.
+
+      Session complete.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

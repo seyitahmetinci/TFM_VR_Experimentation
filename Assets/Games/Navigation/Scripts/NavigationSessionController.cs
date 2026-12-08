@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.Localization;
 
 /// <summary>
 /// Runs after RoomScene lobby: loading UI, activates chosen maze + guide mode, enables path manager,
@@ -44,10 +45,10 @@ public class NavigationSessionController : MonoBehaviour
     [Tooltip("Optional. Leave empty to use the first GoalTrigger under the active maze (recommended when each maze has its own exit). If set, this instance is used for all mazes (e.g. one shared test volume).")]
     public GoalTrigger goalTrigger;
 
-    static readonly string LoadingMessage = "Settings are loading, wait!";
-    static readonly string Round1DoneMessage = "You reached the destination.\nNext round starts soon…";
-    static readonly string BetweenRoundsLoading = "Loading next round…";
-    static readonly string Round2DoneMessage = "You reached the destination.\nSession complete.";
+    static readonly LocalizedString LoadingMessage = new LocalizedString("Text_Contens", "Nav_LoadingSettings");
+    static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");
+    static readonly LocalizedString BetweenRoundsLoading = new LocalizedString("Text_Contens", "Nav_LoadingNextRound");
+    static readonly LocalizedString Round2DoneMessage = new LocalizedString("Text_Contens", "Nav_SessionDone");
 
     int _lobbyGuideMode;
     int _lobbyMazeIndex;
@@ -96,7 +97,7 @@ public class NavigationSessionController : MonoBehaviour
 
     IEnumerator InitialLoadAndRound1()
     {
-        SetLoadingVisible(true, LoadingMessage);
+        SetLoadingVisible(true, LoadingMessage.GetLocalizedString());
         SetBlocking(true);
 
         DeactivateAllMazes();
@@ -199,7 +200,7 @@ public class NavigationSessionController : MonoBehaviour
             if (gameManager != null)
                 gameManager.NotifyRoundGoalReached(1);
 
-            SetFeedbackVisible(true, Round1DoneMessage);
+            SetFeedbackVisible(true, Round1DoneMessage.GetLocalizedString());
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
             SetFeedbackVisible(false, null);
 
@@ -210,7 +211,7 @@ public class NavigationSessionController : MonoBehaviour
             if (gameManager != null)
                 gameManager.NotifyRoundGoalReached(2);
 
-            SetFeedbackVisible(true, Round2DoneMessage);
+            SetFeedbackVisible(true, Round2DoneMessage.GetLocalizedString());
             _sessionComplete = true;
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
             SetFeedbackVisible(false, null);
@@ -222,7 +223,7 @@ public class NavigationSessionController : MonoBehaviour
 
     IEnumerator StartRound2Sequence()
     {
-        SetLoadingVisible(true, BetweenRoundsLoading);
+        SetLoadingVisible(true, BetweenRoundsLoading.GetLocalizedString());
         SetBlocking(true);
 
         // Desktop: freeze look/move before teleport so the player cannot rotate while we snap position & facing.

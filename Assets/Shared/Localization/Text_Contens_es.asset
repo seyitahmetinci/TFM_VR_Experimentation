@@ -133,6 +133,38 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4089832662371926117
+  - m_Id: 205170478946160640
+    m_Localized: DISPAROS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686592
+    m_Localized: "OBST\xC1CULOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686593
+    m_Localized: PUZLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686594
+    m_Localized: "NAVEGACI\xD3N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686595
+    m_Localized: "Cargando la configuraci\xF3n, \xA1espera!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686596
+    m_Localized: "Has llegado al destino.\nLa siguiente ronda empieza pronto\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686597
+    m_Localized: "Cargando la siguiente ronda\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205170479000686598
+    m_Localized: "Has llegado al destino.\nSesi\xF3n completada."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
