@@ -24,10 +24,10 @@ EditorBuildSettings:
     path: Assets/Menu/GameOver/GameOverScene.unity
     guid: d65fc8c87883ddd46b9b7785c92df98e
   - enabled: 1
-    path: Assets/Scenes/ExperimenterClientScene.unity
+    path: Assets/Menu/Experimenter/ExperimenterClientScene.unity
     guid: ee4eb93d4b8d49d42a538516cd81141b
   - enabled: 1
-    path: Assets/Scenes/NavigationScene.unity
+    path: Assets/Games/Navigation/NavigationScene.unity
     guid: 370d845f3b596f042822e15d21dbfc49
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}
