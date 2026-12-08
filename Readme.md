@@ -1,39 +1,97 @@
 # Designing Immersive Experiences in VR: Evaluation of Multisensory Stimuli and Interaction Methods
 
-[![Summary of the 3 VR Minigames](https://img.youtube.com/vi/wEX7w1azYsc/0.jpg)](https://youtu.be/wEX7w1azYsc)
+[![Summary of the VR Minigames](https://img.youtube.com/vi/wEX7w1azYsc/0.jpg)](https://youtu.be/wEX7w1azYsc)
 
-> 🎮 Click the image to watch a short video showcasing the three VR minigames.
+> 🎮 Click the image to watch a short video of the original three minigames.
 
 ## 📌 Overview
 
 This project is the result of the Master’s Thesis developed within the **Master in Software and Systems (MUSS)** at **Universidad Politécnica de Madrid**. It explores how **multisensory stimuli** (spatial audio, haptic feedback, dynamic visuals) and **advanced interaction methods** (voice, gaze) influence **immersion** and **presence** in virtual reality environments.
 
-Starting from a basic shooting prototype in Unity, the project evolves into an **experimental VR platform** composed of **three distinct minigames**, deployable in two system versions (SteamVR and OpenXR), and compatible with **HTC Vive Pro Eye** and **Meta Quest 3**.
+It is an **experimental platform** of minigames. Each one can be played in **Desktop** or **VR** mode, in **English** or **Spanish**.
 
-## 🧩 Minigames
+## 🧩 Games
 
-1. **ShooterScene** – A shooting minigame focused on spatial awareness and reaction time.
-2. **ObstacleCourseScene** – An obstacle circuit testing motor coordination and locomotion.
-3. **PuzzleScene** – A logic puzzle ("Who wears which hat?") that challenges reasoning and spatial manipulation.
+| Game | What it tests | Versions |
+|---|---|---|
+| **Shooter** | Spatial awareness and reaction time | Basic, Spatial sound, Voice control (say "shoot"), Eye control (VR only) |
+| **Obstacle Course** | Motor coordination and locomotion | Controller, Teleport, Walk |
+| **Puzzle** ("Who wears which hat?") | Reasoning and object manipulation | Short distance, Long distance |
+| **Navigation** | Finding the way through a maze | Guides: road line, humanoid agent, verbal agent |
 
-Each minigame was designed to evaluate different aspects of human-computer interaction in VR.
+A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**.
 
-## 🔧 Technologies and Devices
+## 🔧 Requirements
 
-- **Engine**: Unity 2022.3.30f1
-- **Frameworks**: OpenXR, SteamVR Plugin, XR Interaction Toolkit
-- **Hardware**:
-  - HTC Vive Pro Eye (with eye-tracking and Vive Trackers for simulated walking)
-  - Meta Quest 3
+- **Windows PC**
+- **Unity 6000.5.5f1** (URP, XR Interaction Toolkit 3.5.1, OpenXR 1.17.1)
+- **Git LFS**, needed to download some of the project files
+- For VR: a PC headset such as **HTC Vive Pro Eye** (SteamVR) or **Meta Quest** (Quest Link), set as the active OpenXR runtime
+  - Eye control needs the Vive Pro Eye and its SRanipal software
+  - Walk uses Vive Trackers on the feet if there are any, and arm swinging otherwise
 
-## ⚙️ Key Features
+## 🚀 Getting started
 
-- **Fully modular design**: Dynamic activation of stimuli and interaction modes.
-- **Eye tracking**: Used for targeting and interaction in the shooter.
-- **Voice commands**: Trigger the action with voice (e.g., saying "shoot").
-- **Realistic locomotion**: Includes teleportation, joystick movement, and fake walking using foot trackers.
-- **Object interaction**: Grab and release items either directly or remotely.
-- **Experimental-ready structure**: Designed for future empirical studies comparing interaction methods and sensory setups.
+1. Install Git LFS, then clone the repository.
+2. Open the folder in Unity Hub with the Unity version above. The first import takes a while.
+3. Open `Assets/Menu/StartMenu/0-StartMenu.unity` and press **Play**.
+
+## 📦 Building
+
+Use **File → Build Profiles → Windows → Build**. The result is one program that offers both Desktop and VR.
+
+The project is set to **IL2CPP**, which needs the *Windows Build Support (IL2CPP)* module from Unity Hub. For a quick test build you can switch *Scripting Backend* to **Mono** in Player Settings instead.
+
+## 📊 Logs and data
+
+All games write text logs into one folder:
+
+- in the editor: `Assets/Logs/`
+- in a build: a `Logs/` folder next to the `.exe`
+
+| Subfolder | Contents |
+|---|---|
+| `0-StartMenuLogs` | One file per participant session, with the result of the game |
+| `1-ShooterSceneLogs` | Reaction time of every target |
+| `2-PlatformSceneLogs` | Obstacle Course falls and finishes, and which version each run used |
+| `3-PuzzleSceneLogs` | Every grab, hint and mistake, and which version each run used |
+
+### One spreadsheet for all results
+
+With Python installed (no extra libraries):
+
+```
+python Assets/Analysis/summarize_logs.py
+```
+
+This creates `summary.csv` in the `Logs` folder, with one row per finished game. For the logs of a build, add `--logs "path/to/build/Logs"`.
+
+### Navigation data
+
+Navigation also records movement and gaze into a **MongoDB** database (`localhost:27017`, database `test`, collection `tfg`). Without a running database the game still works, but this detail is **not saved**.
+
+The analysis of that data needs `pandas`, `numpy`, `pymongo`, `python-dotenv`, `matplotlib`, `seaborn`, `pillow`, `reportlab`, `plotly` and `streamlit`. Run it from `Assets/Analysis`:
+
+```
+python -m python_analysis.vr_analysis
+```
+
+## 🗂️ Project layout
+
+| Folder in `Assets` | Contents |
+|---|---|
+| `Games` | One folder per game |
+| `Menu` | Start menu, room, game over and experimenter screens |
+| `Shared` | Scripts, prefabs and settings used by several scenes |
+| `Analysis` | Python tools and the database logger |
+| `Logs` | Logs written while playing in the editor |
+| `ThirdParty` | Downloaded packs and libraries |
+
+Tests are in **Window → General → Test Runner**. Changes made since the Unity 6 upgrade are listed in [`docs/changes.md`](docs/changes.md).
+
+## ⚠️ Not yet tested on real hardware
+
+Eye control with the Vive Pro Eye and walking with foot trackers still need a test in the lab.
 
 ## 🧪 Experimental Design (Not Executed Yet)
 
@@ -51,4 +109,3 @@ The study includes **stratified randomization** and blocking based on users' sus
 Tutor: Dr. Angélica de Antonio Jiménez  
 Universidad Politécnica de Madrid – ETSI Informáticos  
 July 2025
-
