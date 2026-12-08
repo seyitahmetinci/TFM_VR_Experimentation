@@ -21,6 +21,8 @@ Starting from a basic shooting prototype in Unity, the project evolves into an *
 | **Puzzle** ("Who wears which hat?") | Reasoning and object manipulation | Short distance, Long distance |
 | **Navigation** | Finding the way through a maze | Guides: road line, humanoid agent, verbal agent |
 
+Each minigame was designed to evaluate different aspects of human-computer interaction in VR.
+
 A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**.
 
 ## ⚙️ Key Features
