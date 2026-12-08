@@ -21,7 +21,7 @@ Starting from a basic shooting prototype in Unity, the project evolved into an *
 
 Each minigame was designed to evaluate different aspects of human-computer interaction in VR.
 
-In the Shooter, Desktop mode draws an aiming ray from the gun and VR mode does not, so keep this in mind when comparing the two.
+In the Shooter, Desktop mode draws an aiming ray from the gun and VR mode does not, so keep this in mind when comparing the two. The ray turns magenta when it is on a target (yellow on scenery, green on nothing), which is help that VR players do not get.
 
 A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**.
 
