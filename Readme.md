@@ -8,7 +8,7 @@
 
 This project is the result of the Master’s Thesis developed within the **Master in Software and Systems (MUSS)** at **Universidad Politécnica de Madrid**. It explores how **multisensory stimuli** (spatial audio, haptic feedback, dynamic visuals) and **advanced interaction methods** (voice, gaze) influence **immersion** and **presence** in virtual reality environments.
 
-Starting from a basic shooting prototype in Unity, the project evolved into an **experimental VR platform** of **four minigames**, running on **Unity 6** with **OpenXR**. Each one can be played in **Desktop** or **VR** mode. **English** and **Spanish** are supported, though some in-game texts are only in English.
+Starting from a basic shooting prototype in Unity, the project evolved into an **experimental VR platform** of **four minigames**, running on **Unity 6** with **OpenXR**. Each one can be played in **Desktop** or **VR** mode. **English** and **Spanish** are supported and chosen on the start screen (it begins in the computer’s language), though some in-game texts are only in English.
 
 ## 🧩 Games
 
