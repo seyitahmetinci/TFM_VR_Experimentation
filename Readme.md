@@ -63,7 +63,7 @@ All games write text logs into one folder:
 | Subfolder | Contents |
 |---|---|
 | `0-StartMenuLogs` | One file per participant session, with the result of the game |
-| `1-ShooterSceneLogs` | Reaction time of every target |
+| `1-ShooterSceneLogs` | Reaction time of every target, and which version each round used |
 | `2-PlatformSceneLogs` | Obstacle Course falls and finishes, and which version each run used |
 | `3-PuzzleSceneLogs` | Every grab, hint and mistake, and which version each run used |
 

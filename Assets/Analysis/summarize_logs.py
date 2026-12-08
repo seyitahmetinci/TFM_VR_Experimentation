@@ -195,6 +195,7 @@ def main():
         sys.exit(f"No participant logs found: {participant_files}")
 
     run_lists = {
+        "Shooter": logs / "1-ShooterSceneLogs" / "shooter-runs.txt",
         "Obstacle Course": logs / "2-PlatformSceneLogs" / "ObstacleCourse-runs.txt",
         "Puzzle": logs / "3-PuzzleSceneLogs" / "puzzle-runs.txt",
     }

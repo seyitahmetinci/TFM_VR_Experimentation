@@ -48,12 +48,14 @@ public class ObjetivosManager : MonoBehaviour
         target.WasHit += HandleHit;
         target.gameObject.SetActive(false);
 
-        var logFile = new LogFile(LogFolder.Get(customLogDirectory), logFileBaseName, DateTime.Now,
+        string logFolder = LogFolder.Get(customLogDirectory);
+        var logFile = new LogFile(logFolder, logFileBaseName, DateTime.Now,
             message => Debug.LogError("[ObjetivosManager] " + message));
         if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 
         logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
         logger.GameStarted(GetGameModeName(), DateTime.Now);
+        ShooterRunRecord.Write(logFolder, GetGameModeName());
 
         // The seed is shown in the console so a round can be repeated with the same targets
         int seed = Environment.TickCount;
