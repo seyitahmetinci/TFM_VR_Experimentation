@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
-// Shows the menu of this teleport pad while the player stands on it
+// Shows the menu of this teleport pad while the player stands on it.
+// Desktop mode: the mouse pointer is free exactly as long as that menu is open.
 public class ShowTeleportUI : MonoBehaviour
 {
     [SerializeField] private GameObject ownPanel;
@@ -21,6 +22,9 @@ public class ShowTeleportUI : MonoBehaviour
         ownPanel.GetComponent<PadMenuPlacement>().Place(menuAnchor);
         ownPanel.SetActive(true);
         portalGlow.SetPlayerOnPad(true);
+
+        var cursor = other.GetComponentInParent<CursorHelper>();
+        if (cursor != null) cursor.ShowCursor();
     }
 
     private void OnTriggerExit(Collider other)
@@ -29,6 +33,9 @@ public class ShowTeleportUI : MonoBehaviour
 
         ownPanel.SetActive(false);
         portalGlow.SetPlayerOnPad(false);
+
+        var cursor = other.GetComponentInParent<CursorHelper>();
+        if (cursor != null) cursor.HideCursor();
     }
 
     private static bool IsPlayer(Collider other)
