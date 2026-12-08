@@ -51,7 +51,7 @@ A session goes: **start menu** (enter the participant ID) → **room** (choose m
 
 ## 📦 Building
 
-Use **File → Build Profiles → Windows → Build**. The result is one program that offers both Desktop and VR. Leave *Development Build* unticked for a build that participants will use.
+Use **File → Build Profiles → Windows → Build**. The result is one program that offers both Desktop and VR. Leave *Development Build* unticked for a build that participants will use, and set *Compression Method* to **LZ4HC** to keep it small (this setting is remembered per computer, not saved in the project).
 
 The project is set to **IL2CPP**, which needs the *Windows Build Support (IL2CPP)* module from Unity Hub. For a quick test build you can switch *Scripting Backend* to **Mono** in Player Settings instead.
 

@@ -444,6 +444,7 @@ None of these were meant to change what the player does or what is logged.
 | **Spreadsheet by double-click:** every Windows build now puts `Make spreadsheet.bat` and `summarize_logs.py` next to the `.exe`; double-clicking makes `Logs/summary.csv`. Needs Python 3 on that computer. Checked on the current build's logs, in a folder with no logs and with Python hidden. The after-build copy step is registered but has not yet run in a real build. | `a217c609` |
 | **Shooter version in the spreadsheet:** each round now adds `date and time \| participant \| version \| mode` to `1-ShooterSceneLogs/shooter-runs.txt` (`ShooterRunRecord`), and `summarize_logs.py` reads it. The Shooter log text is unchanged. Rounds played before this have no version. Checked with a short editor run and on a copy of the build's logs; needs a rebuild. | `f0b18a67` |
 | **Spreadsheet tool moved into `Logs`,** in the project (`Assets/Logs/`) and in builds, so everything about the logs is in one place. A release (Mono) build then succeeded with 0 errors: the files were placed in its `Logs` folder automatically, and a VR Shooter round played in it showed its version in the spreadsheet. | `e657373a` |
+| **Build size 643 MB → 291 MB.** The room's space sky is stored without the unused transparency layer (DXT1 instead of DXT5, same resolution), the six 4096 textures of the Navigation guide character are limited to 2048, and the build is compressed with LZ4HC. Build succeeded with 0 errors; **looks not yet checked by playing it**. | `cd3ef287` |
 
 ## 4. Open problems
 
