@@ -114,8 +114,8 @@ def rows_of_session(log_file):
     return rows
 
 
-def read_obstacle_runs(runs_file):
-    """The lines of ObstacleCourse-runs.txt, which say the version and mode of each run."""
+def read_runs(runs_file):
+    """The lines of a run list, which say the version and mode of each run."""
     runs = []
     if not runs_file.exists():
         return runs
@@ -132,12 +132,12 @@ def read_obstacle_runs(runs_file):
     return runs
 
 
-def add_obstacle_details(rows, runs, session_start, next_session_start):
+def add_run_details(rows, game, runs, session_start, next_session_start):
     """
-    Fills in version and mode for an Obstacle Course result.
+    Fills in version and mode for a result of the given game, from that game's run list.
     The run that finished is the participant's last one started during this session.
     """
-    results = [row for row in rows if row["game"] == "Obstacle Course"]
+    results = [row for row in rows if row["game"] == game]
     if len(results) != 1 or session_start is None:
         return  # with several results there is no safe way to tell the runs apart
 
@@ -151,10 +151,10 @@ def add_obstacle_details(rows, runs, session_start, next_session_start):
         results[0]["mode"] = matching[-1]["mode"]
 
 
-def summarize(logs_folder, runs_file):
+def summarize(logs_folder, run_lists):
     """All rows, oldest first, and how many participant files had no finished game."""
     files = sorted(logs_folder.glob("Participant*.txt"), key=lambda f: start_of(f) or datetime.min)
-    runs = read_obstacle_runs(runs_file)
+    runs_by_game = {game: read_runs(runs_file) for game, runs_file in run_lists.items()}
 
     rows = []
     unfinished = 0
@@ -165,7 +165,8 @@ def summarize(logs_folder, runs_file):
             continue
 
         next_start = start_of(files[index + 1]) if index + 1 < len(files) else None
-        add_obstacle_details(session_rows, runs, start_of(log_file), next_start or datetime.max)
+        for game, runs in runs_by_game.items():
+            add_run_details(session_rows, game, runs, start_of(log_file), next_start or datetime.max)
         rows.extend(session_rows)
 
     return rows, unfinished
@@ -183,8 +184,10 @@ def main():
     parser = argparse.ArgumentParser(description="Make a spreadsheet from the games' logs.")
     parser.add_argument("--logs", type=Path, default=ASSETS / "Logs" / "0-StartMenuLogs",
                         help="folder with the participant log files")
-    parser.add_argument("--runs", type=Path, default=ASSETS / "ObstacleCourse-runs.txt",
+    parser.add_argument("--obstacle-runs", type=Path, default=ASSETS / "ObstacleCourse-runs.txt",
                         help="the Obstacle Course run list")
+    parser.add_argument("--puzzle-runs", type=Path, default=ASSETS / "Logs" / "3-PuzzleSceneLogs" / "puzzle-runs.txt",
+                        help="the Puzzle run list")
     parser.add_argument("--out", type=Path, default=ASSETS / "Logs" / "summary.csv",
                         help="the spreadsheet to create")
     args = parser.parse_args()
@@ -192,7 +195,8 @@ def main():
     if not args.logs.is_dir():
         sys.exit(f"Log folder not found: {args.logs}")
 
-    rows, unfinished = summarize(args.logs, args.runs)
+    run_lists = {"Obstacle Course": args.obstacle_runs, "Puzzle": args.puzzle_runs}
+    rows, unfinished = summarize(args.logs, run_lists)
     try:
         write_csv(rows, args.out)
     except PermissionError:

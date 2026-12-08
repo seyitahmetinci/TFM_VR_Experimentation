@@ -11,15 +11,19 @@ namespace TFM.Puzzle.Tests.PlayMode
 {
     // What every play test of the Puzzle scene shares: it loads the real scene (Desktop, the variant given by Variant)
     // and gives the tests the stands, hats and check button, plus a few helpers.
-    // A run writes to the real Puzzle log, so the file is copied aside before and put back after, and so is the saved mode.
+    // A run writes to the real Puzzle log and run list, so both are copied aside before and put back after,
+    // and so is the saved mode.
     public abstract class PuzzlePlayTestBase
     {
         private const string ScenePath = "PuzzleScene";
         private const string LogFile = "Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt";
 
+        private const string RunsFile = "Assets/Logs/3-PuzzleSceneLogs/puzzle-runs.txt";
+
         protected string logPath;
+        protected string runsPath;
         private string logBackup;
-        private bool logExisted;
+        private string runsBackup;
         private long logLengthBeforeTheRun;
         private int savedMode;
         private string savedObject;
@@ -37,11 +41,12 @@ namespace TFM.Puzzle.Tests.PlayMode
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            logPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, LogFile);
-            logExisted = File.Exists(logPath);
-            logBackup = Path.GetTempFileName();
-            if (logExisted) File.Copy(logPath, logBackup, true);
-            logLengthBeforeTheRun = logExisted ? new FileInfo(logPath).Length : 0;
+            string projectFolder = Directory.GetParent(Application.dataPath).FullName;
+            logPath = Path.Combine(projectFolder, LogFile);
+            runsPath = Path.Combine(projectFolder, RunsFile);
+            logBackup = SetAside(logPath);
+            runsBackup = SetAside(runsPath);
+            logLengthBeforeTheRun = File.Exists(logPath) ? new FileInfo(logPath).Length : 0;
 
             hadSavedMode = PlayerPrefs.HasKey("game_mode");
             savedMode = PlayerPrefs.GetInt("game_mode", 0);
@@ -68,15 +73,37 @@ namespace TFM.Puzzle.Tests.PlayMode
         {
             yield return null;
 
-            if (logExisted) File.Copy(logBackup, logPath, true);
-            else if (File.Exists(logPath)) File.Delete(logPath);
-            File.Delete(logBackup);
+            PutBack(logPath, logBackup);
+            PutBack(runsPath, runsBackup);
 
             if (hadSavedMode) PlayerPrefs.SetInt("game_mode", savedMode); else PlayerPrefs.DeleteKey("game_mode");
             if (hadSavedObject) PlayerPrefs.SetString("ObjectToActivate", savedObject); else PlayerPrefs.DeleteKey("ObjectToActivate");
         }
 
         // ───────────── helpers ─────────────
+
+        // Copies a real file aside. Returns null when there is no file yet.
+        private static string SetAside(string path)
+        {
+            if (!File.Exists(path)) return null;
+
+            string backup = Path.GetTempFileName();
+            File.Copy(path, backup, true);
+            return backup;
+        }
+
+        // Leaves the file as it was before the test, also when it did not exist
+        private static void PutBack(string path, string backup)
+        {
+            if (backup == null)
+            {
+                File.Delete(path);
+                return;
+            }
+
+            File.Copy(backup, path, true);
+            File.Delete(backup);
+        }
 
         protected void PlaceOn(string hatName, string standOfHat)
         {

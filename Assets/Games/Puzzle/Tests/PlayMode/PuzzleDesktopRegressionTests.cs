@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -23,6 +24,14 @@ namespace TFM.Puzzle.Tests.PlayMode
 
             StringAssert.Contains("=== INICIO DEL PUZZLE ===", log);
             StringAssert.Contains("Objetivo: Colocar 5 sombreros en sus stands correctos", log);
+        }
+
+        [Test]
+        public void StartOfTheGame_RecordsTheVersionAndMode()
+        {
+            string[] lines = File.ReadAllLines(runsPath);
+
+            StringAssert.EndsWith("| V1_Corta_Distancia | Desktop", lines[lines.Length - 1]);
         }
 
         [UnityTest]
