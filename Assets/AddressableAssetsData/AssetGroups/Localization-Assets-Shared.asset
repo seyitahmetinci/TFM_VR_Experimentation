@@ -48,17 +48,17 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fc4af5150685b0c45a13ee4273841c59
-    m_Address: Assets/chooseAplayMode Shared Data.asset
+    m_Address: Assets/Menu/Room/Localization/chooseAplayMode Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b804c226136eb8a43a030eef2df9a12c
-    m_Address: Assets/vrMODEbutton Shared Data.asset
+    m_Address: Assets/Menu/Room/Localization/vrMODEbutton Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d26bb443ccc9f7546a69d855dcf12ae8
-    m_Address: Assets/desktopMODEselectiontext Shared Data.asset
+    m_Address: Assets/Menu/Room/Localization/desktopMODEselectiontext Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
