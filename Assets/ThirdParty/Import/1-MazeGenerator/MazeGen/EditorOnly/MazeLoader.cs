@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor.SceneManagement;
+#endif
 using UnityEngine;
 
 namespace MazeGen
@@ -69,8 +71,10 @@ namespace MazeGen
             
             _loadedWhenPlaying = Application.isPlaying;
             
+#if UNITY_EDITOR
             if(!Application.isPlaying)
                 EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+#endif
         }
 
         public void Bake()
@@ -90,8 +94,10 @@ namespace MazeGen
             DestroyBakedMeshes();
             mazeInstantiator.BakeAll(rootMazeObject, bakedMeshes);
             
+#if UNITY_EDITOR
             if(!Application.isPlaying)
                 EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+#endif
         }
 
         public void Destroy()
