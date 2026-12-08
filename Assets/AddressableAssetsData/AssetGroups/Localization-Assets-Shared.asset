@@ -28,22 +28,22 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5310be7803d48824e985889033d46ed4
-    m_Address: Assets/participantIDenter Shared Data.asset
+    m_Address: Assets/Menu/StartMenu/Localization/participantIDenter Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d82040ee431f17e419601668402d9469
-    m_Address: Assets/errorIDtext Shared Data.asset
+    m_Address: Assets/Menu/StartMenu/Localization/errorIDtext Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ef280ecbc094b7d4496609ce93270899
-    m_Address: Assets/SaveButtonTExt Shared Data.asset
+    m_Address: Assets/Menu/StartMenu/Localization/SaveButtonTExt Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 365839cbd8735a64d9fd38a0bc6c0e65
-    m_Address: Assets/enterIDtext Shared Data.asset
+    m_Address: Assets/Menu/StartMenu/Localization/enterIDtext Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
