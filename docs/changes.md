@@ -449,6 +449,7 @@ None of these were meant to change what the player does or what is logged.
 | **Language choice on the start screen:** `English` and `Español` buttons under the participant ID panel (`LanguageButtons`); the one in use is solid, the other faded. Before, a build could only follow the computer's language. The choice holds until the program closes. Checked in the editor: title, button, placeholder and key hint switch. Not yet in a new build. | `db267f57` |
 | **Spanish for the portal signs and Navigation messages:** the four room signs (`DISPAROS`, `OBSTÁCULOS`, `PUZLE`, `NAVEGACIÓN`) and Navigation's loading and round-finished messages now come from the `Text_Contens` table. The spoken directions and the experimenter screen are still English. Checked in the editor in Spanish. Not yet in a new build. | `76eb967b` |
 | **Spanish letters in the main UI font:** `Square721 Cn BT Bold SDF` held no accented letters, so Á, Ó, ñ and the like were borrowed from another font and looked out of place. A small companion font asset made from the same `.ttf` now supplies them; the existing letters are unchanged. Checked on the room signs. | `5c8184b3` |
+| **`Make spreadsheet.bat` opens the result:** after writing `summary.csv` it opens it and closes its own window. If anything fails (no logs, no Python, file still open in Excel) the window stays with the message. Tested on a copy of the build's logs and on an empty folder; the build's `Logs` folder has the new file. | `29d400fa` |
 
 ## 4. Open problems
 
