@@ -8,7 +8,9 @@
 
 This project is the result of the Master’s Thesis developed within the **Master in Software and Systems (MUSS)** at **Universidad Politécnica de Madrid**. It explores how **multisensory stimuli** (spatial audio, haptic feedback, dynamic visuals) and **advanced interaction methods** (voice, gaze) influence **immersion** and **presence** in virtual reality environments.
 
-It is an **experimental platform** of minigames. Each one can be played in **Desktop** or **VR** mode, in **English** or **Spanish**.
+Starting from a basic shooting prototype in Unity, the project evolves into an **experimental VR platform** composed of **three distinct minigames**, deployable in two system versions (SteamVR and OpenXR), and compatible with **HTC Vive Pro Eye** and **Meta Quest 3**.
+
+**This Unity 6 version** uses OpenXR only and adds a fourth game, Navigation. Each game can be played in **Desktop** or **VR** mode, in **English** or **Spanish**.
 
 ## 🧩 Games
 
@@ -20,6 +22,15 @@ It is an **experimental platform** of minigames. Each one can be played in **Des
 | **Navigation** | Finding the way through a maze | Guides: road line, humanoid agent, verbal agent |
 
 A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**.
+
+## ⚙️ Key Features
+
+- **Fully modular design**: Dynamic activation of stimuli and interaction modes.
+- **Eye tracking**: Used for targeting and interaction in the shooter.
+- **Voice commands**: Trigger the action with voice (e.g., saying "shoot").
+- **Realistic locomotion**: Includes teleportation, joystick movement, and fake walking using foot trackers.
+- **Object interaction**: Grab and release items either directly or remotely.
+- **Experimental-ready structure**: Designed for future empirical studies comparing interaction methods and sensory setups.
 
 ## 🔧 Requirements
 
