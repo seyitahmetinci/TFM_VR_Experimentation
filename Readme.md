@@ -75,6 +75,8 @@ This needs Python 3 (no extra libraries).
 
 Open the `Logs` folder (`Assets/Logs/` in the project, or the one next to the `.exe` in a build) and double-click `Make spreadsheet.bat`. Every Windows build puts it there.
 
+The spreadsheet then opens by itself and the black window closes; the window stays open only if something went wrong, with the reason.
+
 This creates `summary.csv` in the same folder, with one row per finished game: participant, date and time, game, mode, version and the results (time, success, score, missed targets, reaction time, guided and unguided times).
 
 - Run it again whenever there are new sessions. The file is rebuilt from all the logs, so nothing is listed twice.

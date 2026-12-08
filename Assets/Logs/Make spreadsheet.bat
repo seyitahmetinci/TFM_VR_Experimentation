@@ -1,6 +1,7 @@
 @echo off
-rem Double-click this to make summary.csv from the logs in this folder.
+rem Double-click this to make summary.csv from the logs in this folder and open it.
 rem It runs summarize_logs.py, which needs Python 3.
+rem The window closes by itself, and stays open only if something went wrong.
 
 set "PYTHON=py -3"
 %PYTHON% --version >nul 2>nul
@@ -16,6 +17,10 @@ goto end
 
 :run
 %PYTHON% "%~dp0summarize_logs.py"
+if errorlevel 1 goto end
+
+start "" "%~dp0summary.csv"
+exit /b
 
 :end
 echo.
