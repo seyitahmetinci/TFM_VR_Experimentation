@@ -76,3 +76,5 @@ Assets/Plasma Guns Lite/
 # Made by Assets/Logs/summarize_logs.py from the logs
 /Assets/Logs/summary.csv
 /Assets/Logs/summary.csv.meta
+/Assets/Logs/summary.xlsx
+/Assets/Logs/summary.xlsx.meta

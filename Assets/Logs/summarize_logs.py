@@ -3,7 +3,9 @@ Builds one spreadsheet from the games' text logs: one row for each finished game
 
 It lives in the Logs folder, both in the project and in a build, and reads the logs around it.
 Run it by double-clicking "Make spreadsheet.bat", or with:   python summarize_logs.py
-It creates:    summary.csv in the same folder   (opens in Excel)
+It creates, in the same folder:
+    summary.xlsx   for reading in Excel, with the columns already wide enough
+    summary.csv    the same rows as plain text, for analysis scripts
 
 To read a Logs folder somewhere else:   python summarize_logs.py --logs "C:/MyBuild/Logs"
 
@@ -15,8 +17,10 @@ import argparse
 import csv
 import re
 import sys
+import zipfile
 from datetime import datetime
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 OWN_FOLDER = Path(__file__).resolve().parent
 
@@ -183,6 +187,85 @@ def write_csv(rows, path):
         writer.writerows(rows)
 
 
+# An .xlsx file is a zip of small XML files. These are the ones that never change.
+XML_START = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+SHEET_NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+RELATIONS_NS = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"'
+RELATION = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+CONTENT = "application/vnd.openxmlformats-officedocument.spreadsheetml"
+
+XLSX_PARTS = {
+    "[Content_Types].xml":
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        f'<Override PartName="/xl/workbook.xml" ContentType="{CONTENT}.sheet.main+xml"/>'
+        f'<Override PartName="/xl/styles.xml" ContentType="{CONTENT}.styles+xml"/>'
+        f'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="{CONTENT}.worksheet+xml"/>'
+        '</Types>',
+    "_rels/.rels":
+        f'<Relationships {RELATIONS_NS}>'
+        f'<Relationship Id="rId1" Type="{RELATION}/officeDocument" Target="xl/workbook.xml"/>'
+        '</Relationships>',
+    "xl/workbook.xml":
+        f'<workbook {SHEET_NS} xmlns:r="{RELATION}">'
+        '<sheets><sheet name="Results" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    "xl/_rels/workbook.xml.rels":
+        f'<Relationships {RELATIONS_NS}>'
+        f'<Relationship Id="rId1" Type="{RELATION}/worksheet" Target="worksheets/sheet1.xml"/>'
+        f'<Relationship Id="rId2" Type="{RELATION}/styles" Target="styles.xml"/>'
+        '</Relationships>',
+    # Style 0 is normal text, style 1 is bold
+    "xl/styles.xml":
+        f'<styleSheet {SHEET_NS}>'
+        '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
+        '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+        '<fills count="2"><fill><patternFill patternType="none"/></fill>'
+        '<fill><patternFill patternType="gray125"/></fill></fills>'
+        '<borders count="1"><border/></borders>'
+        '<cellStyleXfs count="1"><xf/></cellStyleXfs>'
+        '<cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs>'
+        '</styleSheet>',
+}
+
+
+def xlsx_cell(reference, value, style=0):
+    if value == "":
+        return ""
+    if isinstance(value, (int, float)):
+        return f'<c r="{reference}"><v>{value}</v></c>'
+    # A few control characters are not allowed in XML at all
+    text = escape(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(value)))
+    return f'<c r="{reference}" s="{style}" t="inlineStr"><is><t>{text}</t></is></c>'
+
+
+def write_xlsx(rows, path):
+    """The same table as the CSV, with a bold header that stays in view and columns that fit."""
+    table = [COLUMNS] + [[row.get(column, "") for column in COLUMNS] for row in rows]
+    letters = [chr(ord("A") + index) for index in range(len(COLUMNS))]
+
+    columns = ""
+    for index in range(len(COLUMNS)):
+        width = max(len(str(line[index])) for line in table) + 3
+        columns += f'<col min="{index + 1}" max="{index + 1}" width="{width}" customWidth="1"/>'
+
+    cells = ""
+    for number, line in enumerate(table, start=1):
+        style = 1 if number == 1 else 0
+        cells += f'<row r="{number}">'
+        cells += "".join(xlsx_cell(f"{letter}{number}", value, style) for letter, value in zip(letters, line))
+        cells += "</row>"
+
+    sheet = (f'<worksheet {SHEET_NS}>'
+             '<sheetViews><sheetView workbookViewId="0">'
+             '<pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews>'
+             f'<cols>{columns}</cols><sheetData>{cells}</sheetData></worksheet>')
+
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as file:
+        for name, content in XLSX_PARTS.items():
+            file.writestr(name, XML_START + content)
+        file.writestr("xl/worksheets/sheet1.xml", XML_START + sheet)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Make a spreadsheet from the games' logs.")
     parser.add_argument("--logs", type=Path, default=OWN_FOLDER,
@@ -200,13 +283,13 @@ def main():
     }
     rows, unfinished = summarize(participant_files, run_lists)
 
-    out = logs / "summary.csv"
-    try:
-        write_csv(rows, out)
-    except PermissionError:
-        sys.exit(f"Could not write {out}. If it is open in Excel, close it and run this again.")
+    for write, out in ((write_csv, logs / "summary.csv"), (write_xlsx, logs / "summary.xlsx")):
+        try:
+            write(rows, out)
+        except PermissionError:
+            sys.exit(f"Could not write {out}. If it is open in Excel, close it and run this again.")
 
-    print(f"{len(rows)} finished games written to {out}")
+    print(f"{len(rows)} finished games written to {logs / 'summary.xlsx'} and summary.csv")
     print(f"{unfinished} participant files had no finished game and were left out")
 
 

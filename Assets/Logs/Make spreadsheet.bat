@@ -1,5 +1,5 @@
 @echo off
-rem Double-click this to make summary.csv from the logs in this folder and open it.
+rem Double-click this to make summary.xlsx from the logs in this folder and open it.
 rem It runs summarize_logs.py, which needs Python 3.
 rem The window closes by itself, and stays open only if something went wrong.
 
@@ -19,7 +19,7 @@ goto end
 %PYTHON% "%~dp0summarize_logs.py"
 if errorlevel 1 goto end
 
-start "" "%~dp0summary.csv"
+start "" "%~dp0summary.xlsx"
 exit /b
 
 :end
