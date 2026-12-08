@@ -72,3 +72,7 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
 Assets/Plasma Guns Lite/
+
+# Made by Assets/Analysis/summarize_logs.py from the logs
+/Assets/Logs/summary.csv
+/Assets/Logs/summary.csv.meta
