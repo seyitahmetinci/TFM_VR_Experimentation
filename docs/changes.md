@@ -441,6 +441,7 @@ None of these were meant to change what the player does or what is logged.
 | **Shooter, VR: the gun ray is hidden** (found in the VR build test: it looked misplaced, and players can aim without it). Also hidden: a short unused line from the right controller's setup that sat on the floor at the start spot. Shots still leave from the muzzle as before; Desktop keeps the ray. **Aiming in VR changes, so new VR scores and reaction times are not directly comparable with older ones.** Not yet seen in the headset. | `b6e4de6f` |
 | **Obstacle Course: no more drop inside the finish portal** (found in the VR build test). The floor ended at the middle of the portal and the far half of the finish base was only drawn. An invisible solid `Finish Floor` now covers the whole base. Checked in editor: no gaps under it. The fall did not affect logged results. | `e7036fb3` |
 | Shooter, VR: tried tilting the shot up 1.1 degrees to match the revolver's sights, then **undone**: in the headset the shots went high. The shot follows the barrel again, as before. Whether VR aim is off at all is still open. | `4ed1551f`, undone in `95956a79` |
+| **Spreadsheet by double-click:** every Windows build now puts `Make spreadsheet.bat` and `summarize_logs.py` next to the `.exe`; double-clicking makes `Logs/summary.csv`. Needs Python 3 on that computer. Checked on the current build's logs, in a folder with no logs and with Python hidden. The after-build copy step is registered but has not yet run in a real build. | `a217c609` |
 
 ## 4. Open problems
 
