@@ -21,6 +21,8 @@ Starting from a basic shooting prototype in Unity, the project evolved into an *
 
 Each minigame was designed to evaluate different aspects of human-computer interaction in VR.
 
+In the Shooter, Desktop mode draws an aiming ray from the gun and VR mode does not, so keep this in mind when comparing the two.
+
 A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**.
 
 ## ⚙️ Key Features
@@ -49,7 +51,7 @@ A session goes: **start menu** (enter the participant ID) → **room** (choose m
 
 ## 📦 Building
 
-Use **File → Build Profiles → Windows → Build**. The result is one program that offers both Desktop and VR.
+Use **File → Build Profiles → Windows → Build**. The result is one program that offers both Desktop and VR. Leave *Development Build* unticked for a build that participants will use.
 
 The project is set to **IL2CPP**, which needs the *Windows Build Support (IL2CPP)* module from Unity Hub. For a quick test build you can switch *Scripting Backend* to **Mono** in Player Settings instead.
 
@@ -73,7 +75,12 @@ This needs Python 3 (no extra libraries).
 
 Open the `Logs` folder (`Assets/Logs/` in the project, or the one next to the `.exe` in a build) and double-click `Make spreadsheet.bat`. Every Windows build puts it there.
 
-This creates `summary.csv` in the same folder, with one row per finished game. Close the file in Excel before making it again.
+This creates `summary.csv` in the same folder, with one row per finished game: participant, date and time, game, mode, version and the results (time, success, score, missed targets, reaction time, guided and unguided times).
+
+- Run it again whenever there are new sessions. The file is rebuilt from all the logs, so nothing is listed twice.
+- Anything you type into `summary.csv` is lost the next time, so save your own copy under another name before working on it.
+- Close `summary.csv` in Excel before running it again.
+- Keep the log files: a result is only listed while its log exists.
 
 ### Navigation data
 
