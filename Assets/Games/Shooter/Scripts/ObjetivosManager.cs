@@ -34,7 +34,7 @@ public class ObjetivosManager : MonoBehaviour
     [Tooltip("Base name for the log file, without extension.")]
     [SerializeField] private string logFileBaseName = "reaction-time";
 
-    [Tooltip("Folder for the log file. If empty, uses Application.persistentDataPath.")]
+    [Tooltip("Folder for the log file, e.g. Assets/Logs/1-ShooterSceneLogs. See LogFolder.")]
     [SerializeField] private string customLogDirectory;
 
     private TargetSpawner spawner;
@@ -48,7 +48,7 @@ public class ObjetivosManager : MonoBehaviour
         target.WasHit += HandleHit;
         target.gameObject.SetActive(false);
 
-        var logFile = new LogFile(GetLogDirectory(), logFileBaseName, DateTime.Now,
+        var logFile = new LogFile(LogFolder.Get(customLogDirectory), logFileBaseName, DateTime.Now,
             message => Debug.LogError("[ObjetivosManager] " + message));
         if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 
@@ -156,13 +156,6 @@ public class ObjetivosManager : MonoBehaviour
         }
 
         TargetDespawned?.Invoke(reason, target.transform.position);
-    }
-
-    private string GetLogDirectory()
-    {
-        return string.IsNullOrWhiteSpace(customLogDirectory)
-            ? Application.persistentDataPath
-            : customLogDirectory;
     }
 
     private void AppendLogToSession(string line)

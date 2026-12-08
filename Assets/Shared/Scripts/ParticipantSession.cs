@@ -9,7 +9,7 @@ public class ParticipantSession : MonoBehaviour
     public string ParticipantId { get; private set; }
 
     [Header("Log File Settings")]
-    [Tooltip("Optional override. If empty, Application.persistentDataPath is used.")]
+    [Tooltip("Folder for the participant files, e.g. Assets/Logs/0-StartMenuLogs. See LogFolder.")]
     public string customLogDirectory;
 
     string logFilePath;
@@ -39,9 +39,7 @@ public class ParticipantSession : MonoBehaviour
         if (logInitialized) return;
 
         // --- choose directory ---
-        string dir = string.IsNullOrWhiteSpace(customLogDirectory)
-            ? Application.persistentDataPath
-            : customLogDirectory;
+        string dir = LogFolder.Get(customLogDirectory);
 
         if (!Directory.Exists(dir))
             Directory.CreateDirectory(dir);

@@ -14,12 +14,14 @@ public static class ObstacleCourseRunRecord
 
     public static void Write()
     {
-        string path = Path.Combine(Application.dataPath, FileName);
+        string folder = LogFolder.Get(ObstacleCourseLogger.LogSubfolder);
+        string path = Path.Combine(folder, FileName);
         string time = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
         string line = $"{time} | {Participant()} | {Version()} | {Mode()}{WalkingMethod()}\n";
 
         try
         {
+            Directory.CreateDirectory(folder);
             if (!File.Exists(path)) File.WriteAllText(path, Header);
             File.AppendAllText(path, line);
         }

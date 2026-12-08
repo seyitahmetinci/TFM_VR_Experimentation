@@ -14,7 +14,7 @@ public class PuzzleLogsManager : MonoBehaviour
 
     [Header("Configuración de Logs")]
     public string nombreArchivoLogs = "puzzle-game";
-    [Tooltip("Ruta donde guardar los logs. Si está vacío, se guarda en Assets/")]
+    [Tooltip("Carpeta de los logs, p. ej. Assets/Logs/3-PuzzleSceneLogs. Ver LogFolder.")]
     public string rutaCustomLogs = "";
 
     private string path;
@@ -145,31 +145,15 @@ public class PuzzleLogsManager : MonoBehaviour
 
     private void CreateLogFile()
     {
-        if (string.IsNullOrEmpty(rutaCustomLogs))
-        {
-            path = Application.dataPath + "/" + nombreArchivoLogs + "-log.txt";
-        }
-        else
-        {
-            // Asegurar que la ruta termine con /
-            string rutaLimpia = rutaCustomLogs.Replace("\\", "/");
-            if (!rutaLimpia.EndsWith("/"))
-                rutaLimpia += "/";
-
-            path = rutaLimpia + nombreArchivoLogs + "-log.txt";
-
-            // Crear directorio si no existe
-            string directorio = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(directorio) && !Directory.Exists(directorio))
-            {
-                Directory.CreateDirectory(directorio);
-            }
-        }
+        string folder = LogFolder.Get(rutaCustomLogs);
+        path = Path.Combine(folder, nombreArchivoLogs + "-log.txt");
 
         Debug.Log("Puzzle log file path: " + path);
 
         try
         {
+            Directory.CreateDirectory(folder);
+
             if (!File.Exists(path))
             {
                 File.WriteAllText(path, $"PUZZLE GAME - Log de Actividad\n");

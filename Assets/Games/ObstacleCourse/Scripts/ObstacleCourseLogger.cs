@@ -5,7 +5,10 @@ using System;
 public class ObstacleCourseLogger : MonoBehaviour
 {
     public static ObstacleCourseLogger Instance;
-    
+
+    // The Obstacle Course folder inside the log folder
+    public const string LogSubfolder = "2-PlatformSceneLogs";
+
     [Header("Log Configuration")]
     public string nombreArchivoLogs = "ObstacleCourse";
     public string nombrePlayer = "Player";
@@ -33,11 +36,14 @@ public class ObstacleCourseLogger : MonoBehaviour
 
     public void CrearArchivoLog()
     {
-        path = Application.dataPath + "/" + nombreArchivoLogs + "-log.txt";
+        string folder = LogFolder.Get(LogSubfolder);
+        path = Path.Combine(folder, nombreArchivoLogs + "-log.txt");
         Debug.Log("Log file path: " + path);
-        
+
         try
         {
+            Directory.CreateDirectory(folder);
+
             if (!File.Exists(path))
             {
                 string header = "=== OBSTACLE COURSE LOG ===\n";

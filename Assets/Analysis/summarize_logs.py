@@ -2,7 +2,10 @@
 Builds one spreadsheet from the games' text logs: one row for each finished game.
 
 Run it with:   python summarize_logs.py
-It creates:    Assets/Logs/summary.csv   (opens in Excel)
+It creates:    summary.csv in the Logs folder   (opens in Excel)
+
+For the logs of a build, point it at the Logs folder next to the .exe:
+               python summarize_logs.py --logs "C:/MyBuild/Logs"
 
 It only reads the logs, it never changes them.
 It needs nothing besides Python itself.
@@ -182,27 +185,27 @@ def write_csv(rows, path):
 
 def main():
     parser = argparse.ArgumentParser(description="Make a spreadsheet from the games' logs.")
-    parser.add_argument("--logs", type=Path, default=ASSETS / "Logs" / "0-StartMenuLogs",
-                        help="folder with the participant log files")
-    parser.add_argument("--obstacle-runs", type=Path, default=ASSETS / "ObstacleCourse-runs.txt",
-                        help="the Obstacle Course run list")
-    parser.add_argument("--puzzle-runs", type=Path, default=ASSETS / "Logs" / "3-PuzzleSceneLogs" / "puzzle-runs.txt",
-                        help="the Puzzle run list")
-    parser.add_argument("--out", type=Path, default=ASSETS / "Logs" / "summary.csv",
-                        help="the spreadsheet to create")
-    args = parser.parse_args()
+    parser.add_argument("--logs", type=Path, default=ASSETS / "Logs",
+                        help="the Logs folder (in a build, the one next to the .exe)")
+    logs = parser.parse_args().logs
 
-    if not args.logs.is_dir():
-        sys.exit(f"Log folder not found: {args.logs}")
+    participant_files = logs / "0-StartMenuLogs"
+    if not participant_files.is_dir():
+        sys.exit(f"No participant logs found: {participant_files}")
 
-    run_lists = {"Obstacle Course": args.obstacle_runs, "Puzzle": args.puzzle_runs}
-    rows, unfinished = summarize(args.logs, run_lists)
+    run_lists = {
+        "Obstacle Course": logs / "2-PlatformSceneLogs" / "ObstacleCourse-runs.txt",
+        "Puzzle": logs / "3-PuzzleSceneLogs" / "puzzle-runs.txt",
+    }
+    rows, unfinished = summarize(participant_files, run_lists)
+
+    out = logs / "summary.csv"
     try:
-        write_csv(rows, args.out)
+        write_csv(rows, out)
     except PermissionError:
-        sys.exit(f"Could not write {args.out}. If it is open in Excel, close it and run this again.")
+        sys.exit(f"Could not write {out}. If it is open in Excel, close it and run this again.")
 
-    print(f"{len(rows)} finished games written to {args.out}")
+    print(f"{len(rows)} finished games written to {out}")
     print(f"{unfinished} participant files had no finished game and were left out")
 
 
