@@ -4,7 +4,8 @@ Builds one spreadsheet from the games' text logs: one row for each finished game
 Run it with:   python summarize_logs.py
 It creates:    summary.csv in the Logs folder   (opens in Excel)
 
-For the logs of a build, point it at the Logs folder next to the .exe:
+In a build, double-click "Make spreadsheet.bat" next to the .exe. It runs this script on the
+Logs folder there. By hand that is:
                python summarize_logs.py --logs "C:/MyBuild/Logs"
 
 It only reads the logs, it never changes them.

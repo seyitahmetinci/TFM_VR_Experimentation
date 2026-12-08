@@ -69,13 +69,12 @@ All games write text logs into one folder:
 
 ### One spreadsheet for all results
 
-With Python installed (no extra libraries):
+This needs Python 3 (no extra libraries).
 
-```
-python Assets/Analysis/summarize_logs.py
-```
+- **In a build:** double-click `Make spreadsheet.bat` next to the `.exe`. Every Windows build adds it there.
+- **In the project:** run `python Assets/Analysis/summarize_logs.py`
 
-This creates `summary.csv` in the `Logs` folder, with one row per finished game. For the logs of a build, add `--logs "path/to/build/Logs"`.
+Both create `summary.csv` in the `Logs` folder, with one row per finished game. Close the file in Excel before making it again.
 
 ### Navigation data
 
