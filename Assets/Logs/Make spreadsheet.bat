@@ -1,5 +1,5 @@
 @echo off
-rem Double-click this to make summary.csv from the logs next to the game.
+rem Double-click this to make summary.csv from the logs in this folder.
 rem It runs summarize_logs.py, which needs Python 3.
 
 set "PYTHON=py -3"
@@ -15,7 +15,7 @@ echo Install it from https://www.python.org/downloads/ and double-click this fil
 goto end
 
 :run
-%PYTHON% "%~dp0summarize_logs.py" --logs "%~dp0Logs"
+%PYTHON% "%~dp0summarize_logs.py"
 
 :end
 echo.

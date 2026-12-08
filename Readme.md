@@ -71,10 +71,9 @@ All games write text logs into one folder:
 
 This needs Python 3 (no extra libraries).
 
-- **In a build:** double-click `Make spreadsheet.bat` next to the `.exe`. Every Windows build adds it there.
-- **In the project:** run `python Assets/Analysis/summarize_logs.py`
+Open the `Logs` folder (`Assets/Logs/` in the project, or the one next to the `.exe` in a build) and double-click `Make spreadsheet.bat`. Every Windows build puts it there.
 
-Both create `summary.csv` in the `Logs` folder, with one row per finished game. Close the file in Excel before making it again.
+This creates `summary.csv` in the same folder, with one row per finished game. Close the file in Excel before making it again.
 
 ### Navigation data
 
@@ -94,7 +93,7 @@ python -m python_analysis.vr_analysis
 | `Menu` | Start menu, room, game over and experimenter screens |
 | `Shared` | Scripts, prefabs and settings used by several scenes |
 | `Analysis` | Python tools and the database logger |
-| `Logs` | Logs written while playing in the editor |
+| `Logs` | Logs written while playing in the editor, and the spreadsheet tool |
 | `ThirdParty` | Downloaded packs and libraries |
 
 Tests are in **Window → General → Test Runner**. Changes made since the Unity 6 upgrade are listed in [`docs/changes.md`](docs/changes.md).

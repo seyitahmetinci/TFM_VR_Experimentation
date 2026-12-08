@@ -1,12 +1,11 @@
 """
 Builds one spreadsheet from the games' text logs: one row for each finished game.
 
-Run it with:   python summarize_logs.py
-It creates:    summary.csv in the Logs folder   (opens in Excel)
+It lives in the Logs folder, both in the project and in a build, and reads the logs around it.
+Run it by double-clicking "Make spreadsheet.bat", or with:   python summarize_logs.py
+It creates:    summary.csv in the same folder   (opens in Excel)
 
-In a build, double-click "Make spreadsheet.bat" next to the .exe. It runs this script on the
-Logs folder there. By hand that is:
-               python summarize_logs.py --logs "C:/MyBuild/Logs"
+To read a Logs folder somewhere else:   python summarize_logs.py --logs "C:/MyBuild/Logs"
 
 It only reads the logs, it never changes them.
 It needs nothing besides Python itself.
@@ -19,7 +18,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parent.parent
+OWN_FOLDER = Path(__file__).resolve().parent
 
 COLUMNS = [
     "participant", "date", "session_start", "game", "mode", "version",
@@ -186,8 +185,8 @@ def write_csv(rows, path):
 
 def main():
     parser = argparse.ArgumentParser(description="Make a spreadsheet from the games' logs.")
-    parser.add_argument("--logs", type=Path, default=ASSETS / "Logs",
-                        help="the Logs folder (in a build, the one next to the .exe)")
+    parser.add_argument("--logs", type=Path, default=OWN_FOLDER,
+                        help="the Logs folder (default: the folder this script is in)")
     logs = parser.parse_args().logs
 
     participant_files = logs / "0-StartMenuLogs"

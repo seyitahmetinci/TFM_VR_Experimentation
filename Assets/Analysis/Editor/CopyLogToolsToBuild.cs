@@ -4,7 +4,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-// After every Windows build, puts the spreadsheet tool next to the .exe, where the Logs folder is
+// After every Windows build, puts the spreadsheet tool into the Logs folder next to the .exe
 public class CopyLogToolsToBuild : IPostprocessBuildWithReport
 {
     private static readonly string[] Tools = { "summarize_logs.py", "Make spreadsheet.bat" };
@@ -20,7 +20,10 @@ public class CopyLogToolsToBuild : IPostprocessBuildWithReport
 
     public static void CopyTo(string buildFolder)
     {
+        string logs = Path.Combine(buildFolder, "Logs");
+        Directory.CreateDirectory(logs);
+
         foreach (var tool in Tools)
-            File.Copy(Path.Combine(Application.dataPath, "Analysis", tool), Path.Combine(buildFolder, tool), true);
+            File.Copy(Path.Combine(Application.dataPath, "Logs", tool), Path.Combine(logs, tool), true);
     }
 }
