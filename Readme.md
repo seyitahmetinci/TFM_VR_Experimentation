@@ -8,9 +8,7 @@
 
 This project is the result of the Master’s Thesis developed within the **Master in Software and Systems (MUSS)** at **Universidad Politécnica de Madrid**. It explores how **multisensory stimuli** (spatial audio, haptic feedback, dynamic visuals) and **advanced interaction methods** (voice, gaze) influence **immersion** and **presence** in virtual reality environments.
 
-Starting from a basic shooting prototype in Unity, the project evolves into an **experimental VR platform** composed of **three distinct minigames**, deployable in two system versions (SteamVR and OpenXR), and compatible with **HTC Vive Pro Eye** and **Meta Quest 3**.
-
-**This Unity 6 version** uses OpenXR only and adds a fourth game, Navigation. Each game can be played in **Desktop** or **VR** mode, in **English** or **Spanish**.
+Starting from a basic shooting prototype in Unity, the project evolved into an **experimental VR platform** of **four minigames**, running on **Unity 6** with **OpenXR**. Each one can be played in **Desktop** or **VR** mode. **English** and **Spanish** are supported, though some in-game texts are only in English.
 
 ## 🧩 Games
 
