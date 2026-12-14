@@ -77,7 +77,7 @@ Open the `Logs` folder (`Assets/Logs/` in the project, or the one next to the `.
 
 The spreadsheet then opens by itself and the black window closes; the window stays open only if something went wrong, with the reason.
 
-This creates `summary.xlsx` (the one that opens, with the columns already sized) and `summary.csv` (the same rows as plain text, for analysis scripts) in the same folder, with one row per finished game: participant, date and time, game, mode, version and the results (time, success, score, missed targets, reaction time, guided and unguided times).
+This creates `summary.xlsx` (the one that opens, with the columns already sized) and `summary.csv` (the same rows as plain text, for analysis scripts) in the same folder, with one row per finished game: participant, date and time, game, mode, version, walking method (Obstacle Course Walk in VR: foot trackers or arm swing) and the results (time, success, falls, score, missed targets, reaction time, guided and unguided times).
 
 - Run it again whenever there are new sessions. Both files are rebuilt from all the logs, so nothing is listed twice.
 - Anything you type into them is lost the next time, so save your own copy under another name before working on it.

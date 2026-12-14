@@ -25,8 +25,8 @@ from xml.sax.saxutils import escape
 OWN_FOLDER = Path(__file__).resolve().parent
 
 COLUMNS = [
-    "participant", "date", "session_start", "game", "mode", "version",
-    "time_s", "success_percent", "score", "targets_missed", "avg_reaction_time_s",
+    "participant", "date", "session_start", "game", "mode", "version", "walking_method",
+    "time_s", "success_percent", "falls", "score", "targets_missed", "avg_reaction_time_s",
     "guided_s", "unguided_s", "log_file",
 ]
 
@@ -60,6 +60,16 @@ def start_of(log_file):
     return datetime.strptime(match.group(1), "%Y%m%d-%H%M%S") if match else None
 
 
+def falls_from(success_percent):
+    """
+    The course's success rate is 1 out of (falls + 1), so it gives the number of falls back.
+    Below 3 % two different counts can be written the same way, so the cell is left empty.
+    """
+    if success_percent == "" or success_percent < 3:
+        return ""
+    return round(100 / success_percent) - 1
+
+
 def game_row(result_line, game_lines):
     """One row, from a '[GameOver]' line and the lines the game wrote before it."""
     scene = re.search(r"From scene '(\w+)'", result_line)
@@ -87,6 +97,7 @@ def game_row(result_line, game_lines):
     elif game == "Obstacle Course":
         row["time_s"] = find_number("Time", result_line)
         row["success_percent"] = find_number("Success", result_line)
+        row["falls"] = falls_from(row["success_percent"])
     elif game == "Navigation":
         lobby = re.search(r"^Lobby: Guide = (.+)$", text, re.MULTILINE)
         if lobby:
@@ -135,13 +146,15 @@ def read_runs(runs_file):
             time = datetime.strptime(parts[0], "%Y-%m-%d %H:%M:%S")
         except ValueError:
             continue  # the header line
-        runs.append({"time": time, "participant": parts[1], "version": parts[2], "mode": parts[3]})
+        walking = parts[4] if len(parts) > 4 else ""  # only for Obstacle Course Walk in VR
+        runs.append({"time": time, "participant": parts[1], "version": parts[2], "mode": parts[3],
+                     "walking": walking})
     return runs
 
 
 def add_run_details(rows, game, runs, session_start, next_session_start):
     """
-    Fills in version and mode for a result of the given game, from that game's run list.
+    Fills in version, mode and walking method for a result of the given game, from that game's run list.
     The run that finished is the participant's last one started during this session.
     """
     results = [row for row in rows if row["game"] == game]
@@ -156,6 +169,7 @@ def add_run_details(rows, game, runs, session_start, next_session_start):
     if matching:
         results[0]["version"] = matching[-1]["version"]
         results[0]["mode"] = matching[-1]["mode"]
+        results[0]["walking_method"] = matching[-1]["walking"]
 
 
 def summarize(logs_folder, run_lists):
