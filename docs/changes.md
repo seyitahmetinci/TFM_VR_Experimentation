@@ -451,6 +451,7 @@ None of these were meant to change what the player does or what is logged.
 | **Spanish letters in the main UI font:** `Square721 Cn BT Bold SDF` held no accented letters, so Á, Ó, ñ and the like were borrowed from another font and looked out of place. A small companion font asset made from the same `.ttf` now supplies them; the existing letters are unchanged. Checked on the room signs. | `5c8184b3` |
 | **`Make spreadsheet.bat` opens the result:** after writing `summary.csv` it opens it and closes its own window. If anything fails (no logs, no Python, file still open in Excel) the window stays with the message. Tested on a copy of the build's logs and on an empty folder; the build's `Logs` folder has the new file. | `29d400fa` |
 | **Excel file with columns that fit:** a CSV cannot store column widths, so the tool now also writes `summary.xlsx` (sized columns, bold header row that stays in view) and the `.bat` opens that one. `summary.csv` is still written for analysis scripts. Standard Python only, nothing to install. Checked by opening it in Excel; the build's `Logs` folder has both new files. | `f67daa9f` |
+| **Obstacle Course: a log file for each run.** The course log is one shared file that says `Player: Player` and has no date on its lines, so a fall could not be traced to a person. Each run now also writes `ObstacleCourse(ID)-yyyyMMdd-HHmmss-log.txt` with the same lines. The shared file is written as before. Checked in the editor, Desktop, with a test ID; not tried with foot trackers. | `03ceb98e` |
 
 ## 4. Open problems
 
