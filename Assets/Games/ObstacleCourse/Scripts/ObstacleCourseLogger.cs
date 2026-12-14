@@ -21,7 +21,11 @@ public class ObstacleCourseLogger : MonoBehaviour
     // calls OnApplicationFocus/OnApplicationPause before Start(). Only write once CrearArchivoLog()
     // has set a real file path.
     private bool logReady = false;
-    
+
+    // A second file for this run only, with the participant ID, date and time in its name.
+    // The shared file above does not say whose lines are whose.
+    private string runPath;
+
     void Awake()
     {
         Instance = this;
@@ -60,11 +64,26 @@ public class ObstacleCourseLogger : MonoBehaviour
             }
 
             logReady = true;
+            CreateRunFile(folder);
         }
         catch (Exception ex)
         {
             Debug.LogError("Error al crear el log: " + ex.Message);
         }
+    }
+
+    private void CreateRunFile(string folder)
+    {
+        ParticipantSession session = ParticipantSession.Instance;
+        string id = session != null && !string.IsNullOrEmpty(session.ParticipantId) ? session.ParticipantId : "Unknown";
+        DateTime now = DateTime.Now;
+
+        string file = Path.Combine(folder, $"ObstacleCourse({id})-{now:yyyyMMdd-HHmmss}-log.txt");
+        File.WriteAllText(file,
+            $"Participant: {id}\n" +
+            $"Run started: {now:G}\n" +
+            "=====================================\n\n");
+        runPath = file;
     }
 
     public void LogInicioJuego()
@@ -115,6 +134,8 @@ public class ObstacleCourseLogger : MonoBehaviour
                 File.AppendAllText(path, content);
                 Debug.Log("Log entry added: " + content.Trim());
             }
+
+            if (runPath != null) File.AppendAllText(runPath, content);
         }
         catch (Exception ex)
         {
