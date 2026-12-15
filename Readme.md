@@ -23,7 +23,7 @@ Each minigame was designed to evaluate different aspects of human-computer inter
 
 In the Shooter, Desktop mode draws an aiming ray from the gun and VR mode does not, so keep this in mind when comparing the two. The ray turns magenta when it is on a target (yellow on scenery, green on nothing), which is help that VR players do not get.
 
-A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**.
+A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**. The Exit button on the game over screen goes back to the start menu, ready for the next participant; the **Quit** button in the corner of the start menu closes the program.
 
 ## ⚙️ Key Features
 
