@@ -1,5 +1,6 @@
 public static class GameScenes
 {
+    public const string StartMenu = "0-StartMenu";
     public const string Room = "RoomScene";
     public const string GameOver = "GameOverScene";
 

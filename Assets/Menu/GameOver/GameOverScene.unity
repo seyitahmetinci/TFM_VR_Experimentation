@@ -9296,8 +9296,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 541390948}
-        m_TargetAssemblyTypeName: ExitAppButton, Assembly-CSharp
-        m_MethodName: ExitApplication
+        m_TargetAssemblyTypeName: FinishExperimentButton, Assembly-CSharp
+        m_MethodName: FinishExperiment
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -16472,8 +16472,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 950987043}
-        m_TargetAssemblyTypeName: ExitAppButton, Assembly-CSharp
-        m_MethodName: ExitApplication
+        m_TargetAssemblyTypeName: FinishExperimentButton, Assembly-CSharp
+        m_MethodName: FinishExperiment
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -19220,8 +19220,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1090251360}
-        m_TargetAssemblyTypeName: ExitAppButton, Assembly-CSharp
-        m_MethodName: ExitApplication
+        m_TargetAssemblyTypeName: FinishExperimentButton, Assembly-CSharp
+        m_MethodName: FinishExperiment
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -24381,8 +24381,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1426332423}
-        m_TargetAssemblyTypeName: ExitAppButton, Assembly-CSharp
-        m_MethodName: ExitApplication
+        m_TargetAssemblyTypeName: FinishExperimentButton, Assembly-CSharp
+        m_MethodName: FinishExperiment
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

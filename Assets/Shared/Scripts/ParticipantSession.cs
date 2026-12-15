@@ -34,6 +34,15 @@ public class ParticipantSession : MonoBehaviour
         InitLogFileIfNeeded();
     }
 
+    // Called when the participant has finished the experiment. The next login then starts a new file
+    // instead of writing into this participant's one.
+    public void EndParticipant()
+    {
+        ParticipantId = null;
+        logFilePath = null;
+        logInitialized = false;
+    }
+
     void InitLogFileIfNeeded()
     {
         if (logInitialized) return;
