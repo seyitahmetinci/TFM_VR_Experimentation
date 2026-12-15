@@ -9,10 +9,14 @@ public class LanguageButtons : MonoBehaviour
 {
     private const string English = "en";
     private const string Spanish = "es";
-    private const float NotChosenOpacity = 0.4f;
 
     [SerializeField] private Button englishButton;
     [SerializeField] private Button spanishButton;
+
+    [Tooltip("Colour of the button of the language in use")]
+    [SerializeField] private Color chosenColor = new Color(0.55f, 0.95f, 0.6f);
+    [Tooltip("Colour of the other button. It stays fully visible, so it still looks like something to press.")]
+    [SerializeField] private Color notChosenColor = Color.white;
 
     IEnumerator Start()
     {
@@ -30,7 +34,7 @@ public class LanguageButtons : MonoBehaviour
         ShowWhichIsChosen();
     }
 
-    // The language in use is solid, the other one is faded
+    // The language in use is coloured, the other one stays white
     private void ShowWhichIsChosen()
     {
         string current = LocalizationSettings.SelectedLocale.Identifier.Code;
@@ -38,8 +42,8 @@ public class LanguageButtons : MonoBehaviour
         SetChosen(spanishButton, current == Spanish);
     }
 
-    private static void SetChosen(Button button, bool chosen)
+    private void SetChosen(Button button, bool chosen)
     {
-        button.GetComponent<CanvasGroup>().alpha = chosen ? 1f : NotChosenOpacity;
+        button.image.color = chosen ? chosenColor : notChosenColor;
     }
 }
