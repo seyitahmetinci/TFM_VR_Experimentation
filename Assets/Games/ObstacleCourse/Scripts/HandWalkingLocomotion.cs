@@ -380,7 +380,7 @@ public class HandWalkingLocomotion : MonoBehaviour
         if (characterController != null && characterController.enabled)
         {
             // Moved every frame, also when standing, so that the player falls off edges
-            WalkingCapsule.FollowHead(characterController, headTransform);
+            BodyUnderHead.FollowHead(characterController, headTransform);
             movement.y = gravity.Fall(characterController, Time.deltaTime);
             CollisionFlags flags = characterController.Move(movement);
 

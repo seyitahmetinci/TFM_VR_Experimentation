@@ -52,7 +52,7 @@ public class FootWalkingLocomotion : MonoBehaviour
 
         if (!body.enabled) return;
 
-        WalkingCapsule.FollowHead(body, head);
+        BodyUnderHead.FollowHead(body, head);
         motion.y = gravity.Fall(body, Time.deltaTime);
         body.Move(motion);
     }
