@@ -25,9 +25,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77287541157105664
-    m_Localized: "Mirar: rat\xF3n  |  Te quedas en el sitio\nSombrero: apunta y
-      pulsa E o clic para coger o dejar\nComprobar: apunta al bot\xF3n rojo, E o
-      clic"
+    m_Localized: "Mirar: rat\xF3n  |  Te quedas en el sitio\nSombrero: apunta y pulsa
+      E o clic para coger o dejar\nComprobar: apunta al bot\xF3n rojo, E o clic"
     m_Metadata:
       m_Items: []
   - m_Id: 77287541203243008
@@ -42,6 +41,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 77289441931792384
     m_Localized: SOMBREROS CORRECTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80839771063767040
+    m_Localized: PISTA
     m_Metadata:
       m_Items: []
   references:

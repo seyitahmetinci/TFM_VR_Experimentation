@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: ScoreCaption
     m_Metadata:
       m_Items: []
+  - m_Id: 80839771063767040
+    m_Key: ClueHeading
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

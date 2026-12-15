@@ -30,8 +30,8 @@ MonoBehaviour:
   - m_Id: 77287541157105664
     m_Localized: 'Look: mouse  |  You stay in place
 
-      Hat: aim at it, then
-      E or click to take or place
+      Hat: aim at it, then E
+      or click to take or place
 
       Check: aim at the red button, E or click'
     m_Metadata:
@@ -56,6 +56,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 77289441931792384
     m_Localized: CORRECT HATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80839771063767040
+    m_Localized: HINT
     m_Metadata:
       m_Items: []
   references:
