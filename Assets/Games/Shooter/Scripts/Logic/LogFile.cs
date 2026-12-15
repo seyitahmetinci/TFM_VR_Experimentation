@@ -3,26 +3,20 @@ using System.IO;
 
 namespace TFM.Shooter
 {
-    /// <summary>A text log on disk. The caller chooses the folder and passes in the time.</summary>
+    /// <summary>A text log on disk. The caller chooses the folder and the name of the file.</summary>
     public class LogFile
     {
-        private const string DefaultBaseName = "reaction-time";
-
         private readonly Action<string> onError;
 
         public string FilePath { get; }
 
-        public LogFile(string directory, string baseName, DateTime createdAt, Action<string> onError)
+        public LogFile(string directory, string fileName, Action<string> onError)
         {
             this.onError = onError;
 
             try
             {
                 if (!Directory.Exists(directory)) Directory.CreateDirectory(directory);
-
-                baseName = string.IsNullOrWhiteSpace(baseName) ? DefaultBaseName : baseName.Trim();
-
-                string fileName = $"{baseName}-{createdAt:yyyyMMdd-HHmmss}.txt";
 
                 FilePath = Path.Combine(directory, fileName);
                 File.WriteAllText(FilePath, "");

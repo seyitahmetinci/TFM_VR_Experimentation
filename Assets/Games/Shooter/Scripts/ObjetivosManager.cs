@@ -31,9 +31,6 @@ public class ObjetivosManager : MonoBehaviour
     [SerializeField] private float respawnSeconds = 4f;
 
     [Header("Log Settings")]
-    [Tooltip("Base name for the log file, without extension.")]
-    [SerializeField] private string logFileBaseName = "reaction-time";
-
     [Tooltip("Folder for the log file, e.g. Assets/Logs/1-ShooterSceneLogs. See LogFolder.")]
     [SerializeField] private string customLogDirectory;
 
@@ -49,7 +46,7 @@ public class ObjetivosManager : MonoBehaviour
         target.gameObject.SetActive(false);
 
         string logFolder = LogFolder.Get(customLogDirectory);
-        var logFile = new LogFile(logFolder, logFileBaseName, DateTime.Now,
+        var logFile = new LogFile(logFolder, RunLogFile.NameFor("Shooter", DateTime.Now),
             message => Debug.LogError("[ObjetivosManager] " + message));
         if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 

@@ -11,20 +11,19 @@ namespace TFM.Puzzle.Tests.PlayMode
 {
     // What every play test of the Puzzle scene shares: it loads the real scene (Desktop, the variant given by Variant)
     // and gives the tests the stands, hats and check button, plus a few helpers.
-    // A run writes to the real Puzzle log and run list, so both are copied aside before and put back after,
-    // and so is the saved mode.
+    // A run writes its own log file and a line in the real run list: the run list is copied aside before and put back
+    // after, the log file of the run is deleted after, and so is the saved mode.
     public abstract class PuzzlePlayTestBase
     {
         private const string ScenePath = "PuzzleScene";
-        private const string LogFile = "Assets/Logs/3-PuzzleSceneLogs/puzzle-game4-log.txt";
+        private const string LogFolderPath = "Assets/Logs/3-PuzzleSceneLogs";
+        private const string LogFilePattern = "Puzzle(*)-*-log.txt";
 
         private const string RunsFile = "Assets/Logs/3-PuzzleSceneLogs/puzzle-runs.txt";
 
         protected string logPath;
         protected string runsPath;
-        private string logBackup;
         private string runsBackup;
-        private long logLengthBeforeTheRun;
         private int savedMode;
         private string savedObject;
         private bool hadSavedMode;
@@ -42,11 +41,11 @@ namespace TFM.Puzzle.Tests.PlayMode
         public IEnumerator SetUp()
         {
             string projectFolder = Directory.GetParent(Application.dataPath).FullName;
-            logPath = Path.Combine(projectFolder, LogFile);
+            logPath = null;
+            string logFolder = Path.Combine(projectFolder, LogFolderPath);
             runsPath = Path.Combine(projectFolder, RunsFile);
-            logBackup = SetAside(logPath);
             runsBackup = SetAside(runsPath);
-            logLengthBeforeTheRun = File.Exists(logPath) ? new FileInfo(logPath).Length : 0;
+            var logsBeforeTheRun = LogFilesIn(logFolder);
 
             hadSavedMode = PlayerPrefs.HasKey("game_mode");
             savedMode = PlayerPrefs.GetInt("game_mode", 0);
@@ -59,6 +58,11 @@ namespace TFM.Puzzle.Tests.PlayMode
 
             // Start() runs, the rig is installed, the hats settle, and the check button's cooldown clock (it starts at 0) has run out
             yield return new WaitForSeconds(2f);
+
+            // The run has its own log file: the one that was not there before
+            foreach (string file in LogFilesIn(logFolder))
+                if (!logsBeforeTheRun.Contains(file)) logPath = file;
+            Assert.IsNotNull(logPath, "The scene did not create a log file for the run");
 
             button = PuzzleSceneProbe.ActiveCheckButton();
             stands = PuzzleSceneProbe.StandsByHatName();
@@ -73,7 +77,7 @@ namespace TFM.Puzzle.Tests.PlayMode
         {
             yield return null;
 
-            PutBack(logPath, logBackup);
+            if (logPath != null) File.Delete(logPath);
             PutBack(runsPath, runsBackup);
 
             if (hadSavedMode) PlayerPrefs.SetInt("game_mode", savedMode); else PlayerPrefs.DeleteKey("game_mode");
@@ -81,6 +85,12 @@ namespace TFM.Puzzle.Tests.PlayMode
         }
 
         // ───────────── helpers ─────────────
+
+        private static HashSet<string> LogFilesIn(string folder)
+        {
+            if (!Directory.Exists(folder)) return new HashSet<string>();
+            return new HashSet<string>(Directory.GetFiles(folder, LogFilePattern));
+        }
 
         // Copies a real file aside. Returns null when there is no file yet.
         private static string SetAside(string path)
@@ -151,12 +161,11 @@ namespace TFM.Puzzle.Tests.PlayMode
             return shown;
         }
 
-        // What this run added to the Puzzle log
+        // The log of this run
         protected string LogOfThisRun()
         {
             using (var stream = new FileStream(logPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
             {
-                stream.Seek(logLengthBeforeTheRun, SeekOrigin.Begin);
                 using (var reader = new StreamReader(stream, Encoding.UTF8))
                     return reader.ReadToEnd();
             }

@@ -5,7 +5,8 @@ using UnityEngine;
 
 /// <summary>
 /// The Puzzle log of the scene. What is written, and when, is decided by <see cref="PuzzleLogger"/> (plain C#);
-/// this component gives it the time, checks the names it is given, and appends the lines to the log file.
+/// this component gives it the time, checks the names it is given, and appends the lines to the log file
+/// of this run (every run has its own file, see <see cref="RunLogFile"/>).
 /// The method names stay in Spanish because the stands, the grabbers and the check button call them.
 /// </summary>
 public class PuzzleLogsManager : MonoBehaviour
@@ -13,7 +14,6 @@ public class PuzzleLogsManager : MonoBehaviour
     public static PuzzleLogsManager Instance;
 
     [Header("Configuración de Logs")]
-    public string nombreArchivoLogs = "puzzle-game";
     [Tooltip("Carpeta de los logs, p. ej. Assets/Logs/3-PuzzleSceneLogs. Ver LogFolder.")]
     public string rutaCustomLogs = "";
 
@@ -146,7 +146,7 @@ public class PuzzleLogsManager : MonoBehaviour
     private void CreateLogFile()
     {
         string folder = LogFolder.Get(rutaCustomLogs);
-        path = Path.Combine(folder, nombreArchivoLogs + "-log.txt");
+        path = Path.Combine(folder, RunLogFile.NameFor("Puzzle", DateTime.Now));
 
         Debug.Log("Puzzle log file path: " + path);
 
@@ -154,19 +154,10 @@ public class PuzzleLogsManager : MonoBehaviour
         {
             Directory.CreateDirectory(folder);
 
-            if (!File.Exists(path))
-            {
-                File.WriteAllText(path, $"PUZZLE GAME - Log de Actividad\n");
-                File.AppendAllText(path, $"Creado el: {DateTime.Now}\n");
-                File.AppendAllText(path, $"=========================================\n\n");
-                Debug.Log("Puzzle log file creado en: " + path);
-            }
-            else
-            {
-                File.AppendAllText(path, $"\n--- NUEVA SESION ---\n");
-                File.AppendAllText(path, $"Sesión iniciada el: {DateTime.Now}\n\n");
-                Debug.Log("Nueva sesión agregada al log existente");
-            }
+            File.WriteAllText(path, $"PUZZLE GAME - Log de Actividad\n");
+            File.AppendAllText(path, $"Creado el: {DateTime.Now}\n");
+            File.AppendAllText(path, $"=========================================\n\n");
+            Debug.Log("Puzzle log file creado en: " + path);
         }
         catch (Exception ex)
         {

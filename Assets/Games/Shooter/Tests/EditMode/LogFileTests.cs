@@ -23,34 +23,31 @@ namespace TFM.Shooter.Tests
         }
 
         [Test]
-        public void AppendLine_WritesEachLineToAFileNamedWithTheDate()
+        public void AppendLine_WritesEachLineToTheFileWithTheGivenName()
         {
-            // Arrange: a log created on 27 Nov 2026 at 11:30:05
-            var createdAt = new DateTime(2026, 11, 27, 11, 30, 5);
-            var log = new LogFile(folder, "reaction-time", createdAt, message => Assert.Fail(message));
+            // Arrange: a log with the name "Shooter(P1)-20261127-113005-log.txt"
+            var log = new LogFile(folder, "Shooter(P1)-20261127-113005-log.txt", message => Assert.Fail(message));
 
             // Act: add the lines "first" and "second"
             log.AppendLine("first");
             log.AppendLine("second");
 
-            // Assert: the correctly named file contains exactly those two lines
-            var path = Path.Combine(folder, "reaction-time-20261127-113005.txt");
+            // Assert: the file with that name contains exactly those two lines
+            var path = Path.Combine(folder, "Shooter(P1)-20261127-113005-log.txt");
             var fileText = File.ReadAllText(path);
             string expected = "first\nsecond\n";
             Assert.AreEqual(expected, fileText);
-
         }
 
         [Test]
-        public void Constructor_EmptyBaseName_UsesReactionTime()
+        public void Constructor_CreatesAnEmptyFileRightAway()
         {
-            // Arrange and Act: create a log using "   " as the base name
-            var createdAt = new DateTime(2026, 11, 27, 11, 30, 5);
-            var log = new LogFile(folder, "    ", createdAt, message => Assert.Fail(message));
-            log.AppendLine("first");
+            // Arrange and Act: create a log and write nothing
+            var log = new LogFile(folder, "Shooter(P1)-20261127-113005-log.txt", message => Assert.Fail(message));
 
-            // Assert: File.Exists is true for the "reaction-time-..." path
-            Assert.IsTrue(File.Exists(Path.Combine(folder,"reaction-time-20261127-113005.txt")));
+            // Assert: the file exists and is empty
+            Assert.AreEqual(Path.Combine(folder, "Shooter(P1)-20261127-113005-log.txt"), log.FilePath);
+            Assert.AreEqual("", File.ReadAllText(log.FilePath));
         }
 
         [Test]
@@ -61,10 +58,9 @@ namespace TFM.Shooter.Tests
             var blocker = Path.Combine(folder, "blocker");
             File.WriteAllText(blocker, "");
             var errors = new List<string>();
-            var createdAt = new DateTime(2026, 11, 27, 11, 30, 5);
 
             // Act
-            var log = new LogFile(blocker, "reaction-time", createdAt, errors.Add);
+            var log = new LogFile(blocker, "Shooter(P1)-20261127-113005-log.txt", errors.Add);
             log.AppendLine("first");
 
             // Assert: exactly one error was reported, and FilePath is null

@@ -9,21 +9,14 @@ public class ObstacleCourseLogger : MonoBehaviour
     // The Obstacle Course folder inside the log folder
     public const string LogSubfolder = "2-PlatformSceneLogs";
 
-    [Header("Log Configuration")]
-    public string nombreArchivoLogs = "ObstacleCourse";
-    public string nombrePlayer = "Player";
-    public string path;
     private float tiempoInicio;
     private int numeroIntentos = 0;
     public int numeroReiniciosPorCaida = 0;
 
-    // The serialized 'path' field can hold a stale value from the scene (a directory), and Unity
-    // calls OnApplicationFocus/OnApplicationPause before Start(). Only write once CrearArchivoLog()
-    // has set a real file path.
+    // Unity calls OnApplicationFocus/OnApplicationPause before Start(). Only write once the file of this run exists.
     private bool logReady = false;
 
-    // A second file for this run only, with the participant ID, date and time in its name.
-    // The shared file above does not say whose lines are whose.
+    // The log file of this run, with the participant ID, date and time in its name (see RunLogFile)
     private string runPath;
 
     void Awake()
@@ -41,49 +34,25 @@ public class ObstacleCourseLogger : MonoBehaviour
     public void CrearArchivoLog()
     {
         string folder = LogFolder.Get(LogSubfolder);
-        path = Path.Combine(folder, nombreArchivoLogs + "-log.txt");
-        Debug.Log("Log file path: " + path);
+        DateTime now = DateTime.Now;
+        string file = Path.Combine(folder, RunLogFile.NameFor("ObstacleCourse", now));
+        Debug.Log("Log file path: " + file);
 
         try
         {
             Directory.CreateDirectory(folder);
+            File.WriteAllText(file,
+                $"Participant: {RunLogFile.ParticipantId()}\n" +
+                $"Run started: {now:G}\n" +
+                "=====================================\n\n");
 
-            if (!File.Exists(path))
-            {
-                string header = "=== OBSTACLE COURSE LOG ===\n";
-                header += $"Session started: {DateTime.Now}\n";
-                header += $"Player: {nombrePlayer}\n";
-                header += "=====================================\n\n";
-                
-                File.WriteAllText(path, header);
-                Debug.Log("Log file creado en: " + path);
-            }
-            else
-            {
-                Debug.Log("Log file ya existe en: " + path);
-            }
-
+            runPath = file;
             logReady = true;
-            CreateRunFile(folder);
         }
         catch (Exception ex)
         {
             Debug.LogError("Error al crear el log: " + ex.Message);
         }
-    }
-
-    private void CreateRunFile(string folder)
-    {
-        ParticipantSession session = ParticipantSession.Instance;
-        string id = session != null && !string.IsNullOrEmpty(session.ParticipantId) ? session.ParticipantId : "Unknown";
-        DateTime now = DateTime.Now;
-
-        string file = Path.Combine(folder, $"ObstacleCourse({id})-{now:yyyyMMdd-HHmmss}-log.txt");
-        File.WriteAllText(file,
-            $"Participant: {id}\n" +
-            $"Run started: {now:G}\n" +
-            "=====================================\n\n");
-        runPath = file;
     }
 
     public void LogInicioJuego()
@@ -129,13 +98,8 @@ public class ObstacleCourseLogger : MonoBehaviour
 
         try
         {
-            if (!string.IsNullOrEmpty(path))
-            {
-                File.AppendAllText(path, content);
-                Debug.Log("Log entry added: " + content.Trim());
-            }
-
-            if (runPath != null) File.AppendAllText(runPath, content);
+            File.AppendAllText(runPath, content);
+            Debug.Log("Log entry added: " + content.Trim());
         }
         catch (Exception ex)
         {
