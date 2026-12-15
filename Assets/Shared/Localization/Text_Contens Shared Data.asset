@@ -155,6 +155,18 @@ MonoBehaviour:
     m_Key: Nav_SessionDone
     m_Metadata:
       m_Items: []
+  - m_Id: 207661765897146368
+    m_Key: ShooterScoreResult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 207661765964255232
+    m_Key: ObstacleCourseResults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 207661765964255233
+    m_Key: PuzzleResults
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

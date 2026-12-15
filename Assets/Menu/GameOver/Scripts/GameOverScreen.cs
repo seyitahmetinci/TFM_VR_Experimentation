@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -5,11 +7,23 @@ using UnityEngine.Localization;
 public class GameOverScreen : MonoBehaviour
 {
     [SerializeField] GameObject shootGamePanel, obstacleCoursePanel, puzzlePanel, navigationPanel;
-    [SerializeField] TMP_Text scoreText;            // today's hidden Score_text
-    [SerializeField] TMP_Text navigationResultText; // the label inside the Navigation panel
 
-    // The table entry reads "Guided round: {0}" and "Unguided round: {1}" on two lines; the two times fill {0} and {1}
+    [Header("The result line of each panel")]
+    [SerializeField] TMP_Text shooterResultText;
+    [SerializeField] TMP_Text obstacleCourseResultText;
+    [SerializeField] TMP_Text puzzleResultText;
+    [SerializeField] TMP_Text navigationResultText;
+
+    // Each entry of the Text_Contens table has numbered places ({0}, {1}) that the results fill in,
+    // for example "Guided round: {0}" and "Unguided round: {1}" on two lines.
+    [Header("The texts of those lines")]
+    [SerializeField] LocalizedString shooterResult = new LocalizedString("Text_Contens", "ShooterScoreResult");
+    [SerializeField] LocalizedString obstacleCourseResults = new LocalizedString("Text_Contens", "ObstacleCourseResults");
+    [SerializeField] LocalizedString puzzleResults = new LocalizedString("Text_Contens", "PuzzleResults");
     [SerializeField] LocalizedString navigationRoundResults = new LocalizedString("Text_Contens", "NavigationRoundResults");
+
+    // One entry per shown line, to stop listening when this screen goes away
+    readonly List<Action> stopShowing = new List<Action>();
 
     void Start()
     {
@@ -19,29 +33,28 @@ public class GameOverScreen : MonoBehaviour
         {
             case GameType.Shooter:
                 shootGamePanel.SetActive(true);
-                scoreText.text = $"Score: {tracker.shooterScore}";
+                ShowResult(shooterResult, shooterResultText, tracker.shooterScore);
                 break;
 
             case GameType.ObstacleCourse:
                 obstacleCoursePanel.SetActive(true);
-                scoreText.text = $"Time: {FormatMinutesSeconds(tracker.obstacleCourseTime)}      " +
-                                 $"Success rate: {tracker.obstacleCourseSuccessRate:F1}%";
+                ShowResult(obstacleCourseResults, obstacleCourseResultText,
+                    FormatMinutesSeconds(tracker.obstacleCourseTime),
+                    tracker.obstacleCourseSuccessRate.ToString("F1"));
                 break;
 
             case GameType.Puzzle:
                 puzzlePanel.SetActive(true);
-                scoreText.text = $"Time: {FormatMinutesSeconds(tracker.puzzleTime)}        " +
-                                 $"Accuracy: {tracker.puzzleAccuracy:F1}%";
+                ShowResult(puzzleResults, puzzleResultText,
+                    FormatMinutesSeconds(tracker.puzzleTime),
+                    tracker.puzzleAccuracy.ToString("F1"));
                 break;
 
             case GameType.Navigation:
                 navigationPanel.SetActive(true);
-                navigationRoundResults.Arguments = new object[]
-                {
+                ShowResult(navigationRoundResults, navigationResultText,
                     FormatNavigationDuration(tracker.navigationRound1Seconds),
-                    FormatNavigationDuration(tracker.navigationRound2Seconds)
-                };
-                navigationRoundResults.StringChanged += ShowNavigationResults;
+                    FormatNavigationDuration(tracker.navigationRound2Seconds));
                 break;
 
             // None (a game forgot to set PreviousGame) or a new game that has no panel here yet
@@ -51,15 +64,20 @@ public class GameOverScreen : MonoBehaviour
         }
     }
 
-    // Called by the localization system when the text is ready, and again whenever the language changes
-    void ShowNavigationResults(string text)
+    // The localization system calls back when the text is ready, and again whenever the language changes
+    void ShowResult(LocalizedString text, TMP_Text label, params object[] results)
     {
-        navigationResultText.text = text;
+        text.Arguments = results;
+
+        LocalizedString.ChangeHandler show = shown => label.text = shown;
+        text.StringChanged += show;
+        stopShowing.Add(() => text.StringChanged -= show);
     }
 
     void OnDestroy()
     {
-        navigationRoundResults.StringChanged -= ShowNavigationResults;
+        foreach (var stop in stopShowing)
+            stop();
     }
 
     /// <summary>mm:ss</summary>

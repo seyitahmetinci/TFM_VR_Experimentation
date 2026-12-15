@@ -171,6 +171,25 @@ MonoBehaviour:
       Session complete.'
     m_Metadata:
       m_Items: []
+  - m_Id: 207661765897146368
+    m_Localized: 'Score: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 4089832662371926118
+  - m_Id: 207661765964255232
+    m_Localized: 'Time: {0}
+
+      Success rate: {1}%'
+    m_Metadata:
+      m_Items:
+      - rid: 4089832662371926118
+  - m_Id: 207661765964255233
+    m_Localized: 'Time: {0}
+
+      Accuracy: {1}%'
+    m_Metadata:
+      m_Items:
+      - rid: 4089832662371926118
   references:
     version: 2
     RefIds:
@@ -180,3 +199,6 @@ MonoBehaviour:
         m_Entries: 
         m_SharedEntries:
         - id: 204518235750240256
+        - id: 207661765897146368
+        - id: 207661765964255232
+        - id: 207661765964255233

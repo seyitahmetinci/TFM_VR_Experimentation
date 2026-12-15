@@ -165,6 +165,21 @@ MonoBehaviour:
     m_Localized: "Has llegado al destino.\nSesi\xF3n completada."
     m_Metadata:
       m_Items: []
+  - m_Id: 207661765897146368
+    m_Localized: "Puntuaci\xF3n: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 4089832662371926117
+  - m_Id: 207661765964255232
+    m_Localized: "Tiempo: {0}\nPorcentaje de \xE9xito: {1}%"
+    m_Metadata:
+      m_Items:
+      - rid: 4089832662371926117
+  - m_Id: 207661765964255233
+    m_Localized: "Tiempo: {0}\nPrecisi\xF3n: {1}%"
+    m_Metadata:
+      m_Items:
+      - rid: 4089832662371926117
   references:
     version: 2
     RefIds:
@@ -174,3 +189,6 @@ MonoBehaviour:
         m_Entries: 
         m_SharedEntries:
         - id: 204518235750240256
+        - id: 207661765897146368
+        - id: 207661765964255232
+        - id: 207661765964255233
