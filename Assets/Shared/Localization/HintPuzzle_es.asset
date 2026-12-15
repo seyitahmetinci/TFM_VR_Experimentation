@@ -25,7 +25,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77287541157105664
-    m_Localized: "Mirar: rat\xF3n  |  Moverse: WASD o flechas\nSombrero: apunta y
+    m_Localized: "Mirar: rat\xF3n  |  Te quedas en el sitio\nSombrero: apunta y
       pulsa E o clic para coger o dejar\nComprobar: apunta al bot\xF3n rojo, E o
       clic"
     m_Metadata:

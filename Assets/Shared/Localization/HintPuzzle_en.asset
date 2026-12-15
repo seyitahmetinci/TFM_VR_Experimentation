@@ -28,7 +28,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77287541157105664
-    m_Localized: 'Look: mouse  |  Move: WASD or arrows
+    m_Localized: 'Look: mouse  |  You stay in place
 
       Hat: aim at it, then
       E or click to take or place
