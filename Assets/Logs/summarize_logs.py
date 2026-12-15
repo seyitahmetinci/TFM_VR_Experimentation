@@ -70,7 +70,28 @@ def falls_from(success_percent):
     return round(100 / success_percent) - 1
 
 
-def game_row(result_line, game_lines):
+def last_value(label, text):
+    """The text after 'label: ' on its line, the last time it appears (a file can hold several games)."""
+    found = re.findall(r"^" + label + r": (.+)$", text, re.MULTILINE)
+    return found[-1].strip() if found else ""
+
+
+def run_details(text, logs_root):
+    """
+    What happened during a run. Every game writes the same short block into the participant file, with the name of
+    its own log file ("Run log:"), and the details are in that file, in the game's folder.
+    Older participant files carry the details themselves, so without a run log the text is used as it is.
+    """
+    name = last_value("Run log", text)
+    if name and logs_root:
+        for folder in logs_root.iterdir():
+            candidate = folder / name
+            if folder.is_dir() and candidate.is_file():
+                return read_text(candidate)
+    return text
+
+
+def game_row(result_line, game_lines, logs_root=None):
     """One row, from a '[GameOver]' line and the lines the game wrote before it."""
     scene = re.search(r"From scene '(\w+)'", result_line)
     if not scene or scene.group(1) not in GAME_NAMES:
@@ -80,15 +101,24 @@ def game_row(result_line, game_lines):
     row = {"game": game}
     text = "\n".join(game_lines)
 
-    mode = re.search(r"^Mode: (Desktop|VR)", text, re.MULTILINE)
-    if mode:
-        row["mode"] = mode.group(1)
+    mode = last_value("Mode", text)
+    if mode in ("Desktop", "VR"):
+        row["mode"] = mode
+
+    version = last_value("Version", text)
+    if version and version != "Unknown":
+        row["version"] = version
+
+    walking_method = last_value("Walking method", text)
+    if walking_method:
+        row["walking_method"] = walking_method
 
     if game == "Shooter":
-        reaction_times = [to_number(t) for t in re.findall(r"^Reaction time: " + NUMBER, text, re.MULTILINE)]
+        details = run_details(text, logs_root)
+        reaction_times = [to_number(t) for t in re.findall(r"^Reaction time: " + NUMBER, details, re.MULTILINE)]
         row["score"] = int(find_number("Score", result_line))
-        if "Spawned object" in text:  # very old logs have no line per target: leave it empty, not 0
-            row["targets_missed"] = len(re.findall(r"^Manual despawn", text, re.MULTILINE))
+        if "Spawned object" in details:  # very old logs have no line per target: leave it empty, not 0
+            row["targets_missed"] = len(re.findall(r"^Manual despawn", details, re.MULTILINE))
         if reaction_times:
             row["avg_reaction_time_s"] = round(sum(reaction_times) / len(reaction_times), 3)
     elif game == "Puzzle":
@@ -100,7 +130,7 @@ def game_row(result_line, game_lines):
         row["falls"] = falls_from(row["success_percent"])
     elif game == "Navigation":
         lobby = re.search(r"^Lobby: Guide = (.+)$", text, re.MULTILINE)
-        if lobby:
+        if lobby and "version" not in row:  # older files: the lobby line is the version
             row["version"] = lobby.group(1).strip()
         row["guided_s"] = find_number("Guided", result_line)
         row["unguided_s"] = find_number("Unguided", result_line)
@@ -108,7 +138,7 @@ def game_row(result_line, game_lines):
     return row
 
 
-def rows_of_session(log_file):
+def rows_of_session(log_file, logs_root=None):
     """The finished games of one participant file."""
     lines = read_text(log_file).splitlines()
     name = re.search(r"^Participant: (.*)$", "\n".join(lines), re.MULTILINE)
@@ -121,7 +151,7 @@ def rows_of_session(log_file):
             game_lines.append(line)
             continue
 
-        row = game_row(line, game_lines)
+        row = game_row(line, game_lines, logs_root)
         game_lines = []
         if row:
             row["participant"] = name.group(1).strip() if name else "Unknown"
@@ -167,12 +197,13 @@ def add_run_details(rows, game, runs, session_start, next_session_start):
         and session_start <= run["time"] < next_session_start
     ]
     if matching:
-        results[0]["version"] = matching[-1]["version"]
-        results[0]["mode"] = matching[-1]["mode"]
-        results[0]["walking_method"] = matching[-1]["walking"]
+        # The participant file says it itself in newer logs; the run list fills in what is missing (older logs)
+        for column, key in (("version", "version"), ("mode", "mode"), ("walking_method", "walking")):
+            if not results[0].get(column):
+                results[0][column] = matching[-1][key]
 
 
-def summarize(logs_folder, run_lists):
+def summarize(logs_folder, run_lists, logs_root=None):
     """All rows, oldest first, and how many participant files had no finished game."""
     files = sorted(logs_folder.glob("Participant*.txt"), key=lambda f: start_of(f) or datetime.min)
     runs_by_game = {game: read_runs(runs_file) for game, runs_file in run_lists.items()}
@@ -180,7 +211,7 @@ def summarize(logs_folder, run_lists):
     rows = []
     unfinished = 0
     for index, log_file in enumerate(files):
-        session_rows = rows_of_session(log_file)
+        session_rows = rows_of_session(log_file, logs_root)
         if not session_rows:
             unfinished += 1
             continue
@@ -295,7 +326,7 @@ def main():
         "Obstacle Course": logs / "2-PlatformSceneLogs" / "ObstacleCourse-runs.txt",
         "Puzzle": logs / "3-PuzzleSceneLogs" / "puzzle-runs.txt",
     }
-    rows, unfinished = summarize(participant_files, run_lists)
+    rows, unfinished = summarize(participant_files, run_lists, logs)
 
     for write, out in ((write_csv, logs / "summary.csv"), (write_xlsx, logs / "summary.xlsx")):
         try:

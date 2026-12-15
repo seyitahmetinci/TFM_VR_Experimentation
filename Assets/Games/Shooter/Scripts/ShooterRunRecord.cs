@@ -9,13 +9,12 @@ public static class ShooterRunRecord
 {
     private const string FileName = "shooter-runs.txt";
     private const string Header = "date and time | participant | version | mode\n";
-    private const string Unknown = "Unknown";
 
-    public static void Write(string folder, string mode)
+    public static void Write(string folder)
     {
         string path = Path.Combine(folder, FileName);
         string time = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-        string line = $"{time} | {Participant()} | {Version()} | {mode}\n";
+        string line = $"{time} | {RunLogFile.ParticipantId()} | {RunLogFile.Version()} | {RunLogFile.Mode()}\n";
 
         try
         {
@@ -26,18 +25,5 @@ public static class ShooterRunRecord
         {
             Debug.LogError("Could not write the Shooter run record: " + ex.Message);
         }
-    }
-
-    private static string Participant()
-    {
-        ParticipantSession session = ParticipantSession.Instance;
-        return session != null && !string.IsNullOrEmpty(session.ParticipantId) ? session.ParticipantId : Unknown;
-    }
-
-    // The Room menu saves the chosen version under this key.
-    private static string Version()
-    {
-        string version = PlayerPrefs.GetString("ObjectToActivate", "");
-        return version.Length > 0 ? version : Unknown;
     }
 }

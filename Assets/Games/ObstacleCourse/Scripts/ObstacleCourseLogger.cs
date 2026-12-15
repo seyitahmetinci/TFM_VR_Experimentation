@@ -48,6 +48,8 @@ public class ObstacleCourseLogger : MonoBehaviour
 
             runPath = file;
             logReady = true;
+            ParticipantLogBlock.WriteStart("Obstacle Course", RunLogFile.Version(), Path.GetFileName(file),
+                ObstacleCourseRunRecord.WalkingMethodName());
         }
         catch (Exception ex)
         {

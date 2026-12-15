@@ -92,9 +92,6 @@ public class NavigationGameManager : MonoBehaviour
         NavigationLobbyPrefs.TryGet(out guide, out maze);
 
 
-        NavigationParticipantLog.LogSessionEnd(LastRound1Seconds, LastRound2Seconds, guide, maze);
-
-
         if (SceneTracker.Instance != null)
         {
             SceneTracker.Instance.PreviousGame = GameType.Navigation;

@@ -36,6 +36,7 @@ public class PuzzleLogsManager : MonoBehaviour
     void Start()
     {
         CreateLogFile();
+        ParticipantLogBlock.WriteStart("Puzzle", RunLogFile.Version(), Path.GetFileName(path));
         PuzzleRunRecord.Write(Path.GetDirectoryName(path));
         StartGame();
     }

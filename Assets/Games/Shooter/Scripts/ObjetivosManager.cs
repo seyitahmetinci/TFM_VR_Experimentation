@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using TFM.Shooter;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -50,9 +51,10 @@ public class ObjetivosManager : MonoBehaviour
             message => Debug.LogError("[ObjetivosManager] " + message));
         if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
 
-        logger = new ShooterLogger(logFile.AppendLine, AppendLogToSession);
-        logger.GameStarted(GetGameModeName(), DateTime.Now);
-        ShooterRunRecord.Write(logFolder, GetGameModeName());
+        logger = new ShooterLogger(logFile.AppendLine);
+        logger.GameStarted(DateTime.Now);
+        ParticipantLogBlock.WriteStart("Shooter", RunLogFile.Version(), logFile.FilePath != null ? Path.GetFileName(logFile.FilePath) : "");
+        ShooterRunRecord.Write(logFolder);
 
         // The seed is shown in the console so a round can be repeated with the same targets
         int seed = Environment.TickCount;
@@ -95,14 +97,6 @@ public class ObjetivosManager : MonoBehaviour
         spawner.Spawned += OnTargetSpawned;
         spawner.Despawned += OnTargetDespawned;
         spawner.Start(Time.time);
-    }
-
-    private void OnDestroy() => logger?.GameEnded(Score, DateTime.Now);
-
-    private string GetGameModeName()
-    {
-        if (GameSettings.Instance == null) return "Unknown";
-        return GameSettings.Instance.CurrentMode == GameMode.VR ? "VR" : "Desktop";
     }
 
     private void HandleHit() => spawner?.HandleHit(Time.time);
@@ -155,10 +149,5 @@ public class ObjetivosManager : MonoBehaviour
         }
 
         TargetDespawned?.Invoke(reason, target.transform.position);
-    }
-
-    private void AppendLogToSession(string line)
-    {
-        if (ParticipantSession.Instance != null) ParticipantSession.Instance.AppendLog(line);
     }
 }
