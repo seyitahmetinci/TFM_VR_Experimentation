@@ -15,9 +15,9 @@ public class FuncionamientoBalas : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!collision.gameObject.TryGetComponent(out IShootable shootable)) return;
+        if (collision.gameObject.TryGetComponent(out IShootable shootable)) shootable.TakeHit();
 
-        shootable.TakeHit();
+        // The bullet stops at whatever it hits. Left alive it would skid along the floor until its time runs out.
         gameObject.SetActive(false);
     }
 }
