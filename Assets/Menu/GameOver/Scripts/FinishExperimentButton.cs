@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,6 +16,20 @@ public class FinishExperimentButton : MonoBehaviour
 
         ParticipantSession.Instance.EndParticipant();
 
+        StopNetwork();
+
         SceneManager.LoadScene(GameScenes.StartMenu);
+    }
+
+    // The Room starts the network host when it loads, and the host and its manager stay alive when the Room is left.
+    // The Room of the next participant would then find a running host that does not know its objects,
+    // and the player could not be placed after choosing the mode. Without them, the next Room starts a fresh host.
+    private void StopNetwork()
+    {
+        NetworkManager network = NetworkManager.Singleton;
+        if (network == null) return;
+
+        network.Shutdown();
+        Destroy(network.gameObject);
     }
 }
