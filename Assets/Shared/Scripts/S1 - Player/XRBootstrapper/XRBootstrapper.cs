@@ -6,6 +6,7 @@ using UnityEngine.XR.Management;
 // XR is NOT shut down when a scene unloads: the next scene finds the loader running and only starts
 // the subsystems. Shutting it down and starting it again within a second made OpenXR fail
 // (xrCreateReferenceSpace) and crashed the editor when Play mode stopped.
+// It IS shut down completely when a participant finishes (the Exit button of the GameOver scene).
 public class XRBootstrapper : MonoBehaviour
 {
     public static XRBootstrapper Instance { get; private set; }
@@ -63,8 +64,9 @@ public class XRBootstrapper : MonoBehaviour
         ShutDownXR();
     }
 
-    // Full stop, so SteamVR knows the app is gone
-    void ShutDownXR()
+    // Full stop, so SteamVR knows the app is gone. Also used when a participant finishes,
+    // so that VR starts afresh for the next one.
+    public void ShutDownXR()
     {
         var manager = RunningManager();
         if (manager == null)
@@ -74,11 +76,11 @@ public class XRBootstrapper : MonoBehaviour
         {
             manager.StopSubsystems();
             manager.DeinitializeLoader();
-            Debug.Log("[XRBootstrapper] XR subsystems and loader fully deinitialized on exit.");
+            Debug.Log("[XRBootstrapper] XR subsystems and loader fully deinitialized.");
         }
         catch (System.Exception e)
         {
-            Debug.LogWarning($"[XRBootstrapper] Error while deinitializing XR on exit: {e}");
+            Debug.LogWarning($"[XRBootstrapper] Error while deinitializing XR: {e}");
         }
     }
 

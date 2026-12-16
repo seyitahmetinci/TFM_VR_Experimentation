@@ -24,11 +24,12 @@ public class FinishExperimentButton : MonoBehaviour
 
     // VR keeps running between scenes. The start menu is a monitor screen: with VR still running it would be
     // drawn for the headset, and the monitor would show it too big, with its edges cut off.
-    // The Room starts VR again when the next participant chooses it.
+    // VR has to be shut down completely, not only paused: after a pause OpenXR did not start the headset
+    // again when the next participant chose VR.
     private void StopVR()
     {
         if (XRBootstrapper.Instance != null)
-            XRBootstrapper.Instance.ApplyMode(GameMode.Desktop);
+            XRBootstrapper.Instance.ShutDownXR();
     }
 
     // The Room starts the network host when it loads, and the host and its manager stay alive when the Room is left.
