@@ -465,7 +465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sceneName: PuzzleScene
   objectToActivateInScene: V2_Larga_Distancia
-  controllerToActivateInScene: V2_Larga_Distancia_Controller
+  controllerToActivateInScene: 
 --- !u!222 &7186258246246889005
 CanvasRenderer:
   m_ObjectHideFlags: 0

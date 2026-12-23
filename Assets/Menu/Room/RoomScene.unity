@@ -19238,7 +19238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadSceneButton
   sceneName: PuzzleScene
   objectToActivateInScene: V1_Corta_Distancia
-  controllerToActivateInScene: V1_Corta_Distancia_Controller
+  controllerToActivateInScene: 
 --- !u!224 &1864478194 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1865393222909629202, guid: 326a13103f95f7549bbe88807709218f, type: 3}
