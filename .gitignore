@@ -79,3 +79,6 @@ Assets/Plasma Guns Lite/
 /Assets/Logs/summary.csv.meta
 /Assets/Logs/summary.xlsx
 /Assets/Logs/summary.xlsx.meta
+
+# macOS folder settings files
+.DS_Store
