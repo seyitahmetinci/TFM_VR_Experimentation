@@ -12688,7 +12688,7 @@ MonoBehaviour:
   navigationRound1Seconds: 0
   navigationRound2Seconds: 0
   navigationGuideModeIndex: -1
-  navigationMazeIndex: -1
+  navigationMazeSeed: -1
 --- !u!4 &1282446782
 Transform:
   m_ObjectHideFlags: 0

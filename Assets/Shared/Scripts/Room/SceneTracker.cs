@@ -17,7 +17,7 @@ public class SceneTracker : MonoBehaviour
     public float navigationRound1Seconds = 0f;
     public float navigationRound2Seconds = 0f;
     public int navigationGuideModeIndex = -1;
-    public int navigationMazeIndex = -1;
+    public int navigationMazeSeed = -1;
 
     void Awake()
     {
@@ -50,11 +50,11 @@ public class SceneTracker : MonoBehaviour
         puzzleAccuracy = accuracy;
     }
 
-    public void SetNavigationResults(float guidedRoundSeconds, float unguidedRoundSeconds, int guideModeIndex, int mazeIndex)
+    public void SetNavigationResults(float guidedRoundSeconds, float unguidedRoundSeconds, int guideModeIndex, int mazeSeed)
     {
         navigationRound1Seconds = guidedRoundSeconds;
         navigationRound2Seconds = unguidedRoundSeconds;
         navigationGuideModeIndex = guideModeIndex;
-        navigationMazeIndex = mazeIndex;
+        navigationMazeSeed = mazeSeed;
     }
 }

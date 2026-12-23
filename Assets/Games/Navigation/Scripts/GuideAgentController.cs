@@ -28,12 +28,18 @@ public class GuideAgentController : MonoBehaviour
         agent.updateRotation = false;
 
         pathPoints = pathManager.GetPathCorners();
-        if (pathPoints == null || pathPoints.Length == 0)
+        if (pathPoints == null || pathPoints.Length < 2)
         {
             Debug.LogError("GuideAgentController: the path is empty, the guide stays where it is.");
             enabled = false;
             return;
         }
+
+        // Begin one step ahead of the player. The first corner of the path is the start itself,
+        // which is now behind the guide, so it heads for the second one.
+        Transform start = pathManager.startPoint;
+        agent.Warp(start.position + start.forward);
+        currentIndex = 1;
 
         MoveToNextPoint();
     }

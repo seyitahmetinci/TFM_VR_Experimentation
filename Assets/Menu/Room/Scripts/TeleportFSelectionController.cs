@@ -3,13 +3,12 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Navigation menu on pad F: choose a game mode and a maze, then press START.
-// START stays disabled until both are chosen.
+// Navigation menu on pad F: choose a guide, then press START.
+// START stays disabled until a guide is chosen. The maze is random and not chosen here.
 public class TeleportFSelectionController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Button[] gameModeButtons = new Button[3];
-    [SerializeField] private Button[] mazeButtons = new Button[3];
     [SerializeField] private Button startButton;
     [SerializeField] private LoadSceneButton startLoadScene;
 
@@ -22,7 +21,6 @@ public class TeleportFSelectionController : MonoBehaviour
     [SerializeField] private Color keyboardFocusBackgroundColor = new Color(1f, 0.92f, 0.35f, 1f);
 
     private ChoiceRow modeRow;
-    private ChoiceRow mazeRow;
     private Graphic startGraphic;
     private Color startBaseColor;
     private GameObject lastFocused;
@@ -39,13 +37,11 @@ public class TeleportFSelectionController : MonoBehaviour
             glowDistance = shadowDistance
         };
         modeRow = new ChoiceRow(gameModeButtons, style);
-        mazeRow = new ChoiceRow(mazeButtons, style);
 
         for (int i = 0; i < 3; i++)
         {
             int index = i;
-            gameModeButtons[i].onClick.AddListener(() => Choose(modeRow, index));
-            mazeButtons[i].onClick.AddListener(() => Choose(mazeRow, index));
+            gameModeButtons[i].onClick.AddListener(() => Choose(index));
         }
 
         startGraphic = startButton.targetGraphic;
@@ -77,29 +73,27 @@ public class TeleportFSelectionController : MonoBehaviour
 
         lastFocused = focused;
         modeRow.SetFocus(focused);
-        mazeRow.SetFocus(focused);
         startGraphic.color = focused == startButton.gameObject ? keyboardFocusBackgroundColor : startBaseColor;
     }
 
-    private void Choose(ChoiceRow row, int index)
+    private void Choose(int index)
     {
-        row.Choose(index);
+        modeRow.Choose(index);
         UpdateStartAndLinks();
     }
 
     private void UpdateStartAndLinks()
     {
-        startButton.interactable = modeRow.ChosenIndex >= 0 && mazeRow.ChosenIndex >= 0;
+        startButton.interactable = modeRow.ChosenIndex >= 0;
         SetNavigationLinks();
     }
 
-    // Tab and Down go forward through the game modes, the mazes and START (START only when it is
-    // enabled). Shift+Tab and Up go back. Left and Right jump to the same row in the other column.
+    // Tab and Down go forward through the game modes and START (START only when it is enabled).
+    // Shift+Tab and Up go back.
     private void SetNavigationLinks()
     {
         var order = new List<Selectable>();
         order.AddRange(gameModeButtons);
-        order.AddRange(mazeButtons);
         if (startButton.interactable) order.Add(startButton);
 
         for (int i = 0; i < order.Count; i++)
@@ -109,27 +103,13 @@ public class TeleportFSelectionController : MonoBehaviour
             navigation.selectOnDown = order[(i + 1) % order.Count];
             order[i].navigation = navigation;
         }
-
-        for (int i = 0; i < 3; i++)
-        {
-            LinkAcross(gameModeButtons[i], mazeButtons[i]);
-            LinkAcross(mazeButtons[i], gameModeButtons[i]);
-        }
-    }
-
-    private static void LinkAcross(Selectable button, Selectable other)
-    {
-        var navigation = button.navigation;
-        navigation.selectOnLeft = other;
-        navigation.selectOnRight = other;
-        button.navigation = navigation;
     }
 
     private void OnStartClicked()
     {
-        if (modeRow.ChosenIndex < 0 || mazeRow.ChosenIndex < 0) return;
+        if (modeRow.ChosenIndex < 0) return;
 
-        NavigationLobbyPrefs.Save(modeRow.ChosenIndex, mazeRow.ChosenIndex);
+        NavigationLobbyPrefs.Save(modeRow.ChosenIndex);
         startLoadScene.LoadScene();
     }
 }

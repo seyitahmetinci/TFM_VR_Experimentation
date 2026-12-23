@@ -4,17 +4,20 @@ using UnityEngine;
 using UnityEngine.Localization;
 
 /// <summary>
-/// Runs after RoomScene lobby: loading UI, activates chosen maze + guide mode, enables path manager,
-/// then starts round 1 (guided). After goal: wait, round 2 same maze without guide.
-/// Add this to NavigationScene; assign maze roots, guide mode roots, UI, and path manager.
+/// Runs after the RoomScene lobby: shows the loading screen, builds this run's random maze, starts the chosen
+/// guide and runs round 1 (guided). After the goal, round 2 is played in the same maze without the guide.
+/// Add this to NavigationScene; assign the maze builder, guide mode roots, UI and path manager.
 /// </summary>
 [DefaultExecutionOrder(-500)]
 public class NavigationSessionController : MonoBehaviour
 {
     public static NavigationSessionController Instance { get; private set; }
 
-    [Header("Maze roots (e.g. Maze1, Maze2, Maze3 — deactivate all others)")]
-    public GameObject[] mazeRoots = new GameObject[3];
+    [Header("Maze")]
+    [SerializeField] MazeBuilder mazeBuilder;
+    [SerializeField] MazeLayoutSettings mazeSettings = new MazeLayoutSettings();
+    [Tooltip("0 = a new random maze every run. Type the seed of a logged run to play that maze again.")]
+    [SerializeField] int replaySeed;
 
     [Header("Guide modes matching lobby: 0 Roadline, 1 Agent, 2 Verbal")]
     public GameObject[] guideModeRoots = new GameObject[3];
@@ -22,7 +25,6 @@ public class NavigationSessionController : MonoBehaviour
     [Header("Core")]
     public NavigationPathManager pathManager;
     public NavigationGameManager gameManager;
-    public Transform playerTeleportPoint;
 
     [Header("Loading / feedback UI")]
     public GameObject loadingCanvasRoot;
@@ -40,7 +42,6 @@ public class NavigationSessionController : MonoBehaviour
     static readonly LocalizedString Round2DoneMessage = new LocalizedString("Text_Contens", "Nav_SessionDone");
 
     int lobbyGuideMode;
-    int lobbyMazeIndex;
     int currentRound = 1;
     bool sessionComplete;
     bool waitingForGoal;
@@ -60,41 +61,46 @@ public class NavigationSessionController : MonoBehaviour
 
     IEnumerator RunSession()
     {
-        if (!NavigationLobbyPrefs.TryGet(out lobbyGuideMode, out lobbyMazeIndex))
+        if (!NavigationLobbyPrefs.TryGet(out lobbyGuideMode))
         {
-            Debug.LogWarning("NavigationSessionController: No lobby prefs from RoomScene — using maze 0, mode 0.");
+            Debug.LogWarning("NavigationSessionController: No lobby prefs from RoomScene — using guide mode 0.");
             lobbyGuideMode = 0;
-            lobbyMazeIndex = 0;
         }
 
         lobbyGuideMode = Mathf.Clamp(lobbyGuideMode, 0, guideModeRoots.Length - 1);
-        lobbyMazeIndex = Mathf.Clamp(lobbyMazeIndex, 0, mazeRoots.Length - 1);
 
-        NavigationParticipantLog.LogSessionStart(lobbyGuideMode, lobbyMazeIndex);
-
-        yield return InitialLoadAndRound1();
-    }
-
-    IEnumerator InitialLoadAndRound1()
-    {
         SetLoadingVisible(true, LoadingMessage.GetLocalizedString());
-
-        DeactivateAll(mazeRoots);
         DeactivateAll(guideModeRoots);
 
-        var maze = mazeRoots[lobbyMazeIndex];
-        maze.SetActive(true);
-
+        // Let the loading screen show before the maze is built
         yield return null;
 
-        pathManager.AssignGoalFromMazeExit();
+        // The maze is built once: round 2 is played in the same maze
+        int seed = replaySeed != 0 ? replaySeed : Random.Range(100000, 1000000);
+        MazeLayout maze = MazeLayoutGenerator.Generate(seed, mazeSettings);
+        mazeBuilder.Build(maze);
+        pathManager.startPoint = mazeBuilder.StartPoint;
+        pathManager.goalPoint = mazeBuilder.ExitPoint;
 
+        NavigationParticipantLog.LogSessionStart(lobbyGuideMode, seed);
+
+        // The rig is spawned a moment after the scene loads
+        yield return new WaitUntil(() => GameObject.FindGameObjectWithTag("Player") != null);
+
+        // The guide goes first, so it is not standing on the player when they arrive at the start
         guideModeRoots[lobbyGuideMode].SetActive(true);
 
         yield return null;
 
+        PlayerReset.LockDesktopControls(true);
+        PlayerReset.MoveTo(mazeBuilder.StartPoint);
+
+        yield return null;
+
+        PlayerReset.LockDesktopControls(false);
         SetLoadingVisible(false, null);
 
+        gameManager.BeginSession(lobbyGuideMode, maze);
         gameManager.BeginRoundTimer();
         waitingForGoal = true;
     }
@@ -150,7 +156,7 @@ public class NavigationSessionController : MonoBehaviour
         DeactivateAll(guideModeRoots);
 
         // Back to the maze entry, so round 2 starts there and not inside the goal.
-        PlayerReset.MoveTo(playerTeleportPoint);
+        PlayerReset.MoveTo(mazeBuilder.StartPoint);
 
         yield return null;
 
