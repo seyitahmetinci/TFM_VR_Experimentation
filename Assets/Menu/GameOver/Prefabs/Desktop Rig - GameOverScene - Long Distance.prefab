@@ -154,7 +154,6 @@ GameObject:
   - component: {fileID: 8884521038098579080}
   - component: {fileID: 1104890187971549046}
   - component: {fileID: 4272677799483985357}
-  - component: {fileID: 602973024781678303}
   - component: {fileID: 1199000854663171472}
   - component: {fileID: 4807410354881457016}
   - component: {fileID: 337601526019458458}
@@ -273,18 +272,6 @@ MonoBehaviour:
   playerCamera: {fileID: 408433783322056760}
   interactDistance: 20
   pressKey: 19
---- !u!114 &602973024781678303
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3599829665306934548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44b2aad0f92bd0f47894e5b5d5bec077, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1199000854663171472
 MonoBehaviour:
   m_ObjectHideFlags: 0
