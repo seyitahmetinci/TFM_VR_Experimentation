@@ -108,7 +108,6 @@ public class NavigationSessionController : MonoBehaviour
             maze.SetActive(true);
 
         yield return null;
-        yield return WaitForMazeGenerationIfPresent();
 
         if (pathManager != null)
         {
@@ -141,23 +140,6 @@ public class NavigationSessionController : MonoBehaviour
         }
 
         _waitingForGoal = true;
-    }
-
-    IEnumerator WaitForMazeGenerationIfPresent()
-    {
-        if (MazeManager.Instance == null)
-            yield break;
-
-        var loader = MazeManager.Instance.loader;
-        if (loader?.maze?.mazeGenerator == null)
-            yield break;
-
-        float t = 0f;
-        while (loader.maze.mazeGenerator != null && !loader.maze.mazeGenerator.Finish && t < 60f)
-        {
-            t += Time.deltaTime;
-            yield return null;
-        }
     }
 
     void DeactivateAllMazes()
