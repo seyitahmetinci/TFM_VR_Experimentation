@@ -107345,7 +107345,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pathManager: {fileID: 553411161}
-  player: {fileID: 0}
   maxDistance: 3
   rotationSpeed: 5
   turnThreshold: 10

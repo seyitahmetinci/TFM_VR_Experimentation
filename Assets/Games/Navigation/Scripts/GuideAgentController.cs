@@ -1,56 +1,37 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>Agent guide: a character that walks the path to the exit and waits whenever the player falls behind.</summary>
 public class GuideAgentController : MonoBehaviour
 {
-    [Header("References")]
     public NavigationPathManager pathManager;
-    public Transform player;
 
     [Header("Behavior Settings")]
     public float maxDistance = 3f;
     public float rotationSpeed = 2f;
     public float turnThreshold = 10f;
 
-    private NavMeshAgent agent;
-    private Animator animator;
+    Transform player;
+    NavMeshAgent agent;
+    Animator animator;
 
-    private Vector3[] pathPoints;
-    private int currentIndex = 0;
+    Vector3[] pathPoints;
+    int currentIndex;
 
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         agent = GetComponent<NavMeshAgent>();
-        agent.updateRotation = false; // 🔥 we control rotation manually
-
         animator = GetComponentInChildren<Animator>();
 
-        if (animator == null)
-        {
-            Debug.LogError("Animator NOT found in children!");
-        }
-
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-
-        if (playerObj == null)
-        {
-            Debug.LogError("No object with tag 'Player' found!");
-            return;
-        }
-
-        player = playerObj.transform;
-
-        if (pathManager == null)
-        {
-            Debug.LogError("PathManager is NULL!");
-            return;
-        }
+        // The script turns the character itself, so the agent must not
+        agent.updateRotation = false;
 
         pathPoints = pathManager.GetPathCorners();
-
         if (pathPoints == null || pathPoints.Length == 0)
         {
-            Debug.LogError("Path is empty!");
+            Debug.LogError("GuideAgentController: the path is empty, the guide stays where it is.");
+            enabled = false;
             return;
         }
 
@@ -59,84 +40,59 @@ public class GuideAgentController : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
-
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        // 🔴 WAIT if player is too far
         if (distanceToPlayer > maxDistance)
-        {
-            agent.isStopped = true;
-
-            // 👀 Look at player
-            Vector3 direction = player.position - transform.position;
-            direction.y = 0;
-
-            float angle = Vector3.Angle(transform.forward, direction);
-
-            if (direction != Vector3.zero && angle > turnThreshold)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    targetRotation,
-                    Time.deltaTime * rotationSpeed
-                );
-            }
-        }
+            WaitForPlayer();
         else
-        {
-            // ✅ IMPORTANT FIX: resume movement
-            if (agent.isStopped)
-            {
-                agent.isStopped = false;
+            WalkAlongPath();
 
-                if (currentIndex < pathPoints.Length)
-                {
-                    agent.SetDestination(pathPoints[currentIndex]);
-                }
-            }
-
-            // 🚶 Rotate toward path
-            Vector3 direction = agent.steeringTarget - transform.position;
-            direction.y = 0;
-
-            if (direction.magnitude > 0.1f)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    targetRotation,
-                    Time.deltaTime * rotationSpeed
-                );
-            }
-        }
-
-        // ➡️ Move along path
+        // Reached the current corner: head for the next one
         if (!agent.pathPending && agent.remainingDistance < 0.2f)
         {
             currentIndex++;
 
             if (currentIndex < pathPoints.Length)
-            {
                 MoveToNextPoint();
-            }
         }
 
-        // 🎭 ANIMATION CONTROL
-        if (animator != null)
+        float speed = agent.hasPath && !agent.isStopped ? 1f : agent.velocity.magnitude;
+        animator.SetFloat("Speed", speed);
+    }
+
+    /// <summary>Stand still and look at the player until they catch up.</summary>
+    void WaitForPlayer()
+    {
+        agent.isStopped = true;
+
+        Vector3 toPlayer = player.position - transform.position;
+        toPlayer.y = 0;
+
+        if (toPlayer != Vector3.zero && Vector3.Angle(transform.forward, toPlayer) > turnThreshold)
+            TurnTowards(toPlayer);
+    }
+
+    void WalkAlongPath()
+    {
+        if (agent.isStopped)
         {
-            float speed = agent.velocity.magnitude;
+            agent.isStopped = false;
 
-            if (agent.hasPath && !agent.isStopped)
-            {
-                speed = 1f;
-            }
-
-            animator.SetFloat("Speed", speed);
+            if (currentIndex < pathPoints.Length)
+                MoveToNextPoint();
         }
+
+        Vector3 toTarget = agent.steeringTarget - transform.position;
+        toTarget.y = 0;
+
+        if (toTarget.magnitude > 0.1f)
+            TurnTowards(toTarget);
+    }
+
+    void TurnTowards(Vector3 direction)
+    {
+        Quaternion target = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * rotationSpeed);
     }
 
     void MoveToNextPoint()
