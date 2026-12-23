@@ -1,96 +1,51 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
 public class NavigationGameManager : MonoBehaviour
 {
     public static NavigationGameManager Instance;
 
+    float roundStartTime;
+    bool timerActive;
 
-    float _roundStartTime;
-    bool _timerActive;
-
-
-    /// <summary>Completion times for the last finished session (seconds), set when each round ends.</summary>
+    /// <summary>Completion times of the finished rounds, in seconds.</summary>
     public float LastRound1Seconds { get; private set; }
     public float LastRound2Seconds { get; private set; }
-
 
     void Awake()
     {
         Instance = this;
     }
 
-
-    /// <summary>Called when loading finishes and when round 2 begins (session-controlled).</summary>
+    /// <summary>Called by the session controller when loading finishes and when round 2 begins.</summary>
     public void BeginRoundTimer()
     {
-        _roundStartTime = Time.time;
-        _timerActive = true;
-       
-        try {
-            VRLogger.LoggerService.LogEvent("task_start", "task_start", 1, null);
-        } catch (System.Exception) { }
-    }
+        roundStartTime = Time.time;
+        timerActive = true;
 
+        _ = VRLogger.LoggerService.LogEvent("task_start", "task_start", 1, null);
+    }
 
     public void NotifyRoundGoalReached(int roundIndex)
     {
-        if (!_timerActive)
+        if (!timerActive)
             return;
 
-
-        float elapsed = Time.time - _roundStartTime;
+        float elapsed = Time.time - roundStartTime;
         if (roundIndex == 1)
             LastRound1Seconds = elapsed;
-        else if (roundIndex == 2)
+        else
             LastRound2Seconds = elapsed;
 
-
         Debug.Log($"Navigation round {roundIndex} completion time: {elapsed:F2}s");
-        _timerActive = false;
-       
-        try {
-            VRLogger.LoggerService.LogEvent("task_end", "task_end", "success", null);
-        } catch (System.Exception) { }
+        timerActive = false;
+
+        _ = VRLogger.LoggerService.LogEvent("task_end", "task_end", "success", null);
     }
-
-
-    /// <summary>Direct play in NavigationScene without <see cref="NavigationSessionController"/>.</summary>
-    void Start()
-    {
-        if (NavigationSessionController.Instance != null)
-            return;
-        BeginRoundTimer();
-    }
-
-
-    public void PlayerReachedGoal()
-    {
-        if (NavigationSessionController.Instance != null)
-            return;
-
-
-        float time = Time.time - _roundStartTime;
-        Debug.Log("Goal reached! Time: " + time);
-       
-        try {
-            VRLogger.LoggerService.LogEvent("task_end", "task_end", "success", null);
-        } catch (System.Exception) { }
-       
-        EndGame();
-    }
-
 
     public void EndNavigationSession()
     {
-        Debug.Log("Navigation session finished (both rounds complete).");
-
-
-        int guide = -1;
-        int maze = -1;
-        NavigationLobbyPrefs.TryGet(out guide, out maze);
-
+        NavigationLobbyPrefs.TryGet(out int guide, out int maze);
 
         if (SceneTracker.Instance != null)
         {
@@ -98,16 +53,6 @@ public class NavigationGameManager : MonoBehaviour
             SceneTracker.Instance.SetNavigationResults(LastRound1Seconds, LastRound2Seconds, guide, maze);
         }
 
-
         SceneManager.LoadScene(GameScenes.GameOver);
     }
-
-
-    void EndGame()
-    {
-        Debug.Log("Navigation finished.");
-    }
 }
-
-
-
