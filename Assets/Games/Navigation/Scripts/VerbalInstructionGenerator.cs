@@ -1,13 +1,12 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>Verbal guide: says the next turn out loud as the player follows the path to the exit.</summary>
 public class VerbalInstructionGenerator : MonoBehaviour
 {
-    [Header("References")]
+    enum Direction { Forward, Left, Right, Back }
+
     public NavigationPathManager pathManager;
-    public Transform player;
-    public Transform playerCamera;
-    public AudioSource audioSource;
 
     [Header("Audio Clips")]
     public AudioClip goForward;
@@ -27,84 +26,53 @@ public class VerbalInstructionGenerator : MonoBehaviour
     public float minForwardDistance = 4f;
     public float forwardCooldown = 5f;
 
-    private float lastForwardTime = -10f;
+    Transform player;
+    Transform playerCamera;
+    AudioSource audioSource;
 
-    private Vector3[] pathCorners;
-    private int currentIndex = 1;
+    Vector3[] pathCorners;
+    int currentIndex = 1;
 
-    private float lastInstructionTime = 0f;
-
-    private float offPathTimer = 0f;
-    private bool isOffPath = false;
-
-    // 🔥 NEW (important)
-    private float lastDistanceToTarget = Mathf.Infinity;
-    
-    private bool hasReachedDestination = false;
+    float lastInstructionTime;
+    float lastForwardTime = -10f;
+    float lastDistanceToTarget = float.PositiveInfinity;
+    float offPathTimer;
+    bool isOffPath;
+    bool hasReachedDestination;
 
     void Start()
     {
-        Debug.Log("[VOICE] System initializing...");
+        player = GameObject.FindGameObjectWithTag("Player").transform;
+        playerCamera = Camera.main.transform;
+        audioSource = gameObject.AddComponent<AudioSource>();
 
-        // Player
-        if (player == null)
-        {
-            GameObject obj = GameObject.FindGameObjectWithTag("Player");
-            if (obj != null) player = obj.transform;
-        }
-
-        // Camera
-        if (playerCamera == null && Camera.main != null)
-            playerCamera = Camera.main.transform;
-
-        // Audio
-        if (audioSource == null)
-        {
-            audioSource = GetComponent<AudioSource>();
-            if (audioSource == null)
-                audioSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        // Path
-        if (pathManager == null)
-            pathManager = FindObjectOfType<NavigationPathManager>();
-
-        if (pathManager != null)
-        {
-            // Get initial path corners, F.e.: start, turn turn destination
-            pathCorners = pathManager.GetPathCorners();
-            Debug.Log("[VOICE] Path corners: " + pathCorners.Length);
-        }
+        // The corners of the path: start, every turn, destination
+        pathCorners = pathManager.GetPathCorners();
     }
 
     void Update()
     {
-        if (player == null || pathCorners == null || pathCorners.Length < 2) return;
+        if (pathCorners == null || pathCorners.Length < 2)
+            return;
 
-        //checks if we have reached the destination (last corner) and triggers the destination reached instruction only once
+        // Last corner reached: say it once
         if (currentIndex >= pathCorners.Length - 1)
         {
             if (!hasReachedDestination)
             {
                 hasReachedDestination = true;
-
                 Speak(destinationReached, "Destination reached");
-
-                Debug.Log("[VOICE] DESTINATION TRIGGERED ONCE");
             }
 
             return;
         }
-        //how far is player from the target destination (next corner)
-        float distance = Vector3.Distance(player.position, pathCorners[currentIndex]);
-        //what direction should the player go to reach the next corner (forward, left, right, back)
-        string dir = GetDirection(pathCorners[currentIndex]);
 
-        // ✅ BEHAVIOR-BASED WRONG WAY DETECTION
-        //is player getting farther from the target? (with a small threshold to avoid noise)
+        float distance = Vector3.Distance(player.position, pathCorners[currentIndex]);
+        Direction dir = GetDirection(pathCorners[currentIndex]);
+
+        // Getting farther from the next corner for too long means the player is going the wrong way
         if (distance > lastDistanceToTarget + 0.2f)
         {
-            //if player is getting farther, start counting how long they have been going the wrong way
             offPathTimer += Time.deltaTime;
 
             if (!isOffPath && offPathTimer > offPathTimeLimit)
@@ -113,7 +81,6 @@ public class VerbalInstructionGenerator : MonoBehaviour
 
                 Speak(wrongWay, "Wrong way");
                 SpeakDirection(dir);
-
                 RecalculatePath();
             }
         }
@@ -125,35 +92,18 @@ public class VerbalInstructionGenerator : MonoBehaviour
 
         lastDistanceToTarget = distance;
 
-        // 🎯 CORNER
-        // eger oyuncu koseye vardiysa
-        /*** 1. Oyuncu → 1.8m → corner 
-        triggerDistance = 1.5
-        henuz gecmedi
-
-        Oyuncu → 1.4m → corner
-        triggerDistance = 1.5
-        gecti
-        sistem tekilendi
-    
-    currentIndex++;
-    SpeakDirection(...)
-            ***/
-
-            //triggerDistance = 1 - 2 idealdir, = 3 erken tetiklenir, = 0.2 tam ustune basmadan tetiklenmez ve gecikmeli olur
-
+        // Close enough to the corner: announce the direction after it and aim at the next corner.
+        // triggerDistance 1-2 is ideal; 3 announces too early; 0.2 only when standing on the corner (too late).
         if (distance < triggerDistance)
         {
-            //yon soyle
             SpeakDirection(GetDirection(pathCorners[currentIndex + 1]));
-            //sonraki hedefe gectik, indexi arttir
             currentIndex++;
             lastInstructionTime = Time.time;
             return;
         }
 
-        // 🟢 SMART FORWARD (ONLY LONG DISTANCE, sadece uzun koridorda konus)
-        if (dir == "forward"
+        // Only talk in a long straight corridor
+        if (dir == Direction.Forward
             && distance > minForwardDistance
             && Time.time - lastForwardTime > forwardCooldown)
         {
@@ -162,7 +112,7 @@ public class VerbalInstructionGenerator : MonoBehaviour
             return;
         }
 
-        // 🔁 REPEAT (if player not undestand the message)
+        // Repeat the instruction in case the player did not understand it
         if (Time.time - lastInstructionTime > repeatDelay)
         {
             SpeakDirection(dir);
@@ -170,40 +120,39 @@ public class VerbalInstructionGenerator : MonoBehaviour
         }
     }
 
-    // 🧭 RELATIVE DIRECTION (CAMERA BASED)
-    string GetDirection(Vector3 target)
+    /// <summary>Where the target is, seen from where the player looks.</summary>
+    Direction GetDirection(Vector3 target)
     {
-        //gidilmesi gereken yon
-        Vector3 toTarget = (target - player.position).normalized;
-        //oyuncunun baktigi yon
-        Vector3 forward = playerCamera != null ? playerCamera.forward : player.forward;
+        Vector3 toTarget = target - player.position;
+        Vector3 forward = playerCamera.forward;
 
         forward.y = 0;
         toTarget.y = 0;
-        //aci hesaplama (signed angle) (0 = forward, positive = right, negative = left, +- 180 = back)
+
+        // 0 = ahead, positive = right, negative = left, +-180 = behind
         float angle = Vector3.SignedAngle(forward, toTarget, Vector3.up);
 
-        if (angle > 150f || angle < -150f) return "back";
-        if (angle > 30f) return "right";
-        if (angle < -30f) return "left";
-        return "forward";
+        if (angle > 150f || angle < -150f) return Direction.Back;
+        if (angle > 30f) return Direction.Right;
+        if (angle < -30f) return Direction.Left;
+        return Direction.Forward;
     }
 
-    void SpeakDirection(string dir)
+    void SpeakDirection(Direction dir)
     {
-        if (dir == "left") Speak(turnLeft, "Turn left");
-        else if (dir == "right") Speak(turnRight, "Turn right");
-        else if (dir == "back") Speak(turnAround, "Turn around");
+        if (dir == Direction.Left) Speak(turnLeft, "Turn left");
+        else if (dir == Direction.Right) Speak(turnRight, "Turn right");
+        else if (dir == Direction.Back) Speak(turnAround, "Turn around");
         else Speak(goForward, "Go forward");
     }
 
     void Speak(AudioClip clip, string text)
     {
-        //debug yaz
         Debug.Log("[VOICE] " + text);
 
-        if (audioSource == null || clip == null) return;
-        //ve sesi cal
+        if (clip == null)
+            return;
+
         audioSource.Stop();
         audioSource.PlayOneShot(clip);
     }
@@ -211,17 +160,9 @@ public class VerbalInstructionGenerator : MonoBehaviour
     void RecalculatePath()
     {
         NavMeshPath newPath = new NavMeshPath();
-
-        NavMesh.CalculatePath(
-            player.position,
-            pathCorners[pathCorners.Length - 1],
-            NavMesh.AllAreas,
-            newPath
-        );
+        NavMesh.CalculatePath(player.position, pathCorners[pathCorners.Length - 1], NavMesh.AllAreas, newPath);
 
         pathCorners = newPath.corners;
         currentIndex = 1;
-
-        Debug.Log("[VOICE] Path recalculated");
     }
 }
