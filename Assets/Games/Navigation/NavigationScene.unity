@@ -38424,8 +38424,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startPoint: {fileID: 391362151}
   goalPoint: {fileID: 0}
-  assignGoalFromMazeExitTag: 1
-  limitSearchToSubtree: {fileID: 0}
 --- !u!4 &553411162
 Transform:
   m_ObjectHideFlags: 0
@@ -74983,7 +74981,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startPoint: {fileID: 391362151}
   goalPoint: {fileID: 0}
-  limitSearchToSubtree: {fileID: 0}
   pathManager: {fileID: 553411161}
   saveFolder: Assets/Logs/4-NavigationSceneLogs/
   waitForGoalTimeoutSeconds: 100
@@ -149124,7 +149121,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startPoint: {fileID: 391362151}
   goalPoint: {fileID: 0}
-  limitSearchToSubtree: {fileID: 0}
   pathManager: {fileID: 553411161}
   saveFolder: Assets/Logs/4-NavigationSceneLogs/
   waitForGoalTimeoutSeconds: 100

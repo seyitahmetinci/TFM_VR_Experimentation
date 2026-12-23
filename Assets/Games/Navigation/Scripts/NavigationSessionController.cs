@@ -13,9 +13,6 @@ public class NavigationSessionController : MonoBehaviour
 {
     public static NavigationSessionController Instance { get; private set; }
 
-    /// <summary>When true, <see cref="NavigationPathManager"/> skips auto goal lookup in Start (session drives setup).</summary>
-    public static bool SessionOwnsPathSetup { get; private set; }
-
     [Header("Maze roots (e.g. Maze1, Maze2, Maze3 — deactivate all others)")]
     public GameObject[] mazeRoots = new GameObject[3];
 
@@ -51,9 +48,7 @@ public class NavigationSessionController : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        SessionOwnsPathSetup = true;
 
-        pathManager.enabled = false;
         loadingCanvasRoot.SetActive(false);
         feedbackCanvasRoot.SetActive(false);
     }
@@ -92,13 +87,7 @@ public class NavigationSessionController : MonoBehaviour
 
         yield return null;
 
-        pathManager.limitSearchToSubtree = maze.transform;
-        pathManager.assignGoalFromMazeExitTag = true;
-        pathManager.goalPoint = null;
-        pathManager.TryAssignGoalFromMazeExit();
-        pathManager.enabled = true;
-        if (!pathManager.gameObject.activeSelf)
-            pathManager.gameObject.SetActive(true);
+        pathManager.AssignGoalFromMazeExit();
 
         guideModeRoots[lobbyGuideMode].SetActive(true);
 
@@ -194,9 +183,6 @@ public class NavigationSessionController : MonoBehaviour
     void OnDestroy()
     {
         if (Instance == this)
-        {
             Instance = null;
-            SessionOwnsPathSetup = false;
-        }
     }
 }

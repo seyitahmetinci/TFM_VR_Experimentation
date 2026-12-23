@@ -20,7 +20,7 @@ public class PathPoint
 
 /// <summary>
 /// Exports the NavMesh shortest path from start to goal as JSON. Goal defaults to an active object tagged MazeExit
-/// (<see cref="NavigationPathManager.TryResolveMazeExitGoal"/>), matching <see cref="NavigationPathManager"/> snapping.
+/// (<see cref="NavigationPathManager.FindMazeExit"/>), matching <see cref="NavigationPathManager"/> snapping.
 /// </summary>
 public class PathExporter : MonoBehaviour
 {
@@ -32,8 +32,6 @@ public class PathExporter : MonoBehaviour
     [Tooltip("Optional manual goal when pathManager is null and MazeExit resolution is unavailable. Ignored when pathManager provides goalPoint.")]
     public Transform goalPoint;
 
-    [Tooltip("When pathManager is null: optional root to limit MazeExit search (same as NavigationPathManager.limitSearchToSubtree).")]
-    public Transform limitSearchToSubtree;
 
     [Tooltip("If set, waits until goalPoint is assigned (session resolves MazeExit asynchronously), then exports.")]
     public NavigationPathManager pathManager;
@@ -41,7 +39,7 @@ public class PathExporter : MonoBehaviour
     [Header("Save Settings")]
     public string saveFolder = "Assets/Log/4-NavigationSceneLogs/";
 
-    [Tooltip("Max seconds to wait for pathManager.goalPoint before retrying TryAssignGoalFromMazeExit / giving up.")]
+    [Tooltip("Max seconds to wait for pathManager.goalPoint before retrying AssignGoalFromMazeExit / giving up.")]
     public float waitForGoalTimeoutSeconds = 60f;
 
     NavMeshPath path;
@@ -67,7 +65,7 @@ public class PathExporter : MonoBehaviour
 
         if (pathManager != null && pathManager.goalPoint == null)
         {
-            pathManager.TryAssignGoalFromMazeExit();
+            pathManager.AssignGoalFromMazeExit();
             if (pathManager.goalPoint == null)
             {
                 Debug.LogWarning(
@@ -100,15 +98,15 @@ public class PathExporter : MonoBehaviour
         if (pathManager != null)
         {
             if (pathManager.goalPoint == null)
-                pathManager.TryAssignGoalFromMazeExit();
+                pathManager.AssignGoalFromMazeExit();
             goalT = pathManager.goalPoint != null ? pathManager.goalPoint : goalPoint;
         }
         else
         {
             if (goalPoint != null)
                 goalT = goalPoint;
-            else if (NavigationPathManager.TryResolveMazeExitGoal(startT, limitSearchToSubtree, out Transform resolved))
-                goalT = resolved;
+            else
+                goalT = NavigationPathManager.FindMazeExit();
         }
 
         if (startT == null || goalT == null)

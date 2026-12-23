@@ -10,7 +10,7 @@ using UnityEngine.AI;
 /// points, for analytics. Triangulation is the full baked NavMesh (not filtered to one maze subtree).
 /// Start/end in JSON are NavMesh-snapped like <see cref="NavigationPathManager"/> uses for
 /// <see cref="NavMesh.CalculatePath"/>. End is resolved from active objects tagged MazeExit via
-/// <see cref="NavigationPathManager.TryResolveMazeExitGoal"/> when no manual goal is set; optionally assign
+/// <see cref="NavigationPathManager.FindMazeExit"/> when no manual goal is set; optionally assign
 /// <see cref="pathManager"/> so export waits until the session has assigned <see cref="NavigationPathManager.goalPoint"/>.
 /// </summary>
 public class AllLabyrinthPathsExporter : MonoBehaviour
@@ -24,10 +24,8 @@ public class AllLabyrinthPathsExporter : MonoBehaviour
     [Tooltip("Optional manual goal when pathManager is null and MazeExit resolution is unavailable. Ignored when pathManager provides goalPoint.")]
     public Transform goalPoint;
 
-    [Tooltip("When pathManager is null: optional root to limit MazeExit search (same as NavigationPathManager.limitSearchToSubtree). Leave empty to search all loaded scenes.")]
-    public Transform limitSearchToSubtree;
 
-    [Tooltip("If set, waits until goalPoint is assigned (e.g. NavigationSessionController + TryAssignGoalFromMazeExit), then exports.")]
+    [Tooltip("If set, waits until goalPoint is assigned (e.g. NavigationSessionController + AssignGoalFromMazeExit), then exports.")]
     public NavigationPathManager pathManager;
 
     [Header("Save Settings")]
@@ -55,7 +53,7 @@ public class AllLabyrinthPathsExporter : MonoBehaviour
 
         if (pathManager != null && pathManager.goalPoint == null)
         {
-            pathManager.TryAssignGoalFromMazeExit();
+            pathManager.AssignGoalFromMazeExit();
             if (pathManager.goalPoint == null)
             {
                 Debug.LogWarning(
@@ -79,21 +77,21 @@ public class AllLabyrinthPathsExporter : MonoBehaviour
         if (pathManager != null)
         {
             if (pathManager.goalPoint == null)
-                pathManager.TryAssignGoalFromMazeExit();
+                pathManager.AssignGoalFromMazeExit();
             goalT = pathManager.goalPoint != null ? pathManager.goalPoint : goalPoint;
         }
         else
         {
             if (goalPoint != null)
                 goalT = goalPoint;
-            else if (NavigationPathManager.TryResolveMazeExitGoal(startT, limitSearchToSubtree, out Transform resolved))
-                goalT = resolved;
+            else
+                goalT = NavigationPathManager.FindMazeExit();
         }
 
         if (startT == null || goalT == null)
         {
             Debug.LogError(
-                "AllLabyrinthPathsExporter: start and goal required — set startPoint, assign pathManager and wait for MazeExit, set optional goalPoint, or ensure an active MazeExit (see NavigationPathManager.TryResolveMazeExitGoal).");
+                "AllLabyrinthPathsExporter: start and goal required — set startPoint, assign pathManager and wait for MazeExit, set optional goalPoint, or ensure an active MazeExit (see NavigationPathManager.FindMazeExit).");
             return;
         }
 
