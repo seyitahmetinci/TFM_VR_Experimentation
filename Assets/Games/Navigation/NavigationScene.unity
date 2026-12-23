@@ -35506,7 +35506,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pathManager: {fileID: 553411161}
-  smoothness: 10
   heightOffset: 0.05
 --- !u!4 &512637966
 Transform:
