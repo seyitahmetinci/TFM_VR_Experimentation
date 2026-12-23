@@ -61213,8 +61213,6 @@ MonoBehaviour:
   feedbackMessageText: {fileID: 1943843606}
   roundCompleteMessageSeconds: 5
   betweenRoundsDelaySeconds: 0.5
-  disableWhileLoading: []
-  goalTrigger: {fileID: 0}
 --- !u!4 &843135465
 Transform:
   m_ObjectHideFlags: 0

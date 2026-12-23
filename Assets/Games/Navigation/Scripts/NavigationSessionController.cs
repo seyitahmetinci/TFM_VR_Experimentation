@@ -37,13 +37,6 @@ public class NavigationSessionController : MonoBehaviour
     public float roundCompleteMessageSeconds = 5f;
     public float betweenRoundsDelaySeconds = 0.5f;
 
-    [Header("Optional: block locomotion while loading (XR / desktop roots)")]
-    public GameObject[] disableWhileLoading = new GameObject[0];
-
-    [Header("Goal trigger (round 1–2 reset)")]
-    [Tooltip("Optional. Leave empty to use the first GoalTrigger under the active maze (recommended when each maze has its own exit). If set, this instance is used for all mazes (e.g. one shared test volume).")]
-    public GoalTrigger goalTrigger;
-
     static readonly LocalizedString LoadingMessage = new LocalizedString("Text_Contens", "Nav_LoadingSettings");
     static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");
     static readonly LocalizedString BetweenRoundsLoading = new LocalizedString("Text_Contens", "Nav_LoadingNextRound");
@@ -60,16 +53,9 @@ public class NavigationSessionController : MonoBehaviour
         Instance = this;
         SessionOwnsPathSetup = true;
 
-        if (pathManager != null)
-            pathManager.enabled = false;
-
-        if (gameManager != null)
-            gameManager.enabled = false;
-
-        if (loadingCanvasRoot != null)
-            loadingCanvasRoot.SetActive(false);
-        if (feedbackCanvasRoot != null)
-            feedbackCanvasRoot.SetActive(false);
+        pathManager.enabled = false;
+        loadingCanvasRoot.SetActive(false);
+        feedbackCanvasRoot.SetActive(false);
     }
 
     void Start()
@@ -86,8 +72,8 @@ public class NavigationSessionController : MonoBehaviour
             _lobbyMazeIndex = 0;
         }
 
-        _lobbyGuideMode = Mathf.Clamp(_lobbyGuideMode, 0, guideModeRoots.Length > 0 ? guideModeRoots.Length - 1 : 0);
-        _lobbyMazeIndex = Mathf.Clamp(_lobbyMazeIndex, 0, mazeRoots.Length > 0 ? mazeRoots.Length - 1 : 0);
+        _lobbyGuideMode = Mathf.Clamp(_lobbyGuideMode, 0, guideModeRoots.Length - 1);
+        _lobbyMazeIndex = Mathf.Clamp(_lobbyMazeIndex, 0, mazeRoots.Length - 1);
 
         NavigationParticipantLog.LogSessionStart(_lobbyGuideMode, _lobbyMazeIndex);
 
@@ -97,71 +83,37 @@ public class NavigationSessionController : MonoBehaviour
     IEnumerator InitialLoadAndRound1()
     {
         SetLoadingVisible(true, LoadingMessage.GetLocalizedString());
-        SetBlocking(true);
 
-        DeactivateAllMazes();
-        DeactivateAllGuideModes();
+        DeactivateAll(mazeRoots);
+        DeactivateAll(guideModeRoots);
 
         var maze = mazeRoots[_lobbyMazeIndex];
-        if (maze != null)
-            maze.SetActive(true);
+        maze.SetActive(true);
 
         yield return null;
 
-        if (pathManager != null)
-        {
-            pathManager.limitSearchToSubtree = maze != null ? maze.transform : null;
-            pathManager.assignGoalFromMazeExitTag = true;
-            pathManager.goalPoint = null;
-            pathManager.TryAssignGoalFromMazeExit();
-            pathManager.enabled = true;
-            if (!pathManager.gameObject.activeSelf)
-                pathManager.gameObject.SetActive(true);
-        }
+        pathManager.limitSearchToSubtree = maze.transform;
+        pathManager.assignGoalFromMazeExitTag = true;
+        pathManager.goalPoint = null;
+        pathManager.TryAssignGoalFromMazeExit();
+        pathManager.enabled = true;
+        if (!pathManager.gameObject.activeSelf)
+            pathManager.gameObject.SetActive(true);
 
-        if (GetGoalTriggerForActiveMaze() == null)
-            Debug.LogWarning(
-                "NavigationSessionController: No GoalTrigger for this maze. " +
-                "Add a Box/Sphere trigger + GoalTrigger on the exit inside each maze (same object as MazeExit is fine), " +
-                "or assign the optional 'goalTrigger' field for a shared volume.");
-
-        ActivateGuideForLobbySelection();
+        guideModeRoots[_lobbyGuideMode].SetActive(true);
 
         yield return null;
 
         SetLoadingVisible(false, null);
-        SetBlocking(false);
 
-        if (gameManager != null)
-        {
-            gameManager.enabled = true;
-            gameManager.BeginRoundTimer();
-        }
-
+        gameManager.BeginRoundTimer();
         _waitingForGoal = true;
     }
 
-    void DeactivateAllMazes()
+    static void DeactivateAll(GameObject[] roots)
     {
-        foreach (var m in mazeRoots)
-            if (m != null)
-                m.SetActive(false);
-    }
-
-    void DeactivateAllGuideModes()
-    {
-        foreach (var g in guideModeRoots)
-            if (g != null)
-                g.SetActive(false);
-    }
-
-    void ActivateGuideForLobbySelection()
-    {
-        if (_lobbyGuideMode < 0 || _lobbyGuideMode >= guideModeRoots.Length)
-            return;
-        var go = guideModeRoots[_lobbyGuideMode];
-        if (go != null)
-            go.SetActive(true);
+        foreach (var root in roots)
+            root.SetActive(false);
     }
 
     /// <summary>Called from <see cref="GoalTrigger"/> instead of going straight to <see cref="NavigationGameManager"/>.</summary>
@@ -178,8 +130,7 @@ public class NavigationSessionController : MonoBehaviour
     {
         if (_currentRound == 1)
         {
-            if (gameManager != null)
-                gameManager.NotifyRoundGoalReached(1);
+            gameManager.NotifyRoundGoalReached(1);
 
             SetFeedbackVisible(true, Round1DoneMessage.GetLocalizedString());
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
@@ -187,131 +138,57 @@ public class NavigationSessionController : MonoBehaviour
 
             yield return StartRound2Sequence();
         }
-        else if (_currentRound == 2)
+        else
         {
-            if (gameManager != null)
-                gameManager.NotifyRoundGoalReached(2);
+            gameManager.NotifyRoundGoalReached(2);
 
             SetFeedbackVisible(true, Round2DoneMessage.GetLocalizedString());
             _sessionComplete = true;
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
             SetFeedbackVisible(false, null);
 
-            if (gameManager != null)
-                gameManager.EndNavigationSession();
+            gameManager.EndNavigationSession();
         }
     }
 
     IEnumerator StartRound2Sequence()
     {
         SetLoadingVisible(true, BetweenRoundsLoading.GetLocalizedString());
-        SetBlocking(true);
 
         // Desktop: freeze look/move before teleport so the player cannot rotate while we snap position & facing.
         PlayerReset.LockDesktopControls(true);
 
-        DeactivateAllGuideModes();
+        DeactivateAll(guideModeRoots);
 
-        // Move player out of the goal before toggling the trigger; avoids instant overlap bugs
-        // and ensures round 2 starts from the maze entry.
+        // Back to the maze entry, so round 2 starts there and not inside the goal.
         PlayerReset.MoveTo(playerTeleportPoint);
 
         yield return null;
 
         yield return new WaitForSecondsRealtime(betweenRoundsDelaySeconds);
 
-        // Restore desktop controls after facing is set, then remove loading / blocking.
+        // Restore desktop controls after facing is set, then remove the loading screen.
         PlayerReset.LockDesktopControls(false);
 
         SetLoadingVisible(false, null);
-        SetBlocking(false);
 
         _currentRound = 2;
-        if (gameManager != null)
-            gameManager.BeginRoundTimer();
-
+        gameManager.BeginRoundTimer();
         _waitingForGoal = true;
     }
 
-    const string MazeExitTag = "MazeExit";
-
-    /// <summary>
-    /// Manual <see cref="goalTrigger"/> overrides. Otherwise finds the <see cref="GoalTrigger"/> under
-    /// whichever <see cref="mazeRoots"/> entry is <b>actually active</b> (not only the lobby index).
-    /// Prefers the component on the object tagged <see cref="MazeExitTag"/> when you have several triggers.
-    /// </summary>
-    GoalTrigger GetGoalTriggerForActiveMaze()
+    void SetLoadingVisible(bool visible, string message)
     {
-        if (goalTrigger != null)
-            return goalTrigger;
-
-        var maze = FindActiveMazeRoot();
-        if (maze == null)
-            return null;
-
-        return FindGoalTriggerUnderMaze(maze);
+        loadingCanvasRoot.SetActive(visible);
+        if (message != null)
+            loadingMessageText.text = message;
     }
 
-    /// <summary>Uses hierarchy truth: the enabled maze among <see cref="mazeRoots"/>.</summary>
-    GameObject FindActiveMazeRoot()
+    void SetFeedbackVisible(bool visible, string message)
     {
-        GameObject found = null;
-        foreach (var m in mazeRoots)
-        {
-            if (m == null || !m.activeInHierarchy)
-                continue;
-            if (found != null)
-                Debug.LogWarning(
-                    "NavigationSessionController: Multiple maze roots are active; using '" + found.name + "' for GoalTrigger. Deactivate other mazes.");
-            else
-                found = m;
-        }
-
-        if (found != null)
-            return found;
-
-        if (_lobbyMazeIndex >= 0 && _lobbyMazeIndex < mazeRoots.Length && mazeRoots[_lobbyMazeIndex] != null)
-            return mazeRoots[_lobbyMazeIndex];
-
-        return null;
-    }
-
-    static GoalTrigger FindGoalTriggerUnderMaze(GameObject mazeRoot)
-    {
-        var all = mazeRoot.GetComponentsInChildren<GoalTrigger>(true);
-        if (all == null || all.Length == 0)
-            return null;
-
-        foreach (var gt in all)
-        {
-            if (gt != null && gt.CompareTag(MazeExitTag))
-                return gt;
-        }
-
-        return all[0];
-    }
-
-    void SetLoadingVisible(bool vis, string msg)
-    {
-        if (loadingCanvasRoot != null)
-            loadingCanvasRoot.SetActive(vis);
-        if (loadingMessageText != null && msg != null)
-            loadingMessageText.text = msg;
-    }
-
-    void SetFeedbackVisible(bool vis, string msg)
-    {
-        if (feedbackCanvasRoot != null)
-            feedbackCanvasRoot.SetActive(vis);
-        if (feedbackMessageText != null && msg != null)
-            feedbackMessageText.text = msg;
-    }
-
-    void SetBlocking(bool block)
-    {
-        foreach (var go in disableWhileLoading)
-            if (go != null)
-                go.SetActive(!block);
+        feedbackCanvasRoot.SetActive(visible);
+        if (message != null)
+            feedbackMessageText.text = message;
     }
 
     void OnDestroy()
