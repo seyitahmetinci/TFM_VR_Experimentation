@@ -28,8 +28,14 @@ public class MazeBuilder : MonoBehaviour
     [Header("Wall lamps")]
     [Tooltip("The plate of a wall lamp.")]
     [SerializeField] Material torchHolderMaterial;
-    [Tooltip("The glowing globe of a wall lamp and the disc of the exit. It takes its colour from the lamp.")]
+    [Tooltip("The glowing globe of a wall lamp. It takes its colour from the lamp.")]
     [SerializeField] Material flameMaterial;
+
+    [Header("Exit marker")]
+    [Tooltip("The solid gold ring on the floor.")]
+    [SerializeField] Material exitRingMaterial;
+    [Tooltip("The see-through light of the glow and the column. Its texture fades out upwards.")]
+    [SerializeField] Material exitGlowMaterial;
 
     [Header("Landmarks")]
     [Tooltip("Hangs paintings and puts sculptures and benches in the maze, each at most once per maze, so the places can be told apart.")]
@@ -55,6 +61,11 @@ public class MazeBuilder : MonoBehaviour
     /// <summary>The goal trigger in the middle of the last cell. It is tagged MazeExit.</summary>
     public Transform ExitPoint { get; private set; }
 
+    /// <summary>The middle of every cell on the solution path, from the start to the exit, in world space on the floor.</summary>
+    public IReadOnlyList<Vector3> RouteCentres => routeCentres;
+
+    readonly List<Vector3> routeCentres = new List<Vector3>();
+
     public void Build(MazeLayout layout)
     {
         root = new GameObject("Maze (seed " + layout.Seed + ")").transform;
@@ -69,6 +80,7 @@ public class MazeBuilder : MonoBehaviour
         BuildColliders();
         BuildStart(layout);
         BuildExit(layout);
+        BuildRoute(layout);
         BuildDecisionZones(layout);
         BuildBoundsMarkers();
         BakeNavMesh();
@@ -196,6 +208,13 @@ public class MazeBuilder : MonoBehaviour
         ExitPoint = exit.transform;
     }
 
+    void BuildRoute(MazeLayout layout)
+    {
+        routeCentres.Clear();
+        foreach (Vector2Int cell in layout.SolutionPath)
+            routeCentres.Add(root.TransformPoint(geometry.CellCenter(cell)));
+    }
+
     /// <summary>A logging zone on every junction of the solution path: leaving it towards the exit is a success.</summary>
     void BuildDecisionZones(MazeLayout layout)
     {
@@ -296,12 +315,10 @@ public class MazeBuilder : MonoBehaviour
         }
     }
 
-    /// <summary>A glowing disc on the floor of the exit cell.</summary>
+    /// <summary>The marker of the exit cell: a gold ring on the floor and a column of light.</summary>
     void BuildExitMarker(MazeLayout layout)
     {
-        Transform disc = CreateVisual("Exit marker", root, GetPrimitiveMesh(PrimitiveType.Cylinder), flameMaterial,
-            geometry.CellCenter(layout.Exit) + Vector3.up * 0.02f, new Vector3(1.8f, 0.01f, 1.8f));
-        Tint(disc.GetComponent<MeshRenderer>(), lighting.exitColor);
+        ExitMarker.Build(root, geometry.CellCenter(layout.Exit), cellSize * 0.24f, wallHeight, exitRingMaterial, exitGlowMaterial);
     }
 
     static Transform CreateVisual(string name, Transform parent, Mesh mesh, Material material, Vector3 localPosition, Vector3 localScale)
