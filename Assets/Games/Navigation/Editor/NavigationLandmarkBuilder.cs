@@ -13,14 +13,17 @@ public static class NavigationLandmarkBuilder
     const string OutputFolder = NavigationPropSetup.PropsFolder + "/Landmarks";
     const float WallGap = 0.03f;
 
+    /// <summary>The name that makes a stone block (a plinth for a statue) instead of a model. Its size is in <see cref="Item.size"/>.</summary>
+    const string Plinth = "plinth";
+
     /// <summary>One prop in a scene. x is the middle of the prop, z how far its back is from the wall, y the height of its bottom.</summary>
     struct Item
     {
         public string prop;
         public float x, y, z, yaw, scale;
-        public bool collider;
+        public Vector3 size;
 
-        public Item(string prop, float x, float y, float z, float yaw = 0f, float scale = 1f, bool collider = true)
+        public Item(string prop, float x, float y, float z, float yaw = 0f, float scale = 1f)
         {
             this.prop = prop;
             this.x = x;
@@ -28,82 +31,96 @@ public static class NavigationLandmarkBuilder
             this.z = z;
             this.yaw = yaw;
             this.scale = scale;
-            this.collider = collider;
+            size = Vector3.one;
+        }
+
+        public static Item Block(float x, float z, float width, float height, float depth)
+        {
+            var item = new Item(Plinth, x, 0f, z);
+            item.size = new Vector3(width, height, depth);
+            return item;
         }
     }
 
-    // z = WallGap puts the back of a prop against the wall. Heights are in metres.
+    // z = WallGap puts the back of a prop against the wall. Heights are in metres. A scene stays within 1.5 m to each
+    // side and about 1.2 m from the wall, and below 2.6 m, so the corridors stay open and nothing shows over the hedge walls.
     static readonly Dictionary<string, Item[]> Scenes = new Dictionary<string, Item[]>
     {
-        ["Cabinet"] = new[]
+        ["Bench"] = new[]
         {
-            new Item("GothicCabinet_01", 0f, 0f, WallGap),
-            new Item("wooden_bucket_01", 1.35f, 0f, 0.15f),
-            new Item("wooden_stool_01", -1.2f, 0f, 0.25f, 25f),
+            new Item("painted_wooden_bench", 0f, 0f, WallGap, 0f, 1.3f),
+            new Item("planter_box_01", -1.2f, 0f, 0.1f),
+            new Item("fern_02", -1.2f, 0.2f, 0.25f, 0f, 0.3f),
+            new Item("potted_plant_04", 1.1f, 0f, 0.2f, 0f, 2f),
         },
-        ["MirrorCommode"] = new[]
+        ["StatueOnPlinth"] = new[]
         {
-            new Item("GothicCommode_01", 0f, 0f, WallGap),
-            new Item("ornate_mirror_01", 0f, 1.35f, WallGap, 0f, 1.3f, false),
-            new Item("wooden_lantern_01", -0.35f, 1.21f, 0.15f, 20f, 1f, false),
+            Item.Block(0f, 0.2f, 0.8f, 0.55f, 0.8f),
+            new Item("gothic_statue", 0f, 0.55f, 0.15f, 0f, 0.8f),
+            new Item("fern_02", -1f, 0f, 0.2f, 0f, 0.6f),
+            new Item("fern_02", 1f, 0f, 0.3f, 140f, 0.6f),
         },
-        ["CastleDoor"] = new[]
+        ["BustOnPlinth"] = new[]
         {
-            new Item("large_castle_door", -0.45f, 0f, WallGap, 0f, 0.85f, false),
-            new Item("wine_barrel_01", 1.12f, 0f, 0.1f, 40f),
+            Item.Block(0f, 0.15f, 0.5f, 1.0f, 0.5f),
+            new Item("marble_bust_01", 0f, 1.0f, 0.15f, 0f, 1.6f),
+            new Item("shrub_03", -1.05f, 0f, 0.2f, 0f, 1.3f),
+            new Item("shrub_03", 1.05f, 0f, 0.2f, 90f, 1.3f),
+        },
+        ["Gnome"] = new[]
+        {
+            new Item("garden_gnome", 0f, 0f, 0.4f, 15f, 1.8f),
+            new Item("rock_09", -0.9f, 0f, 0.15f, 0f, 8f),
+            new Item("fern_02", 0.9f, 0f, 0.2f, 0f, 0.6f),
+            new Item("shrub_03", 1.15f, 0f, 0.6f, 60f, 1.3f),
+        },
+        ["CatStatue"] = new[]
+        {
+            Item.Block(0f, 0.2f, 0.6f, 0.45f, 0.6f),
+            new Item("concrete_cat_statue", 0f, 0.45f, 0.2f, 0f, 2.4f),
+            new Item("shrub_03", -1.05f, 0f, 0.3f, 30f, 1.3f),
+        },
+        ["Campfire"] = new[]
+        {
+            new Item("painted_wooden_bench", 0f, 0f, WallGap, 0f, 1.3f),
+            new Item("stone_fire_pit", 0f, 0f, 1.0f, 0f, 0.8f),
+            new Item("wooden_bucket_01", 1.2f, 0f, 0.3f, 15f),
+        },
+        ["GardenersCorner"] = new[]
+        {
+            new Item("wooden_ladder", -0.4f, 0f, WallGap, 0f, 1.2f),
+            new Item("rusted_spade_01", 0.5f, 0.5f, WallGap),
+            new Item("watering_can_metal_01", 0.9f, 0f, 0.25f, -30f, 1.6f),
+            new Item("wooden_bucket_01", 1.3f, 0f, 0.2f, 10f),
+        },
+        ["Barrels"] = new[]
+        {
+            new Item("wine_barrel_01", -0.5f, 0f, WallGap, 10f),
+            new Item("wine_barrel_01", 0.4f, 0f, WallGap, 80f),
+            new Item("wooden_crate_02", 1.0f, 0f, 0.5f, 20f),
+            new Item("fern_02", -1.2f, 0f, 0.3f, 0f, 0.6f),
+        },
+        ["WildRocks"] = new[]
+        {
+            new Item("rock_07", -0.2f, 0f, 0.1f, 25f, 4.5f),
+            new Item("rock_09", 0.9f, 0f, 0.5f, 0f, 9f),
+            new Item("fern_02", -1.05f, 0f, 0.5f, 50f, 0.6f),
+            new Item("shrub_03", 1.3f, 0f, 0.15f, 0f, 1.3f),
         },
         ["IronGate"] = new[]
         {
-            new Item("large_iron_gate", 0f, 0f, WallGap, 0f, 0.7f, false),
-            new Item("wooden_bucket_01", -1.2f, 0f, 0.2f, 30f),
-            new Item("wooden_crate_01", 1.1f, 0f, 0.2f, -12f),
+            new Item("large_iron_gate", 0f, 0f, WallGap, 0f, 0.7f),
+            new Item("shrub_03", -1.3f, 0f, 0.3f, 0f, 1.3f),
+            new Item("shrub_03", 1.3f, 0f, 0.3f, 100f, 1.3f),
         },
-        ["Statue"] = new[]
+        ["Planters"] = new[]
         {
-            new Item("gothic_statue", 0f, 0f, 0.15f, 0f, 0.85f),
-        },
-        ["BustTable"] = new[]
-        {
-            new Item("WoodenTable_03", 0f, 0f, WallGap),
-            new Item("marble_bust_01", -0.25f, 0.83f, 0.12f, 12f, 1.4f, false),
-            new Item("wooden_lantern_01", 0.4f, 0.83f, 0.15f, -25f, 1f, false),
-        },
-        ["Cannon"] = new[]
-        {
-            new Item("cannon_01", 0f, 0f, 0.2f, 90f, 0.85f),
-        },
-        ["Bookshelf"] = new[]
-        {
-            new Item("wooden_bookshelf_worn", -0.45f, 0f, WallGap),
-            new Item("wooden_crate_02", 0.95f, 0f, 0.1f, -6f),
-            new Item("wooden_crate_01", 0.9f, 0.46f, 0.12f, 10f, 1f, false),
-        },
-        ["Cellar"] = new[]
-        {
-            new Item("wine_barrel_01", -0.55f, 0f, WallGap, 10f),
-            new Item("wine_barrel_01", 0.4f, 0f, WallGap, 80f),
-            new Item("wine_barrel_01", -0.05f, 0.87f, 0.1f, 0f, 1f, false),
-            new Item("wooden_bucket_01", 1.2f, 0f, 0.3f, 20f),
-        },
-        ["Armoury"] = new[]
-        {
-            new Item("antique_estoc", -0.3f, 1.0f, WallGap, 0f, 1f, false),
-            new Item("ornate_medieval_mace", 0.2f, 1.35f, WallGap, 0f, 1.4f, false),
-            new Item("wooden_axe", 0.6f, 1.15f, WallGap, 0f, 1.3f, false),
-            new Item("wine_barrel_01", 1.15f, 0f, 0.1f, 15f),
-            new Item("wooden_crate_01", -1.1f, 0f, 0.1f, -10f),
-        },
-        ["Trophy"] = new[]
-        {
-            new Item("wooden_crate_02", 0f, 0f, 0.1f),
-            new Item("wooden_crate_01", 0.05f, 0.46f, 0.18f, 14f, 1f, false),
-            new Item("bull_head", 0.1f, 0.81f, 0.18f, 10f, 1.6f, false),
-        },
-        ["LadderAndTools"] = new[]
-        {
-            new Item("wooden_ladder", 0f, 0f, WallGap, 0f, 1.3f),
-            new Item("rusted_spade_01", 1.15f, 0.55f, WallGap, 0f, 1f, false),
-            new Item("wooden_bucket_01", -1.2f, 0f, 0.2f, 10f),
+            new Item("planter_box_01", -0.6f, 0f, WallGap),
+            new Item("fern_02", -0.6f, 0.2f, 0.15f, 0f, 0.3f),
+            new Item("planter_box_01", 0.6f, 0f, WallGap),
+            new Item("fern_02", 0.6f, 0.2f, 0.15f, 90f, 0.3f),
+            new Item("potted_plant_04", 1.3f, 0f, 0.3f, 0f, 2f),
+            new Item("wooden_stool_01", -1.3f, 0f, 0.35f, 10f),
         },
     };
 
@@ -140,16 +157,29 @@ public static class NavigationLandmarkBuilder
 
     static void AddItem(Transform parent, Item item)
     {
-        string folder = NavigationPropSetup.PropsFolder + "/" + item.prop;
-        var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "/" + item.prop + ".fbx");
-        var material = AssetDatabase.LoadAssetAtPath<Material>(folder + "/" + item.prop + ".mat");
-
-        // The model keeps its own scale and rotation (from the FBX), so the turn and the size go on a wrapper
+        // A wrapper takes the turn and the size, because the model keeps its own scale and rotation (from the FBX)
         var instance = new GameObject(item.prop);
         instance.transform.SetParent(parent, false);
         instance.transform.localRotation = Quaternion.Euler(0f, item.yaw, 0f);
         instance.transform.localScale = Vector3.one * item.scale;
-        PrefabUtility.InstantiatePrefab(model, instance.transform);
+
+        Material material;
+        if (item.prop == Plinth)
+        {
+            material = PlinthMaterial();
+            var block = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            block.transform.SetParent(instance.transform, false);
+            block.transform.localScale = item.size;
+            block.transform.localPosition = Vector3.up * item.size.y / 2f;
+            Object.DestroyImmediate(block.GetComponent<Collider>());
+            block.GetComponent<Renderer>().sharedMaterial = material;
+        }
+        else
+        {
+            string folder = NavigationPropSetup.PropsFolder + "/" + item.prop;
+            material = AssetDatabase.LoadAssetAtPath<Material>(folder + "/" + item.prop + ".mat");
+            PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(folder + "/" + item.prop + ".fbx"), instance.transform);
+        }
 
         foreach (Renderer modelRenderer in instance.GetComponentsInChildren<Renderer>())
         {
@@ -164,7 +194,7 @@ public static class NavigationLandmarkBuilder
         Bounds bounds = WorldBounds(instance);
         instance.transform.position += new Vector3(item.x - bounds.center.x, item.y - bounds.min.y, item.z - bounds.min.z);
 
-        if (!item.collider)
+        if (!NeedsCollider(item))
             return;
 
         // The box is a separate object that is not rotated, so it fits the prop whatever way the prop is turned
@@ -173,6 +203,27 @@ public static class NavigationLandmarkBuilder
         collider.transform.SetParent(parent, false);
         collider.transform.position = bounds.center;
         collider.AddComponent<BoxCollider>().size = bounds.size;
+    }
+
+    /// <summary>Plants and things that hang on the wall do not stop anyone: you walk through the leaves, and a box round them would be an invisible wall.</summary>
+    static bool NeedsCollider(Item item)
+    {
+        bool plant = item.prop.StartsWith("fern") || item.prop.StartsWith("shrub");
+        return !plant && item.y < 0.3f;
+    }
+
+    static Material PlinthMaterial()
+    {
+        const string path = OutputFolder + "/Plinth.mat";
+        var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (material == null)
+        {
+            // The stone of the walls, with the texture repeated more often, because a block is small
+            material = new Material(AssetDatabase.LoadAssetAtPath<Material>(NavigationPropSetup.EnvironmentFolder + "/mossy_stone_wall/mossy_stone_wall.mat"));
+            material.SetTextureScale("_BaseMap", new Vector2(0.35f, 0.35f));
+            AssetDatabase.CreateAsset(material, path);
+        }
+        return material;
     }
 
     static Bounds WorldBounds(GameObject instance)

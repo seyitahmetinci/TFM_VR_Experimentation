@@ -20,6 +20,8 @@ public class MazeBuilder : MonoBehaviour
     [SerializeField] bool openCeiling;
 
     [Header("Look")]
+    [Tooltip("A garden: open sky, the sun and shadows of the scene's Directional Light, normal Lit materials, no torches. Off: the old dungeon with baked torch light.")]
+    [SerializeField] bool outdoor = true;
     [SerializeField] Material wallMaterial;
     [SerializeField] Material floorMaterial;
     [SerializeField] Material ceilingMaterial;
@@ -55,10 +57,10 @@ public class MazeBuilder : MonoBehaviour
     {
         root = new GameObject("Maze (seed " + layout.Seed + ")").transform;
         root.SetParent(transform, false);
-        geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling);
+        geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling && !outdoor);
         List<MazeLandmark> scenes = landmarks ? MazeLandmarkPlacer.Place(layout, landmarkScenes.Length) : new List<MazeLandmark>();
-        List<MazeTorch> torches = MazeTorchPlacer.Place(layout, geometry, lighting, scenes);
-        var bakedLight = new MazeLighting(geometry, torches, lighting);
+        List<MazeTorch> torches = outdoor ? new List<MazeTorch>() : MazeTorchPlacer.Place(layout, geometry, lighting, scenes);
+        MazeLighting bakedLight = outdoor ? null : new MazeLighting(geometry, torches, lighting);
 
         BuildSurfaces(bakedLight);
         BuildLandmarks(scenes, bakedLight);
@@ -83,7 +85,8 @@ public class MazeBuilder : MonoBehaviour
 
         var meshRenderer = surfaces.AddComponent<MeshRenderer>();
         meshRenderer.sharedMaterials = new[] { wallMaterial, floorMaterial, ceilingMaterial };
-        DisableLightEffects(meshRenderer);
+        if (!outdoor)
+            DisableLightEffects(meshRenderer);
     }
 
     /// <summary>
@@ -106,6 +109,10 @@ public class MazeBuilder : MonoBehaviour
             scene.name = prefab.name + " " + landmark.cell.x + "," + landmark.cell.y;
             scene.transform.localPosition = position;
             scene.transform.localRotation = Quaternion.LookRotation(-towardsWall);
+
+            // Outside, the sun lights the scene like everything else
+            if (bakedLight == null)
+                continue;
 
             // The light is measured a little in front of the wall, not inside it
             Vector3 lightPoint = position - towardsWall * 0.5f + Vector3.up * 1.2f;
