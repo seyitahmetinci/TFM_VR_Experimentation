@@ -42,11 +42,11 @@ public class NavigationSessionController : MonoBehaviour
     static readonly LocalizedString BetweenRoundsLoading = new LocalizedString("Text_Contens", "Nav_LoadingNextRound");
     static readonly LocalizedString Round2DoneMessage = new LocalizedString("Text_Contens", "Nav_SessionDone");
 
-    int _lobbyGuideMode;
-    int _lobbyMazeIndex;
-    int _currentRound = 1;
-    bool _sessionComplete;
-    bool _waitingForGoal;
+    int lobbyGuideMode;
+    int lobbyMazeIndex;
+    int currentRound = 1;
+    bool sessionComplete;
+    bool waitingForGoal;
 
     void Awake()
     {
@@ -65,17 +65,17 @@ public class NavigationSessionController : MonoBehaviour
 
     IEnumerator RunSession()
     {
-        if (!NavigationLobbyPrefs.TryGet(out _lobbyGuideMode, out _lobbyMazeIndex))
+        if (!NavigationLobbyPrefs.TryGet(out lobbyGuideMode, out lobbyMazeIndex))
         {
             Debug.LogWarning("NavigationSessionController: No lobby prefs from RoomScene — using maze 0, mode 0.");
-            _lobbyGuideMode = 0;
-            _lobbyMazeIndex = 0;
+            lobbyGuideMode = 0;
+            lobbyMazeIndex = 0;
         }
 
-        _lobbyGuideMode = Mathf.Clamp(_lobbyGuideMode, 0, guideModeRoots.Length - 1);
-        _lobbyMazeIndex = Mathf.Clamp(_lobbyMazeIndex, 0, mazeRoots.Length - 1);
+        lobbyGuideMode = Mathf.Clamp(lobbyGuideMode, 0, guideModeRoots.Length - 1);
+        lobbyMazeIndex = Mathf.Clamp(lobbyMazeIndex, 0, mazeRoots.Length - 1);
 
-        NavigationParticipantLog.LogSessionStart(_lobbyGuideMode, _lobbyMazeIndex);
+        NavigationParticipantLog.LogSessionStart(lobbyGuideMode, lobbyMazeIndex);
 
         yield return InitialLoadAndRound1();
     }
@@ -87,7 +87,7 @@ public class NavigationSessionController : MonoBehaviour
         DeactivateAll(mazeRoots);
         DeactivateAll(guideModeRoots);
 
-        var maze = mazeRoots[_lobbyMazeIndex];
+        var maze = mazeRoots[lobbyMazeIndex];
         maze.SetActive(true);
 
         yield return null;
@@ -100,14 +100,14 @@ public class NavigationSessionController : MonoBehaviour
         if (!pathManager.gameObject.activeSelf)
             pathManager.gameObject.SetActive(true);
 
-        guideModeRoots[_lobbyGuideMode].SetActive(true);
+        guideModeRoots[lobbyGuideMode].SetActive(true);
 
         yield return null;
 
         SetLoadingVisible(false, null);
 
         gameManager.BeginRoundTimer();
-        _waitingForGoal = true;
+        waitingForGoal = true;
     }
 
     static void DeactivateAll(GameObject[] roots)
@@ -119,16 +119,16 @@ public class NavigationSessionController : MonoBehaviour
     /// <summary>Called from <see cref="GoalTrigger"/> instead of going straight to <see cref="NavigationGameManager"/>.</summary>
     public void NotifyGoalReached()
     {
-        if (!_waitingForGoal || _sessionComplete)
+        if (!waitingForGoal || sessionComplete)
             return;
 
-        _waitingForGoal = false;
+        waitingForGoal = false;
         StartCoroutine(OnGoalHandled());
     }
 
     IEnumerator OnGoalHandled()
     {
-        if (_currentRound == 1)
+        if (currentRound == 1)
         {
             gameManager.NotifyRoundGoalReached(1);
 
@@ -143,7 +143,7 @@ public class NavigationSessionController : MonoBehaviour
             gameManager.NotifyRoundGoalReached(2);
 
             SetFeedbackVisible(true, Round2DoneMessage.GetLocalizedString());
-            _sessionComplete = true;
+            sessionComplete = true;
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
             SetFeedbackVisible(false, null);
 
@@ -172,9 +172,9 @@ public class NavigationSessionController : MonoBehaviour
 
         SetLoadingVisible(false, null);
 
-        _currentRound = 2;
+        currentRound = 2;
         gameManager.BeginRoundTimer();
-        _waitingForGoal = true;
+        waitingForGoal = true;
     }
 
     void SetLoadingVisible(bool visible, string message)
