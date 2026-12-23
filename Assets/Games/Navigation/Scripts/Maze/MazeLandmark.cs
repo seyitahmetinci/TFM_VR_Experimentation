@@ -1,96 +1,95 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// A banner (a symbol on a coloured cloth) that makes a cell recognisable. A cell has one banner design,
-/// hung on the wall at the far end of every corridor that leads into the cell, so it can be seen from afar.
-/// </summary>
+/// <summary>A hand-made scene (statue, door, cellar...) that stands in a cell and makes it recognisable.</summary>
 public readonly struct MazeLandmark
 {
     public readonly Vector2Int cell;
 
-    /// <summary>The walls of the cell that carry the banner.</summary>
-    public readonly MazeSide walls;
+    /// <summary>The wall of the cell the scene stands against.</summary>
+    public readonly MazeSide wall;
 
-    public readonly int symbol;
-    public readonly int colorIndex;
+    /// <summary>Which of the available scenes it is.</summary>
+    public readonly int design;
 
-    public MazeLandmark(Vector2Int cell, MazeSide walls, int symbol, int colorIndex)
+    public MazeLandmark(Vector2Int cell, MazeSide wall, int design)
     {
         this.cell = cell;
-        this.walls = walls;
-        this.symbol = symbol;
-        this.colorIndex = colorIndex;
+        this.wall = wall;
+        this.design = design;
     }
 }
 
 /// <summary>
-/// Decides which cells get a banner and which one. Without landmarks every corridor looks the same and nobody can
-/// remember a route. Every junction, dead end and (optionally) corner gets its own banner, whether or not it is on
-/// the solution path, so the banners do not give the route away. Only the seed decides, so a maze always looks the same.
+/// Decides which cells get a landmark and which scene stands there. Without landmarks every corridor looks the same and
+/// nobody can remember a route. Every scene is used at most once per maze, so each one really is unique. Junctions come
+/// first, then dead ends, then corners, whether or not they are on the solution path, so the landmarks do not give the
+/// route away. Only the seed decides, in its own random stream, so the layout and the torches of a seed do not change.
 /// </summary>
 public static class MazeLandmarkPlacer
 {
-    /// <summary>Its own stream, so the banners do not change the layout or the torches of a seed.</summary>
     const int LandmarkStream = -1;
 
-    public static List<MazeLandmark> Place(MazeLayout layout, bool includeCorners)
+    public static List<MazeLandmark> Place(MazeLayout layout, int designCount)
     {
-        List<Vector2Int> cells = FindLandmarkCells(layout, includeCorners);
-        var random = new SeededRandom(layout.Seed, LandmarkStream);
-        Shuffle(cells, random);
-
-        List<(int symbol, int color)> pool = null;
-        var placed = new Dictionary<Vector2Int, MazeLandmark>();
         var landmarks = new List<MazeLandmark>();
+        if (designCount <= 0)
+            return landmarks;
 
-        foreach (Vector2Int cell in cells)
+        var random = new SeededRandom(layout.Seed, LandmarkStream);
+        var junctions = new List<Vector2Int>();
+        var deadEnds = new List<Vector2Int>();
+        var corners = new List<Vector2Int>();
+        SortCells(layout, junctions, deadEnds, corners);
+
+        var cells = new List<Vector2Int>();
+        foreach (List<Vector2Int> group in new[] { junctions, deadEnds, corners })
         {
-            if (pool == null || pool.Count == 0)
-                pool = NewShuffledPool(random);
-
-            int choice = FindDesign(pool, cell, placed);
-            var landmark = new MazeLandmark(cell, WallsFacingTheCorridors(layout, cell), pool[choice].symbol, pool[choice].color);
-            pool.RemoveAt(choice);
-
-            placed[cell] = landmark;
-            landmarks.Add(landmark);
+            Shuffle(group, random);
+            cells.AddRange(group);
         }
+
+        var designs = new List<int>();
+        for (int i = 0; i < designCount; i++)
+            designs.Add(i);
+        Shuffle(designs, random);
+
+        int count = Mathf.Min(cells.Count, designs.Count);
+        for (int i = 0; i < count; i++)
+            landmarks.Add(new MazeLandmark(cells[i], PickWall(layout, cells[i], random), designs[i]));
 
         return landmarks;
     }
 
-    static List<Vector2Int> FindLandmarkCells(MazeLayout layout, bool includeCorners)
+    static void SortCells(MazeLayout layout, List<Vector2Int> junctions, List<Vector2Int> deadEnds, List<Vector2Int> corners)
     {
-        var cells = new List<Vector2Int>();
         for (int y = 0; y < layout.Height; y++)
         {
             for (int x = 0; x < layout.Width; x++)
             {
                 var cell = new Vector2Int(x, y);
-                if (cell == layout.Exit || !NeedsLandmark(layout, cell, includeCorners))
+                // The start and the exit have their own look, and a scene needs a wall to stand against
+                if (cell == layout.Start || cell == layout.Exit || WallsFacingTheCorridors(layout, cell) == MazeSide.None)
                     continue;
-                if (WallsFacingTheCorridors(layout, cell) != MazeSide.None)
-                    cells.Add(cell);
+
+                int open = CountOpenSides(layout, cell);
+                if (open >= 3)
+                    junctions.Add(cell);
+                else if (open == 1)
+                    deadEnds.Add(cell);
+                else if (layout.IsOpen(cell, MazeSide.North) != layout.IsOpen(cell, MazeSide.South))
+                    corners.Add(cell);
             }
         }
-        return cells;
     }
 
-    static bool NeedsLandmark(MazeLayout layout, Vector2Int cell, bool includeCorners)
+    static int CountOpenSides(MazeLayout layout, Vector2Int cell)
     {
         int open = 0;
         foreach (MazeSide side in MazeSideExtensions.All)
             if (layout.IsOpen(cell, side))
                 open++;
-
-        if (open == 2)
-        {
-            // A straight corridor does not need one, a corner may
-            bool straight = layout.IsOpen(cell, MazeSide.North) == layout.IsOpen(cell, MazeSide.South);
-            return includeCorners && !straight;
-        }
-        return open != 4; // a dead end or a junction (a cell with four open sides has no wall to hang a banner on)
+        return open;
     }
 
     /// <summary>The closed walls that someone walking into the cell through an open side looks at.</summary>
@@ -106,37 +105,14 @@ public static class MazeLandmarkPlacer
         return walls;
     }
 
-    static List<(int symbol, int color)> NewShuffledPool(SeededRandom random)
+    static MazeSide PickWall(MazeLayout layout, Vector2Int cell, SeededRandom random)
     {
-        var pool = new List<(int symbol, int color)>();
-        for (int symbol = 0; symbol < BannerAtlas.SymbolCount; symbol++)
-            for (int color = 0; color < BannerAtlas.ColorCount; color++)
-                pool.Add((symbol, color));
-
-        Shuffle(pool, random);
-        return pool;
-    }
-
-    /// <summary>The first unused design that neither shares its symbol nor its colour with a banner in a neighbouring cell.</summary>
-    static int FindDesign(List<(int symbol, int color)> pool, Vector2Int cell, Dictionary<Vector2Int, MazeLandmark> placed)
-    {
-        for (int i = 0; i < pool.Count; i++)
-        {
-            if (!SharesWithNeighbour(pool[i], cell, placed))
-                return i;
-        }
-        return 0;
-    }
-
-    static bool SharesWithNeighbour((int symbol, int color) design, Vector2Int cell, Dictionary<Vector2Int, MazeLandmark> placed)
-    {
+        var candidates = new List<MazeSide>();
+        MazeSide walls = WallsFacingTheCorridors(layout, cell);
         foreach (MazeSide side in MazeSideExtensions.All)
-        {
-            if (placed.TryGetValue(cell + side.ToOffset(), out MazeLandmark neighbour)
-                && (neighbour.symbol == design.symbol || neighbour.colorIndex == design.color))
-                return true;
-        }
-        return false;
+            if ((walls & side) != 0)
+                candidates.Add(side);
+        return candidates[random.Next(candidates.Count)];
     }
 
     static void Shuffle<T>(List<T> list, SeededRandom random)

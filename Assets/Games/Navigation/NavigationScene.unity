@@ -675,8 +675,19 @@ MonoBehaviour:
   torchHolderMaterial: {fileID: 2100000, guid: 62389aca5b908464596d4574d38b8c45, type: 2}
   flameMaterial: {fileID: 2100000, guid: b06af05a6a32a6a4c93191356d07cb2c, type: 2}
   landmarks: 1
-  landmarksAtCorners: 1
-  bannerMaterial: {fileID: 2100000, guid: e66bb4df1742128408c69d7bb035b459, type: 2}
+  landmarkScenes:
+  - {fileID: 849308544008658579, guid: 088c8258050f07c448cac2335001f9df, type: 3}
+  - {fileID: 5981489670095444404, guid: 83bb138dd82e86a499bc47225fe50ede, type: 3}
+  - {fileID: 5594991054950998919, guid: 539ef9252482c1e4c9982d0672dbc48e, type: 3}
+  - {fileID: 2926030222662152304, guid: e58cccd9d06cec94388822ed3958bdf5, type: 3}
+  - {fileID: 5677031995656521814, guid: d7104e61abac78d4c8fef2cb0770d933, type: 3}
+  - {fileID: 2257973491487062769, guid: 2b6f313477461f549bc84d8397120806, type: 3}
+  - {fileID: 6316029329708989639, guid: 9b7e337142217ad4d940963ba46bcd20, type: 3}
+  - {fileID: 8590996218228508984, guid: 792aa79c901ae7d4f9758f0b3c80e93d, type: 3}
+  - {fileID: 4954135345269771762, guid: cc9ed8de3efc4134eb3e94fefeb2d38e, type: 3}
+  - {fileID: 5418672321096384294, guid: 0a72616cea42c7c4288ca361bc60be37, type: 3}
+  - {fileID: 7594929385296163373, guid: 19ffe607f3141924ea04bf71d81aa860, type: 3}
+  - {fileID: 2734310777251717590, guid: 26ef584a8b278354fb81ee2186bea6e8, type: 3}
 --- !u!4 &441162631
 Transform:
   m_ObjectHideFlags: 0

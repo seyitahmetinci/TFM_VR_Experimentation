@@ -30,15 +30,17 @@ public class MazeBuilder : MonoBehaviour
     [SerializeField] Material flameMaterial;
 
     [Header("Landmarks")]
-    [Tooltip("Hangs a banner with its own symbol and colour in every junction and dead end, so the cells can be told apart.")]
+    [Tooltip("Puts a hand-made scene (statue, door, cellar...) in some cells, each scene at most once per maze, so the cells can be told apart.")]
     [SerializeField] bool landmarks = true;
-    [Tooltip("Corners get a banner too (many more banners).")]
-    [SerializeField] bool landmarksAtCorners = true;
-    [SerializeField] Material bannerMaterial;
+    [Tooltip("The scenes. Each is built with the wall at z = 0 and the room in front of it (towards +z).")]
+    [SerializeField] GameObject[] landmarkScenes = new GameObject[0];
 
     const string MazeExitTag = "MazeExit";
     const float FloorThickness = 0.2f;
     const float StartHeight = 0.2f;
+
+    /// <summary>The walls show the torch light dimmer than a prop does with the same light, so props get a little less.</summary>
+    const float PropLightScale = 0.55f;
 
     Transform root;
     MazeGeometry geometry;
@@ -54,12 +56,12 @@ public class MazeBuilder : MonoBehaviour
         root = new GameObject("Maze (seed " + layout.Seed + ")").transform;
         root.SetParent(transform, false);
         geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling);
-        List<MazeLandmark> banners = landmarks ? MazeLandmarkPlacer.Place(layout, landmarksAtCorners) : new List<MazeLandmark>();
-        List<MazeTorch> torches = MazeTorchPlacer.Place(layout, geometry, lighting, banners);
+        List<MazeLandmark> scenes = landmarks ? MazeLandmarkPlacer.Place(layout, landmarkScenes.Length) : new List<MazeLandmark>();
+        List<MazeTorch> torches = MazeTorchPlacer.Place(layout, geometry, lighting, scenes);
         var bakedLight = new MazeLighting(geometry, torches, lighting);
 
         BuildSurfaces(bakedLight);
-        BuildBanners(banners, bakedLight);
+        BuildLandmarks(scenes, bakedLight);
         BuildColliders();
         BuildStart(layout);
         BuildExit(layout);
@@ -84,25 +86,53 @@ public class MazeBuilder : MonoBehaviour
         DisableLightEffects(meshRenderer);
     }
 
-    /// <summary>All the banners as one mesh with one texture, drawn with code, that holds every design.</summary>
-    void BuildBanners(List<MazeLandmark> banners, MazeLighting bakedLight)
+    /// <summary>
+    /// The hand-made scenes. They are made before the NavMesh, so the guide walks round them. Each scene gets the baked
+    /// light of the place where it stands.
+    /// </summary>
+    void BuildLandmarks(List<MazeLandmark> scenes, MazeLighting bakedLight)
     {
-        if (banners.Count == 0)
-            return;
+        var parent = new GameObject("Landmarks").transform;
+        parent.SetParent(root, false);
 
-        var surface = new GameObject("Banners");
-        surface.transform.SetParent(root, false);
-        surface.AddComponent<MeshFilter>().sharedMesh = BannerMesh.Build(banners, geometry, bakedLight);
+        foreach (MazeLandmark landmark in scenes)
+        {
+            Vector3 towardsWall = geometry.SideOffset(landmark.wall).normalized;
+            float reach = cellSize / 2f - wallThickness / 2f;
+            Vector3 position = geometry.CellCenter(landmark.cell) + towardsWall * reach;
 
-        var material = new Material(bannerMaterial);
-        material.SetTexture("_BaseMap", BannerAtlas.Create(banners));
-        var meshRenderer = surface.AddComponent<MeshRenderer>();
-        meshRenderer.sharedMaterial = material;
-        DisableLightEffects(meshRenderer);
+            GameObject prefab = landmarkScenes[landmark.design];
+            GameObject scene = Instantiate(prefab, parent);
+            scene.name = prefab.name + " " + landmark.cell.x + "," + landmark.cell.y;
+            scene.transform.localPosition = position;
+            scene.transform.localRotation = Quaternion.LookRotation(-towardsWall);
+
+            // The light is measured a little in front of the wall, not inside it
+            Vector3 lightPoint = position - towardsWall * 0.5f + Vector3.up * 1.2f;
+            Color light = bakedLight.SampleLight(lightPoint, out Vector3 direction);
+            ApplyLight(scene, light, root.TransformDirection(direction));
+        }
+    }
+
+    void ApplyLight(GameObject scene, Color light, Vector3 direction)
+    {
+        // A model is lit by one colour, so keep it from burning out next to the walls
+        light = new Color(Mathf.Min(light.r, 1.5f), Mathf.Min(light.g, 1.5f), Mathf.Min(light.b, 1.5f)) * PropLightScale;
+
+        var block = new MaterialPropertyBlock();
+        block.SetColor("_LightColor", light);
+        block.SetVector("_LightDirection", direction);
+        block.SetColor("_AmbientColor", lighting.ambient);
+
+        foreach (Renderer sceneRenderer in scene.GetComponentsInChildren<Renderer>())
+        {
+            DisableLightEffects(sceneRenderer);
+            sceneRenderer.SetPropertyBlock(block);
+        }
     }
 
     /// <summary>The light is already baked, so nothing needs shadows, light probes or reflections.</summary>
-    static void DisableLightEffects(MeshRenderer meshRenderer)
+    static void DisableLightEffects(Renderer meshRenderer)
     {
         meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
         meshRenderer.receiveShadows = false;

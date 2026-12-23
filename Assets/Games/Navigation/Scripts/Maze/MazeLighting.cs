@@ -87,6 +87,32 @@ public class MazeLighting
         return settings.torchIntensity * reach * reach;
     }
 
+    /// <summary>
+    /// The torch light at a point, whatever way a surface faces: its colour, and the direction it mostly comes from (the
+    /// length, 0 to 1, says how clear that direction is). A prop uses it, because a model has one light, not one per vertex.
+    /// </summary>
+    public Color SampleLight(Vector3 point, out Vector3 direction)
+    {
+        var from = new Vector2(point.x, point.z);
+        Vector3 colorSum = Vector3.zero;
+        Vector3 directionSum = Vector3.zero;
+        float strengthSum = 0f;
+        foreach (MazeTorch torch in torches)
+        {
+            float strength = TorchStrength(torch, point, from);
+            if (strength <= 0f)
+                continue;
+
+            colorSum += new Vector3(torch.color.r, torch.color.g, torch.color.b) * strength;
+            directionSum += (torch.position - point).normalized * strength;
+            strengthSum += strength;
+        }
+
+        float ambientStrength = settings.ambient.r + settings.ambient.g + settings.ambient.b;
+        direction = directionSum / (strengthSum + ambientStrength + 0.0001f);
+        return new Color(colorSum.x, colorSum.y, colorSum.z);
+    }
+
     /// <summary>How much torch light is in the air at a point, from all torches. Used to find places that are too dark.</summary>
     public float Brightness(Vector3 point)
     {

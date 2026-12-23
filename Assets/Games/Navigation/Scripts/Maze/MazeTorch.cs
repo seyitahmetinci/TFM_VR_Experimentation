@@ -30,19 +30,19 @@ public static class MazeTorchPlacer
     const float DistanceFromWall = 0.12f;
     const float EyeHeight = 1.5f;
 
-    /// <summary>A torch on a wall that carries a banner hangs this far beside it (metres), so it does not cover it.</summary>
-    const float SideShift = 1.15f;
+    /// <summary>A torch on a wall that has a landmark in front of it hangs this far to the side (metres), so it does not cover it.</summary>
+    const float SideShift = 1.45f;
 
     public static List<MazeTorch> Place(MazeLayout layout, MazeGeometry geometry, MazeLightingSettings settings, IReadOnlyList<MazeLandmark> landmarks)
     {
         var torches = new List<MazeTorch>();
         var lighting = new MazeLighting(geometry, torches, settings);
         var random = new SeededRandom(layout.Seed, 0);
-        HashSet<(Vector2Int cell, MazeSide side)> bannerWalls = FindBannerWalls(landmarks);
+        HashSet<(Vector2Int cell, MazeSide side)> landmarkWalls = FindLandmarkWalls(landmarks);
 
         // The exit torch has its own colour, so the goal is easy to recognise
-        AddTorch(torches, layout, geometry, random, bannerWalls, layout.Start, settings.torchColor);
-        AddTorch(torches, layout, geometry, random, bannerWalls, layout.Exit, settings.exitColor);
+        AddTorch(torches, layout, geometry, random, landmarkWalls, layout.Start, settings.torchColor);
+        AddTorch(torches, layout, geometry, random, landmarkWalls, layout.Exit, settings.exitColor);
 
         List<Vector2Int> cells = AllCells(layout);
         for (int i = cells.Count - 1; i > 0; i--)
@@ -55,19 +55,17 @@ public static class MazeTorchPlacer
         {
             Vector3 middle = geometry.CellCenter(cell) + Vector3.up * EyeHeight;
             if (lighting.Brightness(middle) < settings.minCellLight)
-                AddTorch(torches, layout, geometry, random, bannerWalls, cell, settings.torchColor);
+                AddTorch(torches, layout, geometry, random, landmarkWalls, cell, settings.torchColor);
         }
 
         return torches;
     }
 
-    static HashSet<(Vector2Int cell, MazeSide side)> FindBannerWalls(IReadOnlyList<MazeLandmark> landmarks)
+    static HashSet<(Vector2Int cell, MazeSide side)> FindLandmarkWalls(IReadOnlyList<MazeLandmark> landmarks)
     {
         var walls = new HashSet<(Vector2Int cell, MazeSide side)>();
         foreach (MazeLandmark landmark in landmarks)
-            foreach (MazeSide side in MazeSideExtensions.All)
-                if ((landmark.walls & side) != 0)
-                    walls.Add((landmark.cell, side));
+            walls.Add((landmark.cell, landmark.wall));
         return walls;
     }
 
@@ -81,7 +79,7 @@ public static class MazeTorchPlacer
     }
 
     static void AddTorch(List<MazeTorch> torches, MazeLayout layout, MazeGeometry geometry, SeededRandom random,
-        HashSet<(Vector2Int cell, MazeSide side)> bannerWalls, Vector2Int cell, Color color)
+        HashSet<(Vector2Int cell, MazeSide side)> landmarkWalls, Vector2Int cell, Color color)
     {
         var closedSides = new List<MazeSide>();
         foreach (MazeSide side in MazeSideExtensions.All)
@@ -96,7 +94,7 @@ public static class MazeTorchPlacer
         float reach = geometry.CellSize / 2f - geometry.WallThickness / 2f - DistanceFromWall;
         Vector3 position = geometry.CellCenter(cell) + towardsWall * reach + Vector3.up * TorchHeight;
 
-        if (bannerWalls.Contains((cell, wallSide)))
+        if (landmarkWalls.Contains((cell, wallSide)))
         {
             float shift = random.Next(2) == 0 ? SideShift : -SideShift;
             position += Vector3.Cross(Vector3.up, towardsWall) * shift;
