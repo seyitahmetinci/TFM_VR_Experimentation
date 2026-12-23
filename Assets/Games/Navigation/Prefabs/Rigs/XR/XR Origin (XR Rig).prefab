@@ -1736,7 +1736,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8f3e21d4b7c4096a5e2f8d1c3b6a9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveProvider: {fileID: 4572264016502410034}
   sprintMaxSpeed: 6
   triggerDeadzone: 0.1
 --- !u!1001 &1224231978215322629
