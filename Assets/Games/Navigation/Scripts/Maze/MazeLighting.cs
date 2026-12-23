@@ -23,15 +23,34 @@ public class MazeLighting
         this.settings = settings;
     }
 
-    /// <summary>The colour to store for a point of a surface, with the surface turned towards <paramref name="normal"/>.</summary>
-    public Color Bake(Vector3 point, Vector3 normal)
+    /// <summary>
+    /// The colour to store for a point of a surface, with the surface turned towards <paramref name="normal"/>.
+    /// <paramref name="lightDirection"/> is where the torch light mostly comes from; its length (0 to 1) says how much
+    /// of the light has one clear direction. The shader uses it to show the relief of the stone.
+    /// </summary>
+    public Color Bake(Vector3 point, Vector3 normal, out Vector3 lightDirection)
     {
         // A tiny step off the surface, so a wall does not block the light that falls on itself
         Vector2 from = new Vector2(point.x, point.z) + new Vector2(normal.x, normal.z) * 0.03f;
 
         Vector3 light = new Vector3(settings.ambient.r, settings.ambient.g, settings.ambient.b);
+        Vector3 directionSum = Vector3.zero;
+        float strengthSum = 0f;
         foreach (MazeTorch torch in torches)
-            light += TorchLight(torch, point, normal, from);
+        {
+            Vector3 fromTorch = TorchLight(torch, point, normal, from);
+            if (fromTorch == Vector3.zero)
+                continue;
+
+            light += fromTorch;
+            float strength = fromTorch.x + fromTorch.y + fromTorch.z;
+            directionSum += (torch.position - point).normalized * strength;
+            strengthSum += strength;
+        }
+
+        // The ambient light has no direction, so it makes the direction less clear
+        float ambientStrength = settings.ambient.r + settings.ambient.g + settings.ambient.b;
+        lightDirection = directionSum / (strengthSum + ambientStrength + 0.0001f);
 
         light *= CornerBrightness(point, normal, from);
 

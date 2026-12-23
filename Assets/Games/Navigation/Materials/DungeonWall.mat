@@ -24,14 +24,24 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 3d9a53d6522754a139e90d18bb70229b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2e1e8adc2160ddc4ab4d908aa7ac8d86, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 0c0ca2867a66d7a42be180a7fa9c97a0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 2800000, guid: 3391ccf073770b341bed357592717ba8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BumpScale: 1
     - _LightScale: 2
-    - _Saturation: 0.3
+    - _OcclusionStrength: 1
+    - _Saturation: 0.7
     m_Colors:
-    - _BaseColor: {r: 1.5, g: 1.25, b: 1, a: 1}
+    - _BaseColor: {r: 1.15, g: 1.12, b: 1.08, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

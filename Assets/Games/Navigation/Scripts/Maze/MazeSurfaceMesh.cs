@@ -15,7 +15,7 @@ public static class MazeSurfaceMesh
     const float MaxEdge = 0.4f;
 
     /// <summary>How many metres of the maze one repeat of the textures covers.</summary>
-    const float TextureTile = 2f;
+    const float TextureTile = 2.5f;
 
     public static Mesh Build(MazeGeometry geometry, MazeLighting lighting)
     {
@@ -77,6 +77,8 @@ public static class MazeSurfaceMesh
         readonly List<Vector3> normals = new List<Vector3>();
         readonly List<Vector2> uvs = new List<Vector2>();
         readonly List<Color> colors = new List<Color>();
+        readonly List<Vector4> tangents = new List<Vector4>();
+        readonly List<Vector3> lightDirections = new List<Vector3>();
         readonly List<int>[] triangles = { new List<int>(), new List<int>(), new List<int>() };
 
         public MeshData(MazeLighting lighting)
@@ -91,6 +93,10 @@ public static class MazeSurfaceMesh
             int vCount = Mathf.CeilToInt(vLength / MaxEdge);
             int first = vertices.Count;
 
+            // The textures run along the u axis, so that is the direction the normal map needs (the v axis is the other one)
+            float handedness = Vector3.Dot(Vector3.Cross(normal, uAxis), vAxis) > 0f ? 1f : -1f;
+            var tangent = new Vector4(uAxis.x, uAxis.y, uAxis.z, handedness);
+
             for (int v = 0; v <= vCount; v++)
             {
                 for (int u = 0; u <= uCount; u++)
@@ -99,7 +105,9 @@ public static class MazeSurfaceMesh
                     vertices.Add(point);
                     normals.Add(normal);
                     uvs.Add(TextureCoordinate(point, normal));
-                    colors.Add(lighting.Bake(point, normal));
+                    colors.Add(lighting.Bake(point, normal, out Vector3 lightDirection));
+                    lightDirections.Add(lightDirection);
+                    tangents.Add(tangent);
                 }
             }
 
@@ -143,6 +151,8 @@ public static class MazeSurfaceMesh
             mesh.SetNormals(normals);
             mesh.SetUVs(0, uvs);
             mesh.SetColors(colors);
+            mesh.SetTangents(tangents);
+            mesh.SetUVs(1, lightDirections);
             mesh.subMeshCount = triangles.Length;
             for (int i = 0; i < triangles.Length; i++)
                 mesh.SetTriangles(triangles[i], i);
