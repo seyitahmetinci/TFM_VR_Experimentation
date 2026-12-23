@@ -665,15 +665,15 @@ MonoBehaviour:
   ceilingMaterial: {fileID: 2100000, guid: e86635a3662d8784ea640ae7e5920ddf, type: 2}
   lighting:
     ambient: {r: 0.2, g: 0.19, b: 0.18, a: 1}
-    torchColor: {r: 1, g: 0.86, b: 0.66, a: 1}
+    lampColor: {r: 1, g: 0.86, b: 0.66, a: 1}
     exitColor: {r: 1, g: 0.9, b: 0.7, a: 1}
-    torchIntensity: 2.4
-    torchRange: 7.5
+    lampIntensity: 2.4
+    lampRange: 7.5
     minCellLight: 0.9
     cornerDarkness: 0.45
     cornerReach: 0.9
-  torchHolderMaterial: {fileID: 2100000, guid: 4cee5786fdbd1d84ca760d1eaa432055, type: 2}
-  flameMaterial: {fileID: 2100000, guid: b06af05a6a32a6a4c93191356d07cb2c, type: 2}
+  lampPlateMaterial: {fileID: 2100000, guid: 4cee5786fdbd1d84ca760d1eaa432055, type: 2}
+  lampGlobeMaterial: {fileID: 2100000, guid: b06af05a6a32a6a4c93191356d07cb2c, type: 2}
   exitRingMaterial: {fileID: 2100000, guid: 9cd6f36c7d5f14e4eb3ebbf98412d15b, type: 2}
   exitGlowMaterial: {fileID: 2100000, guid: 0be877a2f8254a64d900c0c19d342c8f, type: 2}
   landmarks: 1

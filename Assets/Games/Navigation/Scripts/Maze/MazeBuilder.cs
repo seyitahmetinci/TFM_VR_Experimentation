@@ -27,9 +27,9 @@ public class MazeBuilder : MonoBehaviour
 
     [Header("Wall lamps")]
     [Tooltip("The plate of a wall lamp.")]
-    [SerializeField] Material torchHolderMaterial;
+    [SerializeField] Material lampPlateMaterial;
     [Tooltip("The glowing globe of a wall lamp. It takes its colour from the lamp.")]
-    [SerializeField] Material flameMaterial;
+    [SerializeField] Material lampGlobeMaterial;
 
     [Header("Exit marker")]
     [Tooltip("The solid gold ring on the floor.")]
@@ -72,7 +72,7 @@ public class MazeBuilder : MonoBehaviour
         root.SetParent(transform, false);
         geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling);
         List<MazeLandmark> scenes = landmarks ? MazeLandmarkPlacer.Place(layout, landmarkScenes.Length, furnitureScenes.Length) : new List<MazeLandmark>();
-        List<MazeTorch> lamps = MazeTorchPlacer.Place(layout, geometry, lighting, scenes);
+        List<MazeLamp> lamps = MazeLampPlacer.Place(layout, geometry, lighting, scenes);
         var bakedLight = new MazeLighting(geometry, lamps, lighting);
 
         BuildSurfaces(bakedLight);
@@ -292,7 +292,7 @@ public class MazeBuilder : MonoBehaviour
     /// The lamps you see: a plate on the wall and a glowing globe on it. They have no colliders, and they are made after
     /// the NavMesh, so they cannot get in the way. The light itself is already baked into the surfaces.
     /// </summary>
-    void BuildLamps(List<MazeTorch> lamps)
+    void BuildLamps(List<MazeLamp> lamps)
     {
         var parent = new GameObject("Lamps").transform;
         parent.SetParent(root, false);
@@ -302,15 +302,15 @@ public class MazeBuilder : MonoBehaviour
 
         for (int i = 0; i < lamps.Count; i++)
         {
-            MazeTorch lamp = lamps[i];
+            MazeLamp lamp = lamps[i];
             var lampObject = new GameObject("Lamp " + (i + 1)).transform;
             lampObject.SetParent(parent, false);
             lampObject.localPosition = lamp.position;
             lampObject.localRotation = Quaternion.LookRotation(lamp.facing);
 
             // The lamp position is a little in front of the wall: the plate sits on the wall behind it
-            CreateVisual("Plate", lampObject, cube, torchHolderMaterial, new Vector3(0f, 0f, -0.11f), new Vector3(0.1f, 0.2f, 0.03f));
-            Transform globe = CreateVisual("Globe", lampObject, sphere, flameMaterial, new Vector3(0f, 0f, -0.06f), new Vector3(0.14f, 0.2f, 0.14f));
+            CreateVisual("Plate", lampObject, cube, lampPlateMaterial, new Vector3(0f, 0f, -0.11f), new Vector3(0.1f, 0.2f, 0.03f));
+            Transform globe = CreateVisual("Globe", lampObject, sphere, lampGlobeMaterial, new Vector3(0f, 0f, -0.06f), new Vector3(0.14f, 0.2f, 0.14f));
             Tint(globe.GetComponent<MeshRenderer>(), lamp.color);
         }
     }

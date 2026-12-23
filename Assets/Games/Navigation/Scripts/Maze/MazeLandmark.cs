@@ -27,7 +27,7 @@ public readonly struct MazeLandmark
 /// straight corridors, so the long corridors are not bare. Furniture and sculptures make sense where a corridor ends or
 /// bends, so they come first to dead ends and corners; there is at most one per cell, and no picture shares its cell.
 /// A cell holds two landmarks at most. Cells are used whether or not they are on the solution path, so the landmarks do
-/// not give the route away. Only the seed decides, in its own random stream, so the layout and the torches of a seed do
+/// not give the route away. Only the seed decides, in its own random stream, so the layout and the lamps of a seed do
 /// not change.
 /// </summary>
 public static class MazeLandmarkPlacer

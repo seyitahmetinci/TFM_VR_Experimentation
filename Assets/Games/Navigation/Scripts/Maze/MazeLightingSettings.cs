@@ -7,17 +7,17 @@ public class MazeLightingSettings
     [Tooltip("The faint light everywhere, so no corner is pitch black.")]
     public Color ambient = new Color(0.06f, 0.07f, 0.11f);
 
-    public Color torchColor = new Color(1f, 0.58f, 0.25f);
+    public Color lampColor = new Color(1f, 0.58f, 0.25f);
 
-    [Tooltip("The torch next to the exit burns in this colour, so the goal is easy to recognise.")]
+    [Tooltip("The lamp next to the exit burns in this colour, so the goal is easy to recognise.")]
     public Color exitColor = new Color(0.25f, 0.9f, 0.7f);
 
-    [Min(0f)] public float torchIntensity = 2.6f;
+    [Min(0f)] public float lampIntensity = 2.6f;
 
-    [Tooltip("How far a torch lights, in metres.")]
-    [Min(1f)] public float torchRange = 6.5f;
+    [Tooltip("How far a lamp lights, in metres.")]
+    [Min(1f)] public float lampRange = 6.5f;
 
-    [Tooltip("Every cell is lit at least this much: cells that are darker get a torch of their own.")]
+    [Tooltip("Every cell is lit at least this much: cells that are darker get a lamp of their own.")]
     [Min(0f)] public float minCellLight = 0.8f;
 
     [Tooltip("How dark the corners get, from 0 (black) to 1 (no darkening).")]

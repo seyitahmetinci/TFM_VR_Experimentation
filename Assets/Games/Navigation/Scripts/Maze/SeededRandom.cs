@@ -6,7 +6,7 @@ public class SeededRandom
 {
     ulong state;
 
-    /// <param name="stream">Different streams of the same seed give unrelated numbers (the layout uses one per try, the torches use their own).</param>
+    /// <param name="stream">Different streams of the same seed give unrelated numbers (the layout uses one per try, the lamps use their own).</param>
     public SeededRandom(int seed, int stream)
     {
         // Mix both numbers well, so neighbouring seeds and streams give unrelated numbers
