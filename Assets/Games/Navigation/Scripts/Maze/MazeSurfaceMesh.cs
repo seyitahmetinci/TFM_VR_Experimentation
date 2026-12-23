@@ -67,7 +67,9 @@ public static class MazeSurfaceMesh
         float depth = geometry.AreaDepth + geometry.WallThickness;
 
         data.AddSurface(FloorSubmesh, corner, Vector3.right, width, Vector3.forward, depth, Vector3.up);
-        data.AddSurface(CeilingSubmesh, corner + Vector3.up * geometry.WallHeight, Vector3.right, width, Vector3.forward, depth, Vector3.down);
+
+        if (geometry.HasCeiling)
+            data.AddSurface(CeilingSubmesh, corner + Vector3.up * geometry.WallHeight, Vector3.right, width, Vector3.forward, depth, Vector3.down);
     }
 
     class MeshData

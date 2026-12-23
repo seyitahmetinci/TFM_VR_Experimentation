@@ -16,18 +16,22 @@ public class MazeGeometry
     public float WallHeight { get; }
     public float WallThickness { get; }
 
+    /// <summary>False for a maze that is open at the top.</summary>
+    public bool HasCeiling { get; }
+
     public IReadOnlyList<WallBox> Walls => walls;
 
     public float AreaWidth => Width * CellSize;
     public float AreaDepth => Height * CellSize;
 
-    public MazeGeometry(MazeLayout layout, float cellSize, float wallHeight, float wallThickness)
+    public MazeGeometry(MazeLayout layout, float cellSize, float wallHeight, float wallThickness, bool hasCeiling)
     {
         Width = layout.Width;
         Height = layout.Height;
         CellSize = cellSize;
         WallHeight = wallHeight;
         WallThickness = wallThickness;
+        HasCeiling = hasCeiling;
 
         for (int y = 0; y < Height; y++)
         {

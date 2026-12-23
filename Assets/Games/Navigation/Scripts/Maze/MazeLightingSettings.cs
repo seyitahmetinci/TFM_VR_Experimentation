@@ -9,10 +9,13 @@ public class MazeLightingSettings
 
     public Color torchColor = new Color(1f, 0.58f, 0.25f);
 
+    [Tooltip("The torch next to the exit burns in this colour, so the goal is easy to recognise.")]
+    public Color exitColor = new Color(0.25f, 0.9f, 0.7f);
+
     [Min(0f)] public float torchIntensity = 2.6f;
 
     [Tooltip("How far a torch lights, in metres.")]
-    [Min(1f)] public float torchRange = 5.5f;
+    [Min(1f)] public float torchRange = 6.5f;
 
     [Tooltip("How dark the corners get, from 0 (black) to 1 (no darkening).")]
     [Range(0f, 1f)] public float cornerDarkness = 0.5f;

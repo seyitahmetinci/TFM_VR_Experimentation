@@ -1,28 +1,40 @@
+using System.Collections.Generic;
 using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.Rendering;
 using VRLogger.Components;
 
 /// <summary>
-/// Builds the objects of one maze from a <see cref="MazeLayout"/>: floor, walls, start, exit,
-/// the logging zones at the decision points and the NavMesh. Call <see cref="Build"/> once per maze.
-/// Cell (0, 0) is at the origin of this object and the maze grows towards +x and +z.
+/// Builds the objects of one maze from a <see cref="MazeLayout"/>: the lit stone surfaces, the invisible colliders,
+/// the torches, start, exit, the logging zones at the decision points and the NavMesh.
+/// Call <see cref="Build"/> once per maze. Cell (0, 0) is at the origin of this object and the maze grows towards +x and +z.
 /// </summary>
 public class MazeBuilder : MonoBehaviour
 {
     [Header("Size in metres")]
-    [SerializeField, Min(1f)] float cellSize = 3f;
-    [SerializeField, Min(1f)] float wallHeight = 2.5f;
+    [SerializeField, Min(1f)] float cellSize = 3.5f;
+    [SerializeField, Min(1f)] float wallHeight = 4.5f;
     [SerializeField, Min(0.05f)] float wallThickness = 0.3f;
+
+    [Tooltip("Leaves the top of the maze open. The sky is not set up for this yet.")]
+    [SerializeField] bool openCeiling;
 
     [Header("Look")]
     [SerializeField] Material wallMaterial;
     [SerializeField] Material floorMaterial;
+    [SerializeField] Material ceilingMaterial;
+    [SerializeField] MazeLightingSettings lighting = new MazeLightingSettings();
+
+    [Header("Torches")]
+    [SerializeField] Material torchHolderMaterial;
+    [SerializeField] Material flameMaterial;
 
     const string MazeExitTag = "MazeExit";
     const float FloorThickness = 0.2f;
     const float StartHeight = 0.2f;
 
     Transform root;
+    MazeGeometry geometry;
 
     /// <summary>Where the player starts, in the middle of the first cell and looking along the path.</summary>
     public Transform StartPoint { get; private set; }
@@ -34,86 +46,77 @@ public class MazeBuilder : MonoBehaviour
     {
         root = new GameObject("Maze (seed " + layout.Seed + ")").transform;
         root.SetParent(transform, false);
+        geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling);
+        List<MazeTorch> torches = MazeTorchPlacer.Place(layout, geometry, lighting);
 
-        BuildFloor(layout);
-        BuildWalls(layout);
+        BuildSurfaces(torches);
+        BuildColliders();
         BuildStart(layout);
         BuildExit(layout);
         BuildDecisionZones(layout);
-        BuildBoundsMarkers(layout);
+        BuildBoundsMarkers();
         BakeNavMesh();
+        BuildTorches(torches);
+        BuildExitMarker(layout);
     }
 
-    Vector3 CellCenter(Vector2Int cell)
+    /// <summary>The stone you see: one mesh with the light of the torches baked into it. It has no collider.</summary>
+    void BuildSurfaces(List<MazeTorch> torches)
     {
-        return new Vector3((cell.x + 0.5f) * cellSize, 0f, (cell.y + 0.5f) * cellSize);
+        var mesh = MazeSurfaceMesh.Build(geometry, new MazeLighting(geometry, torches, lighting));
+
+        var surfaces = new GameObject("Surfaces");
+        surfaces.transform.SetParent(root, false);
+        surfaces.AddComponent<MeshFilter>().sharedMesh = mesh;
+
+        var meshRenderer = surfaces.AddComponent<MeshRenderer>();
+        meshRenderer.sharedMaterials = new[] { wallMaterial, floorMaterial, ceilingMaterial };
+        DisableLightEffects(meshRenderer);
     }
 
-    GameObject CreateBox(string name, Transform parent, Vector3 center, Vector3 size, Material material)
+    /// <summary>The light is already baked, so nothing needs shadows, light probes or reflections.</summary>
+    static void DisableLightEffects(MeshRenderer meshRenderer)
     {
-        GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        box.name = name;
+        meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+        meshRenderer.receiveShadows = false;
+        meshRenderer.lightProbeUsage = LightProbeUsage.Off;
+        meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+    }
+
+    /// <summary>Invisible boxes for the walls, the floor and the ceiling: they stop the player and make the NavMesh.</summary>
+    void BuildColliders()
+    {
+        var colliders = new GameObject("Colliders").transform;
+        colliders.SetParent(root, false);
+
+        foreach (WallBox wall in geometry.Walls)
+            CreateCollider("Wall", colliders, new Vector3(wall.Center.x, wallHeight / 2f, wall.Center.y), new Vector3(wall.Size.x, wallHeight, wall.Size.y));
+
+        // The floor and the ceiling run a little under the outer walls
+        float width = geometry.AreaWidth + wallThickness;
+        float depth = geometry.AreaDepth + wallThickness;
+        float middleX = geometry.AreaWidth / 2f;
+        float middleZ = geometry.AreaDepth / 2f;
+        CreateCollider("Floor", colliders, new Vector3(middleX, -FloorThickness / 2f, middleZ), new Vector3(width, FloorThickness, depth));
+        if (geometry.HasCeiling)
+            CreateCollider("Ceiling", colliders, new Vector3(middleX, wallHeight + FloorThickness / 2f, middleZ), new Vector3(width, FloorThickness, depth));
+    }
+
+    static void CreateCollider(string name, Transform parent, Vector3 center, Vector3 size)
+    {
+        var box = new GameObject(name);
         box.transform.SetParent(parent, false);
         box.transform.localPosition = center;
-        box.transform.localScale = size;
-        if (material != null)
-            box.GetComponent<Renderer>().sharedMaterial = material;
-        return box;
-    }
-
-    void BuildFloor(MazeLayout layout)
-    {
-        float width = layout.Width * cellSize + wallThickness;
-        float depth = layout.Height * cellSize + wallThickness;
-        Vector3 center = new Vector3(width / 2f - wallThickness / 2f, -FloorThickness / 2f, depth / 2f - wallThickness / 2f);
-        CreateBox("Floor", root, center, new Vector3(width, FloorThickness, depth), floorMaterial);
-    }
-
-    void BuildWalls(MazeLayout layout)
-    {
-        var walls = new GameObject("Walls").transform;
-        walls.SetParent(root, false);
-
-        for (int y = 0; y < layout.Height; y++)
-        {
-            for (int x = 0; x < layout.Width; x++)
-            {
-                var cell = new Vector2Int(x, y);
-                // Every wall belongs to exactly one cell: its north or east side. Only the outer
-                // west and south walls need their own check.
-                if (!layout.IsOpen(cell, MazeSide.North)) BuildWall(walls, cell, MazeSide.North);
-                if (!layout.IsOpen(cell, MazeSide.East)) BuildWall(walls, cell, MazeSide.East);
-                if (x == 0 && !layout.IsOpen(cell, MazeSide.West)) BuildWall(walls, cell, MazeSide.West);
-                if (y == 0 && !layout.IsOpen(cell, MazeSide.South)) BuildWall(walls, cell, MazeSide.South);
-            }
-        }
-    }
-
-    void BuildWall(Transform parent, Vector2Int cell, MazeSide side)
-    {
-        // The wall is a little longer than the cell, so neighbouring walls overlap at the corners
-        bool alongX = side == MazeSide.North || side == MazeSide.South;
-        Vector3 center = CellCenter(cell) + SideOffset(side) + Vector3.up * wallHeight / 2f;
-        Vector3 size = alongX
-            ? new Vector3(cellSize + wallThickness, wallHeight, wallThickness)
-            : new Vector3(wallThickness, wallHeight, cellSize + wallThickness);
-        CreateBox("Wall " + cell.x + "," + cell.y + " " + side, parent, center, size, wallMaterial);
-    }
-
-    /// <summary>The middle of the given side of a cell, relative to the middle of the cell.</summary>
-    Vector3 SideOffset(MazeSide side)
-    {
-        Vector2Int step = side.ToOffset();
-        return new Vector3(step.x, 0f, step.y) * (cellSize / 2f);
+        box.AddComponent<BoxCollider>().size = size;
     }
 
     void BuildStart(MazeLayout layout)
     {
         StartPoint = new GameObject("StartPoint").transform;
         StartPoint.SetParent(root, false);
-        StartPoint.localPosition = CellCenter(layout.Start) + Vector3.up * StartHeight;
+        StartPoint.localPosition = geometry.CellCenter(layout.Start) + Vector3.up * StartHeight;
 
-        Vector3 towardsFirstStep = CellCenter(layout.SolutionPath[1]) - CellCenter(layout.Start);
+        Vector3 towardsFirstStep = geometry.CellCenter(layout.SolutionPath[1]) - geometry.CellCenter(layout.Start);
         StartPoint.localRotation = Quaternion.LookRotation(towardsFirstStep);
     }
 
@@ -122,7 +125,7 @@ public class MazeBuilder : MonoBehaviour
         GameObject exit = new GameObject("MazeExit");
         exit.tag = MazeExitTag;
         exit.transform.SetParent(root, false);
-        exit.transform.localPosition = CellCenter(layout.Exit);
+        exit.transform.localPosition = geometry.CellCenter(layout.Exit);
 
         var trigger = exit.AddComponent<BoxCollider>();
         trigger.isTrigger = true;
@@ -143,7 +146,7 @@ public class MazeBuilder : MonoBehaviour
             DecisionPoint point = layout.DecisionPoints[i];
             GameObject zone = new GameObject("Cruce_" + (i + 1).ToString("00"));
             zone.transform.SetParent(zones, false);
-            zone.transform.localPosition = CellCenter(point.cell) + Vector3.up;
+            zone.transform.localPosition = geometry.CellCenter(point.cell) + Vector3.up;
 
             var box = zone.AddComponent<BoxCollider>();
             box.isTrigger = true;
@@ -164,7 +167,7 @@ public class MazeBuilder : MonoBehaviour
     {
         var beacon = new GameObject("Exit " + side).transform;
         beacon.SetParent(logger.transform, false);
-        beacon.position = logger.transform.position + SideOffset(side);
+        beacon.position = logger.transform.position + geometry.SideOffset(side);
 
         SemanticZoneType result = side == point.correctExit ? SemanticZoneType.Success
             : side == point.arrivedFrom ? SemanticZoneType.Backtrack
@@ -179,17 +182,15 @@ public class MazeBuilder : MonoBehaviour
     }
 
     /// <summary>The four corners of the play area, for the plots of the analysis.</summary>
-    void BuildBoundsMarkers(MazeLayout layout)
+    void BuildBoundsMarkers()
     {
-        float width = layout.Width * cellSize;
-        float depth = layout.Height * cellSize;
         float margin = 1f;
 
         var markers = new GameObject("Bounds markers").transform;
         markers.SetParent(root, false);
-        foreach (float x in new[] { -margin, width + margin })
+        foreach (float x in new[] { -margin, geometry.AreaWidth + margin })
         {
-            foreach (float z in new[] { -margin, depth + margin })
+            foreach (float z in new[] { -margin, geometry.AreaDepth + margin })
             {
                 var marker = new GameObject("Bound");
                 marker.transform.SetParent(markers, false);
@@ -205,5 +206,76 @@ public class MazeBuilder : MonoBehaviour
         surface.collectObjects = CollectObjects.Children;
         surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
         surface.BuildNavMesh();
+    }
+
+    /// <summary>
+    /// The torches you see: a plate, a stick and a flame that moves a little. They have no colliders, and they are
+    /// made after the NavMesh, so they cannot get in the way. The light itself is already baked into the surfaces.
+    /// </summary>
+    void BuildTorches(List<MazeTorch> torches)
+    {
+        var parent = new GameObject("Torches").transform;
+        parent.SetParent(root, false);
+
+        Mesh cube = GetPrimitiveMesh(PrimitiveType.Cube);
+        Mesh sphere = GetPrimitiveMesh(PrimitiveType.Sphere);
+
+        for (int i = 0; i < torches.Count; i++)
+        {
+            MazeTorch torch = torches[i];
+            Quaternion facing = Quaternion.LookRotation(torch.facing);
+
+            var torchObject = new GameObject("Torch " + (i + 1)).transform;
+            torchObject.SetParent(parent, false);
+            torchObject.localPosition = torch.position;
+            torchObject.localRotation = facing;
+
+            // The torch position is a little in front of the wall: the plate sits on the wall behind it
+            CreateVisual("Plate", torchObject, cube, torchHolderMaterial, new Vector3(0f, 0f, -0.11f), new Vector3(0.14f, 0.14f, 0.03f));
+            CreateVisual("Stick", torchObject, cube, torchHolderMaterial, new Vector3(0f, -0.1f, -0.03f), new Vector3(0.05f, 0.34f, 0.05f));
+
+            Transform flame = CreateVisual("Flame", torchObject, sphere, flameMaterial, new Vector3(0f, 0.14f, -0.03f), new Vector3(0.13f, 0.24f, 0.13f));
+            flame.gameObject.AddComponent<TorchFlicker>();
+            Tint(flame.GetComponent<MeshRenderer>(), torch.color);
+        }
+    }
+
+    /// <summary>A glowing disc on the floor of the exit cell.</summary>
+    void BuildExitMarker(MazeLayout layout)
+    {
+        Transform disc = CreateVisual("Exit marker", root, GetPrimitiveMesh(PrimitiveType.Cylinder), flameMaterial,
+            geometry.CellCenter(layout.Exit) + Vector3.up * 0.02f, new Vector3(1.8f, 0.01f, 1.8f));
+        Tint(disc.GetComponent<MeshRenderer>(), lighting.exitColor);
+    }
+
+    static Transform CreateVisual(string name, Transform parent, Mesh mesh, Material material, Vector3 localPosition, Vector3 localScale)
+    {
+        var visual = new GameObject(name);
+        visual.transform.SetParent(parent, false);
+        visual.transform.localPosition = localPosition;
+        visual.transform.localScale = localScale;
+        visual.AddComponent<MeshFilter>().sharedMesh = mesh;
+
+        var meshRenderer = visual.AddComponent<MeshRenderer>();
+        meshRenderer.sharedMaterial = material;
+        DisableLightEffects(meshRenderer);
+        return visual.transform;
+    }
+
+    /// <summary>Gives one object its own colour without making a copy of the material.</summary>
+    static void Tint(MeshRenderer meshRenderer, Color color)
+    {
+        var block = new MaterialPropertyBlock();
+        block.SetColor("_BaseColor", color);
+        meshRenderer.SetPropertyBlock(block);
+    }
+
+    /// <summary>The mesh of a Unity primitive, without the collider that a primitive object comes with.</summary>
+    static Mesh GetPrimitiveMesh(PrimitiveType type)
+    {
+        GameObject primitive = GameObject.CreatePrimitive(type);
+        Mesh mesh = primitive.GetComponent<MeshFilter>().sharedMesh;
+        Destroy(primitive);
+        return mesh;
     }
 }

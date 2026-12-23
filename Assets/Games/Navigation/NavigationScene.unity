@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientSkyColor: {r: 0.34, g: 0.3, b: 0.27, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: ec46d2188d4b8774e847e75f1e12a8db, type: 2}
   m_HaloStrength: 0.5
@@ -386,8 +386,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 391362150}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -3, y: 0.2, z: 1.5}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.75, y: 0.2, z: 1.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -656,11 +656,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27b82e6d3f3460f49a66f2b4b7992405, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeBuilder
-  cellSize: 3
-  wallHeight: 2.5
+  cellSize: 3.5
+  wallHeight: 4.5
   wallThickness: 0.3
-  wallMaterial: {fileID: 0}
-  floorMaterial: {fileID: 0}
+  openCeiling: 0
+  wallMaterial: {fileID: 2100000, guid: 1bce8829d39faae4eb5af1cf1da8a374, type: 2}
+  floorMaterial: {fileID: 2100000, guid: af42ff567a8cdd44dbb79f620749adf6, type: 2}
+  ceilingMaterial: {fileID: 2100000, guid: cee5b379bac54fb4cb00c0753a9a4357, type: 2}
+  lighting:
+    ambient: {r: 0.06, g: 0.07, b: 0.11, a: 1}
+    torchColor: {r: 1, g: 0.58, b: 0.25, a: 1}
+    exitColor: {r: 0.25, g: 0.9, b: 0.7, a: 1}
+    torchIntensity: 2.6
+    torchRange: 6.5
+    cornerDarkness: 0.5
+    cornerReach: 0.6
+  torchHolderMaterial: {fileID: 2100000, guid: 62389aca5b908464596d4574d38b8c45, type: 2}
+  flameMaterial: {fileID: 2100000, guid: b06af05a6a32a6a4c93191356d07cb2c, type: 2}
 --- !u!4 &441162631
 Transform:
   m_ObjectHideFlags: 0
@@ -2461,7 +2473,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1900078943
 Transform:
   m_ObjectHideFlags: 0

@@ -9,10 +9,13 @@ public readonly struct MazeTorch
     /// <summary>The direction the torch shines in: away from its wall, into the corridor.</summary>
     public readonly Vector3 facing;
 
-    public MazeTorch(Vector3 position, Vector3 facing)
+    public readonly Color color;
+
+    public MazeTorch(Vector3 position, Vector3 facing, Color color)
     {
         this.position = position;
         this.facing = facing;
+        this.color = color;
     }
 }
 
@@ -28,14 +31,14 @@ public static class MazeTorchPlacer
     /// <summary>Torches closer than this (in metres, seen from above) do not both get hung.</summary>
     const float MinSpacing = 5.5f;
 
-    public static List<MazeTorch> Place(MazeLayout layout, MazeGeometry geometry)
+    public static List<MazeTorch> Place(MazeLayout layout, MazeGeometry geometry, MazeLightingSettings settings)
     {
         var torches = new List<MazeTorch>();
         var random = new SeededRandom(layout.Seed, 0);
 
-        // The start and the exit always get a torch
-        TryAddTorch(torches, layout, geometry, random, layout.Start, true);
-        TryAddTorch(torches, layout, geometry, random, layout.Exit, true);
+        // The start and the exit always get a torch, and the exit one has its own colour
+        TryAddTorch(torches, layout, geometry, random, layout.Start, settings.torchColor, true);
+        TryAddTorch(torches, layout, geometry, random, layout.Exit, settings.exitColor, true);
 
         var cells = new List<Vector2Int>();
         for (int y = 0; y < layout.Height; y++)
@@ -50,12 +53,12 @@ public static class MazeTorchPlacer
         }
 
         foreach (Vector2Int cell in cells)
-            TryAddTorch(torches, layout, geometry, random, cell, false);
+            TryAddTorch(torches, layout, geometry, random, cell, settings.torchColor, false);
 
         return torches;
     }
 
-    static void TryAddTorch(List<MazeTorch> torches, MazeLayout layout, MazeGeometry geometry, SeededRandom random, Vector2Int cell, bool always)
+    static void TryAddTorch(List<MazeTorch> torches, MazeLayout layout, MazeGeometry geometry, SeededRandom random, Vector2Int cell, Color color, bool always)
     {
         var closedSides = new List<MazeSide>();
         foreach (MazeSide side in MazeSideExtensions.All)
@@ -81,6 +84,6 @@ public static class MazeTorchPlacer
             }
         }
 
-        torches.Add(new MazeTorch(position, -towardsWall));
+        torches.Add(new MazeTorch(position, -towardsWall, color));
     }
 }

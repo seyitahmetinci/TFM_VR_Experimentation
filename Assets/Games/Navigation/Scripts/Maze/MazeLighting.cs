@@ -79,7 +79,7 @@ public class MazeLighting
 
         float reach = 1f - (distance * distance) / (settings.torchRange * settings.torchRange);
         float strength = settings.torchIntensity * reach * reach * (0.2f + 0.8f * towardsTorch);
-        return new Vector3(settings.torchColor.r, settings.torchColor.g, settings.torchColor.b) * strength;
+        return new Vector3(torch.color.r, torch.color.g, torch.color.b) * strength;
     }
 
     /// <summary>Corners where two surfaces meet get darker, as in real life. 1 means no darkening.</summary>
@@ -96,7 +96,7 @@ public class MazeLighting
         else
         {
             // Walls: the distance to the floor or the ceiling
-            distanceToCorner = Mathf.Min(point.y, geometry.WallHeight - point.y);
+            distanceToCorner = geometry.HasCeiling ? Mathf.Min(point.y, geometry.WallHeight - point.y) : point.y;
         }
 
         return Mathf.Lerp(settings.cornerDarkness, 1f, Mathf.Clamp01(distanceToCorner / settings.cornerReach));
