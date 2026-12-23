@@ -14,13 +14,10 @@ public static class MazeSurfaceMesh
     /// <summary>The longest side of a square, in metres, when light is baked into the vertices: smaller squares give smoother light and more vertices.</summary>
     const float BakedMaxEdge = 0.4f;
 
-    /// <summary>Without baked light there is nothing to smooth, so the squares are large.</summary>
-    const float PlainMaxEdge = 3.5f;
-
     /// <summary>How many metres of the maze one repeat of the textures covers.</summary>
     const float TextureTile = 2.5f;
 
-    /// <param name="lighting">The baked light, or null for real-time light (then the vertex colours stay white).</param>
+    /// <param name="lighting">The baked light that is written into the vertex colours.</param>
     public static Mesh Build(MazeGeometry geometry, MazeLighting lighting)
     {
         var data = new MeshData(lighting);
@@ -95,9 +92,8 @@ public static class MazeSurfaceMesh
         /// <summary>A flat rectangle that starts at <paramref name="origin"/>, cut into small squares.</summary>
         public void AddSurface(int submesh, Vector3 origin, Vector3 uAxis, float uLength, Vector3 vAxis, float vLength, Vector3 normal)
         {
-            float maxEdge = lighting == null ? PlainMaxEdge : BakedMaxEdge;
-            int uCount = Mathf.CeilToInt(uLength / maxEdge);
-            int vCount = Mathf.CeilToInt(vLength / maxEdge);
+            int uCount = Mathf.CeilToInt(uLength / BakedMaxEdge);
+            int vCount = Mathf.CeilToInt(vLength / BakedMaxEdge);
             int first = vertices.Count;
 
             // The textures run along the u axis, so that is the direction the normal map needs (the v axis is the other one)
@@ -112,8 +108,7 @@ public static class MazeSurfaceMesh
                     vertices.Add(point);
                     normals.Add(normal);
                     uvs.Add(TextureCoordinate(point, normal));
-                    Vector3 lightDirection = Vector3.zero;
-                    colors.Add(lighting == null ? Color.white : lighting.Bake(point, normal, out lightDirection));
+                    colors.Add(lighting.Bake(point, normal, out Vector3 lightDirection));
                     lightDirections.Add(lightDirection);
                     tangents.Add(tangent);
                 }

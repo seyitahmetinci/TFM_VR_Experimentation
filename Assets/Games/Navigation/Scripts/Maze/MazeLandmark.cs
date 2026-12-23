@@ -21,64 +21,130 @@ public readonly struct MazeLandmark
 }
 
 /// <summary>
-/// Decides which cells get a landmark and which scene stands there. Without landmarks every corridor looks the same and
-/// nobody can remember a route. Every scene is used at most once per maze, so each one really is unique. Junctions come
-/// first, then dead ends, then corners, whether or not they are on the solution path, so the landmarks do not give the
-/// route away. Only the seed decides, in its own random stream, so the layout and the torches of a seed do not change.
+/// Decides which walls get a landmark and which scene stands there. Without landmarks every corridor looks the same and
+/// nobody can remember a route. Every scene is used at most once per maze, so each one really is unique. There are two
+/// kinds. Pictures hang first on the wall in front of a junction, a dead end or a corner, then on the side walls of the
+/// straight corridors, so the long corridors are not bare. Furniture and sculptures make sense where a corridor ends or
+/// bends, so they come first to dead ends and corners; there is at most one per cell, and no picture shares its cell.
+/// A cell holds two landmarks at most. Cells are used whether or not they are on the solution path, so the landmarks do
+/// not give the route away. Only the seed decides, in its own random stream, so the layout and the torches of a seed do
+/// not change.
 /// </summary>
 public static class MazeLandmarkPlacer
 {
     const int LandmarkStream = -1;
+    const int MaxPerCell = 2;
 
-    public static List<MazeLandmark> Place(MazeLayout layout, int designCount)
+    /// <summary>The designs are numbered: first the pictures (0 to pictureCount - 1), then the furniture.</summary>
+    public static List<MazeLandmark> Place(MazeLayout layout, int pictureCount, int furnitureCount)
     {
         var landmarks = new List<MazeLandmark>();
-        if (designCount <= 0)
+        if (pictureCount + furnitureCount <= 0)
             return landmarks;
 
         var random = new SeededRandom(layout.Seed, LandmarkStream);
-        var junctions = new List<Vector2Int>();
-        var deadEnds = new List<Vector2Int>();
-        var corners = new List<Vector2Int>();
-        SortCells(layout, junctions, deadEnds, corners);
-
-        var cells = new List<Vector2Int>();
-        foreach (List<Vector2Int> group in new[] { junctions, deadEnds, corners })
-        {
+        var junctions = new List<Slot>();
+        var deadEnds = new List<Slot>();
+        var corners = new List<Slot>();
+        var straights = new List<Slot>();
+        var deadEndSides = new List<Slot>();
+        FindSlots(layout, junctions, deadEnds, corners, straights, deadEndSides);
+        foreach (List<Slot> group in new[] { junctions, deadEnds, corners, straights, deadEndSides })
             Shuffle(group, random);
-            cells.AddRange(group);
+
+        var cellCounts = new Dictionary<Vector2Int, int>();
+        var furnitureCells = new HashSet<Vector2Int>();
+
+        // The furniture chooses first, so the dead ends are not all taken by pictures
+        foreach (int design in Shuffled(pictureCount, furnitureCount, random))
+        {
+            Slot? slot = TakeSlot(new[] { deadEnds, corners, junctions, straights }, cellCounts, furnitureCells, 1, false);
+            if (slot == null)
+                break;
+            landmarks.Add(new MazeLandmark(slot.Value.cell, slot.Value.wall, design));
+            furnitureCells.Add(slot.Value.cell);
         }
 
-        var designs = new List<int>();
-        for (int i = 0; i < designCount; i++)
-            designs.Add(i);
-        Shuffle(designs, random);
-
-        int count = Mathf.Min(cells.Count, designs.Count);
-        for (int i = 0; i < count; i++)
-            landmarks.Add(new MazeLandmark(cells[i], PickWall(layout, cells[i], random), designs[i]));
+        foreach (int design in Shuffled(0, pictureCount, random))
+        {
+            Slot? slot = TakeSlot(new[] { junctions, deadEnds, corners, straights, deadEndSides }, cellCounts, furnitureCells, MaxPerCell, true);
+            if (slot == null)
+                break;
+            landmarks.Add(new MazeLandmark(slot.Value.cell, slot.Value.wall, design));
+        }
 
         return landmarks;
     }
 
-    static void SortCells(MazeLayout layout, List<Vector2Int> junctions, List<Vector2Int> deadEnds, List<Vector2Int> corners)
+    /// <summary>One wall of one cell that a scene could stand against.</summary>
+    struct Slot
+    {
+        public Vector2Int cell;
+        public MazeSide wall;
+        public bool used;
+    }
+
+    /// <summary>The design numbers from first up to (not including) first + count, in a random order.</summary>
+    static List<int> Shuffled(int first, int count, SeededRandom random)
+    {
+        var designs = new List<int>();
+        for (int i = 0; i < count; i++)
+            designs.Add(first + i);
+        Shuffle(designs, random);
+        return designs;
+    }
+
+    /// <summary>
+    /// The first free slot, going through the groups in order of preference. A cell may only hold maxInCell scenes, and a
+    /// picture skips the cells that have furniture (picturesAvoidFurniture).
+    /// </summary>
+    static Slot? TakeSlot(List<Slot>[] preference, Dictionary<Vector2Int, int> cellCounts, HashSet<Vector2Int> furnitureCells, int maxInCell, bool picturesAvoidFurniture)
+    {
+        foreach (List<Slot> group in preference)
+        {
+            for (int i = 0; i < group.Count; i++)
+            {
+                Slot slot = group[i];
+                cellCounts.TryGetValue(slot.cell, out int inCell);
+                if (slot.used || inCell >= maxInCell || (picturesAvoidFurniture && furnitureCells.Contains(slot.cell)))
+                    continue;
+
+                slot.used = true;
+                group[i] = slot;
+                cellCounts[slot.cell] = inCell + 1;
+                return slot;
+            }
+        }
+
+        return null;
+    }
+
+    static void FindSlots(MazeLayout layout, List<Slot> junctions, List<Slot> deadEnds, List<Slot> corners, List<Slot> straights, List<Slot> deadEndSides)
     {
         for (int y = 0; y < layout.Height; y++)
         {
             for (int x = 0; x < layout.Width; x++)
             {
                 var cell = new Vector2Int(x, y);
-                // The start and the exit have their own look, and a scene needs a wall to stand against
-                if (cell == layout.Start || cell == layout.Exit || WallsFacingTheCorridors(layout, cell) == MazeSide.None)
+                // The start and the exit have their own look
+                if (cell == layout.Start || cell == layout.Exit)
                     continue;
 
                 int open = CountOpenSides(layout, cell);
-                if (open >= 3)
-                    junctions.Add(cell);
-                else if (open == 1)
-                    deadEnds.Add(cell);
-                else if (layout.IsOpen(cell, MazeSide.North) != layout.IsOpen(cell, MazeSide.South))
-                    corners.Add(cell);
+                MazeSide facing = WallsFacingTheCorridors(layout, cell);
+                foreach (MazeSide side in MazeSideExtensions.All)
+                {
+                    if (layout.IsOpen(cell, side))
+                        continue;
+
+                    var slot = new Slot { cell = cell, wall = side };
+                    if ((facing & side) != 0)
+                        (open >= 3 ? junctions : open == 1 ? deadEnds : corners).Add(slot);
+                    else if (open == 2 && facing == MazeSide.None)
+                        straights.Add(slot);
+                    else if (open == 1)
+                        deadEndSides.Add(slot);
+                }
             }
         }
     }
@@ -103,16 +169,6 @@ public static class MazeLandmarkPlacer
                 walls |= far;
         }
         return walls;
-    }
-
-    static MazeSide PickWall(MazeLayout layout, Vector2Int cell, SeededRandom random)
-    {
-        var candidates = new List<MazeSide>();
-        MazeSide walls = WallsFacingTheCorridors(layout, cell);
-        foreach (MazeSide side in MazeSideExtensions.All)
-            if ((walls & side) != 0)
-                candidates.Add(side);
-        return candidates[random.Next(candidates.Count)];
     }
 
     static void Shuffle<T>(List<T> list, SeededRandom random)

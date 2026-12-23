@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 using VRLogger.Components;
 
 /// <summary>
-/// Builds the objects of one maze from a <see cref="MazeLayout"/>: the lit stone surfaces, the invisible colliders,
-/// the torches, start, exit, the logging zones at the decision points and the NavMesh.
+/// Builds the objects of one maze from a <see cref="MazeLayout"/>: the lit walls, floor and ceiling, the landmarks, the
+/// invisible colliders, the wall lamps, start, exit, the logging zones at the decision points and the NavMesh.
 /// Call <see cref="Build"/> once per maze. Cell (0, 0) is at the origin of this object and the maze grows towards +x and +z.
 /// </summary>
 public class MazeBuilder : MonoBehaviour
@@ -20,29 +20,31 @@ public class MazeBuilder : MonoBehaviour
     [SerializeField] bool openCeiling;
 
     [Header("Look")]
-    [Tooltip("A garden: open sky, the sun and shadows of the scene's Directional Light, normal Lit materials, no torches. Off: the old dungeon with baked torch light.")]
-    [SerializeField] bool outdoor = true;
     [SerializeField] Material wallMaterial;
     [SerializeField] Material floorMaterial;
     [SerializeField] Material ceilingMaterial;
     [SerializeField] MazeLightingSettings lighting = new MazeLightingSettings();
 
-    [Header("Torches")]
+    [Header("Wall lamps")]
+    [Tooltip("The plate of a wall lamp.")]
     [SerializeField] Material torchHolderMaterial;
+    [Tooltip("The glowing globe of a wall lamp and the disc of the exit. It takes its colour from the lamp.")]
     [SerializeField] Material flameMaterial;
 
     [Header("Landmarks")]
-    [Tooltip("Puts a hand-made scene (statue, door, cellar...) in some cells, each scene at most once per maze, so the cells can be told apart.")]
+    [Tooltip("Hangs paintings and puts sculptures and benches in the maze, each at most once per maze, so the places can be told apart.")]
     [SerializeField] bool landmarks = true;
-    [Tooltip("The scenes. Each is built with the wall at z = 0 and the room in front of it (towards +z).")]
+    [Tooltip("The pictures. Each scene is built with the wall at z = 0 and the room in front of it (towards +z). They hang at junctions first.")]
     [SerializeField] GameObject[] landmarkScenes = new GameObject[0];
+    [Tooltip("Furniture and other things that stand on their own. Same layout as the pictures. They stand at dead ends and corners first.")]
+    [SerializeField] GameObject[] furnitureScenes = new GameObject[0];
+    [Tooltip("How much of the baked light a landmark gets, compared with the walls.")]
+    [SerializeField, Range(0.2f, 1.5f)] float propLightScale = 1f;
 
     const string MazeExitTag = "MazeExit";
     const float FloorThickness = 0.2f;
     const float StartHeight = 0.2f;
 
-    /// <summary>The walls show the torch light dimmer than a prop does with the same light, so props get a little less.</summary>
-    const float PropLightScale = 0.55f;
 
     Transform root;
     MazeGeometry geometry;
@@ -57,10 +59,10 @@ public class MazeBuilder : MonoBehaviour
     {
         root = new GameObject("Maze (seed " + layout.Seed + ")").transform;
         root.SetParent(transform, false);
-        geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling && !outdoor);
-        List<MazeLandmark> scenes = landmarks ? MazeLandmarkPlacer.Place(layout, landmarkScenes.Length) : new List<MazeLandmark>();
-        List<MazeTorch> torches = outdoor ? new List<MazeTorch>() : MazeTorchPlacer.Place(layout, geometry, lighting, scenes);
-        MazeLighting bakedLight = outdoor ? null : new MazeLighting(geometry, torches, lighting);
+        geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling);
+        List<MazeLandmark> scenes = landmarks ? MazeLandmarkPlacer.Place(layout, landmarkScenes.Length, furnitureScenes.Length) : new List<MazeLandmark>();
+        List<MazeTorch> lamps = MazeTorchPlacer.Place(layout, geometry, lighting, scenes);
+        var bakedLight = new MazeLighting(geometry, lamps, lighting);
 
         BuildSurfaces(bakedLight);
         BuildLandmarks(scenes, bakedLight);
@@ -70,11 +72,11 @@ public class MazeBuilder : MonoBehaviour
         BuildDecisionZones(layout);
         BuildBoundsMarkers();
         BakeNavMesh();
-        BuildTorches(torches);
+        BuildLamps(lamps);
         BuildExitMarker(layout);
     }
 
-    /// <summary>The stone you see: one mesh with the light of the torches baked into it. It has no collider.</summary>
+    /// <summary>The walls, floor and ceiling you see: one mesh with the light of the lamps baked into it. It has no collider.</summary>
     void BuildSurfaces(MazeLighting bakedLight)
     {
         var mesh = MazeSurfaceMesh.Build(geometry, bakedLight);
@@ -85,8 +87,7 @@ public class MazeBuilder : MonoBehaviour
 
         var meshRenderer = surfaces.AddComponent<MeshRenderer>();
         meshRenderer.sharedMaterials = new[] { wallMaterial, floorMaterial, ceilingMaterial };
-        if (!outdoor)
-            DisableLightEffects(meshRenderer);
+        DisableLightEffects(meshRenderer);
     }
 
     /// <summary>
@@ -104,15 +105,11 @@ public class MazeBuilder : MonoBehaviour
             float reach = cellSize / 2f - wallThickness / 2f;
             Vector3 position = geometry.CellCenter(landmark.cell) + towardsWall * reach;
 
-            GameObject prefab = landmarkScenes[landmark.design];
+            GameObject prefab = landmark.design < landmarkScenes.Length ? landmarkScenes[landmark.design] : furnitureScenes[landmark.design - landmarkScenes.Length];
             GameObject scene = Instantiate(prefab, parent);
             scene.name = prefab.name + " " + landmark.cell.x + "," + landmark.cell.y;
             scene.transform.localPosition = position;
             scene.transform.localRotation = Quaternion.LookRotation(-towardsWall);
-
-            // Outside, the sun lights the scene like everything else
-            if (bakedLight == null)
-                continue;
 
             // The light is measured a little in front of the wall, not inside it
             Vector3 lightPoint = position - towardsWall * 0.5f + Vector3.up * 1.2f;
@@ -124,7 +121,7 @@ public class MazeBuilder : MonoBehaviour
     void ApplyLight(GameObject scene, Color light, Vector3 direction)
     {
         // A model is lit by one colour, so keep it from burning out next to the walls
-        light = new Color(Mathf.Min(light.r, 1.5f), Mathf.Min(light.g, 1.5f), Mathf.Min(light.b, 1.5f)) * PropLightScale;
+        light = new Color(Mathf.Min(light.r, 1.5f), Mathf.Min(light.g, 1.5f), Mathf.Min(light.b, 1.5f)) * propLightScale;
 
         var block = new MaterialPropertyBlock();
         block.SetColor("_LightColor", light);
@@ -273,34 +270,29 @@ public class MazeBuilder : MonoBehaviour
     }
 
     /// <summary>
-    /// The torches you see: a plate, a stick and a flame that moves a little. They have no colliders, and they are
-    /// made after the NavMesh, so they cannot get in the way. The light itself is already baked into the surfaces.
+    /// The lamps you see: a plate on the wall and a glowing globe on it. They have no colliders, and they are made after
+    /// the NavMesh, so they cannot get in the way. The light itself is already baked into the surfaces.
     /// </summary>
-    void BuildTorches(List<MazeTorch> torches)
+    void BuildLamps(List<MazeTorch> lamps)
     {
-        var parent = new GameObject("Torches").transform;
+        var parent = new GameObject("Lamps").transform;
         parent.SetParent(root, false);
 
         Mesh cube = GetPrimitiveMesh(PrimitiveType.Cube);
         Mesh sphere = GetPrimitiveMesh(PrimitiveType.Sphere);
 
-        for (int i = 0; i < torches.Count; i++)
+        for (int i = 0; i < lamps.Count; i++)
         {
-            MazeTorch torch = torches[i];
-            Quaternion facing = Quaternion.LookRotation(torch.facing);
+            MazeTorch lamp = lamps[i];
+            var lampObject = new GameObject("Lamp " + (i + 1)).transform;
+            lampObject.SetParent(parent, false);
+            lampObject.localPosition = lamp.position;
+            lampObject.localRotation = Quaternion.LookRotation(lamp.facing);
 
-            var torchObject = new GameObject("Torch " + (i + 1)).transform;
-            torchObject.SetParent(parent, false);
-            torchObject.localPosition = torch.position;
-            torchObject.localRotation = facing;
-
-            // The torch position is a little in front of the wall: the plate sits on the wall behind it
-            CreateVisual("Plate", torchObject, cube, torchHolderMaterial, new Vector3(0f, 0f, -0.11f), new Vector3(0.14f, 0.14f, 0.03f));
-            CreateVisual("Stick", torchObject, cube, torchHolderMaterial, new Vector3(0f, -0.1f, -0.03f), new Vector3(0.05f, 0.34f, 0.05f));
-
-            Transform flame = CreateVisual("Flame", torchObject, sphere, flameMaterial, new Vector3(0f, 0.14f, -0.03f), new Vector3(0.13f, 0.24f, 0.13f));
-            flame.gameObject.AddComponent<TorchFlicker>();
-            Tint(flame.GetComponent<MeshRenderer>(), torch.color);
+            // The lamp position is a little in front of the wall: the plate sits on the wall behind it
+            CreateVisual("Plate", lampObject, cube, torchHolderMaterial, new Vector3(0f, 0f, -0.11f), new Vector3(0.1f, 0.2f, 0.03f));
+            Transform globe = CreateVisual("Globe", lampObject, sphere, flameMaterial, new Vector3(0f, 0f, -0.06f), new Vector3(0.14f, 0.2f, 0.14f));
+            Tint(globe.GetComponent<MeshRenderer>(), lamp.color);
         }
     }
 
