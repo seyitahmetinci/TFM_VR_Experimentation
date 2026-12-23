@@ -17,6 +17,9 @@ public class MazeLightingSettings
     [Tooltip("How far a torch lights, in metres.")]
     [Min(1f)] public float torchRange = 6.5f;
 
+    [Tooltip("Every cell is lit at least this much: cells that are darker get a torch of their own.")]
+    [Min(0f)] public float minCellLight = 0.8f;
+
     [Tooltip("How dark the corners get, from 0 (black) to 1 (no darkening).")]
     [Range(0f, 1f)] public float cornerDarkness = 0.5f;
 

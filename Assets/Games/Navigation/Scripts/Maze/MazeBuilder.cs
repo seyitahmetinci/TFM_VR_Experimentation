@@ -29,6 +29,13 @@ public class MazeBuilder : MonoBehaviour
     [SerializeField] Material torchHolderMaterial;
     [SerializeField] Material flameMaterial;
 
+    [Header("Landmarks")]
+    [Tooltip("Hangs a banner with its own symbol and colour in every junction and dead end, so the cells can be told apart.")]
+    [SerializeField] bool landmarks = true;
+    [Tooltip("Corners get a banner too (many more banners).")]
+    [SerializeField] bool landmarksAtCorners = true;
+    [SerializeField] Material bannerMaterial;
+
     const string MazeExitTag = "MazeExit";
     const float FloorThickness = 0.2f;
     const float StartHeight = 0.2f;
@@ -47,9 +54,12 @@ public class MazeBuilder : MonoBehaviour
         root = new GameObject("Maze (seed " + layout.Seed + ")").transform;
         root.SetParent(transform, false);
         geometry = new MazeGeometry(layout, cellSize, wallHeight, wallThickness, !openCeiling);
-        List<MazeTorch> torches = MazeTorchPlacer.Place(layout, geometry, lighting);
+        List<MazeLandmark> banners = landmarks ? MazeLandmarkPlacer.Place(layout, landmarksAtCorners) : new List<MazeLandmark>();
+        List<MazeTorch> torches = MazeTorchPlacer.Place(layout, geometry, lighting, banners);
+        var bakedLight = new MazeLighting(geometry, torches, lighting);
 
-        BuildSurfaces(torches);
+        BuildSurfaces(bakedLight);
+        BuildBanners(banners, bakedLight);
         BuildColliders();
         BuildStart(layout);
         BuildExit(layout);
@@ -61,9 +71,9 @@ public class MazeBuilder : MonoBehaviour
     }
 
     /// <summary>The stone you see: one mesh with the light of the torches baked into it. It has no collider.</summary>
-    void BuildSurfaces(List<MazeTorch> torches)
+    void BuildSurfaces(MazeLighting bakedLight)
     {
-        var mesh = MazeSurfaceMesh.Build(geometry, new MazeLighting(geometry, torches, lighting));
+        var mesh = MazeSurfaceMesh.Build(geometry, bakedLight);
 
         var surfaces = new GameObject("Surfaces");
         surfaces.transform.SetParent(root, false);
@@ -71,6 +81,23 @@ public class MazeBuilder : MonoBehaviour
 
         var meshRenderer = surfaces.AddComponent<MeshRenderer>();
         meshRenderer.sharedMaterials = new[] { wallMaterial, floorMaterial, ceilingMaterial };
+        DisableLightEffects(meshRenderer);
+    }
+
+    /// <summary>All the banners as one mesh with one texture, drawn with code, that holds every design.</summary>
+    void BuildBanners(List<MazeLandmark> banners, MazeLighting bakedLight)
+    {
+        if (banners.Count == 0)
+            return;
+
+        var surface = new GameObject("Banners");
+        surface.transform.SetParent(root, false);
+        surface.AddComponent<MeshFilter>().sharedMesh = BannerMesh.Build(banners, geometry, bakedLight);
+
+        var material = new Material(bannerMaterial);
+        material.SetTexture("_BaseMap", BannerAtlas.Create(banners));
+        var meshRenderer = surface.AddComponent<MeshRenderer>();
+        meshRenderer.sharedMaterial = material;
         DisableLightEffects(meshRenderer);
     }
 

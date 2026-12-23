@@ -669,10 +669,14 @@ MonoBehaviour:
     exitColor: {r: 0.25, g: 0.9, b: 0.7, a: 1}
     torchIntensity: 2.6
     torchRange: 6.5
+    minCellLight: 0.8
     cornerDarkness: 0.5
     cornerReach: 0.6
   torchHolderMaterial: {fileID: 2100000, guid: 62389aca5b908464596d4574d38b8c45, type: 2}
   flameMaterial: {fileID: 2100000, guid: b06af05a6a32a6a4c93191356d07cb2c, type: 2}
+  landmarks: 1
+  landmarksAtCorners: 1
+  bannerMaterial: {fileID: 2100000, guid: e66bb4df1742128408c69d7bb035b459, type: 2}
 --- !u!4 &441162631
 Transform:
   m_ObjectHideFlags: 0

@@ -63,23 +63,38 @@ public class MazeLighting
 
     Vector3 TorchLight(MazeTorch torch, Vector3 point, Vector3 normal, Vector2 from)
     {
-        Vector3 toTorch = torch.position - point;
-        float distance = toTorch.magnitude;
-        if (distance >= settings.torchRange)
-            return Vector3.zero;
-
-        float towardsTorch = Vector3.Dot(normal, toTorch / distance);
+        float towardsTorch = Vector3.Dot(normal, (torch.position - point).normalized);
         if (towardsTorch <= 0f)
             return Vector3.zero;
+
+        float strength = TorchStrength(torch, point, from) * (0.2f + 0.8f * towardsTorch);
+        return new Vector3(torch.color.r, torch.color.g, torch.color.b) * strength;
+    }
+
+    /// <summary>How strongly a torch lights a point, whatever way the surface faces. 0 when it is too far away or behind a wall.</summary>
+    float TorchStrength(MazeTorch torch, Vector3 point, Vector2 from)
+    {
+        float distance = Vector3.Distance(torch.position, point);
+        if (distance >= settings.torchRange)
+            return 0f;
 
         var torchFrom = new Vector2(torch.position.x, torch.position.z);
         foreach (WallBox wall in geometry.Walls)
             if (wall.Blocks(from, torchFrom))
-                return Vector3.zero;
+                return 0f;
 
         float reach = 1f - (distance * distance) / (settings.torchRange * settings.torchRange);
-        float strength = settings.torchIntensity * reach * reach * (0.2f + 0.8f * towardsTorch);
-        return new Vector3(torch.color.r, torch.color.g, torch.color.b) * strength;
+        return settings.torchIntensity * reach * reach;
+    }
+
+    /// <summary>How much torch light is in the air at a point, from all torches. Used to find places that are too dark.</summary>
+    public float Brightness(Vector3 point)
+    {
+        var from = new Vector2(point.x, point.z);
+        float total = 0f;
+        foreach (MazeTorch torch in torches)
+            total += TorchStrength(torch, point, from);
+        return total;
     }
 
     /// <summary>Corners where two surfaces meet get darker, as in real life. 1 means no darkening.</summary>
