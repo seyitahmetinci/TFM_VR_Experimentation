@@ -67,39 +67,4 @@ public static class MazeLayoutGenerator
 
         return new MazeLayout(seed, attempt, width, height, openSides);
     }
-
-    /// <summary>
-    /// Our own small random number generator (SplitMix64) instead of System.Random, so a seed
-    /// gives the same numbers in every Unity version and on every platform.
-    /// </summary>
-    class SeededRandom
-    {
-        ulong state;
-
-        public SeededRandom(int seed, int attempt)
-        {
-            // Mix both numbers well, so neighbouring seeds and attempts give unrelated mazes
-            state = Scramble(Scramble((ulong)(uint)seed) ^ Scramble((ulong)attempt + 1));
-        }
-
-        /// <summary>A number from 0 up to, not including, <paramref name="limit"/>.</summary>
-        public int Next(int limit)
-        {
-            return (int)(NextValue() % (ulong)limit);
-        }
-
-        ulong NextValue()
-        {
-            state += 0x9E3779B97F4A7C15UL;
-            return Scramble(state);
-        }
-
-        static ulong Scramble(ulong value)
-        {
-            value += 0x9E3779B97F4A7C15UL;
-            value = (value ^ (value >> 30)) * 0xBF58476D1CE4E5B9UL;
-            value = (value ^ (value >> 27)) * 0x94D049BB133111EBUL;
-            return value ^ (value >> 31);
-        }
-    }
 }
