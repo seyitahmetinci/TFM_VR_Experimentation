@@ -218,12 +218,6 @@ public class NavigationSessionController : MonoBehaviour
 
         yield return null;
 
-        var gt = GetGoalTriggerForActiveMaze();
-        if (gt != null)
-            gt.ResetTriggerForAnotherPass();
-        else
-            Debug.LogWarning("NavigationSessionController: No GoalTrigger for round 2 — add one under the active maze (or assign 'goalTrigger').");
-
         yield return new WaitForSecondsRealtime(betweenRoundsDelaySeconds);
 
         // Restore desktop controls after facing is set, then remove loading / blocking.
@@ -237,9 +231,6 @@ public class NavigationSessionController : MonoBehaviour
             gameManager.BeginRoundTimer();
 
         _waitingForGoal = true;
-
-        if (gt != null)
-            gt.RefreshOverlapWithPlayer();
     }
 
     const string MazeExitTag = "MazeExit";
