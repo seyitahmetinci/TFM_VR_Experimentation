@@ -31,7 +31,7 @@ public class NavigationSessionController : MonoBehaviour
     public TMP_Text loadingMessageText;
 
     [Header("Timing")]
-    public float roundCompleteMessageSeconds = 4f;
+    public float roundCompleteMessageSeconds = 2f;
 
     static readonly LocalizedString LoadingMessage = new LocalizedString("Text_Contens", "Nav_LoadingSettings");
     static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");
@@ -137,9 +137,13 @@ public class NavigationSessionController : MonoBehaviour
 
             ShowGoalMessage(Round2DoneMessage);
             sessionComplete = true;
-            yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
-            HideGoalMessage();
 
+            // The next scene loads in the background while the message is read, so the game never freezes
+            gameManager.PreloadGameOver();
+            yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
+            yield return new WaitUntil(() => gameManager.GameOverReady);
+
+            // The message stays up until GameOver takes its place
             gameManager.EndNavigationSession();
         }
     }

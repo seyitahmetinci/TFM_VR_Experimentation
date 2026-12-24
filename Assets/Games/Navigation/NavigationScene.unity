@@ -1409,7 +1409,7 @@ MonoBehaviour:
   gameManager: {fileID: 147206995}
   loadingCanvasRoot: {fileID: 963667349}
   loadingMessageText: {fileID: 1411704879}
-  roundCompleteMessageSeconds: 4
+  roundCompleteMessageSeconds: 2
 --- !u!4 &843135465
 Transform:
   m_ObjectHideFlags: 0

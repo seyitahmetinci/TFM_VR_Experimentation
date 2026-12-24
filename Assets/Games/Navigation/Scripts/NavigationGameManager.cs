@@ -7,6 +7,7 @@ public class NavigationGameManager : MonoBehaviour
 
     float roundStartTime;
     bool timerActive;
+    AsyncOperation gameOverLoad;
 
     /// <summary>Completion times of the finished rounds, in seconds.</summary>
     public float LastRound1Seconds { get; private set; }
@@ -64,14 +65,32 @@ public class NavigationGameManager : MonoBehaviour
         _ = VRLogger.LoggerService.LogEvent("task_end", "task_end", "success", null);
     }
 
-    public void EndNavigationSession()
+    /// <summary>
+    /// Starts loading the GameOver scene in the background, so the game does not freeze. The scene is not shown yet:
+    /// <see cref="EndNavigationSession"/> does that. Call it once the two completion times are known.
+    /// </summary>
+    public void PreloadGameOver()
     {
+        if (gameOverLoad != null)
+            return;
+
         if (SceneTracker.Instance != null)
         {
             SceneTracker.Instance.PreviousGame = GameType.Navigation;
             SceneTracker.Instance.SetNavigationResults(LastRound1Seconds, LastRound2Seconds, GuideMode, MazeSeed);
         }
 
-        SceneManager.LoadScene(GameScenes.GameOver);
+        gameOverLoad = SceneManager.LoadSceneAsync(GameScenes.GameOver);
+        gameOverLoad.allowSceneActivation = false;
+    }
+
+    /// <summary>True when the GameOver scene is loaded and only waits to be shown. Unity stops at 0.9 until it may show the scene.</summary>
+    public bool GameOverReady => gameOverLoad != null && gameOverLoad.progress >= 0.9f;
+
+    /// <summary>Shows the GameOver scene, loading it first if <see cref="PreloadGameOver"/> was not called.</summary>
+    public void EndNavigationSession()
+    {
+        PreloadGameOver();
+        gameOverLoad.allowSceneActivation = true;
     }
 }
