@@ -1575,7 +1575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pathManager: {fileID: 553411161}
-  goForward: {fileID: 0}
+  goForward: {fileID: 8300000, guid: 89a06ab1701323c49bba9856a445b037, type: 3}
   turnLeft: {fileID: 8300000, guid: 58c1c989e2cc00a4a947efe0c882f190, type: 3}
   turnRight: {fileID: 8300000, guid: 249683626c8b5c0479c2f5d1683fddc1, type: 3}
   turnAround: {fileID: 8300000, guid: d38eebdb43a91a84aad6ff737aea1416, type: 3}
