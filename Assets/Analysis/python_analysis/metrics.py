@@ -1,6 +1,8 @@
 import pandas as pd
 import numpy as np
 
+from python_analysis.ideal_path import ideal_path_points
+
 
 class MetricsCalculator:
     def __init__(self, df: pd.DataFrame, experiment_config=None, user_profile="novice"):
@@ -379,20 +381,12 @@ class MetricsCalculator:
             except:
                 pass
 
-        ideal_file = Path(f"ideal_path_{scenario_id}.json") if scenario_id else Path("ideal_path.json")
-        if not ideal_file.exists():
-            ideal_file = Path("ideal_path.json")
-
-        if not ideal_file.exists():
+        # The route comes from the log (Navigation) or from ideal_path_<map>.json (old fixed mazes)
+        ideal_data = ideal_path_points(df, scenario_id)
+        if ideal_data is None:
             return None  # Return None para que compute_category lo salte por completo sin penalizar con 0
 
         try:
-            with open(ideal_file, "r", encoding="utf-8") as f:
-                ideal_data = json.load(f)
-
-            if not isinstance(ideal_data, list) or len(ideal_data) < 2:
-                return None
-
             # Calcular distancia euclidiana total del ideal_path
             ix = [pt["x"] for pt in ideal_data if "x" in pt and "z" in pt]
             iz = [pt["z"] for pt in ideal_data if "x" in pt and "z" in pt]
@@ -445,21 +439,13 @@ class MetricsCalculator:
             except:
                 pass
 
-        ideal_file = Path(f"ideal_path_{scenario_id}.json") if scenario_id else Path("ideal_path.json")
-        if not ideal_file.exists():
-            ideal_file = Path("ideal_path.json")
-
-        if not ideal_file.exists():
+        ideal_data = ideal_path_points(df, scenario_id)
+        if ideal_data is None:
             return None
 
         try:
             import json
             import numpy as np
-            with open(ideal_file, "r", encoding="utf-8") as f:
-                ideal_data = json.load(f)
-
-            if not isinstance(ideal_data, list) or len(ideal_data) < 2:
-                return None
 
             gazes = df[df["event_name"] == "gaze_frame"]
             bx = "hit_position_x" if "hit_position_x" in gazes.columns else "hit_point_x"

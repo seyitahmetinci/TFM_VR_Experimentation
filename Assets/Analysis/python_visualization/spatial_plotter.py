@@ -9,6 +9,8 @@ import numpy as np
 import io
 from PIL import Image
 
+from python_analysis.ideal_path import ideal_path_points
+
 
 class SpatialVisualizer:
     def __init__(self, df, output_dir, play_area_width=None, play_area_depth=None, experiment_config=None):
@@ -116,22 +118,16 @@ class SpatialVisualizer:
 
         # -1. Dibujar el Labyrinth Ideal Path si existe y si fue solicitado
         if draw_ideal_path:
-            ideal_file = Path(f"ideal_path_{scenario_id}.json") if scenario_id else Path("ideal_path.json")
-            if not ideal_file.exists():
-                ideal_file = Path("ideal_path.json")  # Fallback genérico
+            ideal_data = ideal_path_points(self.df, scenario_id)
 
-            if ideal_file.exists():
+            if ideal_data:
                 try:
-                    with open(ideal_file, 'r', encoding='utf-8') as f:
-                        ideal_data = json.load(f)
-                    if isinstance(ideal_data, list) and len(ideal_data) > 1:
-                        ix = [pt["x"] for pt in ideal_data if "x" in pt and "z" in pt]
-                        iz = [pt["z"] for pt in ideal_data if "x" in pt and "z" in pt]
-                        if len(ix) > 1:
-                            ax.plot(ix, iz, color='#39FF14', linewidth=4, alpha=0.9, linestyle='-', label="Ideal Path",
-                                    zorder=3, solid_capstyle='round', solid_joinstyle='round')
+                    ix = [pt["x"] for pt in ideal_data]
+                    iz = [pt["z"] for pt in ideal_data]
+                    ax.plot(ix, iz, color='#39FF14', linewidth=4, alpha=0.9, linestyle='-', label="Ideal Path",
+                            zorder=3, solid_capstyle='round', solid_joinstyle='round')
                 except Exception as e:
-                    print(f"[SpatialVisualizer] Aviso: No se pudo dibujar el ideal_path.json: {e}")
+                    print(f"[SpatialVisualizer] Aviso: No se pudo dibujar el ideal path: {e}")
 
         # 0. Intentar usar NavMesh_Boundary (Prioridad 1)
         navmesh_logs = self.df[self.df["event_name"] == "NAVMESH_BOUNDARY"]
@@ -430,17 +426,11 @@ class SpatialVisualizer:
 
         import json
         scenario_id = self.experiment_config.get("session", {}).get("map_name", "")
-        ideal_file = Path(f"ideal_path_{scenario_id}.json") if scenario_id else Path("ideal_path.json")
-        if not ideal_file.exists():
-            ideal_file = Path("ideal_path.json")
-
-        if not ideal_file.exists():
+        ideal_data = ideal_path_points(self.df, scenario_id)
+        if ideal_data is None:
             return 0.0
 
         try:
-            with open(ideal_file, "r", encoding="utf-8") as f:
-                ideal_data = json.load(f)
-
             bx = "hit_position_x" if "hit_position_x" in df_frames.columns else "hit_point_x"
             bz = "hit_position_z" if "hit_position_z" in df_frames.columns else "hit_point_z"
             if bx not in df_frames.columns or bz not in df_frames.columns:
