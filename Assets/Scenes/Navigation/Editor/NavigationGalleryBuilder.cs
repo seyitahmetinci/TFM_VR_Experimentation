@@ -11,8 +11,8 @@ using UnityEngine;
 /// </summary>
 public static class NavigationGalleryBuilder
 {
-    const string Folder = "Assets/Games/Navigation/Environment/Gallery";
-    const string PropsFolder = "Assets/Games/Navigation/Props/";
+    const string Folder = "Assets/Scenes/Navigation/Environment/Gallery";
+    const string PropsFolder = "Assets/Scenes/Navigation/Props/";
     const string OutputFolder = Folder + "/Landmarks";
     const float MaxPaintingWidth = 1.5f;
     const float MaxPaintingHeight = 1.3f;

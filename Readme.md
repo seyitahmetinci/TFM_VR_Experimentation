@@ -47,7 +47,7 @@ A session goes: **start menu** (enter the participant ID) → **room** (choose m
 
 1. Install Git LFS, then clone the repository.
 2. Open the folder in Unity Hub with the Unity version above. The first import takes a while.
-3. Open `Assets/Menu/StartMenu/0-StartMenu.unity` and press **Play**.
+3. Open `Assets/Scenes/StartMenu/0-StartMenu.unity` and press **Play**.
 
 ## 📦 Building
 
@@ -98,8 +98,7 @@ python -m python_analysis.vr_analysis
 
 | Folder in `Assets` | Contents |
 |---|---|
-| `Games` | One folder per game |
-| `Menu` | Start menu, room, game over and experimenter screens |
+| `Scenes` | One folder per scene: the four games (Navigation, ObstacleCourse, Puzzle, Shooter) and the start menu, room, game over and experimenter screens |
 | `Shared` | Scripts, prefabs and settings used by several scenes |
 | `Analysis` | Python tools and the database logger |
 | `Logs` | Logs written while playing in the editor, and the spreadsheet tool |
