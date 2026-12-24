@@ -4,7 +4,7 @@ using TMPro;
 /// <summary>
 /// Times the run and shows it as mm:ss on the board. EndGameTeleport stops it at the finish line.
 /// </summary>
-public class Cronometer : MonoBehaviour
+public class Stopwatch : MonoBehaviour
 {
     public TextMeshProUGUI textoTiempo;
     private float tiempo;

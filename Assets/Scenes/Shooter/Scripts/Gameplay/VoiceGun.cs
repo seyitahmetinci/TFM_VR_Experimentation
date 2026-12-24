@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Windows.Speech;
 
-public class ReconocimientoVoz : Gun
+public class VoiceGun : Gun
 {
     private KeywordRecognizer keywordRecognizer;
     private const string ShootWord = "shoot";

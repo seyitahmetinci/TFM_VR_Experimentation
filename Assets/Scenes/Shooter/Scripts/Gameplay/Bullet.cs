@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FuncionamientoBalas : MonoBehaviour
+public class Bullet : MonoBehaviour
 {
     [SerializeField] private float lifetimeSeconds;
 

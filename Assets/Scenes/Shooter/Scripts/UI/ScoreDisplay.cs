@@ -13,18 +13,18 @@ public class ScoreDisplay : LocalizedDisplay
 
     private void Start()
     {
-        if (ObjetivosManager.Instance == null) return;
+        if (TargetManager.Instance == null) return;
 
-        ObjetivosManager.Instance.ScoreChanged += OnScoreChanged;
-        score = ObjetivosManager.Instance.Score;
+        TargetManager.Instance.ScoreChanged += OnScoreChanged;
+        score = TargetManager.Instance.Score;
         Render();
     }
 
     private void OnDestroy()
     {
-        if (ObjetivosManager.Instance == null) return;
+        if (TargetManager.Instance == null) return;
 
-        ObjetivosManager.Instance.ScoreChanged -= OnScoreChanged;
+        TargetManager.Instance.ScoreChanged -= OnScoreChanged;
     }
 
     private void OnScoreChanged(int score)

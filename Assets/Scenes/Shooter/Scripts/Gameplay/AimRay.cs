@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RaycastMirilla : MonoBehaviour
+public class AimRay : MonoBehaviour
 {
     private const float Range = 20f;
 

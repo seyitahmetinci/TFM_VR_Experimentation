@@ -30,7 +30,7 @@ public class GameOverLogger : MonoBehaviour
                 break;
 
             case GameType.Navigation:
-                // Details are in NavigationParticipantLog blocks (same pattern as shooter + ObjetivosManager).
+                // Details are in NavigationParticipantLog blocks (same pattern as shooter + TargetManager).
                 line += $"Guided = {SceneTracker.Instance.navigationRound1Seconds:F3}s, " +
                         $"Unguided = {SceneTracker.Instance.navigationRound2Seconds:F3}s";
                 break;

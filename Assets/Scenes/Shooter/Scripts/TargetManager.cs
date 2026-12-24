@@ -7,9 +7,9 @@ using UnityEngine.Serialization;
 
 // Starts after SceneRigInstaller_Shooter, so the player's head exists when the first target is placed
 [DefaultExecutionOrder(100)]
-public class ObjetivosManager : MonoBehaviour
+public class TargetManager : MonoBehaviour
 {
-    public static ObjetivosManager Instance { get; private set; }
+    public static TargetManager Instance { get; private set; }
     public int Score { get; private set; }
     public event Action<int> ScoreChanged;
     public event Action TargetSpawned;
@@ -48,8 +48,8 @@ public class ObjetivosManager : MonoBehaviour
 
         string logFolder = LogFolder.Get(customLogDirectory);
         var logFile = new LogFile(logFolder, RunLogFile.NameFor("Shooter", DateTime.Now),
-            message => Debug.LogError("[ObjetivosManager] " + message));
-        if (logFile.FilePath != null) Debug.Log($"[ObjetivosManager] Log file created at: {logFile.FilePath}");
+            message => Debug.LogError("[TargetManager] " + message));
+        if (logFile.FilePath != null) Debug.Log($"[TargetManager] Log file created at: {logFile.FilePath}");
 
         logger = new ShooterLogger(logFile.AppendLine);
         logger.GameStarted(DateTime.Now);
@@ -59,7 +59,7 @@ public class ObjetivosManager : MonoBehaviour
         // The seed is shown in the console so a round can be repeated with the same targets
         int seed = Environment.TickCount;
         var random = new System.Random(seed);
-        Debug.Log($"[ObjetivosManager] Random seed: {seed}");
+        Debug.Log($"[TargetManager] Random seed: {seed}");
         directionPicker = new TargetDirectionPicker(minimumDegreesFromPrevious, () => (float)random.NextDouble());
 
         StartCoroutine(StartSpawningWhenTheHeadIsStill());
@@ -91,7 +91,7 @@ public class ObjetivosManager : MonoBehaviour
         }
 
         if (stillFrames < StillFramesNeeded && Camera.main != null)
-            Debug.LogWarning("[ObjetivosManager] The head did not stop moving after 2 s: the first target is placed anyway.");
+            Debug.LogWarning("[TargetManager] The head did not stop moving after 2 s: the first target is placed anyway.");
 
         spawner = new TargetSpawner(respawnSeconds);
         spawner.Spawned += OnTargetSpawned;
@@ -129,7 +129,7 @@ public class ObjetivosManager : MonoBehaviour
     {
         if (Camera.main != null) return Camera.main.transform.position;
 
-        Debug.LogWarning("[ObjetivosManager] No main camera: the target is placed around the origin at 1.6 m (testing only).");
+        Debug.LogWarning("[TargetManager] No main camera: the target is placed around the origin at 1.6 m (testing only).");
         return new Vector3(0f, 1.6f, 0f);
     }
 

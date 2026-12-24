@@ -24,10 +24,10 @@ public class EndGameTeleport : MonoBehaviour
         if ((other.CompareTag("Player") || other.GetComponent<XRController>()) && !isTeleporting)
         {
             // Stop the timer; it also writes the end of the course to the log
-            Cronometer cronometer = FindFirstObjectByType<Cronometer>();
-            if (cronometer != null)
+            Stopwatch stopwatch = FindFirstObjectByType<Stopwatch>();
+            if (stopwatch != null)
             {
-                cronometer.DetenerCronometro();
+                stopwatch.DetenerCronometro();
             }
 
             if (!string.IsNullOrEmpty(sceneToLoad))

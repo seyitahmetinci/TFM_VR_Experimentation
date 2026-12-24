@@ -47,8 +47,8 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     /// </summary>
     private void SelectGun(GameObject rig)
     {
-        var mouseGun = rig.GetComponentInChildren<FuncionamientoPistola>(true);
-        var voiceGun = rig.GetComponentInChildren<ReconocimientoVoz>(true);
+        var mouseGun = rig.GetComponentInChildren<ButtonGun>(true);
+        var voiceGun = rig.GetComponentInChildren<VoiceGun>(true);
         var eyeGun = rig.GetComponentInChildren<EyeGun>(true);
 
         var version = SelectedShooterVersion.Current;
@@ -79,7 +79,7 @@ public class SceneRigInstaller_Shooter : MonoBehaviour
     /// In the eye round the revolver does not shoot, so its model and its laser sight are hidden.
     /// The revolver is a child of the object that holds the trigger gun.
     /// </summary>
-    private static void HideRevolver(FuncionamientoPistola triggerGun)
+    private static void HideRevolver(ButtonGun triggerGun)
     {
         var revolver = triggerGun.transform.Find(RevolverName);
         if (revolver == null)

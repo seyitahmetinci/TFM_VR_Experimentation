@@ -12,17 +12,17 @@ For every change made since the Unity 6 upgrade, see [changes.md](changes.md).
 
 | # | Rule | Where in the old code |
 |---|---|---|
-| 1 | At scene start all targets are hidden, a log file is created, one random target appears immediately, and the next swap is scheduled 4 s later. | `ObjetivosManager.Start()` |
-| 2 | Every 4 s the current target is hidden and a random one appears. The same target can appear again (changed since, see change 2). The check is `Time.time > tiempo` (strictly greater) and the next tick is scheduled 4 s after the moment the tick was processed. | `ObjetivosManager.Update()` |
-| 3 | When a target appears, `Spawned object N: <name>` is logged, but only for the first 15 spawns (`nlogs < 16`). | `ObjetivosManager.Spawn()` |
-| 4 | When a bullet hits an object tagged `Disparable`, the target is hidden immediately, the bullet is deactivated and the score goes up by 1. | `FuncionamientoBalas.OnCollisionEnter` |
-| 5 | On a hit the log gets `Reaction time: X.XXX seconds` and a blank line. The value is `despawn time - spawn time`, formatted with `F3` using the current culture. | `ObjetivosManager.Despawn()` |
+| 1 | At scene start all targets are hidden, a log file is created, one random target appears immediately, and the next swap is scheduled 4 s later. | `TargetManager.Start()` |
+| 2 | Every 4 s the current target is hidden and a random one appears. The same target can appear again (changed since, see change 2). The check is `Time.time > tiempo` (strictly greater) and the next tick is scheduled 4 s after the moment the tick was processed. | `TargetManager.Update()` |
+| 3 | When a target appears, `Spawned object N: <name>` is logged, but only for the first 15 spawns (`nlogs < 16`). | `TargetManager.Spawn()` |
+| 4 | When a bullet hits an object tagged `Disparable`, the target is hidden immediately, the bullet is deactivated and the score goes up by 1. | `Bullet.OnCollisionEnter` |
+| 5 | On a hit the log gets `Reaction time: X.XXX seconds` and a blank line. The value is `despawn time - spawn time`, formatted with `F3` using the current culture. | `TargetManager.Despawn()` |
 | 6 | After a hit no new target appears until the next 4 s tick. The timer is not reset. | follows from 2 and 4 |
-| 7 | If the tick arrives and the target was not hit, the log gets `Manual despawn` and a blank line. The text is a misnomer (it means a miss) but is part of past data. | `ObjetivosManager.Despawn()` |
-| 8 | If the target was already hit, the tick that follows writes nothing for the despawn. | `ObjetivosManager.Despawn()` |
-| 9 | Spawn, reaction-time and miss lines are written to the local file (`reaction-time-<timestamp>.txt`) and to the `ParticipantSession` log; their blank lines go to the local file only. At the start, each log gets its own header. The end summary (rule 11) goes to the `ParticipantSession` log only. In the `ParticipantSession` log, the start header and the end summary include blank lines. | `ObjetivosManager.SafeAppendLog()`, `InitLogFile()`, `InitSessionLog()`, `OnDestroy()` |
+| 7 | If the tick arrives and the target was not hit, the log gets `Manual despawn` and a blank line. The text is a misnomer (it means a miss) but is part of past data. | `TargetManager.Despawn()` |
+| 8 | If the target was already hit, the tick that follows writes nothing for the despawn. | `TargetManager.Despawn()` |
+| 9 | Spawn, reaction-time and miss lines are written to the local file (`reaction-time-<timestamp>.txt`) and to the `ParticipantSession` log; their blank lines go to the local file only. At the start, each log gets its own header. The end summary (rule 11) goes to the `ParticipantSession` log only. In the `ParticipantSession` log, the start header and the end summary include blank lines. | `TargetManager.SafeAppendLog()`, `InitLogFile()`, `InitSessionLog()`, `OnDestroy()` |
 | 10 | When the 60 s countdown ends, `SceneTracker.PreviousScene` and `SceneTracker.shooterScore` are set and `GameOverScene` is loaded (only if `SceneTracker` exists; it lives in RoomScene). | `Countdown.EndShooterSession()` |
-| 11 | When the Shooter scene is torn down a summary is written to the `ParticipantSession` log: `=== Shooter Game Ended ===`, end time, `Final Score`, `Total Spawns` (= logged spawns). This comes before the GameOver lines. | `ObjetivosManager.OnDestroy()` |
+| 11 | When the Shooter scene is torn down a summary is written to the `ParticipantSession` log: `=== Shooter Game Ended ===`, end time, `Final Score`, `Total Spawns` (= logged spawns). This comes before the GameOver lines. | `TargetManager.OnDestroy()` |
 
 Notes:
 

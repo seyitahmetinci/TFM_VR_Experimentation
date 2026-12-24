@@ -91,9 +91,9 @@ public class CheckHatsOnTouch : MonoBehaviour
         int totalHats = hatStands.Length;
 
         // Update marker on the board
-        if (CronometerScore.Instance != null)
+        if (StopwatchScore.Instance != null)
         {
-            CronometerScore.Instance.ActualizarSombreros(correctHats);
+            StopwatchScore.Instance.ActualizarSombreros(correctHats);
         }
 
         Debug.Log($"Correct hats: {correctHats}/{totalHats}");

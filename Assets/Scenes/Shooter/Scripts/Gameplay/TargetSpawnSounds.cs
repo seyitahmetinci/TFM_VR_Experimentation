@@ -14,7 +14,7 @@ public class TargetSpawnSounds : MonoBehaviour
     private const float StartupSeconds = 1f;           // game time during which the round is still starting
     private const float SmoothFrameSeconds = 0.1f;     // a frame longer than this is still part of the start-up freeze
 
-    [SerializeField] private ObjetivosManager manager;
+    [SerializeField] private TargetManager manager;
 
     [Tooltip("The sound source on the target.")]
     [SerializeField] private AudioSource source;

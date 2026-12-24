@@ -17,16 +17,16 @@ public class ScorePulse : MonoBehaviour
 
     private void Start()
     {
-        if (ObjetivosManager.Instance == null) return;
+        if (TargetManager.Instance == null) return;
 
-        ObjetivosManager.Instance.ScoreChanged += OnScoreChanged;
+        TargetManager.Instance.ScoreChanged += OnScoreChanged;
     }
 
     private void OnDestroy()
     {
-        if (ObjetivosManager.Instance == null) return;
+        if (TargetManager.Instance == null) return;
 
-        ObjetivosManager.Instance.ScoreChanged -= OnScoreChanged;
+        TargetManager.Instance.ScoreChanged -= OnScoreChanged;
     }
 
     private void OnScoreChanged(int score)

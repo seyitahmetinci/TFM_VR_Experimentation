@@ -1,7 +1,7 @@
 using TFM.Shooter;
 using UnityEngine;
 
-[RequireComponent(typeof(ObjetivosManager))]
+[RequireComponent(typeof(TargetManager))]
 public class TargetEffects : MonoBehaviour
 {
     [SerializeField] private AudioSource audioSource;
@@ -11,11 +11,11 @@ public class TargetEffects : MonoBehaviour
     [SerializeField] private AudioClip hitDingClip;
     [SerializeField] private ParticleSystem hitParticles;
     [SerializeField] private ParticleSystem missParticles;
-    private ObjetivosManager manager;
+    private TargetManager manager;
 
     private void Awake()
     {
-        manager = GetComponent<ObjetivosManager>();
+        manager = GetComponent<TargetManager>();
     }
 
     private void OnEnable()

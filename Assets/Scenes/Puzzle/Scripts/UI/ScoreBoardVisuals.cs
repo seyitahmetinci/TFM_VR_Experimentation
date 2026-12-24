@@ -7,7 +7,7 @@ using UnityEngine.UI;
 // The look of the score on the pocket-watch board: one icon per hat that lights up for each right hat,
 // the number next to them pops when it changes, and everything turns green when every hat is right.
 // The icons are all the same and are lit from the first one on: they show how many hats are right, never which ones.
-// It only listens to CronometerScore; it does not change the score, the time or the log.
+// It only listens to StopwatchScore; it does not change the score, the time or the log.
 public class ScoreBoardVisuals : MonoBehaviour
 {
     [Tooltip("The text that shows how many hats are right, for example 3/5")]
@@ -26,7 +26,7 @@ public class ScoreBoardVisuals : MonoBehaviour
     public float popScale = 1.25f;
     public float popSeconds = 0.35f;
 
-    private CronometerScore score;
+    private StopwatchScore score;
     private Vector3 textRestScale;
     private int shownHats;
     private Coroutine popping;
@@ -37,12 +37,12 @@ public class ScoreBoardVisuals : MonoBehaviour
             textRestScale = scoreText.transform.localScale;
     }
 
-    // Start, not OnEnable, so that CronometerScore has set itself up
+    // Start, not OnEnable, so that StopwatchScore has set itself up
     void Start()
     {
         ShowHats(0);
 
-        score = CronometerScore.Instance;
+        score = StopwatchScore.Instance;
         if (score != null)
             score.HatsChanged += OnHatsChanged;
     }

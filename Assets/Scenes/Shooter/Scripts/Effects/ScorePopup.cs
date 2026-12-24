@@ -5,7 +5,7 @@ using UnityEngine;
 // A "+1" that rises from the spot where a target was hit and fades out, so a hit is clearly rewarded.
 // It only starts after the hit has been logged and the target is gone (it listens to the same event as the other effects),
 // so it cannot change a reaction time. A miss shows nothing.
-[RequireComponent(typeof(ObjetivosManager))]
+[RequireComponent(typeof(TargetManager))]
 public class ScorePopup : MonoBehaviour
 {
     [SerializeField] private TextMeshPro label;
@@ -15,14 +15,14 @@ public class ScorePopup : MonoBehaviour
     [Tooltip("Size of the text at 13 m from the head; it grows and shrinks with the distance, so it looks the same size everywhere")]
     [SerializeField] private float sizeAt13Metres = 1f;
 
-    private ObjetivosManager manager;
+    private TargetManager manager;
     private Vector3 startPosition;
     private float elapsed;
     private bool showing;
 
     private void Awake()
     {
-        manager = GetComponent<ObjetivosManager>();
+        manager = GetComponent<TargetManager>();
         if (label != null) label.gameObject.SetActive(false);
     }
 

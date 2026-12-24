@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class FuncionamientoPistola : Gun
+public class ButtonGun : Gun
 {
     private const float FullyPressed = 1f;
     [SerializeField] private InputActionProperty shootAction;
