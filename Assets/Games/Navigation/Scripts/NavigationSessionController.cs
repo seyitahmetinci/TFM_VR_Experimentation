@@ -66,6 +66,9 @@ public class NavigationSessionController : MonoBehaviour
 
         lobbyGuideMode = Mathf.Clamp(lobbyGuideMode, 0, guideModeRoots.Length - 1);
 
+        // Before the logger starts its session on the first frame
+        NavigationRunLabels.Apply(lobbyGuideMode);
+
         SetLoadingVisible(true, LoadingMessage.GetLocalizedString());
         DeactivateAll(guideModeRoots);
 
