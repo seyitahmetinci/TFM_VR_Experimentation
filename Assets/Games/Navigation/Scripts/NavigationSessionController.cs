@@ -26,11 +26,9 @@ public class NavigationSessionController : MonoBehaviour
     public NavigationPathManager pathManager;
     public NavigationGameManager gameManager;
 
-    [Header("Loading / feedback UI")]
+    [Header("Loading screen")]
     public GameObject loadingCanvasRoot;
     public TMP_Text loadingMessageText;
-    public GameObject feedbackCanvasRoot;
-    public TMP_Text feedbackMessageText;
 
     [Header("Timing")]
     public float roundCompleteMessageSeconds = 5f;
@@ -40,6 +38,8 @@ public class NavigationSessionController : MonoBehaviour
     static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");
     static readonly LocalizedString BetweenRoundsLoading = new LocalizedString("Text_Contens", "Nav_LoadingNextRound");
     static readonly LocalizedString Round2DoneMessage = new LocalizedString("Text_Contens", "Nav_SessionDone");
+    static readonly LocalizedString DesktopInstructions = new LocalizedString("PlatformGameHint", "PlatformGameHint");
+    static readonly LocalizedString VrInstructions = new LocalizedString("PlatformGameHint", "NavVRControls");
 
     int lobbyGuideMode;
     int currentRound = 1;
@@ -51,7 +51,6 @@ public class NavigationSessionController : MonoBehaviour
         Instance = this;
 
         loadingCanvasRoot.SetActive(false);
-        feedbackCanvasRoot.SetActive(false);
     }
 
     void Start()
@@ -79,6 +78,7 @@ public class NavigationSessionController : MonoBehaviour
         int seed = replaySeed != 0 ? replaySeed : Random.Range(100000, 1000000);
         MazeLayout maze = MazeLayoutGenerator.Generate(seed, mazeSettings);
         mazeBuilder.Build(maze);
+        ShowInstructions();
         pathManager.startPoint = mazeBuilder.StartPoint;
         pathManager.goalPoint = mazeBuilder.ExitPoint;
 
@@ -127,9 +127,9 @@ public class NavigationSessionController : MonoBehaviour
         {
             gameManager.NotifyRoundGoalReached(1);
 
-            SetFeedbackVisible(true, Round1DoneMessage.GetLocalizedString());
+            ShowGoalMessage(Round1DoneMessage);
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
-            SetFeedbackVisible(false, null);
+            HideGoalMessage();
 
             yield return StartRound2Sequence();
         }
@@ -137,10 +137,10 @@ public class NavigationSessionController : MonoBehaviour
         {
             gameManager.NotifyRoundGoalReached(2);
 
-            SetFeedbackVisible(true, Round2DoneMessage.GetLocalizedString());
+            ShowGoalMessage(Round2DoneMessage);
             sessionComplete = true;
             yield return new WaitForSecondsRealtime(roundCompleteMessageSeconds);
-            SetFeedbackVisible(false, null);
+            HideGoalMessage();
 
             gameManager.EndNavigationSession();
         }
@@ -179,11 +179,31 @@ public class NavigationSessionController : MonoBehaviour
             loadingMessageText.text = message;
     }
 
-    void SetFeedbackVisible(bool visible, string message)
+    /// <summary>The controls on the plaque at the start: the keys on the desktop, the controllers in VR.</summary>
+    void ShowInstructions()
     {
-        feedbackCanvasRoot.SetActive(visible);
-        if (message != null)
-            feedbackMessageText.text = message;
+        WallPlaque plaque = mazeBuilder.StartPlaque;
+        if (plaque == null)
+            return;
+
+        bool vr = GameSettings.Instance != null && GameSettings.Instance.CurrentMode == GameMode.VR;
+        plaque.SetText(vr ? VrInstructions : DesktopInstructions);
+    }
+
+    void ShowGoalMessage(LocalizedString message)
+    {
+        WallPlaque plaque = mazeBuilder.ExitPlaque;
+        if (plaque == null)
+            return;
+
+        plaque.SetText(message, bigFirstLine: true);
+        plaque.Show();
+    }
+
+    void HideGoalMessage()
+    {
+        if (mazeBuilder.ExitPlaque != null)
+            mazeBuilder.ExitPlaque.Hide();
     }
 
     void OnDestroy()

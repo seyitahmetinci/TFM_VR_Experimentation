@@ -66,6 +66,15 @@ MonoBehaviour:
       Turn: right stick, left or right'
     m_Metadata:
       m_Items: []
+  - m_Id: 84059212417306624
+    m_Localized: 'Move: left stick
+
+      Turn: right stick, left or right
+
+      Run:
+      squeeze the left trigger'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

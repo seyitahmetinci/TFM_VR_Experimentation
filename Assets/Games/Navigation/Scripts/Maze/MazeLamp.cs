@@ -61,7 +61,8 @@ public static class MazeLampPlacer
         return lamps;
     }
 
-    static HashSet<(Vector2Int cell, MazeSide side)> FindLandmarkWalls(IReadOnlyList<MazeLandmark> landmarks)
+    /// <summary>The walls that have a landmark in front of them. Shared with <see cref="MazePlaquePlacer"/>.</summary>
+    internal static HashSet<(Vector2Int cell, MazeSide side)> FindLandmarkWalls(IReadOnlyList<MazeLandmark> landmarks)
     {
         var walls = new HashSet<(Vector2Int cell, MazeSide side)>();
         foreach (MazeLandmark landmark in landmarks)

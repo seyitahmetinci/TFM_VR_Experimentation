@@ -6,7 +6,7 @@ using VRLogger.Components;
 
 /// <summary>
 /// Builds the objects of one maze from a <see cref="MazeLayout"/>: the lit walls, floor and ceiling, the landmarks, the
-/// invisible colliders, the wall lamps, start, exit, the logging zones at the decision points and the NavMesh.
+/// invisible colliders, the wall lamps, the two plaques (instructions and goal message), start, exit, the logging zones at the decision points and the NavMesh.
 /// Call <see cref="Build"/> once per maze. Cell (0, 0) is at the origin of this object and the maze grows towards +x and +z.
 /// </summary>
 public class MazeBuilder : MonoBehaviour
@@ -47,6 +47,17 @@ public class MazeBuilder : MonoBehaviour
     [Tooltip("How much of the baked light a landmark gets, compared with the walls.")]
     [SerializeField, Range(0.2f, 1.5f)] float propLightScale = 1f;
 
+    [Header("Plaques")]
+    [Tooltip("The museum plaque that hangs on a wall. One is made at the start and one at the exit.")]
+    [SerializeField] WallPlaque plaquePrefab;
+    [Tooltip("Width and height in metres of the plaque with the instructions at the start.")]
+    [SerializeField] Vector2 instructionsPlaqueSize = new Vector2(1.4f, 0.64f);
+    [Tooltip("Width and height in metres of the plaque with the message at the exit.")]
+    [SerializeField] Vector2 messagePlaqueSize = new Vector2(1.5f, 0.56f);
+    [Tooltip("Height of the letters in metres.")]
+    [SerializeField, Min(0.02f)] float instructionsTextHeight = 0.07f;
+    [SerializeField, Min(0.02f)] float messageTextHeight = 0.075f;
+
     const string MazeExitTag = "MazeExit";
     const float FloorThickness = 0.2f;
     const float StartHeight = 0.2f;
@@ -63,6 +74,12 @@ public class MazeBuilder : MonoBehaviour
 
     /// <summary>The middle of every cell on the solution path, from the start to the exit, in world space on the floor.</summary>
     public IReadOnlyList<Vector3> RouteCentres => routeCentres;
+
+    /// <summary>The plaque with the instructions, on a wall of the first cell. Null if the maze has no plaque prefab.</summary>
+    public WallPlaque StartPlaque { get; private set; }
+
+    /// <summary>The plaque for the message at the goal, on a wall of the last cell. It is hidden until the controller shows it.</summary>
+    public WallPlaque ExitPlaque { get; private set; }
 
     readonly List<Vector3> routeCentres = new List<Vector3>();
 
@@ -86,6 +103,7 @@ public class MazeBuilder : MonoBehaviour
         BakeNavMesh();
         BuildLamps(lamps);
         BuildExitMarker(layout);
+        BuildPlaques(layout, lamps, scenes);
     }
 
     /// <summary>The walls, floor and ceiling you see: one mesh with the light of the lamps baked into it. It has no collider.</summary>
@@ -319,6 +337,32 @@ public class MazeBuilder : MonoBehaviour
     void BuildExitMarker(MazeLayout layout)
     {
         ExitMarker.Build(root, geometry.CellCenter(layout.Exit), cellSize * 0.24f, wallHeight, exitRingMaterial, exitGlowMaterial);
+    }
+
+    /// <summary>The two plaques: the instructions at the start and the message at the exit. They are made after the lamps, so they can keep clear of them.</summary>
+    void BuildPlaques(MazeLayout layout, List<MazeLamp> lamps, List<MazeLandmark> scenes)
+    {
+        if (plaquePrefab == null)
+            return;
+
+        MazePlaqueSpot? start = MazePlaquePlacer.PlaceAtStart(layout, geometry, lamps, scenes, instructionsPlaqueSize.x);
+        if (start.HasValue)
+            StartPlaque = CreatePlaque("Start plaque", start.Value, instructionsPlaqueSize, instructionsTextHeight);
+
+        MazePlaqueSpot? exit = MazePlaquePlacer.PlaceAtExit(layout, geometry, lamps, scenes, messagePlaqueSize.x);
+        if (exit.HasValue)
+        {
+            ExitPlaque = CreatePlaque("Exit plaque", exit.Value, messagePlaqueSize, messageTextHeight);
+            ExitPlaque.Hide();
+        }
+    }
+
+    WallPlaque CreatePlaque(string name, MazePlaqueSpot spot, Vector2 size, float textHeight)
+    {
+        WallPlaque plaque = Instantiate(plaquePrefab);
+        plaque.name = name;
+        plaque.Mount(root, spot.position, spot.facing, size, textHeight);
+        return plaque;
     }
 
     static Transform CreateVisual(string name, Transform parent, Mesh mesh, Material material, Vector3 localPosition, Vector3 localScale)

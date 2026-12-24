@@ -39,6 +39,10 @@ MonoBehaviour:
     m_Key: MoveVRFeet
     m_Metadata:
       m_Items: []
+  - m_Id: 84059212417306624
+    m_Key: NavVRControls
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

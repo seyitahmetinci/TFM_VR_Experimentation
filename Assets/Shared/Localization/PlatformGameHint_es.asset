@@ -61,6 +61,15 @@ MonoBehaviour:
       Girar: joystick derecho a los lados'
     m_Metadata:
       m_Items: []
+  - m_Id: 84059212417306624
+    m_Localized: 'Moverse: joystick izquierdo
+
+      Girar: joystick derecho a los
+      lados
+
+      Correr: aprieta el gatillo izquierdo'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
