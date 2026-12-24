@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 5952562253082347363}
   - component: {fileID: 1352105566368376030}
   - component: {fileID: 4710017351146628292}
+  - component: {fileID: 6104207359918472001}
   m_Layer: 2
   m_Name: XR Origin (XR Rig)
   m_TagString: Player
@@ -3109,3 +3110,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 780270278251679399, guid: 27024f5809f4a4347b9cd7f26a1bdf93, type: 3}
   m_PrefabInstance: {fileID: 8886269234098142123}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6104207359918472001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896971463485266676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81390a6f796e12c4f94dc711a270f13d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeepBodyUnderHead
+  searchSeconds: 0.5
