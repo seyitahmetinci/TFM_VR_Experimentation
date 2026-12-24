@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,8 +23,11 @@ public class NavigationGameManager : MonoBehaviour
         Instance = this;
     }
 
-    /// <summary>Called by the session controller once the maze of this run is built. Logs the maze, so it can be rebuilt from its seed.</summary>
-    public void BeginSession(int guideMode, MazeLayout maze)
+    /// <summary>
+    /// Called by the session controller once the maze of this run is built. Logs the maze, so it can be rebuilt from its seed,
+    /// and its ideal route (the corners of the shortest path from the start to the exit), which the analysis compares with the walked path.
+    /// </summary>
+    public void BeginSession(int guideMode, MazeLayout maze, Vector3[] idealPath)
     {
         GuideMode = guideMode;
         MazeSeed = maze.Seed;
@@ -36,8 +40,18 @@ public class NavigationGameManager : MonoBehaviour
             solution_cells = maze.SolutionPath.Count,
             turns = maze.Turns,
             decision_points = maze.DecisionPoints.Count,
-            dead_ends = maze.DeadEnds
+            dead_ends = maze.DeadEnds,
+            ideal_path = ToPoints(idealPath)
         }, null);
+    }
+
+    /// <summary>Ground-plane points in metres, the same {x, z} format as the old ideal_path_MazeN.json files.</summary>
+    static object[] ToPoints(Vector3[] corners)
+    {
+        if (corners == null)
+            return new object[0];
+
+        return corners.Select(c => (object)new { x = Mathf.Round(c.x * 100f) / 100f, z = Mathf.Round(c.z * 100f) / 100f }).ToArray();
     }
 
     /// <summary>Called by the session controller when loading finishes and when round 2 begins.</summary>

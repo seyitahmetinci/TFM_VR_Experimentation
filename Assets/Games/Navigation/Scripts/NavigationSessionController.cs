@@ -101,7 +101,7 @@ public class NavigationSessionController : MonoBehaviour
         PlayerReset.LockDesktopControls(false);
         SetLoadingVisible(false, null);
 
-        gameManager.BeginSession(lobbyGuideMode, maze);
+        gameManager.BeginSession(lobbyGuideMode, maze, pathManager.GetPathCorners());
         gameManager.BeginRoundTimer();
         waitingForGoal = true;
     }
