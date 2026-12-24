@@ -21,6 +21,8 @@ public class DesktopFirstPersonController : MonoBehaviour
     [SerializeField] private float mouseSensitivity = 0.12f; // multiply mouse delta
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
+    [Tooltip("Mouse look is ignored for this long after the controller starts. Locking the cursor can move the mouse to the screen centre, which would otherwise turn the camera by one huge step.")]
+    [SerializeField] private float ignoreLookSeconds = 0.2f;
 
     private CharacterController cc;
     private InputAction moveAction;
@@ -28,6 +30,7 @@ public class DesktopFirstPersonController : MonoBehaviour
     private InputAction jumpAction;
     private InputAction sprintAction;
     private float pitch;
+    private float lookAllowedFrom;
     private Vector3 velocity;
 
     void Awake()
@@ -78,6 +81,8 @@ public class DesktopFirstPersonController : MonoBehaviour
 
     void OnEnable()
     {
+        lookAllowedFrom = Time.unscaledTime + ignoreLookSeconds;
+
         moveAction?.Enable();
         lookAction?.Enable();
         jumpAction?.Enable();
@@ -97,12 +102,15 @@ public class DesktopFirstPersonController : MonoBehaviour
         if (cameraPivot == null) return;
 
         // --- Look ---
-        Vector2 look = lookAction.ReadValue<Vector2>() * mouseSensitivity;
-        // yaw: rotate body
-        transform.Rotate(0f, look.x, 0f);
-        // pitch: rotate camera
-        pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
-        cameraPivot.localEulerAngles = new Vector3(pitch, 0f, 0f);
+        if (Time.unscaledTime >= lookAllowedFrom)
+        {
+            Vector2 look = lookAction.ReadValue<Vector2>() * mouseSensitivity;
+            // yaw: rotate body
+            transform.Rotate(0f, look.x, 0f);
+            // pitch: rotate camera
+            pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
+            cameraPivot.localEulerAngles = new Vector3(pitch, 0f, 0f);
+        }
 
         // --- Move ---
         Vector2 move = moveAction.ReadValue<Vector2>();
