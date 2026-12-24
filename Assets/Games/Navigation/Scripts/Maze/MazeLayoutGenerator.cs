@@ -2,11 +2,18 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Builds a random maze (recursive backtracker) from a seed. The same seed always gives the same maze,
-/// on every machine, so a logged seed is enough to rebuild the maze a participant played.
+/// Builds a random maze from a seed (growing tree: most steps go on along the newest corridor, the others branch
+/// from a random earlier cell). The same seed always gives the same maze, on every machine, so a logged seed and
+/// <see cref="Version"/> are enough to rebuild the maze a participant played.
 /// </summary>
 public static class MazeLayoutGenerator
 {
+    /// <summary>
+    /// Changes whenever the same seed would give a different maze, so a logged seed says which generator it belongs to.
+    /// 1 = recursive backtracker (long corridors, about 4 junctions on the route), 2 = growing tree (the old mazes' branching).
+    /// </summary>
+    public const int Version = 2;
+
     /// <summary>
     /// Carves mazes from the seed until one falls inside the difficulty band of <paramref name="settings"/>.
     /// The tries are derived from the seed, so the result only depends on the seed.
@@ -17,7 +24,7 @@ public static class MazeLayoutGenerator
 
         for (int attempt = 1; attempt <= settings.maxAttempts; attempt++)
         {
-            layout = Carve(seed, attempt, settings.width, settings.height);
+            layout = Carve(seed, attempt, settings);
             if (settings.Accepts(layout))
                 return layout;
         }
@@ -26,20 +33,25 @@ public static class MazeLayoutGenerator
         return layout;
     }
 
-    static MazeLayout Carve(int seed, int attempt, int width, int height)
+    static MazeLayout Carve(int seed, int attempt, MazeLayoutSettings settings)
     {
+        int width = settings.width;
+        int height = settings.height;
+
         var random = new SeededRandom(seed, attempt);
         var openSides = new MazeSide[width * height];
         var visited = new bool[width * height];
-        var path = new Stack<Vector2Int>();
+        var active = new List<Vector2Int>();
         var choices = new List<MazeSide>(4);
 
         visited[0] = true;
-        path.Push(Vector2Int.zero);
+        active.Add(Vector2Int.zero);
 
-        while (path.Count > 0)
+        while (active.Count > 0)
         {
-            Vector2Int cell = path.Peek();
+            // Mostly the newest cell (the corridor goes on), sometimes any earlier one (a branch starts there)
+            int index = random.Next(100) < settings.corridorPercent ? active.Count - 1 : random.Next(active.Count);
+            Vector2Int cell = active[index];
 
             choices.Clear();
             foreach (MazeSide side in MazeSideExtensions.All)
@@ -52,7 +64,7 @@ public static class MazeLayoutGenerator
 
             if (choices.Count == 0)
             {
-                path.Pop();
+                active.RemoveAt(index);
                 continue;
             }
 
@@ -62,7 +74,7 @@ public static class MazeLayoutGenerator
             openSides[cell.y * width + cell.x] |= chosen;
             openSides[target.y * width + target.x] |= chosen.Opposite();
             visited[target.y * width + target.x] = true;
-            path.Push(target);
+            active.Add(target);
         }
 
         return new MazeLayout(seed, attempt, width, height, openSides);

@@ -31,6 +31,7 @@ public class NavigationGameManager : MonoBehaviour
         _ = VRLogger.LoggerService.LogEvent("system", "NAVIGATION_MAZE", new
         {
             seed = maze.Seed,
+            layout_version = MazeLayoutGenerator.Version,
             attempts = maze.Attempts,
             solution_cells = maze.SolutionPath.Count,
             turns = maze.Turns,
