@@ -70,6 +70,11 @@ MonoBehaviour:
       Correr: aprieta el gatillo izquierdo'
     m_Metadata:
       m_Items: []
+  - m_Id: 84074125068046336
+    m_Localized: "Moverse: W A S D o flechas\nMirar: rat\xF3n\nCorrer: mant\xE9n
+      May\xFAs izquierda"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -75,6 +75,15 @@ MonoBehaviour:
       squeeze the left trigger'
     m_Metadata:
       m_Items: []
+  - m_Id: 84074125068046336
+    m_Localized: 'Move: W A S D or arrow keys
+
+      Look: mouse
+
+      Run: hold
+      left Shift'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -36,7 +36,7 @@ public class NavigationSessionController : MonoBehaviour
     static readonly LocalizedString LoadingMessage = new LocalizedString("Text_Contens", "Nav_LoadingSettings");
     static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");
     static readonly LocalizedString Round2DoneMessage = new LocalizedString("Text_Contens", "Nav_SessionDone");
-    static readonly LocalizedString DesktopInstructions = new LocalizedString("PlatformGameHint", "PlatformGameHint");
+    static readonly LocalizedString DesktopInstructions = new LocalizedString("PlatformGameHint", "NavDesktopControls");
     static readonly LocalizedString VrInstructions = new LocalizedString("PlatformGameHint", "NavVRControls");
 
     int lobbyGuideMode;

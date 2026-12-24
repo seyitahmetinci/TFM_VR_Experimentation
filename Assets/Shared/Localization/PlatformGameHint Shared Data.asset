@@ -43,6 +43,10 @@ MonoBehaviour:
     m_Key: NavVRControls
     m_Metadata:
       m_Items: []
+  - m_Id: 84074125068046336
+    m_Key: NavDesktopControls
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
