@@ -3,14 +3,12 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Navigation menu on pad F: choose a guide, then press START.
-// START stays disabled until a guide is chosen. The maze is random and not chosen here.
+// Navigation menu on pad F: choosing a guide starts the game at once. The maze is random and not chosen here.
 public class TeleportFSelectionController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Button[] gameModeButtons = new Button[3];
-    [SerializeField] private Button startButton;
-    [SerializeField] private LoadSceneButton startLoadScene;
+    [SerializeField] private LoadSceneButton gameLoader;
 
     [Header("Look")]
     [SerializeField] private float selectedScale = 1.12f;
@@ -21,9 +19,8 @@ public class TeleportFSelectionController : MonoBehaviour
     [SerializeField] private Color keyboardFocusBackgroundColor = new Color(1f, 0.92f, 0.35f, 1f);
 
     private ChoiceRow modeRow;
-    private Graphic startGraphic;
-    private Color startBaseColor;
     private GameObject lastFocused;
+    private bool starting;
 
     private void Awake()
     {
@@ -38,24 +35,19 @@ public class TeleportFSelectionController : MonoBehaviour
         };
         modeRow = new ChoiceRow(gameModeButtons, style);
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < gameModeButtons.Length; i++)
         {
             int index = i;
-            gameModeButtons[i].onClick.AddListener(() => Choose(index));
+            gameModeButtons[i].onClick.AddListener(() => StartGame(index));
         }
 
-        startGraphic = startButton.targetGraphic;
-        startBaseColor = startGraphic.color;
-        startButton.onClick.AddListener(OnStartClicked);
-
-        UpdateStartAndLinks();
+        SetNavigationLinks();
     }
 
     private void OnEnable()
     {
-        // Start the keyboard on this panel: the chosen game mode, or the first one
-        var first = modeRow.ChosenIndex >= 0 ? gameModeButtons[modeRow.ChosenIndex] : gameModeButtons[0];
-        EventSystem.current.SetSelectedGameObject(first.gameObject);
+        // Start the keyboard on this panel: on the first game mode
+        EventSystem.current.SetSelectedGameObject(gameModeButtons[0].gameObject);
     }
 
     private void OnDisable()
@@ -73,28 +65,12 @@ public class TeleportFSelectionController : MonoBehaviour
 
         lastFocused = focused;
         modeRow.SetFocus(focused);
-        startGraphic.color = focused == startButton.gameObject ? keyboardFocusBackgroundColor : startBaseColor;
     }
 
-    private void Choose(int index)
-    {
-        modeRow.Choose(index);
-        UpdateStartAndLinks();
-    }
-
-    private void UpdateStartAndLinks()
-    {
-        startButton.interactable = modeRow.ChosenIndex >= 0;
-        SetNavigationLinks();
-    }
-
-    // Tab and Down go forward through the game modes and START (START only when it is enabled).
-    // Shift+Tab and Up go back.
+    // Tab and Down go forward through the game modes, Shift+Tab and Up go back.
     private void SetNavigationLinks()
     {
-        var order = new List<Selectable>();
-        order.AddRange(gameModeButtons);
-        if (startButton.interactable) order.Add(startButton);
+        var order = new List<Selectable>(gameModeButtons);
 
         for (int i = 0; i < order.Count; i++)
         {
@@ -105,11 +81,14 @@ public class TeleportFSelectionController : MonoBehaviour
         }
     }
 
-    private void OnStartClicked()
+    private void StartGame(int index)
     {
-        if (modeRow.ChosenIndex < 0) return;
+        // A second click while the scene loads must not load it twice
+        if (starting) return;
+        starting = true;
 
-        NavigationLobbyPrefs.Save(modeRow.ChosenIndex);
-        startLoadScene.LoadScene();
+        modeRow.Choose(index);
+        NavigationLobbyPrefs.Save(index);
+        gameLoader.LoadScene();
     }
 }
