@@ -88,3 +88,8 @@ __pycache__/
 __pycache__.meta
 *.pyc
 *.pyc.meta
+
+# Editor settings (each person has their own)
+.idea/
+.vscode/
+.bezisidekick/
