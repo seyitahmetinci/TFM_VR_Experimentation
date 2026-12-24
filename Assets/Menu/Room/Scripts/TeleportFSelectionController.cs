@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -40,8 +39,6 @@ public class TeleportFSelectionController : MonoBehaviour
             int index = i;
             gameModeButtons[i].onClick.AddListener(() => StartGame(index));
         }
-
-        SetNavigationLinks();
     }
 
     private void OnEnable()
@@ -65,20 +62,6 @@ public class TeleportFSelectionController : MonoBehaviour
 
         lastFocused = focused;
         modeRow.SetFocus(focused);
-    }
-
-    // Tab and Down go forward through the game modes, Shift+Tab and Up go back.
-    private void SetNavigationLinks()
-    {
-        var order = new List<Selectable>(gameModeButtons);
-
-        for (int i = 0; i < order.Count; i++)
-        {
-            var navigation = new Navigation { mode = Navigation.Mode.Explicit };
-            navigation.selectOnUp = order[(i - 1 + order.Count) % order.Count];
-            navigation.selectOnDown = order[(i + 1) % order.Count];
-            order[i].navigation = navigation;
-        }
     }
 
     private void StartGame(int index)
