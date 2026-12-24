@@ -82,3 +82,9 @@ Assets/Plasma Guns Lite/
 
 # macOS folder settings files
 .DS_Store
+
+# Python caches (made every time the analysis scripts run)
+__pycache__/
+__pycache__.meta
+*.pyc
+*.pyc.meta
