@@ -6,10 +6,6 @@ using System.Threading.Tasks;
 using MongoDB.Driver;
 using MongoDB.Bson;
 using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using UnityEngine;
 
 namespace VRLogger
 {
@@ -41,67 +37,124 @@ namespace VRLogger
         public override Quaternion ReadJson(JsonReader reader, Type objectType, Quaternion existingValue, bool hasExistingValue, JsonSerializer serializer) => throw new NotImplementedException();
     }
 
+    /// <summary>
+    /// Sends the experiment events to MongoDB. The database may be missing (offline tests, no server): then the game
+    /// must stay quiet and fast, so the service remembers that the server does not answer and skips the events,
+    /// and looks again from time to time.
+    /// </summary>
     public static class LoggerService
     {
-        private static IMongoCollection<BsonDocument> _collection;
-        private static string _userId = "UNKNOWN";
-        private static bool _initialized = false;
+        // Unknown: the first check has not finished, events are sent as usual.
+        // Offline: the server did not answer, events are skipped (and counted) until a later check succeeds.
+        enum ConnectionState { Unknown, Connected, Offline }
+
+        const int PingSeconds = 5;
+        const int RetrySeconds = 10;           // while offline, how often an event may check the server again
+        const int InsertWarningSeconds = 30;   // failed inserts are reported at most this often
+        const int MessageLength = 100;         // the part of a driver message that is shown
+
+        static IMongoDatabase database;
+        static IMongoCollection<BsonDocument> collection;
+        static string connectionString;
+        static string dbName;
+        static string collectionName;
+        static string userId = "UNKNOWN";
+        static bool initialized;
+
+        static ConnectionState state = ConnectionState.Unknown;
+        static bool checking;
+        static DateTime lastCheck;
+        static int skippedEvents;
+
+        static DateTime lastInsertWarning;
+        static int hiddenInsertWarnings;
+
+        /// <summary>Prints every event and its JSON to the console. Off by default: it is one or two lines per event.</summary>
+        public static bool VerboseLogging { get; set; }
 
         // 🔹 Propiedad para comprobar si está inicializado
-        public static bool IsInitialized => _initialized;
+        public static bool IsInitialized => initialized;
 
-        // True only after the server answered a ping (set by VerifyConnectionAsync).
-        // IsInitialized only means "the client object was created": the MongoDB driver connects lazily.
-        public static bool IsConnected { get; private set; }
+        // True only after the server answered a ping. IsInitialized only means "the client object was created":
+        // the MongoDB driver connects lazily.
+        public static bool IsConnected => state == ConnectionState.Connected;
 
         // ==============================================================
         // 🔸 INIT
         // ==============================================================
-        public static void Init(string connectionString, string dbName, string collectionName, string userId)
+        public static void Init(string connection, string db, string collectionToUse, string user)
         {
+            userId = user;
+
+            // Tracking starts again in every scene and round: for the same database only the user changes.
+            // A new client each time would open new connections, and a new check, for nothing.
+            if (initialized && connection == connectionString && db == dbName && collectionToUse == collectionName)
+                return;
+
             try
             {
-                UnityEngine.Debug.Log($"[LoggerService] 🟡 Intentando conectar a MongoDB en: {connectionString}");
+                var client = new MongoClient(connection);
+                database = client.GetDatabase(db);
+                collection = database.GetCollection<BsonDocument>(collectionToUse);
 
-                var client = new MongoClient(connectionString);
-                var database = client.GetDatabase(dbName);
-                _collection = database.GetCollection<BsonDocument>(collectionName);
+                connectionString = connection;
+                dbName = db;
+                collectionName = collectionToUse;
+                initialized = true;
+                state = ConnectionState.Unknown;
+                skippedEvents = 0;
 
-                _userId = userId;
-                _initialized = true;
-                IsConnected = false;
-
-                UnityEngine.Debug.Log($"[LoggerService] 🟡 Cliente creado → DB: {dbName}, Collection: {collectionName}, User: {_userId}. Verificando conexión…");
-                VerifyConnectionAsync(database);
+                // The connection string is not printed: it can hold a password
+                Debug.Log($"[LoggerService] Checking the MongoDB server (database {db}, collection {collectionToUse}).");
+                CheckConnection();
             }
             catch (Exception ex)
             {
-                _initialized = false;
-                IsConnected = false;
-                UnityEngine.Debug.LogError($"[LoggerService] ❌ Error de conexión a MongoDB: {ex.Message}");
+                initialized = false;
+                state = ConnectionState.Unknown;
+                Debug.LogError($"[LoggerService] ❌ Error de conexión a MongoDB: {ex.Message}");
             }
         }
 
         // The MongoDB client does not connect until the first operation, so creating it proves nothing.
-        // Ping the server (5 s timeout, does not block the game) and report the real result.
-        private static async void VerifyConnectionAsync(IMongoDatabase database)
+        // Ping the server (it does not block the game) and remember the answer.
+        static async void CheckConnection()
         {
+            if (checking) return;
+            checking = true;
+            lastCheck = DateTime.UtcNow;
+
+            ConnectionState before = state;
+            IMongoDatabase target = database;
+
             try
             {
-                using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5)))
+                using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(PingSeconds)))
                 {
-                    await database.RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1), cancellationToken: cts.Token);
+                    await target.RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1), cancellationToken: cts.Token);
                 }
 
-                IsConnected = true;
-                UnityEngine.Debug.Log("[LoggerService] ✅ Conexión a MongoDB verificada.");
+                state = ConnectionState.Connected;
+
+                if (before == ConnectionState.Offline)
+                    Debug.Log($"[LoggerService] MongoDB answers again. {skippedEvents} events were not saved while it was offline.");
+                else
+                    Debug.Log("[LoggerService] ✅ Conexión a MongoDB verificada.");
+
+                skippedEvents = 0;
             }
             catch (Exception ex)
             {
-                IsConnected = false;
-                UnityEngine.Debug.LogError(
-                    "[LoggerService] ❌ MongoDB NO responde (5 s). Revisa que el servidor esté en marcha y el connection string. " +
-                    $"Los eventos NO se guardarán hasta que haya conexión. ({ex.GetType().Name})");
+                state = ConnectionState.Offline;
+
+                // Said once: the following events are skipped without a word
+                if (before != ConnectionState.Offline)
+                    Debug.LogWarning($"[LoggerService] MongoDB does not answer ({ex.GetType().Name}), so events are NOT saved to the database. " +
+                                     $"The server is checked again every {RetrySeconds} s.");
+            }
+            finally
+            {
+                checking = false;
             }
         }
 
@@ -109,122 +162,143 @@ namespace VRLogger
         // 🔸 LOG EVENT
         // ==============================================================
         public static async Task LogEvent(
-        string eventType,
-        string eventName,
-        object eventValue = null,
-        object eventContext = null,
-        bool save = true)
-    {
-        // GLOBAL PAUSE BLOCK: Prevent any logging if experiment is paused
-        if (ParticipantFlowController.Instance != null && ParticipantFlowController.Instance.IsPaused)
+            string eventType,
+            string eventName,
+            object eventValue = null,
+            object eventContext = null,
+            bool save = true)
         {
-            return;
-        }
+            // GLOBAL PAUSE BLOCK: Prevent any logging if experiment is paused
+            if (ParticipantFlowController.Instance != null && ParticipantFlowController.Instance.IsPaused)
+                return;
 
-        if (!_initialized)
-        {
-            // Silently ignore or just warning if called before Init.
-            // Most likely it's just startup noise.
-            // UnityEngine.Debug.LogWarning("[LoggerService] ⚠️ LogEvent called before Init. Ignoring.");
-            return;
-        }
+            // Called before Init: most likely just startup noise
+            if (!initialized)
+                return;
 
-    if (_collection == null)
-    {
-        UnityEngine.Debug.LogError("[LoggerService] ❌ Colección nula. Revisa el nombre de la base o colección.");
-        return;
-    }
-
-    // -------------------------
-    // Construir documento BSON
-    // -------------------------
-    var logDoc = new BsonDocument
-{
-    { "timestamp", DateTime.UtcNow },
-    { "user_id", _userId },
-    { "event_type", eventType ?? "undefined" },
-    { "event_name", eventName ?? "undefined" },
-    { "save", save }
-};
-
-if (eventValue != null)
-{
-    try
-    {
-        var settings = new Newtonsoft.Json.JsonSerializerSettings
-        {
-            ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore,
-            Converters = new List<JsonConverter> { new Vector3Converter(), new QuaternionConverter() }
-        };
-        var valJson = Newtonsoft.Json.JsonConvert.SerializeObject(eventValue, settings);
-        var valBson = MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonValue>(valJson);
-        logDoc.Add("event_value", valBson);
-    }
-    catch (Exception ex)
-    {
-        UnityEngine.Debug.LogWarning($"[LoggerService] ⚠️ No se pudo serializar event_value: {ex.Message}");
-        logDoc.Add("event_value", eventValue.ToString());
-    }
-}
-else
-{
-    logDoc.Add("event_value", BsonNull.Value);
-}
-
-    // Añadir sesión y grupo automáticamente si hay UserSessionManager activo
-    if (UserSessionManager.Instance != null)
-    {
-        logDoc.Add("session_id", UserSessionManager.Instance.GetSessionId());
-        logDoc.Add("group_id", UserSessionManager.Instance.GetGroupId());
-    }
-
-    // Añadir contexto (si hay)
-    if (eventContext != null)
-    {
-        try
-        {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings
+            // The server does not answer: do not build the event, just count it and, now and then, look again
+            if (state == ConnectionState.Offline)
             {
-                ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore,
-                Converters = new List<JsonConverter> { new Vector3Converter(), new QuaternionConverter() }
+                skippedEvents++;
+                if ((DateTime.UtcNow - lastCheck).TotalSeconds >= RetrySeconds)
+                    CheckConnection();
+                return;
+            }
+
+            // -------------------------
+            // Construir documento BSON
+            // -------------------------
+            var logDoc = new BsonDocument
+            {
+                { "timestamp", DateTime.UtcNow },
+                { "user_id", userId },
+                { "event_type", eventType ?? "undefined" },
+                { "event_name", eventName ?? "undefined" },
+                { "save", save }
             };
-            var contextJson = Newtonsoft.Json.JsonConvert.SerializeObject(eventContext, settings);
-            var contextBson = MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonDocument>(contextJson);
-            logDoc.Add("event_context", contextBson);
+
+            if (eventValue != null)
+            {
+                try
+                {
+                    var settings = new JsonSerializerSettings
+                    {
+                        ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
+                        Converters = new List<JsonConverter> { new Vector3Converter(), new QuaternionConverter() }
+                    };
+                    var valJson = JsonConvert.SerializeObject(eventValue, settings);
+                    var valBson = MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonValue>(valJson);
+                    logDoc.Add("event_value", valBson);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[LoggerService] ⚠️ No se pudo serializar event_value: {ex.Message}");
+                    logDoc.Add("event_value", eventValue.ToString());
+                }
+            }
+            else
+            {
+                logDoc.Add("event_value", BsonNull.Value);
+            }
+
+            // Añadir sesión y grupo automáticamente si hay UserSessionManager activo
+            if (UserSessionManager.Instance != null)
+            {
+                logDoc.Add("session_id", UserSessionManager.Instance.GetSessionId());
+                logDoc.Add("group_id", UserSessionManager.Instance.GetGroupId());
+            }
+
+            // Añadir contexto (si hay)
+            if (eventContext != null)
+            {
+                try
+                {
+                    var settings = new JsonSerializerSettings
+                    {
+                        ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
+                        Converters = new List<JsonConverter> { new Vector3Converter(), new QuaternionConverter() }
+                    };
+                    var contextJson = JsonConvert.SerializeObject(eventContext, settings);
+                    var contextBson = MongoDB.Bson.Serialization.BsonSerializer.Deserialize<BsonDocument>(contextJson);
+                    logDoc.Add("event_context", contextBson);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[LoggerService] ⚠️ No se pudo serializar event_context: {ex.Message}");
+                }
+            }
+
+            if (VerboseLogging)
+                Debug.Log($"[LoggerService] {eventType}/{eventName} → {logDoc.ToJson()}");
+
+            // -------------------------
+            // Inserción en MongoDB
+            // -------------------------
+            if (!save)
+                return;
+
+            try
+            {
+                await collection.InsertOneAsync(logDoc);
+            }
+            catch (Exception ex)
+            {
+                // A server that does not answer or a lost connection: stop sending until a check succeeds
+                if (ex is TimeoutException || ex is MongoConnectionException)
+                {
+                    state = ConnectionState.Offline;
+                    lastCheck = DateTime.UtcNow;
+                }
+
+                ReportFailedInsert(ex);
+            }
         }
-        catch (Exception ex)
+
+        // One short line, at most every InsertWarningSeconds: a server that is down fails every queued event
+        static void ReportFailedInsert(Exception ex)
         {
-            UnityEngine.Debug.LogWarning($"[LoggerService] ⚠️ No se pudo serializar event_context: {ex.Message}");
+            DateTime now = DateTime.UtcNow;
+            if ((now - lastInsertWarning).TotalSeconds < InsertWarningSeconds)
+            {
+                hiddenInsertWarnings++;
+                return;
+            }
+
+            lastInsertWarning = now;
+            string hidden = hiddenInsertWarnings > 0 ? $" ({hiddenInsertWarnings} more like it since the last message)" : "";
+            hiddenInsertWarnings = 0;
+
+            Debug.LogWarning($"[LoggerService] An event could not be saved: {ex.GetType().Name}, {FirstPart(ex.Message)}{hidden}");
         }
-    }
 
-    // -------------------------
-    // Log de depuración
-    // -------------------------
-    UnityEngine.Debug.Log($"[LoggerService] 📨 Insertando documento en MongoDB...");
-    UnityEngine.Debug.Log($"[LoggerService] Documento JSON → {logDoc.ToJson()}");
-
-    // -------------------------
-    // Inserción en MongoDB
-    // -------------------------
-    try
-    {
-        if (save)
+        // The driver's messages are long and multi-line: the first line is enough
+        static string FirstPart(string message)
         {
-            await _collection.InsertOneAsync(logDoc);
-            UnityEngine.Debug.Log($"[LoggerService] ✅ Documento insertado correctamente en MongoDB ({eventName})");
-        }
-        else
-        {
-            UnityEngine.Debug.Log($"[LoggerService] 💾 Simulación: no se guardó (save=false)");
-        }
-    }
-    catch (Exception ex)
-    {
-        UnityEngine.Debug.LogError($"[LoggerService] ❌ Error al insertar documento: {ex.Message}");
-    }
-}
+            if (string.IsNullOrEmpty(message)) return "no message";
 
-
+            int lineEnd = message.IndexOfAny(new[] { '\r', '\n' });
+            string line = lineEnd >= 0 ? message.Substring(0, lineEnd) : message;
+            return line.Length > MessageLength ? line.Substring(0, MessageLength) + "…" : line;
+        }
     }
 }
