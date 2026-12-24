@@ -31,12 +31,10 @@ public class NavigationSessionController : MonoBehaviour
     public TMP_Text loadingMessageText;
 
     [Header("Timing")]
-    public float roundCompleteMessageSeconds = 5f;
-    public float betweenRoundsDelaySeconds = 0.5f;
+    public float roundCompleteMessageSeconds = 4f;
 
     static readonly LocalizedString LoadingMessage = new LocalizedString("Text_Contens", "Nav_LoadingSettings");
     static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");
-    static readonly LocalizedString BetweenRoundsLoading = new LocalizedString("Text_Contens", "Nav_LoadingNextRound");
     static readonly LocalizedString Round2DoneMessage = new LocalizedString("Text_Contens", "Nav_SessionDone");
     static readonly LocalizedString DesktopInstructions = new LocalizedString("PlatformGameHint", "PlatformGameHint");
     static readonly LocalizedString VrInstructions = new LocalizedString("PlatformGameHint", "NavVRControls");
@@ -93,7 +91,7 @@ public class NavigationSessionController : MonoBehaviour
         yield return null;
 
         PlayerReset.LockDesktopControls(true);
-        PlayerReset.MoveTo(mazeBuilder.StartPoint);
+        PlayerReset.MoveTo(mazeBuilder.StartPoint.position, mazeBuilder.StartFacing);
 
         yield return null;
 
@@ -148,24 +146,19 @@ public class NavigationSessionController : MonoBehaviour
 
     IEnumerator StartRound2Sequence()
     {
-        SetLoadingVisible(true, BetweenRoundsLoading.GetLocalizedString());
-
-        // Desktop: freeze look/move before teleport so the player cannot rotate while we snap position & facing.
+        // Nothing has to load: round 2 is the same maze, so the player is simply taken back to the start.
+        // Desktop: freeze look/move before the teleport so the player cannot rotate while we snap position & facing.
         PlayerReset.LockDesktopControls(true);
 
         DeactivateAll(guideModeRoots);
 
         // Back to the maze entry, so round 2 starts there and not inside the goal.
-        PlayerReset.MoveTo(mazeBuilder.StartPoint);
+        PlayerReset.MoveTo(mazeBuilder.StartPoint.position, mazeBuilder.StartFacing);
 
         yield return null;
 
-        yield return new WaitForSecondsRealtime(betweenRoundsDelaySeconds);
-
-        // Restore desktop controls after facing is set, then remove the loading screen.
+        // Restore desktop controls after facing is set
         PlayerReset.LockDesktopControls(false);
-
-        SetLoadingVisible(false, null);
 
         currentRound = 2;
         gameManager.BeginRoundTimer();

@@ -3,8 +3,8 @@ using UnityEngine;
 
 public static class PlayerReset
 {
-    /// <summary>Puts the Player rig at the destination, facing the way the destination faces.</summary>
-    public static void MoveTo(Transform destination)
+    /// <summary>Puts the Player rig at this position, looking in this direction (the height is ignored).</summary>
+    public static void MoveTo(Vector3 position, Vector3 facing)
     {
         var player = GameObject.FindGameObjectWithTag("Player");
 
@@ -15,13 +15,13 @@ public static class PlayerReset
         var origin = player.GetComponent<XROrigin>();
         if (origin != null)
         {
-            origin.transform.position = destination.position;
-            origin.MatchOriginUpCameraForward(Vector3.up, destination.forward);
+            origin.transform.position = position;
+            origin.MatchOriginUpCameraForward(Vector3.up, facing);
         }
         else
         {
-            player.transform.position = destination.position;
-            player.GetComponent<DesktopFirstPersonController>().SnapFacingToWorldDirection(destination.forward);
+            player.transform.position = position;
+            player.GetComponent<DesktopFirstPersonController>().SnapFacingToWorldDirection(facing);
         }
 
         body.enabled = true;

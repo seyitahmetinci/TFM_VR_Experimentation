@@ -57,6 +57,8 @@ public class MazeBuilder : MonoBehaviour
     [Tooltip("Height of the letters in metres.")]
     [SerializeField, Min(0.02f)] float instructionsTextHeight = 0.07f;
     [SerializeField, Min(0.02f)] float messageTextHeight = 0.075f;
+    [Tooltip("The player starts every round looking at the instructions plaque. Switch off to start looking along the path.")]
+    [SerializeField] bool lookAtInstructions = true;
 
     const string MazeExitTag = "MazeExit";
     const float FloorThickness = 0.2f;
@@ -75,6 +77,9 @@ public class MazeBuilder : MonoBehaviour
     /// <summary>The middle of every cell on the solution path, from the start to the exit, in world space on the floor.</summary>
     public IReadOnlyList<Vector3> RouteCentres => routeCentres;
 
+    /// <summary>The direction the player looks in at the start of a round (world space, flat): at the instructions plaque, or along the path.</summary>
+    public Vector3 StartFacing { get; private set; }
+
     /// <summary>The plaque with the instructions, on a wall of the first cell. Null if the maze has no plaque prefab.</summary>
     public WallPlaque StartPlaque { get; private set; }
 
@@ -92,10 +97,19 @@ public class MazeBuilder : MonoBehaviour
         List<MazeLamp> lamps = MazeLampPlacer.Place(layout, geometry, lighting, scenes);
         var bakedLight = new MazeLighting(geometry, lamps, lighting);
 
+        // The plaques are placed now, because the player at the start may look at the first one
+        MazePlaqueSpot? startPlaque = null;
+        MazePlaqueSpot? exitPlaque = null;
+        if (plaquePrefab != null)
+        {
+            startPlaque = MazePlaquePlacer.PlaceAtStart(layout, geometry, lamps, scenes, instructionsPlaqueSize.x);
+            exitPlaque = MazePlaquePlacer.PlaceAtExit(layout, geometry, lamps, scenes, messagePlaqueSize.x);
+        }
+
         BuildSurfaces(bakedLight);
         BuildLandmarks(scenes, bakedLight);
         BuildColliders();
-        BuildStart(layout);
+        BuildStart(layout, startPlaque);
         BuildExit(layout);
         BuildRoute(layout);
         BuildDecisionZones(layout);
@@ -103,7 +117,7 @@ public class MazeBuilder : MonoBehaviour
         BakeNavMesh();
         BuildLamps(lamps);
         BuildExitMarker(layout);
-        BuildPlaques(layout, lamps, scenes);
+        BuildPlaques(startPlaque, exitPlaque);
     }
 
     /// <summary>The walls, floor and ceiling you see: one mesh with the light of the lamps baked into it. It has no collider.</summary>
@@ -201,7 +215,7 @@ public class MazeBuilder : MonoBehaviour
         box.AddComponent<BoxCollider>().size = size;
     }
 
-    void BuildStart(MazeLayout layout)
+    void BuildStart(MazeLayout layout, MazePlaqueSpot? startPlaque)
     {
         StartPoint = new GameObject("StartPoint").transform;
         StartPoint.SetParent(root, false);
@@ -209,6 +223,19 @@ public class MazeBuilder : MonoBehaviour
 
         Vector3 towardsFirstStep = geometry.CellCenter(layout.SolutionPath[1]) - geometry.CellCenter(layout.Start);
         StartPoint.localRotation = Quaternion.LookRotation(towardsFirstStep);
+
+        // The player looks at the instructions first, so nobody misses them. The start point itself keeps facing the
+        // path: the guide agent is placed one step ahead of it.
+        Vector3 look = towardsFirstStep;
+        if (lookAtInstructions && startPlaque.HasValue)
+        {
+            Vector3 towardsPlaque = startPlaque.Value.position - geometry.CellCenter(layout.Start);
+            towardsPlaque.y = 0f;
+            if (towardsPlaque.sqrMagnitude > 0.01f)
+                look = towardsPlaque;
+        }
+
+        StartFacing = root.TransformDirection(look.normalized);
     }
 
     void BuildExit(MazeLayout layout)
@@ -340,16 +367,11 @@ public class MazeBuilder : MonoBehaviour
     }
 
     /// <summary>The two plaques: the instructions at the start and the message at the exit. They are made after the lamps, so they can keep clear of them.</summary>
-    void BuildPlaques(MazeLayout layout, List<MazeLamp> lamps, List<MazeLandmark> scenes)
+    void BuildPlaques(MazePlaqueSpot? start, MazePlaqueSpot? exit)
     {
-        if (plaquePrefab == null)
-            return;
-
-        MazePlaqueSpot? start = MazePlaquePlacer.PlaceAtStart(layout, geometry, lamps, scenes, instructionsPlaqueSize.x);
         if (start.HasValue)
             StartPlaque = CreatePlaque("Start plaque", start.Value, instructionsPlaqueSize, instructionsTextHeight);
 
-        MazePlaqueSpot? exit = MazePlaquePlacer.PlaceAtExit(layout, geometry, lamps, scenes, messagePlaqueSize.x);
         if (exit.HasValue)
         {
             ExitPlaque = CreatePlaque("Exit plaque", exit.Value, messagePlaqueSize, messageTextHeight);
