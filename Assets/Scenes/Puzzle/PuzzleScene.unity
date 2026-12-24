@@ -15495,8 +15495,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee2582f7788f4a46a6adfb88c36062c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textoTiempo: {fileID: 605415177}
-  textoSombreros: {fileID: 1764694296}
+  timeText: {fileID: 605415177}
+  hatsText: {fileID: 1764694296}
 --- !u!4 &1500860543
 Transform:
   m_ObjectHideFlags: 0
@@ -15524,7 +15524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6789012345678901234ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rutaCustomLogs: Assets/Logs/3-PuzzleSceneLogs
+  customLogsPath: Assets/Logs/3-PuzzleSceneLogs
 --- !u!1001 &1501058786
 PrefabInstance:
   m_ObjectHideFlags: 0

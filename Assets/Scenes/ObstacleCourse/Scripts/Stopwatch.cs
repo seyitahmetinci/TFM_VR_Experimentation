@@ -6,42 +6,42 @@ using TMPro;
 /// </summary>
 public class Stopwatch : MonoBehaviour
 {
-    public TextMeshProUGUI textoTiempo;
-    private float tiempo;
+    public TextMeshProUGUI timeText;
+    private float elapsedSeconds;
     private int shownSeconds = -1;
-    private bool contando = true;
+    private bool isCounting = true;
 
     void Update()
     {
-        if (!contando) return;
+        if (!isCounting) return;
 
-        tiempo += Time.deltaTime;
+        elapsedSeconds += Time.deltaTime;
 
         // The text only changes once per second, so it is only rewritten then
-        int totalSeconds = Mathf.FloorToInt(tiempo);
+        int totalSeconds = Mathf.FloorToInt(elapsedSeconds);
         if (totalSeconds == shownSeconds) return;
 
         shownSeconds = totalSeconds;
-        textoTiempo.text = $"{totalSeconds / 60:00}:{totalSeconds % 60:00}";
+        timeText.text = $"{totalSeconds / 60:00}:{totalSeconds % 60:00}";
     }
 
-    public void DetenerCronometro()
+    public void Stop()
     {
-        contando = false;
+        isCounting = false;
 
         // Write the end of the course to the log
         if (ObstacleCourseLogger.Instance != null)
         {
-            ObstacleCourseLogger.Instance.LogCompletarCurso(tiempo);
+            ObstacleCourseLogger.Instance.LogCourseCompleted(elapsedSeconds);
         }
 
         // Save the results in SceneTracker (for the Game Over screen)
         if (SceneTracker.Instance != null && ObstacleCourseLogger.Instance != null)
         {
             // Success rate: the one attempt that reached the end, out of all attempts (falls + that one)
-            int totalIntentos = ObstacleCourseLogger.Instance.numeroReiniciosPorCaida + 1;
-            float successRate = (1.0f / totalIntentos) * 100;
-            SceneTracker.Instance.SetObstacleCourseResults(tiempo, successRate);
+            int totalAttempts = ObstacleCourseLogger.Instance.fallResetCount + 1;
+            float successRate = (1.0f / totalAttempts) * 100;
+            SceneTracker.Instance.SetObstacleCourseResults(elapsedSeconds, successRate);
         }
     }
 }

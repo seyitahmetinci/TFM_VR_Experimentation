@@ -9,9 +9,9 @@ public class ObstacleCourseLogger : MonoBehaviour
     // The Obstacle Course folder inside the log folder
     public const string LogSubfolder = "2-PlatformSceneLogs";
 
-    private float tiempoInicio;
-    private int numeroIntentos = 0;
-    public int numeroReiniciosPorCaida = 0;
+    private float startTime;
+    private int attemptCount = 0;
+    public int fallResetCount = 0;
 
     // Unity calls OnApplicationFocus/OnApplicationPause before Start(). Only write once the file of this run exists.
     private bool logReady = false;
@@ -26,12 +26,12 @@ public class ObstacleCourseLogger : MonoBehaviour
 
     void Start()
     {
-        CrearArchivoLog();
-        LogInicioJuego();
+        CreateLogFile();
+        LogGameStart();
         ObstacleCourseRunRecord.Write();
     }
 
-    public void CrearArchivoLog()
+    public void CreateLogFile()
     {
         string folder = LogFolder.Get(LogSubfolder);
         DateTime now = DateTime.Now;
@@ -57,37 +57,37 @@ public class ObstacleCourseLogger : MonoBehaviour
         }
     }
 
-    public void LogInicioJuego()
+    public void LogGameStart()
     {
-        tiempoInicio = Time.time;
-        numeroIntentos++;
+        startTime = Time.time;
+        attemptCount++;
         
-        string logEntry = $"[{DateTime.Now:HH:mm:ss}] GAME START - Attempt #{numeroIntentos}\n";
+        string logEntry = $"[{DateTime.Now:HH:mm:ss}] GAME START - Attempt #{attemptCount}\n";
         AppendToLog(logEntry);
     }
 
-    public void LogCaidaYReinicio(Vector3 posicionCaida)
+    public void LogFallAndRestart(Vector3 fallPosition)
     {
-        numeroReiniciosPorCaida++;
-        float tiempoTranscurrido = Time.time - tiempoInicio;
+        fallResetCount++;
+        float timeBeforeFall = Time.time - startTime;
         
-        string logEntry = $"[{DateTime.Now:HH:mm:ss}] PLAYER FELL - Reset #{numeroReiniciosPorCaida}\n";
-        logEntry += $"  - Fall position: {posicionCaida}\n";
-        logEntry += $"  - Time before fall: {tiempoTranscurrido:F2} seconds\n";
+        string logEntry = $"[{DateTime.Now:HH:mm:ss}] PLAYER FELL - Reset #{fallResetCount}\n";
+        logEntry += $"  - Fall position: {fallPosition}\n";
+        logEntry += $"  - Time before fall: {timeBeforeFall:F2} seconds\n";
         logEntry += $"  - Returned to start\n\n";
         
         AppendToLog(logEntry);
     }
 
-    public void LogCompletarCurso(float tiempoFinal)
+    public void LogCourseCompleted(float finalTime)
     {
-        int totalIntentos = numeroReiniciosPorCaida + 1; // Las caídas + el intento exitoso
-        float successRate = (1.0f / totalIntentos) * 100;
+        int totalAttempts = fallResetCount + 1; // Las caídas + el intento exitoso
+        float successRate = (1.0f / totalAttempts) * 100;
         
         string logEntry = $"[{DateTime.Now:HH:mm:ss}] COURSE COMPLETED!\n";
-        logEntry += $"  - Final time: {tiempoFinal:F2} seconds\n";
-        logEntry += $"  - Total attempts: {totalIntentos}\n";
-        logEntry += $"  - Total falls: {numeroReiniciosPorCaida}\n";
+        logEntry += $"  - Final time: {finalTime:F2} seconds\n";
+        logEntry += $"  - Total attempts: {totalAttempts}\n";
+        logEntry += $"  - Total falls: {fallResetCount}\n";
         logEntry += $"  - Success rate: {successRate:F1}%\n";
         logEntry += "=====================================\n\n";
         

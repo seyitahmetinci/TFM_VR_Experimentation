@@ -27,7 +27,7 @@ public class EndGameTeleport : MonoBehaviour
             Stopwatch stopwatch = FindFirstObjectByType<Stopwatch>();
             if (stopwatch != null)
             {
-                stopwatch.DetenerCronometro();
+                stopwatch.Stop();
             }
 
             if (!string.IsNullOrEmpty(sceneToLoad))

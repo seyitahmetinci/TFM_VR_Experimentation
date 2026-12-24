@@ -23,7 +23,7 @@ public class ReturnToStart : MonoBehaviour
 
         // Logged before the move, so the log keeps the place where the player fell
         if (ObstacleCourseLogger.Instance != null)
-            ObstacleCourseLogger.Instance.LogCaidaYReinicio(other.transform.position);
+            ObstacleCourseLogger.Instance.LogFallAndRestart(other.transform.position);
 
         other.transform.SetPositionAndRotation(respawnPoint.position, respawnPoint.rotation);
 

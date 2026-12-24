@@ -134,7 +134,7 @@ public class HatStandTrigger : MonoBehaviour
         if (rules.Remove(HatNames.Clean(hatRoot.name)))
         {
             Debug.Log($"[Stand {name}] Correct hat REMOVED.");
-            PuzzleLogsManager.Instance?.RegistrarRemoverSombrero(HatNames.Clean(hatRoot.name), correctHatName);
+            PuzzleLogsManager.Instance?.LogHatRemoved(HatNames.Clean(hatRoot.name), correctHatName);
         }
         currentOccupant = null;
         HatRemoved?.Invoke(hatRoot);
@@ -217,10 +217,10 @@ public class HatStandTrigger : MonoBehaviour
         switch (result)
         {
             case PlacementResult.Correct:
-                PuzzleLogsManager.Instance?.RegistrarColocacionCorrecta(incoming, correctHatName);
+                PuzzleLogsManager.Instance?.LogCorrectPlacement(incoming, correctHatName);
                 break;
             case PlacementResult.Wrong:
-                PuzzleLogsManager.Instance?.RegistrarColocacionIncorrecta(incoming, correctHatName);
+                PuzzleLogsManager.Instance?.LogWrongPlacement(incoming, correctHatName);
                 break;
             case PlacementResult.Ignored:
             default:

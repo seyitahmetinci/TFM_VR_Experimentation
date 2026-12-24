@@ -4,10 +4,10 @@ using TMPro;
 
 public class StopwatchScore : MonoBehaviour
 {
-    public TextMeshProUGUI textoTiempo;
-    public TextMeshProUGUI textoSombreros; // NUEVO: texto para sombreros correctos
+    public TextMeshProUGUI timeText;
+    public TextMeshProUGUI hatsText; // NUEVO: texto para sombreros correctos
 
-    private float tiempo;
+    private float elapsedSeconds;
 
     public static StopwatchScore Instance; // Singleton para acceso desde otros scripts
 
@@ -21,19 +21,19 @@ public class StopwatchScore : MonoBehaviour
 
     void Update()
     {
-        tiempo += Time.deltaTime;
-        int minutos = Mathf.FloorToInt(tiempo / 60F);
-        int segundos = Mathf.FloorToInt(tiempo % 60F);
-        textoTiempo.text = string.Format("{0:00}:{1:00}", minutos, segundos);
+        elapsedSeconds += Time.deltaTime;
+        int minutes = Mathf.FloorToInt(elapsedSeconds / 60F);
+        int seconds = Mathf.FloorToInt(elapsedSeconds % 60F);
+        timeText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 
-    public void ActualizarSombreros(int cantidad)
+    public void ShowCorrectHats(int count)
     {
-        if (textoSombreros != null)
+        if (hatsText != null)
         {
-            textoSombreros.text = $"{cantidad}/5";
+            hatsText.text = $"{count}/5";
         }
 
-        HatsChanged?.Invoke(cantidad);
+        HatsChanged?.Invoke(count);
     }
 }

@@ -93,7 +93,7 @@ public class CheckHatsOnTouch : MonoBehaviour
         // Update marker on the board
         if (StopwatchScore.Instance != null)
         {
-            StopwatchScore.Instance.ActualizarSombreros(correctHats);
+            StopwatchScore.Instance.ShowCorrectHats(correctHats);
         }
 
         Debug.Log($"Correct hats: {correctHats}/{totalHats}");
@@ -108,18 +108,18 @@ public class CheckHatsOnTouch : MonoBehaviour
             // Log puzzle completion
             if (PuzzleLogsManager.Instance != null)
             {
-                PuzzleLogsManager.Instance.RegistrarCompletarPuzzle();
+                PuzzleLogsManager.Instance.LogPuzzleCompleted();
             }
 
             // Save results in SceneTracker
             if (SceneTracker.Instance != null && PuzzleLogsManager.Instance != null)
             {
-                int totalIntentos, totalAciertos, totalErrores;
-                float tiempoTotal;
-                PuzzleLogsManager.Instance.ObtenerEstadisticas(
-                    out totalIntentos, out totalAciertos, out totalErrores, out tiempoTotal);
+                int totalAttempts, totalCorrect, totalMistakes;
+                float totalTime;
+                PuzzleLogsManager.Instance.GetStatistics(
+                    out totalAttempts, out totalCorrect, out totalMistakes, out totalTime);
 
-                SceneTracker.Instance.SetPuzzleResults(tiempoTotal, CheckRules.AccuracyPercent(totalIntentos, totalAciertos));
+                SceneTracker.Instance.SetPuzzleResults(totalTime, CheckRules.AccuracyPercent(totalAttempts, totalCorrect));
             }
 
             CheckPassed?.Invoke();

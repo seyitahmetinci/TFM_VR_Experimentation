@@ -53,9 +53,9 @@ public class ShowClueOnGrab : MonoBehaviour
         // logs (optional)
         if (PuzzleLogsManager.Instance != null)
         {
-            PuzzleLogsManager.Instance.RegistrarAgarreSombrero(gameObject.name);
+            PuzzleLogsManager.Instance.LogHatGrabbed(gameObject.name);
             if (clueToShow != null)
-                PuzzleLogsManager.Instance.RegistrarMostrarPista(gameObject.name);
+                PuzzleLogsManager.Instance.LogClueShown(gameObject.name);
         }
     }
 
@@ -65,7 +65,7 @@ public class ShowClueOnGrab : MonoBehaviour
             clueToShow.SetActive(false);
 
         if (PuzzleLogsManager.Instance != null)
-            PuzzleLogsManager.Instance.RegistrarSueltaSombrero(gameObject.name);
+            PuzzleLogsManager.Instance.LogHatReleased(gameObject.name);
     }
 
     private void HideAllClues()

@@ -15,7 +15,7 @@ public class PuzzleLogsManager : MonoBehaviour
 
     [Header("Configuración de Logs")]
     [Tooltip("Carpeta de los logs, p. ej. Assets/Logs/3-PuzzleSceneLogs. Ver LogFolder.")]
-    public string rutaCustomLogs = "";
+    public string customLogsPath = "";
 
     private string path;
     private PuzzleLogger logger;
@@ -51,83 +51,83 @@ public class PuzzleLogsManager : MonoBehaviour
         logger.GameStarted(DateTime.Now, Time.time);
     }
 
-    public void RegistrarAgarreSombrero(string nombreSombrero)
+    public void LogHatGrabbed(string hatName)
     {
-        if (string.IsNullOrEmpty(nombreSombrero))
+        if (string.IsNullOrEmpty(hatName))
         {
             Debug.LogWarning($"PuzzleLogsManager: Intento de registrar agarre con sombrero vacío.");
             return;
         }
 
-        logger?.HatGrabbed(nombreSombrero, Time.time);
+        logger?.HatGrabbed(hatName, Time.time);
     }
 
-    public void RegistrarSueltaSombrero(string nombreSombrero)
+    public void LogHatReleased(string hatName)
     {
-        if (string.IsNullOrEmpty(nombreSombrero))
+        if (string.IsNullOrEmpty(hatName))
         {
             Debug.LogWarning($"PuzzleLogsManager: Intento de registrar suelta con sombrero vacío.");
             return;
         }
 
-        logger?.HatReleased(nombreSombrero, Time.time);
+        logger?.HatReleased(hatName, Time.time);
     }
 
-    public void RegistrarMostrarPista(string nombreSombrero)
+    public void LogClueShown(string hatName)
     {
-        if (string.IsNullOrEmpty(nombreSombrero))
+        if (string.IsNullOrEmpty(hatName))
         {
             Debug.LogWarning($"PuzzleLogsManager: Intento de registrar pista con sombrero vacío.");
             return;
         }
 
-        logger?.ClueShown(nombreSombrero, Time.time);
+        logger?.ClueShown(hatName, Time.time);
     }
 
-    public void RegistrarColocacionCorrecta(string nombreSombrero, string nombreStand)
+    public void LogCorrectPlacement(string hatName, string standName)
     {
-        if (string.IsNullOrEmpty(nombreSombrero) || string.IsNullOrEmpty(nombreStand))
+        if (string.IsNullOrEmpty(hatName) || string.IsNullOrEmpty(standName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar colocación correcta con parámetros vacíos. Sombrero: '{nombreSombrero}', Stand: '{nombreStand}'");
+            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar colocación correcta con parámetros vacíos. Sombrero: '{hatName}', Stand: '{standName}'");
             return;
         }
 
-        logger?.HatPlacedCorrectly(nombreSombrero, nombreStand, Time.time);
+        logger?.HatPlacedCorrectly(hatName, standName, Time.time);
     }
 
-    public void RegistrarColocacionIncorrecta(string nombreSombrero, string nombreStand)
+    public void LogWrongPlacement(string hatName, string standName)
     {
-        if (string.IsNullOrEmpty(nombreSombrero) || string.IsNullOrEmpty(nombreStand))
+        if (string.IsNullOrEmpty(hatName) || string.IsNullOrEmpty(standName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar colocación incorrecta con parámetros vacíos. Sombrero: '{nombreSombrero}', Stand: '{nombreStand}'");
+            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar colocación incorrecta con parámetros vacíos. Sombrero: '{hatName}', Stand: '{standName}'");
             return;
         }
 
-        logger?.HatPlacedWrongly(nombreSombrero, nombreStand, Time.time);
+        logger?.HatPlacedWrongly(hatName, standName, Time.time);
     }
 
-    public void RegistrarRemoverSombrero(string nombreSombrero, string nombreStand)
+    public void LogHatRemoved(string hatName, string standName)
     {
-        if (string.IsNullOrEmpty(nombreSombrero) || string.IsNullOrEmpty(nombreStand))
+        if (string.IsNullOrEmpty(hatName) || string.IsNullOrEmpty(standName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar remoción con parámetros vacíos. Sombrero: '{nombreSombrero}', Stand: '{nombreStand}'");
+            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar remoción con parámetros vacíos. Sombrero: '{hatName}', Stand: '{standName}'");
             return;
         }
 
-        logger?.HatRemoved(nombreSombrero, nombreStand, Time.time);
+        logger?.HatRemoved(hatName, standName, Time.time);
     }
 
-    public void RegistrarCompletarPuzzle()
+    public void LogPuzzleCompleted()
     {
         logger?.PuzzleCompleted(DateTime.Now, Time.time);
     }
 
-    public void ObtenerEstadisticas(out int totalIntentos, out int totalAciertos, out int totalErrores, out float tiempoTotal)
+    public void GetStatistics(out int totalAttempts, out int totalCorrect, out int totalMistakes, out float totalTime)
     {
-        totalIntentos = logger != null ? logger.TotalAttempts : 0;
-        totalAciertos = logger != null ? logger.CorrectCount : 0;
-        totalErrores = logger != null ? logger.ErrorCount : 0;
-        tiempoTotal = Time.time - gameStartedAt;
+        totalAttempts = logger != null ? logger.TotalAttempts : 0;
+        totalCorrect = logger != null ? logger.CorrectCount : 0;
+        totalMistakes = logger != null ? logger.ErrorCount : 0;
+        totalTime = Time.time - gameStartedAt;
     }
 
     // The function the logger writes its lines with
@@ -146,7 +146,7 @@ public class PuzzleLogsManager : MonoBehaviour
 
     private void CreateLogFile()
     {
-        string folder = LogFolder.Get(rutaCustomLogs);
+        string folder = LogFolder.Get(customLogsPath);
         path = Path.Combine(folder, RunLogFile.NameFor("Puzzle", DateTime.Now));
 
         Debug.Log("Puzzle log file path: " + path);
