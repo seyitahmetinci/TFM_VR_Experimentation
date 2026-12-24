@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Roadline guide: draws the way from the start to the exit as a smooth line just above the floor, with arrows that
-/// slide along it towards the exit (so the direction is clear without any text).
+/// slide along it towards the exit (so the direction is clear without any text). The arrows are made by <see cref="RoadlineArrows"/>.
 /// The line follows the middle of the cells of the solution path with rounded corners. Without a maze it follows the
 /// corners of the NavMesh path instead.
 /// </summary>
@@ -19,14 +19,14 @@ public class FloorPathRenderer : MonoBehaviour
     [SerializeField, Range(4, 20)] int pointsPerCorner = 12;
 
     [Header("Moving arrows")]
-    [Tooltip("A second, wider line on top of this one. Its material shows one arrow (with a fading trail) per texture tile.")]
-    [SerializeField] LineRenderer arrowLine;
+    [Tooltip("A see-through material whose texture is a plain ramp: the arrows use the horizontal texture coordinate as their strength.")]
+    [SerializeField] Material arrowMaterial;
     [SerializeField, Range(0.5f, 6f)] float arrowSpeed = 2.5f;
-    [Tooltip("Metres between two arrows. It must be the length of one tile of the arrow texture.")]
+    [Tooltip("Metres between two groups of arrows.")]
     [SerializeField, Range(1f, 8f)] float arrowSpacing = 3f;
     [SerializeField] float arrowLift = 0.01f;
 
-    Material arrowMaterial;
+    RoadlineArrows arrows;
 
     void Start()
     {
@@ -38,31 +38,23 @@ public class FloorPathRenderer : MonoBehaviour
         for (int i = 0; i < points.Count; i++)
             points[i] = new Vector3(points[i].x, heightOffset, points[i].z);
 
-        SetLine(GetComponent<LineRenderer>(), points, 0f);
+        SetLine(GetComponent<LineRenderer>(), points);
 
-        if (arrowLine == null)
-            return;
-
-        SetLine(arrowLine, points, arrowLift);
-        arrowMaterial = arrowLine.material; // our own copy, so the offset of the asset is never changed
-        arrowMaterial.mainTextureScale = new Vector2(1f / arrowSpacing, 1f);
+        if (arrowMaterial != null)
+            arrows = new RoadlineArrows(transform, arrowMaterial, points, arrowSpacing, arrowLift);
     }
 
     void Update()
     {
-        if (arrowMaterial == null)
-            return;
-
-        // The texture moves backwards, so the arrows move forwards: towards the exit
-        float offset = -Time.time * arrowSpeed / arrowSpacing;
-        arrowMaterial.mainTextureOffset = new Vector2(offset - Mathf.Floor(offset), 0f);
+        // The arrows move forwards: towards the exit
+        arrows?.Update(Time.time, arrowSpeed);
     }
 
-    static void SetLine(LineRenderer line, List<Vector3> points, float lift)
+    static void SetLine(LineRenderer line, List<Vector3> points)
     {
         line.positionCount = points.Count;
         for (int i = 0; i < points.Count; i++)
-            line.SetPosition(i, points[i] + Vector3.up * lift);
+            line.SetPosition(i, points[i]);
     }
 
     List<Vector3> BuildPoints()
