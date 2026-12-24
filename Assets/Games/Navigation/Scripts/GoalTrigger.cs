@@ -5,8 +5,19 @@ using UnityEngine;
 /// </summary>
 public class GoalTrigger : MonoBehaviour
 {
-    // Stay (not Enter), so a player who is still inside the volume when round 2 starts is counted as well
+    // The round ends the moment the player steps into the exit, not after standing in it
+    void OnTriggerEnter(Collider other)
+    {
+        ReportIfPlayer(other);
+    }
+
+    // Backup for a player who is already inside the volume when the controller starts waiting for the goal
     void OnTriggerStay(Collider other)
+    {
+        ReportIfPlayer(other);
+    }
+
+    static void ReportIfPlayer(Collider other)
     {
         if (other.CompareTag("Player"))
             NavigationSessionController.Instance.NotifyGoalReached();
