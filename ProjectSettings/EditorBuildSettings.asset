@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/ObstacleCourse/ObstacleCourseScene.unity
     guid: 4f2d46845f081f541b3de8f6d0d5a935
   - enabled: 1
-    path: Assets/Scenes/Puzzle/Scenes/PuzzleScene.unity
+    path: Assets/Scenes/Puzzle/PuzzleScene.unity
     guid: 02a6ed3335870e4428eaa0473ba61dfb
   - enabled: 1
     path: Assets/Scenes/GameOver/GameOverScene.unity
