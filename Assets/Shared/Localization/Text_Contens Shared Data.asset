@@ -147,10 +147,6 @@ MonoBehaviour:
     m_Key: Nav_RoundDone
     m_Metadata:
       m_Items: []
-  - m_Id: 205170479000686597
-    m_Key: Nav_LoadingNextRound
-    m_Metadata:
-      m_Items: []
   - m_Id: 205170479000686598
     m_Key: Nav_SessionDone
     m_Metadata:

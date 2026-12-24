@@ -157,10 +157,6 @@ MonoBehaviour:
     m_Localized: "Has llegado al destino.\nLa siguiente ronda empieza pronto\u2026"
     m_Metadata:
       m_Items: []
-  - m_Id: 205170479000686597
-    m_Localized: "Cargando la siguiente ronda\u2026"
-    m_Metadata:
-      m_Items: []
   - m_Id: 205170479000686598
     m_Localized: "Has llegado al destino.\nSesi\xF3n completada."
     m_Metadata:
