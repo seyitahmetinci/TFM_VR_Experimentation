@@ -12,7 +12,7 @@ public class FloorPathRenderer : MonoBehaviour
 {
     public NavigationPathManager pathManager;
     [SerializeField] MazeBuilder mazeBuilder;
-    public float heightOffset = 1.05f;
+    [SerializeField] private float heightOffset = 1.05f;
 
     [Header("Smooth curve")]
     [SerializeField, Range(0.5f, 2f)] float cornerRadius = 1.6f;

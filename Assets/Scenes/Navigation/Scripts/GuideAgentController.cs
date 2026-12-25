@@ -8,8 +8,8 @@ public class GuideAgentController : MonoBehaviour
 
     [Header("Behavior Settings")]
     public float maxDistance = 3f;
-    public float rotationSpeed = 2f;
-    public float turnThreshold = 10f;
+    [SerializeField] private float rotationSpeed = 2f;
+    [SerializeField] private float turnThreshold = 10f;
 
     Transform player;
     NavMeshAgent agent;

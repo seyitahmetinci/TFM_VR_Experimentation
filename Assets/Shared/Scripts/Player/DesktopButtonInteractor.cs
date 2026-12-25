@@ -7,8 +7,8 @@ public class DesktopButtonInteractor : MonoBehaviour
     public Camera playerCamera;
 
     [Header("Settings")]
-    public float interactDistance = 4f;
-    public Key pressKey = Key.E;
+    [SerializeField] private float interactDistance = 4f;
+    [SerializeField] private Key pressKey = Key.E;
 
     void Awake()
     {

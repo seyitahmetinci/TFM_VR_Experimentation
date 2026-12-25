@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ClientSpectatorManager : MonoBehaviour
 {
-    public GameObject spectatorCameraPrefab;
+    [SerializeField] private GameObject spectatorCameraPrefab;
 
     void Start()
     {

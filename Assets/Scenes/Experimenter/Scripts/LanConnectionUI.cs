@@ -8,16 +8,16 @@ using UnityEngine.SceneManagement;
 public class LanConnectionUI : MonoBehaviour
 {
     [Header("Connection UI")]
-    public TMP_InputField connectionInputField;
-    public Button connectButton;
-    public Button disconnectButton;
+    [SerializeField] private TMP_InputField connectionInputField;
+    [SerializeField] private Button connectButton;
+    [SerializeField] private Button disconnectButton;
     public TMP_Text statusText;
-    public Toggle useRelayToggle;
+    [SerializeField] private Toggle useRelayToggle;
 
     [Header("Session Panel")]
-    public TMP_Text participantText;
-    public TMP_Text sceneNameText;
-    public TMP_Text gameModeText;
+    [SerializeField] private TMP_Text participantText;
+    [SerializeField] private TMP_Text sceneNameText;
+    [SerializeField] private TMP_Text gameModeText;
 
     UnityTransport transport;
 

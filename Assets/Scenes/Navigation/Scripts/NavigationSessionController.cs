@@ -20,18 +20,18 @@ public class NavigationSessionController : MonoBehaviour
     [SerializeField] int replaySeed;
 
     [Header("Guide modes matching lobby: 0 Roadline, 1 Agent, 2 Verbal")]
-    public GameObject[] guideModeRoots = new GameObject[3];
+    [SerializeField] private GameObject[] guideModeRoots = new GameObject[3];
 
     [Header("Core")]
     public NavigationPathManager pathManager;
-    public NavigationGameManager gameManager;
+    [SerializeField] private NavigationGameManager gameManager;
 
     [Header("Loading screen")]
-    public GameObject loadingCanvasRoot;
-    public TMP_Text loadingMessageText;
+    [SerializeField] private GameObject loadingCanvasRoot;
+    [SerializeField] private TMP_Text loadingMessageText;
 
     [Header("Timing")]
-    public float roundCompleteMessageSeconds = 2f;
+    [SerializeField] private float roundCompleteMessageSeconds = 2f;
 
     static readonly LocalizedString LoadingMessage = new LocalizedString("Text_Contens", "Nav_LoadingSettings");
     static readonly LocalizedString Round1DoneMessage = new LocalizedString("Text_Contens", "Nav_RoundDone");

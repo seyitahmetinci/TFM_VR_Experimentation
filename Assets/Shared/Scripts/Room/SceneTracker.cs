@@ -16,8 +16,8 @@ public class SceneTracker : MonoBehaviour
     [Header("Navigation scene (two rounds)")]
     public float navigationRound1Seconds = 0f;
     public float navigationRound2Seconds = 0f;
-    public int navigationGuideModeIndex = -1;
-    public int navigationMazeSeed = -1;
+    [SerializeField] private int navigationGuideModeIndex = -1;
+    [SerializeField] private int navigationMazeSeed = -1;
 
     void Awake()
     {

@@ -8,9 +8,9 @@ public class HideWhileClueShown : MonoBehaviour
     [Tooltip("The object whose children are the clue panels (the same one ShowClueOnGrab hides and shows)")]
     public Transform cluesParent;
     [Tooltip("The parts of the plaque to fade out (each needs a CanvasGroup)")]
-    public CanvasGroup[] plaqueParts;
+    [SerializeField] private CanvasGroup[] plaqueParts;
     [Tooltip("How fast the plaque fades, in full fades per second")]
-    public float fadeSpeed = 6f;
+    [SerializeField] private float fadeSpeed = 6f;
 
     void Update()
     {

@@ -10,7 +10,7 @@ public class ControlsHint : MonoBehaviour
     [Tooltip("The text that shows the hint")]
     public LocalizeStringEvent text;
     [Tooltip("The object that is active only in the long-distance variant (the same one the rig installer uses)")]
-    public GameObject longDistanceObject;
+    [SerializeField] private GameObject longDistanceObject;
     public string table = "HintPuzzle";
 
     public const string DesktopShort = "ControlsDesktopShort";

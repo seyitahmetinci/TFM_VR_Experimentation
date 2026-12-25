@@ -9,22 +9,22 @@ public class VerbalInstructionGenerator : MonoBehaviour
     public NavigationPathManager pathManager;
 
     [Header("Audio Clips")]
-    public AudioClip goForward;
-    public AudioClip turnLeft;
-    public AudioClip turnRight;
-    public AudioClip turnAround;
-    public AudioClip keepGoingForward;
-    public AudioClip wrongWay;
-    public AudioClip destinationReached;
+    [SerializeField] private AudioClip goForward;
+    [SerializeField] private AudioClip turnLeft;
+    [SerializeField] private AudioClip turnRight;
+    [SerializeField] private AudioClip turnAround;
+    [SerializeField] private AudioClip keepGoingForward;
+    [SerializeField] private AudioClip wrongWay;
+    [SerializeField] private AudioClip destinationReached;
 
     [Header("Settings")]
-    public float triggerDistance = 1.5f;
-    public float offPathTimeLimit = 2f;
-    public float repeatDelay = 5f;
+    [SerializeField] private float triggerDistance = 1.5f;
+    [SerializeField] private float offPathTimeLimit = 2f;
+    [SerializeField] private float repeatDelay = 5f;
 
     [Header("Forward Control")]
-    public float minForwardDistance = 4f;
-    public float forwardCooldown = 5f;
+    [SerializeField] private float minForwardDistance = 4f;
+    [SerializeField] private float forwardCooldown = 5f;
 
     Transform player;
     Transform playerCamera;

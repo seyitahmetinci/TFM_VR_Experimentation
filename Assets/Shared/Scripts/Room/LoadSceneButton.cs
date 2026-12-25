@@ -3,9 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class LoadSceneButton : MonoBehaviour
 {
-    public string sceneName;
-    public string objectToActivateInScene;    // Ej: "V1_Basic_Version"
-    public string controllerToActivateInScene; // Ej: "Right Controller"
+    [SerializeField] private string sceneName;
+    [SerializeField] private string objectToActivateInScene;    // Ej: "V1_Basic_Version"
+    [SerializeField] private string controllerToActivateInScene; // Ej: "Right Controller"
 
     public void LoadScene()
     {

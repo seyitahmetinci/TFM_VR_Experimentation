@@ -7,30 +7,30 @@ using UnityEngine;
 public class PuzzleFeedback : MonoBehaviour
 {
     [Header("A hat is put on a stand (the same for every hat: the player does not learn yet whether it is right)")]
-    public AudioClip hatPlaced;
+    [SerializeField] private AudioClip hatPlaced;
 
     [Header("The check button")]
-    public AudioClip buttonPressed;
-    public AudioClip hatIsCorrect;   // played at each hat that is on its own stand
-    public AudioClip hatIsWrong;     // played at each hat that is on another hat's stand
-    public AudioClip checkPassed;
-    public AudioClip checkFailed;
+    [SerializeField] private AudioClip buttonPressed;
+    [SerializeField] private AudioClip hatIsCorrect;   // played at each hat that is on its own stand
+    [SerializeField] private AudioClip hatIsWrong;     // played at each hat that is on another hat's stand
+    [SerializeField] private AudioClip checkPassed;
+    [SerializeField] private AudioClip checkFailed;
 
     [Header("Particles at each hat when the check button gives its verdict")]
-    public GameObject correctEffect;
-    public GameObject wrongEffect;
+    [SerializeField] private GameObject correctEffect;
+    [SerializeField] private GameObject wrongEffect;
     [Tooltip("How far above the top of the hat the particles appear (metres)")]
-    public float effectHeight = 0.04f;
+    [SerializeField] private float effectHeight = 0.04f;
     [Tooltip("Seconds before a finished effect is removed")]
-    public float effectLifetime = 3f;
+    [SerializeField] private float effectLifetime = 3f;
 
     [Header("Order of the verdict (so that each sound can be heard on its own)")]
     [Tooltip("Seconds after the press before the first hat's verdict")]
-    public float firstVerdictDelay = 0.25f;
+    [SerializeField] private float firstVerdictDelay = 0.25f;
     [Tooltip("Seconds between the verdicts of two hats")]
-    public float secondsBetweenHats = 0.15f;
+    [SerializeField] private float secondsBetweenHats = 0.15f;
     [Tooltip("Seconds between the last hat's verdict and the overall result")]
-    public float resultDelayAfterHats = 0.2f;
+    [SerializeField] private float resultDelayAfterHats = 0.2f;
 
     [Range(0f, 1f)]
     public float volume = 1f;

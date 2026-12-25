@@ -14,7 +14,7 @@ public class HandInputAnimator : MonoBehaviour
     public UnityEngine.XR.Interaction.Toolkit.ActionBasedController controller;
 
     [Tooltip("How fast the fingers follow the buttons (per second). Higher = snappier.")]
-    public float followSpeed = 20f;
+    [SerializeField] private float followSpeed = 20f;
 
     private static readonly int gripParameter = Animator.StringToHash("Grip");
     private static readonly int triggerParameter = Animator.StringToHash("Trigger");

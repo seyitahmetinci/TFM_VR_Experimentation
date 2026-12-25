@@ -15,7 +15,7 @@ public class PuzzleLogsManager : MonoBehaviour
 
     [Header("Log settings")]
     [Tooltip("Folder of the logs, for example Assets/Logs/3-PuzzleSceneLogs. See LogFolder.")]
-    public string customLogsPath = "";
+    [SerializeField] private string customLogsPath = "";
 
     private string path;
     private PuzzleLogger logger;

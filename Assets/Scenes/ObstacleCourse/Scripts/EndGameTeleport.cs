@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class EndGameTeleport : MonoBehaviour
 {
-    public string sceneToLoad = "";
+    [SerializeField] private string sceneToLoad = "";
 
     [Tooltip("Optional sound for reaching the end.")]
     [SerializeField] private AudioSource finishSound;

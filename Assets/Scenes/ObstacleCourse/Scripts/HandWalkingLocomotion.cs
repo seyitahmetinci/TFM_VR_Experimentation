@@ -15,41 +15,41 @@ public class HandWalkingLocomotion : MonoBehaviour
 
     [Header("Walk Mode Activation")]
     [Tooltip("Leave empty to use this GameObject.")]
-    public GameObject walkModeObject;
+    [SerializeField] private GameObject walkModeObject;
 
     [Header("Controller References")]
     [Tooltip("Left hand controller transform. Will auto-find if empty.")]
-    public Transform leftController;
+    [SerializeField] private Transform leftController;
     
     [Tooltip("Right hand controller transform. Will auto-find if empty.")]
-    public Transform rightController;
+    [SerializeField] private Transform rightController;
 
     [Header("XR Rig Reference")]
     [Tooltip("The XR Origin/Rig to move. Will auto-find if empty.")]
-    public Transform xrRig;
+    [SerializeField] private Transform xrRig;
     
     [Tooltip("The camera/head transform for forward direction. Will auto-find if empty.")]
-    public Transform headTransform;
+    [SerializeField] private Transform headTransform;
 
     [Header("Movement Settings")]
     [Tooltip("Movement speed multiplier.")]
     public float moveSpeed = 3f;
     
     [Tooltip("Minimum vertical hand movement per frame to count as swinging (meters).")]
-    public float minSwingSpeed = 0.3f;
+    [SerializeField] private float minSwingSpeed = 0.3f;
     
     [Tooltip("How quickly movement stops when you stop swinging.")]
     [Range(0.1f, 5f)]
-    public float movementDecay = 2f;
+    [SerializeField] private float movementDecay = 2f;
 
     [Header("Joystick Control")]
     [Tooltip("Disable joystick movement when swing walk is active. Rotation still works.")]
-    public bool disableJoystickMove = true;
+    [SerializeField] private bool disableJoystickMove = true;
 
     [Header("Debug")]
-    public bool showDebugInfo = false;
+    [SerializeField] private bool showDebugInfo = false;
     [Tooltip("Show swing values every frame (very spammy).")]
-    public bool showFrameDebug = false;
+    [SerializeField] private bool showFrameDebug = false;
 
     // Internal state
     private float leftLastHeight;

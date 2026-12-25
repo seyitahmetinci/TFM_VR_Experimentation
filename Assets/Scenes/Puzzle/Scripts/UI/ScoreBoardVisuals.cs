@@ -11,20 +11,20 @@ using UnityEngine.UI;
 public class ScoreBoardVisuals : MonoBehaviour
 {
     [Tooltip("The text that shows how many hats are right, for example 3/5")]
-    public TMP_Text scoreText;
+    [SerializeField] private TMP_Text scoreText;
     [Tooltip("One icon per hat, in the order they light up")]
-    public Image[] hatIcons;
+    [SerializeField] private Image[] hatIcons;
     [Tooltip("How many right hats count as complete")]
-    public int allHats = 5;
+    [SerializeField] private int allHats = 5;
 
     [Header("Look")]
     public Color normalColor = Color.black;
-    public Color completeColor = new Color(0.05f, 0.5f, 0.1f);
+    [SerializeField] private Color completeColor = new Color(0.05f, 0.5f, 0.1f);
     [Tooltip("The icons that are not lit yet")]
-    public Color unlitColor = new Color(0.2f, 0.11f, 0.05f, 0.18f);
+    [SerializeField] private Color unlitColor = new Color(0.2f, 0.11f, 0.05f, 0.18f);
     [Tooltip("How much bigger something gets for a moment when it changes (1 = no change)")]
-    public float popScale = 1.25f;
-    public float popSeconds = 0.35f;
+    [SerializeField] private float popScale = 1.25f;
+    [SerializeField] private float popSeconds = 0.35f;
 
     private StopwatchScore score;
     private Vector3 textRestScale;

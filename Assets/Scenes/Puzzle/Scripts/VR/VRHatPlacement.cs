@@ -15,9 +15,9 @@ public class VRHatPlacement : MonoBehaviour
     [Tooltip("Layer of the stands (HatStand). Empty = the HatStand layer.")]
     public LayerMask standLayerMask;
     [Tooltip("Ray interactor: how far away a stand can be pointed at.")]
-    public float rayDistance = 50f;
+    [SerializeField] private float rayDistance = 50f;
     [Tooltip("Hand grab: how close (in metres) the hat must be to a stand's snap point to count as on that stand.")]
-    public float handReach = 0.25f;
+    [SerializeField] private float handReach = 0.25f;
 
     private class Hold
     {

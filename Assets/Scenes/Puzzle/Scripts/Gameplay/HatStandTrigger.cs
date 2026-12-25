@@ -27,7 +27,7 @@ public class HatStandTrigger : MonoBehaviour
     [Header("Snapping")]
     [FormerlySerializedAs("SnapPoint")]
     [SerializeField] private GameObject snapPoint;
-    public float settleKinematicTime = 0.15f;
+    [SerializeField] private float settleKinematicTime = 0.15f;
     public Vector3 SnapPosition => snapPoint ? snapPoint.transform.position : transform.position;
 
     // With a snap point the hat always faces the same way (fixed yaw of 180 degrees); without one it follows the stand
@@ -37,7 +37,7 @@ public class HatStandTrigger : MonoBehaviour
 
     [Header("Placement preview")]
     [Tooltip("Translucent material of the ghost that shows where the hat in the player's hand would go. The same for every stand, so it does not tell which hat belongs here.")]
-    public Material ghostMaterial;
+    [SerializeField] private Material ghostMaterial;
     private GameObject ghost;
 
     private void Awake()

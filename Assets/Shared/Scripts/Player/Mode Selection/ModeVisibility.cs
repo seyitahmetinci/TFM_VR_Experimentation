@@ -11,10 +11,10 @@ public class ModeVisibility : MonoBehaviour
 
     [Header("Visibility")]
     [Tooltip("Pick which mode this GameObject should be visible in.")]
-    public VisibleMode showIn = VisibleMode.DesktopOnly;
+    [SerializeField] private VisibleMode showIn = VisibleMode.DesktopOnly;
 
     [Tooltip("If GameSettings is missing, fall back to this mode.")]
-    public GameMode fallbackMode = GameMode.Desktop;
+    [SerializeField] private GameMode fallbackMode = GameMode.Desktop;
 
     void Awake()
     {

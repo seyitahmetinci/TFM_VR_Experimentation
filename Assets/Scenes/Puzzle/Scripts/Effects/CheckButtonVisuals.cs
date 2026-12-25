@@ -9,27 +9,27 @@ public class CheckButtonVisuals : MonoBehaviour
 {
     [Header("Parts")]
     [Tooltip("The part that sinks when the button is pressed")]
-    public Transform dome;
-    public Renderer domeRenderer;
+    [SerializeField] private Transform dome;
+    [SerializeField] private Renderer domeRenderer;
     [Tooltip("The ring around the dome that lights up")]
-    public Renderer ringRenderer;
+    [SerializeField] private Renderer ringRenderer;
 
     [Header("Press (metres, in the button's own size)")]
-    public float pressDepth = 0.006f;
-    public float pressSeconds = 0.06f;
-    public float releaseSeconds = 0.2f;
+    [SerializeField] private float pressDepth = 0.006f;
+    [SerializeField] private float pressSeconds = 0.06f;
+    [SerializeField] private float releaseSeconds = 0.2f;
 
     [Header("Colour of the dome itself")]
-    public Color redDome = new Color(0.75f, 0.03f, 0.03f);
-    public Color greenDome = new Color(0.05f, 0.65f, 0.12f);
+    [SerializeField] private Color redDome = new Color(0.75f, 0.03f, 0.03f);
+    [SerializeField] private Color greenDome = new Color(0.05f, 0.65f, 0.12f);
 
     [Header("Aimed at")]
     [Tooltip("How much bigger the dome gets while the player aims at the button (1 = no change)")]
-    public float hoverScale = 1.12f;
+    [SerializeField] private float hoverScale = 1.12f;
     [Tooltip("How much brighter the glow gets while aimed at")]
-    public float hoverBrightness = 1.6f;
+    [SerializeField] private float hoverBrightness = 1.6f;
     [Tooltip("Seconds to go from normal to aimed-at look and back")]
-    public float hoverSeconds = 0.1f;
+    [SerializeField] private float hoverSeconds = 0.1f;
     [ColorUsage(false, true)] public Color hoverRingGlow = new Color(2.2f, 1.9f, 1.3f);
 
     [Header("Glow")]
@@ -38,7 +38,7 @@ public class CheckButtonVisuals : MonoBehaviour
     [ColorUsage(false, true)] public Color passedGlow = new Color(0.1f, 1.4f, 0.25f);
     [ColorUsage(false, true)] public Color failedGlow = new Color(2.0f, 0.1f, 0.05f);
     [Tooltip("How long the ring blinks red after a check that failed")]
-    public float failedSeconds = 1.5f;
+    [SerializeField] private float failedSeconds = 1.5f;
 
     private enum State { Idle, Passed, Failed }
 
