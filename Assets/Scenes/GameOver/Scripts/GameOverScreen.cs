@@ -29,6 +29,13 @@ public class GameOverScreen : MonoBehaviour
     {
         var tracker = SceneTracker.Instance;
 
+        // The tracker is created by the room, so a game started straight from the editor has none
+        if (tracker == null)
+        {
+            Debug.LogWarning("[GameOverScreen] No SceneTracker (the game was not started from the room), so there are no results to show");
+            return;
+        }
+
         switch (tracker.PreviousGame)
         {
             case GameType.Shooter:
