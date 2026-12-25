@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.XR.Interaction.Toolkit;
 
 public class EndGameTeleport : MonoBehaviour
 {
@@ -20,11 +19,11 @@ public class EndGameTeleport : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Only the player (XR rig or a VR controller) counts
-        if ((other.CompareTag("Player") || other.GetComponent<XRController>()) && !isTeleporting)
+        // Only the player (the desktop rig or the XR rig, both tagged Player) counts
+        if (other.CompareTag("Player") && !isTeleporting)
         {
             // Stop the timer; it also writes the end of the course to the log
-            Stopwatch stopwatch = FindFirstObjectByType<Stopwatch>();
+            Stopwatch stopwatch = FindAnyObjectByType<Stopwatch>();
             if (stopwatch != null)
             {
                 stopwatch.Stop();

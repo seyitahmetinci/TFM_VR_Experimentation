@@ -151,7 +151,7 @@ public class HandWalkingLocomotion : MonoBehaviour
         // Find XR Rig
         if (xrRig == null)
         {
-            GameObject[] allObjects = FindObjectsByType<GameObject>(FindObjectsSortMode.None);
+            GameObject[] allObjects = FindObjectsByType<GameObject>();
             foreach (var obj in allObjects)
             {
                 if (obj.name.Contains("XR Origin") || obj.name.Contains("XR Rig"))
@@ -215,7 +215,7 @@ public class HandWalkingLocomotion : MonoBehaviour
         if (characterController == null)
         {
             // Last resort: find any CharacterController in scene
-            characterController = FindFirstObjectByType<CharacterController>();
+            characterController = FindAnyObjectByType<CharacterController>();
         }
             
         if (characterController != null)
@@ -236,8 +236,8 @@ public class HandWalkingLocomotion : MonoBehaviour
         {
             var providerList = new System.Collections.Generic.List<Behaviour>();
             
-            // Method 1: Find ContinuousMoveProviderBase
-            var continuousProviders = FindObjectsByType<ContinuousMoveProviderBase>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            // Method 1: Find ContinuousMoveProvider (the rig's DynamicMoveProvider is one)
+            var continuousProviders = FindObjectsByType<UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement.ContinuousMoveProvider>(FindObjectsInactive.Include);
             if (continuousProviders != null)
             {
                 foreach (var p in continuousProviders)
@@ -245,7 +245,7 @@ public class HandWalkingLocomotion : MonoBehaviour
             }
             
             // Method 2: Find any LocomotionProvider with "Move" in name (but not "Grab Move")
-            var allProviders = FindObjectsByType<UnityEngine.XR.Interaction.Toolkit.Locomotion.LocomotionProvider>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var allProviders = FindObjectsByType<UnityEngine.XR.Interaction.Toolkit.Locomotion.LocomotionProvider>(FindObjectsInactive.Include);
             if (allProviders != null)
             {
                 foreach (var p in allProviders)
