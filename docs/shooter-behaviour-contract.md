@@ -1,6 +1,6 @@
 # Shooter scene: behaviour contract and golden master
 
-Written before refactoring the Shooter scene (`Assets/Scripts/ShootGame/`). The refactor must change the
+Written before refactoring the Shooter scene (`Assets/Scripts/ShootGame/`, now in `Assets/Scenes/Shooter/Scripts/`). The refactor must change the
 structure of the code without changing what the game does or what it writes to the logs, so that data from
 past and future experiments stays comparable.
 

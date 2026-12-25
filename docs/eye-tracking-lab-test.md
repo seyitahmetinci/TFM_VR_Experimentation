@@ -30,7 +30,7 @@ Write down: does the bullet leave where you look? Do small targets still get hit
 ## Test B: OpenXR eye gaze
 
 1. Stop Play mode.
-2. Open `Assets/Games/Shooter/Prefabs/XR Origin (XR Rig) - ShooterScene.prefab`, select the child `EyeGun`, set `Gaze Source Kind` to **OpenXR**.
+2. Open `Assets/Scenes/Shooter/Prefabs/XR Origin (XR Rig) - ShooterScene.prefab`, select the child `EyeGun`, set `Gaze Source Kind` to **OpenXR**.
 3. Play again and go to the same round.
 
 | What you see | What it means |

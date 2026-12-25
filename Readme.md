@@ -21,6 +21,8 @@ Starting from a basic shooting prototype in Unity, the project evolved into an *
 
 Each minigame was designed to evaluate different aspects of human-computer interaction in VR.
 
+In the Obstacle Course the three versions play the same course (a winding 0.5 m beam, a moving platform, a loop and a switchback). VR players cannot jump, so they cannot take the shortcuts the desktop jump allows. In the Teleport version only the pads within 8 m of the player can be chosen. Results of the older, easier course are not comparable with the current ones.
+
 In the Shooter, Desktop mode draws an aiming ray from the gun and VR mode does not, so keep this in mind when comparing the two. The ray turns magenta when it is on a target (yellow on scenery, green on nothing), which is help that VR players do not get.
 
 A session goes: **start menu** (enter the participant ID) → **room** (choose mode, game and version) → **game** → **game over**. The Exit button on the game over screen goes back to the start menu, ready for the next participant; the **Quit** button in the corner of the start menu closes the program.
@@ -109,6 +111,8 @@ Tests are in **Window → General → Test Runner**. Changes made since the Unit
 ## ⚠️ Not yet tested on real hardware
 
 Eye control with the Vive Pro Eye and walking with foot trackers still need a test in the lab.
+
+The current Obstacle Course has been tried on the desktop and with a simulated headset only. Nobody has played it in a real headset, so the pad aiming in the Teleport version (how comfortable the hops feel, the 8 m reach) and the arm-swing walking are still open.
 
 ## 🧪 Experimental Design (Not Executed Yet)
 

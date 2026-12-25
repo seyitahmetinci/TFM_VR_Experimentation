@@ -1,7 +1,7 @@
 # Puzzle scene: behaviour contract and golden master
 
-Written before refactoring the Puzzle scene (`Assets/Scenes/PuzzleScene.unity`, **since 6 December in `Assets/Games/Puzzle/Scenes/`**; scripts in `Assets/Scripts/Puzzle/`
-plus `Assets/DesktopLongDistanceGrabber.cs` and `Assets/VRRayPuzzleButtonClick.cs`; **since 6 December all of them are in `Assets/Games/Puzzle/Scripts/`**, in the folders `Gameplay`, `Desktop`, `VR`, `Effects`, `UI` and `Logic`). The refactor must change the
+Written before refactoring the Puzzle scene (`Assets/Scenes/PuzzleScene.unity`, **since 6 December in `Assets/Games/Puzzle/Scenes/`, and since 24 December in `Assets/Scenes/Puzzle/`**; scripts in `Assets/Scripts/Puzzle/`
+plus `Assets/DesktopLongDistanceGrabber.cs` and `Assets/VRRayPuzzleButtonClick.cs`; **since 6 December all of them are in `Assets/Games/Puzzle/Scripts/`, since 24 December in `Assets/Scenes/Puzzle/Scripts/`** (`DesktopLongDistanceGrabber` is now in `Assets/Shared/Scripts/Player/`, because other scenes use it), in the folders `Gameplay`, `Desktop`, `VR`, `Effects`, `UI` and `Logic`). The refactor must change the
 structure of the code without changing what the game does or what it writes to the log, so that data from past and
 future experiments stays comparable. The text of the Puzzle log is **frozen** for now, like the Shooter log (a script
 outside this repository may read it).
@@ -168,7 +168,7 @@ Logic tests are added when the logic is extracted.
 
 What changed is how the Desktop player carries and places a hat. The text of the log and rules 1 to 18 are unchanged:
 a whole game in instant mode (fly and glide times set to 0) wrote the same 71 log lines as the run before the changes,
-once the times were removed, in the long variant. VR changed later the same day, with the same rules (section 7). The code is `Assets/Games/Puzzle/Scripts/Desktop/DesktopHatGrabber.cs`
+once the times were removed, in the long variant. VR changed later the same day, with the same rules (section 7). The code is `Assets/Scenes/Puzzle/Scripts/Desktop/DesktopHatGrabber.cs`
 (shared), `DesktopLongDistanceGrabber.cs` (long: the crosshair colour; also on a GameOver rig), `DesktopGrabber.cs` (short: nothing of its
 own) and `HatStandTrigger.cs`; the steps are in [changes.md](changes.md).
 
@@ -196,7 +196,7 @@ same way; only how the hat is held and let go differs. The old VR placement code
 All of this was checked by script in Play mode on the VR rig (a fake controller and manual grabs); **the feel on a headset is
 the project owner's to confirm**, and the thresholds marked below are choices to tune there.
 
-Code in `Assets/Games/Puzzle/Scripts/`: `VR/VRHatPlacement.cs`, `VR/HandInputAnimator.cs`, `VR/HatAwareSnapTurnProvider.cs`, `Gameplay/FallenHatRecovery.cs`,
+Code in `Assets/Scenes/Puzzle/Scripts/`: `VR/VRHatPlacement.cs`, `VR/HandInputAnimator.cs`, `VR/HatAwareSnapTurnProvider.cs`, `Gameplay/FallenHatRecovery.cs`,
 `Gameplay/HatStandTrigger.cs`; plain logic and tests in `Logic/` and `Tests/` (`FallenHatRule`, `HeldHatTurnRule`, `StandRules`, `StandOccupancy`, `CheckPressRule`, `CheckRules`).
 
 | # | Rule | Where |
@@ -226,8 +226,8 @@ The player must **not** learn whether a hat is right when placing it: the verdic
 |---|---|---|
 | F1 | Placing a hat on a stand plays the same knock for every hat, right or wrong. | `PuzzleFeedback.OnHatPlaced`, `HatStandTrigger.HatPlaced` |
 | F2 | Pressing the check button plays a click, and then the verdict: for each hat that sits on a stand, a chime at the hat if it is on its own stand and a bonk if it is on another stand, and a rising arpeggio (all five right) or two falling notes (not all right) at the button. | `PuzzleFeedback`, `CheckHatsOnTouch.HatChecked`, `CheckPassed`, `CheckFailed` |
-| F3 | At the same moment as the chime or the bonk of F2, a burst of green and gold sparkles rises at each hat that is on its own stand, and a puff of red smoke at each hat that is on another stand (prefabs `CorrectBurst` and `WrongPuff`, about 15 cm high, gone after 3 s). There is nothing of this at placement. | `PuzzleFeedback.OnHatChecked`, `Assets/Games/Puzzle/Effects/` |
-| F4 | The sounds are in `Assets/Games/Puzzle/Audio/` (placeholders made by a script, replaceable by files with the same names). The volume is a setting on the `PuzzleFeedback` object. | `PuzzleFeedback` |
+| F3 | At the same moment as the chime or the bonk of F2, a burst of green and gold sparkles rises at each hat that is on its own stand, and a puff of red smoke at each hat that is on another stand (prefabs `CorrectBurst` and `WrongPuff`, about 15 cm high, gone after 3 s). There is nothing of this at placement. | `PuzzleFeedback.OnHatChecked`, `Assets/Scenes/Puzzle/Effects/` |
+| F4 | The sounds are in `Assets/Scenes/Puzzle/Audio/` (placeholders made by a script, replaceable by files with the same names). The volume is a setting on the `PuzzleFeedback` object. | `PuzzleFeedback` |
 | F5 | The check button (both the small one of the short variant and the big one of the long variant) is a brass housing with a glossy red dome and a light ring. The dome glows softly while it waits and sinks 6 mm when pressed and springs back in 0.2 s. After a check the ring and the dome turn green when all hats are right (until the scene changes), and the ring blinks red for 1.5 s when they are not. It replaces the old green flash. | `CheckButtonVisuals`, `CheckHatsOnTouch.Pressed`, `CheckPassed`, `CheckFailed` |
 | F6 | While the player aims at the check button (the Desktop crosshair or the VR ray) the dome swells by 12% and glows brighter and the ring pulses white, so it is clear the button can be pressed. It goes back to normal when the aim leaves. The aim area of the small button is larger than the button itself, so it is easy to hit. | `CheckButtonVisuals.SetHovered`, `DesktopButtonInteractor`, `VRRayPuzzleButtonClick` |
 | F7 | The check button's feedback is spread out in time so that each sound can be heard: the press sound first, then the verdict of each hat one after the other (the first after 0.25 s, then every 0.15 s, each with its own sound and particles), and the overall result last (0.2 s after the last hat). The game logic and the log are not delayed, only the sounds and particles. | `PuzzleFeedback` (`firstVerdictDelay`, `secondsBetweenHats`, `resultDelayAfterHats`) |
