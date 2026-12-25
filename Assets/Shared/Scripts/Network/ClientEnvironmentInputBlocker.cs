@@ -20,7 +20,7 @@ public class ClientEnvironmentInputBlocker : MonoBehaviour
         Debug.Log("Spectator mode active: Blocking environment interaction.");
 
         // Disable all PlayerInput components (movement, gameplay actions)
-        var inputs = FindObjectsOfType<PlayerInput>(true);
+        var inputs = FindObjectsByType<PlayerInput>(FindObjectsInactive.Include);
 
         foreach (var input in inputs)
         {
@@ -28,7 +28,7 @@ public class ClientEnvironmentInputBlocker : MonoBehaviour
         }
 
         // Disable XR ray interactors or other interactors if present
-        var behaviours = FindObjectsOfType<MonoBehaviour>(true);
+        var behaviours = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include);
 
         foreach (var b in behaviours)
         {

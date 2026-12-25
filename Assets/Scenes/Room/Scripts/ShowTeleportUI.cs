@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
 
 // Shows the menu of this teleport pad while the player stands on it.
 // Desktop mode: the mouse pointer is free exactly as long as that menu is open.
@@ -40,6 +39,6 @@ public class ShowTeleportUI : MonoBehaviour
 
     private static bool IsPlayer(Collider other)
     {
-        return other.CompareTag("Player") || other.GetComponent<XRController>();
+        return other.CompareTag("Player");
     }
 }

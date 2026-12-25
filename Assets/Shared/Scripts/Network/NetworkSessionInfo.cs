@@ -32,10 +32,13 @@ public class NetworkSessionInfo : NetworkBehaviour
         }
     }
 
-    void OnDestroy()
+    // Netcode's own clean-up lives in NetworkBehaviour.OnDestroy, so this must override it and call it
+    public override void OnDestroy()
     {
         if (IsServer)
             SceneManager.activeSceneChanged -= OnSceneChanged;
+
+        base.OnDestroy();
     }
 
     void OnSceneChanged(Scene oldScene, Scene newScene)

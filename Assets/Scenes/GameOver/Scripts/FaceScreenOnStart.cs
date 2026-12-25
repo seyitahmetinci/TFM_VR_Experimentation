@@ -29,7 +29,7 @@ public class FaceScreenOnStart : MonoBehaviour
         float waited = 0f;
         while (origin == null && waited < rigWaitSeconds)
         {
-            origin = FindFirstObjectByType<XROrigin>();
+            origin = FindAnyObjectByType<XROrigin>();
             if (origin != null) break;
 
             waited += Time.unscaledDeltaTime;

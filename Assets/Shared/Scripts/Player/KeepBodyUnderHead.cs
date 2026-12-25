@@ -28,7 +28,7 @@ public class KeepBodyUnderHead : MonoBehaviour
         if (Time.time < nextSearchTime) return false;
         nextSearchTime = Time.time + searchSeconds;
 
-        origin = FindFirstObjectByType<XROrigin>();
+        origin = FindAnyObjectByType<XROrigin>();
         if (origin == null) return false;
 
         body = origin.GetComponent<CharacterController>();

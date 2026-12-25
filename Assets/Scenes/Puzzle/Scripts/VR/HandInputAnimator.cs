@@ -1,5 +1,10 @@
 using UnityEngine;
 
+// The Puzzle rig's controllers are still ActionBasedController components, which the toolkit has deprecated but still
+// supports. Moving this script to the new input readers means rebuilding the rig's controller setup, which needs a
+// headset to check, so the warning is silenced here only.
+#pragma warning disable CS0618
+
 // Closes the hand model when the player squeezes the grip and bends its index finger with the trigger.
 // It sits on the controller that shows the hand and reads the same grip (Select) and trigger (Activate) values
 // the toolkit already reads, so it works with any controller the rig supports.

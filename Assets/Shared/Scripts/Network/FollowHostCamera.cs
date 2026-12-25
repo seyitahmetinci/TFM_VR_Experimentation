@@ -12,7 +12,7 @@ public class FollowHostCamera : MonoBehaviour
 
     void FindHostCamera()
     {
-        Camera[] cams = FindObjectsOfType<Camera>();
+        Camera[] cams = FindObjectsByType<Camera>();
 
         foreach (var cam in cams)
         {
