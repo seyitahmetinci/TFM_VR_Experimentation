@@ -176,7 +176,7 @@ namespace VRLogger
         /// </summary>
         public void CalculateAndInjectSceneBounds()
         {
-            Renderer[] renderers = FindObjectsByType<Renderer>(FindObjectsSortMode.None);
+            Renderer[] renderers = FindObjectsByType<Renderer>();
             if (renderers.Length == 0)
             {
                 Debug.LogWarning("[VRTracking] ⚠️ No Renderers found in scene — play area bounds set to 0.");
@@ -201,7 +201,7 @@ namespace VRLogger
             if (vrCamera == null)
             {
                 vrCamera = Camera.main;
-                if (vrCamera == null) vrCamera = Object.FindFirstObjectByType<Camera>(); // Fallback agresivo
+                if (vrCamera == null) vrCamera = Object.FindAnyObjectByType<Camera>(); // Fallback agresivo
                 if (vrCamera != null)
                     Debug.Log("[VRTracking] 🔍 Auto-asignada Main Camera (o primera cámara encontrada).");
                 else

@@ -48,7 +48,7 @@ namespace VRLogger.Components
                 // Si lo mir\u00f3 el tiempo suficiente como para considerarse que lo ley\u00f3 u observ\u00f3 adrede
                 if (totalHoverTimeMs > (recognitionTimeThreshold * 1000f))
                 {
-                    LoggerService.LogEvent(
+                    _ = LoggerService.LogEvent(
                         eventType: "metrics",
                         eventName: "help_event",
                         eventValue: new { 

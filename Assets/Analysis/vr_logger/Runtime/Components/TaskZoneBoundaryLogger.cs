@@ -57,7 +57,7 @@ namespace VRLogger.Components
                 taskStartTime = Time.time;
                 expectedPlayerCollider = other;
 
-                LoggerService.LogEvent(
+                _ = LoggerService.LogEvent(
                     eventType: "metrics",
                     eventName: "task_start",
                     eventValue: new { taskId = this.taskId, triggerEntity = other.name },
@@ -95,7 +95,7 @@ namespace VRLogger.Components
             isTaskActive = false;
             float durationMs = (Time.time - taskStartTime) * 1000f;
 
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "metrics",
                 eventName: "task_end",
                 eventValue: result.ToLower(), // "success" o "abandoned" en formato string puro para el script original Python

@@ -71,7 +71,7 @@ namespace VRLogger.EditorScripts
             var uiLogger = buttonObj.AddComponent<UIActionInterceptorLogger>();
             uiLogger.actionId = "Test_Menu_Button";
 
-            if (Object.FindObjectOfType<EventSystem>() == null)
+            if (Object.FindAnyObjectByType<EventSystem>() == null)
             {
                 GameObject eventSystem = new GameObject("EventSystem");
                 eventSystem.transform.SetParent(root.transform);

@@ -72,7 +72,7 @@ namespace VRLogger.Components
             if (((1 << other.gameObject.layer) & validTriggerMask) != 0)
             {
                 // Registramos que el jugador ha llegado al punto de cruce (punto neutro)
-                LoggerService.LogEvent(
+                _ = LoggerService.LogEvent(
                     eventType: "metrics",
                     eventName: "zone_decision_point",
                     eventValue: new { zoneId = this.zoneId, status = "entered_intersection" },
@@ -158,7 +158,7 @@ namespace VRLogger.Components
                 }
 
                 // Enviar Log del resultado final de la decisión
-                LoggerService.LogEvent(
+                _ = LoggerService.LogEvent(
                     eventType: "metrics",
                     eventName: eventNameToLog,
                     eventValue: new {

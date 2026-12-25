@@ -193,7 +193,7 @@ namespace VRLogger
             paused = false;
 
             // Reset semantic zones so the new participant can trigger them
-            DirectionalSemanticZoneLogger[] zones = FindObjectsOfType<DirectionalSemanticZoneLogger>();
+            DirectionalSemanticZoneLogger[] zones = FindObjectsByType<DirectionalSemanticZoneLogger>();
             foreach (var zone in zones)
             {
                 zone.ResetLogState();

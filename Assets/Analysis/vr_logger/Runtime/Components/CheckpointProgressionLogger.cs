@@ -57,7 +57,7 @@ namespace VRLogger.Components
                 float timeSinceLastCheckpointMs = (Time.time - _lastGlobalCheckpointTime) * 1000f;
                 _lastGlobalCheckpointTime = Time.time;
 
-                LoggerService.LogEvent(
+                _ = LoggerService.LogEvent(
                     eventType: "metrics_progression",
                     eventName: "goal_reached",
                     eventValue: new { 

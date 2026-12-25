@@ -56,7 +56,7 @@ namespace VRLogger.Components
                 }
             }
 
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "system",
                 eventName: "NAVMESH_BOUNDARY",
                 eventValue: new { 

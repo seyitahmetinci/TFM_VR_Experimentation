@@ -657,7 +657,7 @@ namespace VRLogger
         [ContextMenu("Pull Config from Streamlit (MongoDB)")]
         public async void PullConfigFromMongoDB()
         {
-            var usm = FindFirstObjectByType<UserSessionManager>();
+            var usm = FindAnyObjectByType<UserSessionManager>();
             string uri = usm != null && !string.IsNullOrEmpty(usm.connectionString) ? usm.connectionString : "mongodb://localhost:27017";
             string db = usm != null && !string.IsNullOrEmpty(usm.dbName) ? usm.dbName : "test";
             string col = usm != null && !string.IsNullOrEmpty(usm.collectionName) ? usm.collectionName : "tfg";

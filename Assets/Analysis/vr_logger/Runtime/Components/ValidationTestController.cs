@@ -49,12 +49,12 @@ namespace VRLogger.Components
             GUILayout.Label("2. CUSTOM EVENTS Y MAPPING", subtitleStyle);
             if (GUILayout.Button("Lanzar 'target_hit'", btnStyle))
             {
-                LoggerService.LogEvent("metrics_custom", "target_hit", new { origen = "Tester Panel" });
+                _ = LoggerService.LogEvent("metrics_custom", "target_hit", new { origen = "Tester Panel" });
                 Debug.Log("Log enviado: target_hit");
             }
             if (GUILayout.Button("Lanzar Custom 'MiEventoCustom'", btnStyle))
             {
-                LoggerService.LogEvent("metrics_custom", "MiEventoCustom", new { extra = "Para probar en Mapeo" });
+                _ = LoggerService.LogEvent("metrics_custom", "MiEventoCustom", new { extra = "Para probar en Mapeo" });
                 Debug.Log("Log enviado: MiEventoCustom");
             }
 

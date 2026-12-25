@@ -41,7 +41,7 @@ namespace VRLogger.Components
             hasLoggedDeath = false;
             spawnedStateTime = Time.time;
 
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "metrics_reactions",
                 eventName: "task_start",
                 eventValue: new { taskId = this.targetId, targetId = this.targetId },
@@ -71,7 +71,7 @@ namespace VRLogger.Components
             float reactionTimeMs = (Time.time - spawnedStateTime) * 1000f;
 
             string resultStr = reasonStr == "Destroyed" ? "success" : "abandoned";
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "metrics_reactions",
                 eventName: "task_end",
                 eventValue: resultStr, // "success" o "abandoned" puro

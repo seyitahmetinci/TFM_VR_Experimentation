@@ -14,8 +14,6 @@ namespace VRLogger
         public float checkInterval = 0.04f; // ~25Hz
         private float timer = 0f;
 
-        // Flags para controlar si tenemos el SDK
-        private bool hasSRanipal = false;
         private string lastTarget = "";
 
         void Start()

@@ -32,37 +32,37 @@ namespace VRLogger
                 // -----------------------------------------------------------
                 // AUTO-INSTANTIATION (Bootstrapper) - SAFE LOOKUP
                 // -----------------------------------------------------------
-                if (UnityEngine.Object.FindFirstObjectByType<ExperimentConfig>() == null)
+                if (UnityEngine.Object.FindAnyObjectByType<ExperimentConfig>() == null)
                 {
                     Debug.Log("[UserSessionManager] 🛠️ Auto-Creating ExperimentConfig...");
                     new GameObject("ExperimentConfig").AddComponent<ExperimentConfig>();
                 }
                 else if (ExperimentConfig.Instance == null)
                 {
-                    ExperimentConfig.Instance = UnityEngine.Object.FindFirstObjectByType<ExperimentConfig>();
+                    ExperimentConfig.Instance = UnityEngine.Object.FindAnyObjectByType<ExperimentConfig>();
                 }
 
-                if (UnityEngine.Object.FindFirstObjectByType<VRTrackingManager>() == null)
+                if (UnityEngine.Object.FindAnyObjectByType<VRTrackingManager>() == null)
                 {
                     Debug.Log("[UserSessionManager] 🛠️ Auto-Creating VRTrackingManager...");
                     new GameObject("VRTrackingManager").AddComponent<VRTrackingManager>();
                 }
                 else if (VRTrackingManager.Instance == null)
                 {
-                    VRTrackingManager.Instance = UnityEngine.Object.FindFirstObjectByType<VRTrackingManager>();
+                    VRTrackingManager.Instance = UnityEngine.Object.FindAnyObjectByType<VRTrackingManager>();
                 }
 
-                if (UnityEngine.Object.FindFirstObjectByType<ParticipantFlowController>() == null)
+                if (UnityEngine.Object.FindAnyObjectByType<ParticipantFlowController>() == null)
                 {
                     Debug.Log("[UserSessionManager] 🛠️ Auto-Creating ParticipantFlowController...");
                     new GameObject("ParticipantFlowController").AddComponent<ParticipantFlowController>();
                 }
                 else if (ParticipantFlowController.Instance == null)
                 {
-                    ParticipantFlowController.Instance = UnityEngine.Object.FindFirstObjectByType<ParticipantFlowController>();
+                    ParticipantFlowController.Instance = UnityEngine.Object.FindAnyObjectByType<ParticipantFlowController>();
                 }
 
-                if (UnityEngine.Object.FindFirstObjectByType<GMConsoleInput>() == null)
+                if (UnityEngine.Object.FindAnyObjectByType<GMConsoleInput>() == null)
                 {
                      Debug.Log("[UserSessionManager] 🛠️ Auto-Creating GMConsoleInput...");
                      new GameObject("GMConsoleInput").AddComponent<GMConsoleInput>();

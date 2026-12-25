@@ -157,7 +157,7 @@ namespace VRLogger.Components
             isCurrentlyInactive = true;
             Debug.Log("[InertiaInactivityLogger] El usuario está inactivo (físicamente, visualmente y auditivamente).");
 
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "metrics_activity",
                 eventName: "inactivity_event",
                 eventValue: new { 
@@ -176,7 +176,7 @@ namespace VRLogger.Components
 
             Debug.Log($"[InertiaInactivityLogger] El usuario se movió tras {totalInactiveTimeMs / 1000f:F1}s inactivo.");
 
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "metrics_activity",
                 eventName: "inactivity_event",
                 eventValue: new { 

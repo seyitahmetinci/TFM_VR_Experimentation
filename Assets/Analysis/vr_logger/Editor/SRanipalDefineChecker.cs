@@ -20,8 +20,8 @@ namespace VRLogger.Editor
                 .SelectMany(a => a.GetTypes())
                 .Any(t => t.FullName != null && t.FullName.Contains("ViveSR.anipal.Eye"));
 
-            string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(
-                EditorUserBuildSettings.selectedBuildTargetGroup);
+            string definesString = PlayerSettings.GetScriptingDefineSymbols(
+                UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup));
 
             var allDefines = definesString.Split(';').ToList();
             bool hasDefine = allDefines.Contains(DEFINE_SYMBOL);
@@ -29,8 +29,8 @@ namespace VRLogger.Editor
             if (hasSRanipal && !hasDefine)
             {
                 allDefines.Add(DEFINE_SYMBOL);
-                PlayerSettings.SetScriptingDefineSymbolsForGroup(
-                    EditorUserBuildSettings.selectedBuildTargetGroup,
+                PlayerSettings.SetScriptingDefineSymbols(
+                    UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup),
                     string.Join(";", allDefines.ToArray()));
                 
                 UnityEngine.Debug.Log($"[VRLogger] SDK Vive SRanipal detectado. Añadido automáticamente símbolo '{DEFINE_SYMBOL}'.");
@@ -38,8 +38,8 @@ namespace VRLogger.Editor
             else if (!hasSRanipal && hasDefine)
             {
                 allDefines.Remove(DEFINE_SYMBOL);
-                PlayerSettings.SetScriptingDefineSymbolsForGroup(
-                    EditorUserBuildSettings.selectedBuildTargetGroup,
+                PlayerSettings.SetScriptingDefineSymbols(
+                    UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup),
                     string.Join(";", allDefines.ToArray()));
                 
                 UnityEngine.Debug.Log($"[VRLogger] SDK Vive SRanipal no detectado. Eliminado símbolo '{DEFINE_SYMBOL}'.");

@@ -19,7 +19,7 @@ namespace VRLogger.Components
 
         private void LogMarkerData()
         {
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "system",
                 eventName: "ENVIRONMENT_BOUNDARY_MARKER",
                 eventValue: new { 

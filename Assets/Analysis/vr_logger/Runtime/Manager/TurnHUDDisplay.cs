@@ -94,7 +94,7 @@ namespace VRLogger
                 GameObject go = GameObject.Find(cameraName);
                 if (go != null) return go.GetComponent<Camera>();
             }
-            return Camera.main ?? FindFirstObjectByType<Camera>();
+            return Camera.main ?? FindAnyObjectByType<Camera>();
         }
 
         // ──────────────────────────────────────────────────────────────────

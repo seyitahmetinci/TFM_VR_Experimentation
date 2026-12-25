@@ -51,7 +51,7 @@ namespace VRLogger.Components
                 if ((Time.time - lastPenalizationTime) * 1000f > cooldown_msInput)
                 {
                     lastPenalizationTime = Time.time;
-                    LoggerService.LogEvent(
+                    _ = LoggerService.LogEvent(
                         eventType: "metrics_errors",
                         eventName: "navigation_error",
                         eventValue: new { 

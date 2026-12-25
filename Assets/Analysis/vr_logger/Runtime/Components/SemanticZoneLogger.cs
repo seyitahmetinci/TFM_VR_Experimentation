@@ -73,7 +73,7 @@ namespace VRLogger.Components
                         break;
                 }
 
-                LoggerService.LogEvent(
+                _ = LoggerService.LogEvent(
                     eventType: "metrics",
                     eventName: eventNameToLog,
                     eventValue: new { 

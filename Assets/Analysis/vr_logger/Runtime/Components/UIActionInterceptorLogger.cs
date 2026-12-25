@@ -77,7 +77,7 @@ namespace VRLogger.Components
         {
             string eventNameToLog = isErrorContext ? "ui_error" : "UI_INTERACTION";
 
-            LoggerService.LogEvent(
+            _ = LoggerService.LogEvent(
                 eventType: "metrics_ui",
                 eventName: eventNameToLog,
                 eventValue: new { 
