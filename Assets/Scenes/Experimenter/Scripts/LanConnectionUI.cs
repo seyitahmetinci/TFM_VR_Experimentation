@@ -11,7 +11,7 @@ public class LanConnectionUI : MonoBehaviour
     [SerializeField] private TMP_InputField connectionInputField;
     [SerializeField] private Button connectButton;
     [SerializeField] private Button disconnectButton;
-    public TMP_Text statusText;
+    [SerializeField] private TMP_Text statusText;
     [SerializeField] private Toggle useRelayToggle;
 
     [Header("Session Panel")]

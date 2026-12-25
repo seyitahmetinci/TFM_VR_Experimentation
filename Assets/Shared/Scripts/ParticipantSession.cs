@@ -10,7 +10,7 @@ public class ParticipantSession : MonoBehaviour
 
     [Header("Log File Settings")]
     [Tooltip("Folder for the participant files, e.g. Assets/Logs/0-StartMenuLogs. See LogFolder.")]
-    public string customLogDirectory;
+    [SerializeField] private string customLogDirectory;
 
     string logFilePath;
     bool logInitialized;

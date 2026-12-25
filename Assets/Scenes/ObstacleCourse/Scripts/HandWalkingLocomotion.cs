@@ -33,7 +33,7 @@ public class HandWalkingLocomotion : MonoBehaviour
 
     [Header("Movement Settings")]
     [Tooltip("Movement speed multiplier.")]
-    public float moveSpeed = 3f;
+    [SerializeField] private float moveSpeed = 3f;
     
     [Tooltip("Minimum vertical hand movement per frame to count as swinging (meters).")]
     [SerializeField] private float minSwingSpeed = 0.3f;

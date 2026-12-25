@@ -4,10 +4,10 @@ using UnityEngine.AI;
 /// <summary>Agent guide: a character that walks the path to the exit and waits whenever the player falls behind.</summary>
 public class GuideAgentController : MonoBehaviour
 {
-    public NavigationPathManager pathManager;
+    [SerializeField] private NavigationPathManager pathManager;
 
     [Header("Behavior Settings")]
-    public float maxDistance = 3f;
+    [SerializeField] private float maxDistance = 3f;
     [SerializeField] private float rotationSpeed = 2f;
     [SerializeField] private float turnThreshold = 10f;
 

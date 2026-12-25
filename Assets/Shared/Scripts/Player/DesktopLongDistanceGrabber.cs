@@ -7,8 +7,8 @@ public class DesktopLongDistanceGrabber : DesktopHatGrabber
 {
     [Header("Crosshair")]
     [Tooltip("Renderer of your crosshair sphere/quad under the camera.")]
-    public Renderer crosshairRenderer;
-    public Color crosshairTargetColor = Color.yellow;
+    [SerializeField] private Renderer crosshairRenderer;
+    [SerializeField] private Color crosshairTargetColor = Color.yellow;
 
     private Color crosshairOriginalColor;
     private bool hasCrosshair;

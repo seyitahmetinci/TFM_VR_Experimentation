@@ -4,7 +4,7 @@ public class SceneRigInstaller : NetworkBehaviour
 {
     public GameObject desktopRigPrefab; // your Desktop Rig prefab
     public GameObject vrRigPrefab;      // your XR Origin (Action-based) prefab
-    public Transform spawnPoint;
+    [SerializeField] private Transform spawnPoint;
 
     // ModeSelectionUI calls this after the participant has chosen the mode
     public void ForceInstallNow() => Install();

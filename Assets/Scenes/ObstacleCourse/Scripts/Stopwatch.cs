@@ -6,7 +6,7 @@ using TMPro;
 /// </summary>
 public class Stopwatch : MonoBehaviour
 {
-    public TextMeshProUGUI timeText;
+    [SerializeField] private TextMeshProUGUI timeText;
     private float elapsedSeconds;
     private int shownSeconds = -1;
     private bool isCounting = true;

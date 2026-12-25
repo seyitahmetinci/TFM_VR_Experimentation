@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class NetworkPlayerController : NetworkBehaviour
 {
-    public float moveSpeed = 5f;
+    [SerializeField] private float moveSpeed = 5f;
 
     void Update()
     {

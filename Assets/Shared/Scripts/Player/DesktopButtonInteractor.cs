@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class DesktopButtonInteractor : MonoBehaviour
 {
     [Header("References")]
-    public Camera playerCamera;
+    [SerializeField] private Camera playerCamera;
 
     [Header("Settings")]
     [SerializeField] private float interactDistance = 4f;

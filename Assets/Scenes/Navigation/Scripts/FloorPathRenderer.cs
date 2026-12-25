@@ -10,7 +10,7 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class FloorPathRenderer : MonoBehaviour
 {
-    public NavigationPathManager pathManager;
+    [SerializeField] private NavigationPathManager pathManager;
     [SerializeField] MazeBuilder mazeBuilder;
     [SerializeField] private float heightOffset = 1.05f;
 

@@ -23,7 +23,7 @@ public class NavigationSessionController : MonoBehaviour
     [SerializeField] private GameObject[] guideModeRoots = new GameObject[3];
 
     [Header("Core")]
-    public NavigationPathManager pathManager;
+    [SerializeField] private NavigationPathManager pathManager;
     [SerializeField] private NavigationGameManager gameManager;
 
     [Header("Loading screen")]

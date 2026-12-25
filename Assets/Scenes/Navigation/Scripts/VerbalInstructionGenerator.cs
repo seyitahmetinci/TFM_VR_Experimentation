@@ -6,7 +6,7 @@ public class VerbalInstructionGenerator : MonoBehaviour
 {
     enum Direction { Forward, Left, Right, Back }
 
-    public NavigationPathManager pathManager;
+    [SerializeField] private NavigationPathManager pathManager;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip goForward;
