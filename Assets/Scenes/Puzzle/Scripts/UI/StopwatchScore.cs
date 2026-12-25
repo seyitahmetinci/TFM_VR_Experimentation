@@ -5,11 +5,11 @@ using TMPro;
 public class StopwatchScore : MonoBehaviour
 {
     public TextMeshProUGUI timeText;
-    public TextMeshProUGUI hatsText; // NUEVO: texto para sombreros correctos
+    public TextMeshProUGUI hatsText; // The count of correct hats
 
     private float elapsedSeconds;
 
-    public static StopwatchScore Instance; // Singleton para acceso desde otros scripts
+    public static StopwatchScore Instance; // Single instance, used by other scripts
 
     // Announced every time the number of correct hats is shown, so the board can react to it
     public event Action<int> HatsChanged;

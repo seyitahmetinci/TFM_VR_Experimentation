@@ -53,7 +53,7 @@ public class ObstacleCourseLogger : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("Error al crear el log: " + ex.Message);
+            Debug.LogError("Could not create the log: " + ex.Message);
         }
     }
 
@@ -81,7 +81,7 @@ public class ObstacleCourseLogger : MonoBehaviour
 
     public void LogCourseCompleted(float finalTime)
     {
-        int totalAttempts = fallResetCount + 1; // Las caídas + el intento exitoso
+        int totalAttempts = fallResetCount + 1; // The falls plus the attempt that reached the end
         float successRate = (1.0f / totalAttempts) * 100;
         
         string logEntry = $"[{DateTime.Now:HH:mm:ss}] COURSE COMPLETED!\n";

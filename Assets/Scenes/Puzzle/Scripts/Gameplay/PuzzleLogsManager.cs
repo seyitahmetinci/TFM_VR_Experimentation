@@ -13,8 +13,8 @@ public class PuzzleLogsManager : MonoBehaviour
 {
     public static PuzzleLogsManager Instance;
 
-    [Header("Configuración de Logs")]
-    [Tooltip("Carpeta de los logs, p. ej. Assets/Logs/3-PuzzleSceneLogs. Ver LogFolder.")]
+    [Header("Log settings")]
+    [Tooltip("Folder of the logs, for example Assets/Logs/3-PuzzleSceneLogs. See LogFolder.")]
     public string customLogsPath = "";
 
     private string path;
@@ -55,7 +55,7 @@ public class PuzzleLogsManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(hatName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar agarre con sombrero vacío.");
+            Debug.LogWarning("PuzzleLogsManager: tried to log a grab with an empty hat name.");
             return;
         }
 
@@ -66,7 +66,7 @@ public class PuzzleLogsManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(hatName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar suelta con sombrero vacío.");
+            Debug.LogWarning("PuzzleLogsManager: tried to log a release with an empty hat name.");
             return;
         }
 
@@ -77,7 +77,7 @@ public class PuzzleLogsManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(hatName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar pista con sombrero vacío.");
+            Debug.LogWarning("PuzzleLogsManager: tried to log a hint with an empty hat name.");
             return;
         }
 
@@ -88,7 +88,7 @@ public class PuzzleLogsManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(hatName) || string.IsNullOrEmpty(standName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar colocación correcta con parámetros vacíos. Sombrero: '{hatName}', Stand: '{standName}'");
+            Debug.LogWarning($"PuzzleLogsManager: tried to log a correct placement with an empty name. Hat: '{hatName}', stand: '{standName}'");
             return;
         }
 
@@ -99,7 +99,7 @@ public class PuzzleLogsManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(hatName) || string.IsNullOrEmpty(standName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar colocación incorrecta con parámetros vacíos. Sombrero: '{hatName}', Stand: '{standName}'");
+            Debug.LogWarning($"PuzzleLogsManager: tried to log a wrong placement with an empty name. Hat: '{hatName}', stand: '{standName}'");
             return;
         }
 
@@ -110,7 +110,7 @@ public class PuzzleLogsManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(hatName) || string.IsNullOrEmpty(standName))
         {
-            Debug.LogWarning($"PuzzleLogsManager: Intento de registrar remoción con parámetros vacíos. Sombrero: '{hatName}', Stand: '{standName}'");
+            Debug.LogWarning($"PuzzleLogsManager: tried to log a removal with an empty name. Hat: '{hatName}', stand: '{standName}'");
             return;
         }
 
@@ -162,7 +162,7 @@ public class PuzzleLogsManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("Error al crear el puzzle log: " + ex.Message);
+            Debug.LogError("Could not create the puzzle log: " + ex.Message);
         }
     }
 }

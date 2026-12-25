@@ -4,7 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class ShowClueOnGrab : MonoBehaviour
 {
-    [Tooltip("El Clue correspondiente a este sombrero")]
+    [Tooltip("The clue that belongs to this hat")]
     public GameObject clueToShow;
 
     [Tooltip("The object whose children are all the clue panels (CluesPanels). They are all hidden before this hat's clue is shown")]

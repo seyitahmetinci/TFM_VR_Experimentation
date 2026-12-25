@@ -25,7 +25,7 @@ public class XRButtonForwarder : MonoBehaviour
 
     void OnSelectEntered(SelectEnterEventArgs _)
     {
-        // This is what the ray / hand “click” will trigger
+        // This is what the ray / hand "click" will trigger
         if (target != null)
             target.ManualPress();
     }
