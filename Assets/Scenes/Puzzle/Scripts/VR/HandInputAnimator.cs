@@ -11,7 +11,7 @@ using UnityEngine;
 public class HandInputAnimator : MonoBehaviour
 {
     [Tooltip("The controller on this object. Empty = the one on this object.")]
-    public UnityEngine.XR.Interaction.Toolkit.ActionBasedController controller;
+    [SerializeField] private UnityEngine.XR.Interaction.Toolkit.ActionBasedController controller;
 
     [Tooltip("How fast the fingers follow the buttons (per second). Higher = snappier.")]
     [SerializeField] private float followSpeed = 20f;

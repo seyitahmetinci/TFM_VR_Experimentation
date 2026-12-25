@@ -22,7 +22,7 @@ public class HatStandTrigger : MonoBehaviour
     public event System.Action<GameObject> HatSnapped;
 
     [Header("Occupancy")]
-    public float releaseDistance = 0.20f;       // how far from the snap point to consider "really left"
+    [SerializeField] private float releaseDistance = 0.20f;       // how far from the snap point to consider "really left"
 
     [Header("Snapping")]
     [FormerlySerializedAs("SnapPoint")]

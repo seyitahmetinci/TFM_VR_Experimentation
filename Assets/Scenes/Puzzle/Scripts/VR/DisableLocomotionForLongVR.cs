@@ -10,7 +10,7 @@ public class DisableLocomotionForLongVR : MonoBehaviour
 {
     [Header("Mode selector")]
     [Tooltip("Same LONG-DISTANCE object you use in SceneRigInstaller (V2_Larga_Distancia, etc).")]
-    public GameObject largaObject;
+    [SerializeField] private GameObject largaObject;
 
     // All movement providers found under this XR Origin
     private ContinuousMoveProviderBase[] moveProviders;

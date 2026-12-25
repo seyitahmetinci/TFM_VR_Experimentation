@@ -33,10 +33,10 @@ public class PuzzleFeedback : MonoBehaviour
     [SerializeField] private float resultDelayAfterHats = 0.2f;
 
     [Range(0f, 1f)]
-    public float volume = 1f;
+    [SerializeField] private float volume = 1f;
     [Tooltip("0 = heard the same everywhere, 1 = fades with distance and comes from the side where it happened")]
     [Range(0f, 1f)]
-    public float spatialBlend = 0.3f;
+    [SerializeField] private float spatialBlend = 0.3f;
 
     private HatStandTrigger[] stands;
     private CheckHatsOnTouch[] checkButtons;

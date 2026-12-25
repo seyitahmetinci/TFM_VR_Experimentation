@@ -5,13 +5,13 @@ public class VRLongDistanceObjectHider : MonoBehaviour
 {
     [Header("Mode selector")]
     [Tooltip("Same LONG-DISTANCE flag object you use in SceneRigInstaller (e.g. V2_Larga_Distancia).")]
-    public GameObject largaObject;
+    [SerializeField] private GameObject largaObject;
 
     [Header("Objects to hide when long-distance VR is active")]
     public List<GameObject> targets = new List<GameObject>();
 
     [Tooltip("Only apply hiding when in VR mode. If false, just checks largaObject.")]
-    public bool onlyWhenVR = true;
+    [SerializeField] private bool onlyWhenVR = true;
 
     // store original active states so we can restore them
     private Dictionary<GameObject, bool> originalStates = new Dictionary<GameObject, bool>();

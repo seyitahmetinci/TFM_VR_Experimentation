@@ -7,7 +7,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class XRButtonForwarder : MonoBehaviour
 {
     [Tooltip("The CheckHatsOnTouch that should run when this button is pressed.")]
-    public CheckHatsOnTouch target;
+    [SerializeField] private CheckHatsOnTouch target;
 
     private XRSimpleInteractable simple;
 

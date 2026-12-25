@@ -9,9 +9,9 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class FallenHatRecovery : MonoBehaviour
 {
     [Tooltip("A hat lower than this height (in metres, in the world) is on the floor.")]
-    public float lowestOkHeight = 0.5f;
+    [SerializeField] private float lowestOkHeight = 0.5f;
     [Tooltip("Seconds on the floor before the hat goes back to where it started.")]
-    public float secondsBeforeReturn = 2f;
+    [SerializeField] private float secondsBeforeReturn = 2f;
 
     private class TrackedHat
     {

@@ -8,10 +8,10 @@ using UnityEngine.Localization.Components;
 public class ControlsHint : MonoBehaviour
 {
     [Tooltip("The text that shows the hint")]
-    public LocalizeStringEvent text;
+    [SerializeField] private LocalizeStringEvent text;
     [Tooltip("The object that is active only in the long-distance variant (the same one the rig installer uses)")]
     [SerializeField] private GameObject longDistanceObject;
-    public string table = "HintPuzzle";
+    [SerializeField] private string table = "HintPuzzle";
 
     public const string DesktopShort = "ControlsDesktopShort";
     public const string DesktopLong = "ControlsDesktopLong";

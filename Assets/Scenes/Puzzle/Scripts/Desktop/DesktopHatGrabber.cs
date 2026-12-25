@@ -8,26 +8,26 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public abstract class DesktopHatGrabber : MonoBehaviour
 {
     [Header("Input")]
-    public InputActionReference interactAction;   // same Interact action as other rigs
+    [SerializeField] private InputActionReference interactAction;   // same Interact action as other rigs
 
     [Header("References")]
-    public Camera cam;
-    public Transform holdPoint;
-    public float pickupRange = 8f;
-    public LayerMask pickupMask = ~0;
-    public float dropForwardBoost = 0f;
+    [SerializeField] private Camera cam;
+    [SerializeField] private Transform holdPoint;
+    [SerializeField] private float pickupRange = 8f;
+    [SerializeField] private LayerMask pickupMask = ~0;
+    [SerializeField] private float dropForwardBoost = 0f;
 
     [Header("Stand aiming")]
     [Tooltip("Layer of the stands (HatStand). Empty = the HatStand layer. The aim ray only sees this layer, so the hat in the hand, walls and statues never block it.")]
-    public LayerMask standLayerMask;
+    [SerializeField] private LayerMask standLayerMask;
     [Tooltip("How far away a stand can be aimed at.")]
-    public float standMaxDistance = 3f;
+    [SerializeField] private float standMaxDistance = 3f;
 
     [Header("Feel")]
     [Tooltip("Seconds the hat takes to fly to the hand when picked up. 0 = it appears in the hand at once.")]
-    public float flyToHandSeconds = 0.15f;
+    [SerializeField] private float flyToHandSeconds = 0.15f;
     [Tooltip("Seconds the hat takes to glide onto the stand when placed. 0 = it is placed at once.")]
-    public float glideToStandSeconds = 0.2f;
+    [SerializeField] private float glideToStandSeconds = 0.2f;
 
     protected XRGrabInteractable held;
 

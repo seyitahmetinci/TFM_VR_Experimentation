@@ -4,7 +4,7 @@ using TMPro;
 
 public class StopwatchScore : MonoBehaviour
 {
-    public TextMeshProUGUI timeText;
+    [SerializeField] private TextMeshProUGUI timeText;
     [SerializeField] private TextMeshProUGUI hatsText; // The count of correct hats
 
     private float elapsedSeconds;

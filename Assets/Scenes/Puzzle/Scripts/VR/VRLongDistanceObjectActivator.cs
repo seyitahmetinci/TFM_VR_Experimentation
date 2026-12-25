@@ -5,13 +5,13 @@ public class VRLongDistanceObjectActivator : MonoBehaviour
 {
     [Header("Mode selector")]
     [Tooltip("Your LONG-DISTANCE flag object (example: V2_Larga_Distancia).")]
-    public GameObject largaObject;
+    [SerializeField] private GameObject largaObject;
 
     [Header("Objects to activate only during Long Distance VR")]
     public List<GameObject> targets = new List<GameObject>();
 
     [Tooltip("If true, activation only happens when GameMode is VR.")]
-    public bool onlyWhenVR = true;
+    [SerializeField] private bool onlyWhenVR = true;
 
     // store starting active states so they can be restored
     private Dictionary<GameObject, bool> originalStates = new Dictionary<GameObject, bool>();

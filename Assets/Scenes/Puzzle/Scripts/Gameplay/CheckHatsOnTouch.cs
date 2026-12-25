@@ -9,22 +9,22 @@ public class CheckHatsOnTouch : MonoBehaviour
 {
     [Header("Configuration")]
     [Tooltip("Hats in the scene")]
-    public GameObject[] hats;
+    [SerializeField] private GameObject[] hats;
 
     [Tooltip("Hat stands")]
-    public HatStandTrigger[] hatStands;
+    [SerializeField] private HatStandTrigger[] hatStands;
 
     [Tooltip("Delay before changing scene if all are correct")]
-    public float sceneChangeDelay = 2f;
+    [SerializeField] private float sceneChangeDelay = 2f;
 
     [Tooltip("Cooldown in seconds between checks")]
-    public float checkCooldown = 0.5f;
+    [SerializeField] private float checkCooldown = 0.5f;
 
     [Tooltip("Seconds the wrong hats stay on their stands, so the player sees the result, before they go back to where they started (0 = at once)")]
-    public float wrongHatsReturnDelay = 1.5f;
+    [SerializeField] private float wrongHatsReturnDelay = 1.5f;
 
     [Tooltip("Seconds the wrong hats take to glide back to where they started (0 = they jump there at once)")]
-    public float wrongHatsGlideSeconds = 0.6f;
+    [SerializeField] private float wrongHatsGlideSeconds = 0.6f;
 
     // Announcements for whoever wants to react (sounds, lights, particles, ...)
     public event System.Action Pressed;                  // every press that is accepted (not during the cooldown)

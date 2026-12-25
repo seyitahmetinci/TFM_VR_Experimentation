@@ -18,7 +18,7 @@ public class ScoreBoardVisuals : MonoBehaviour
     [SerializeField] private int allHats = 5;
 
     [Header("Look")]
-    public Color normalColor = Color.black;
+    [SerializeField] private Color normalColor = Color.black;
     [SerializeField] private Color completeColor = new Color(0.05f, 0.5f, 0.1f);
     [Tooltip("The icons that are not lit yet")]
     [SerializeField] private Color unlitColor = new Color(0.2f, 0.11f, 0.05f, 0.18f);

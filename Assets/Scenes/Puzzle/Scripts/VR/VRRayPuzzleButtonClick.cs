@@ -11,14 +11,14 @@ public class VRRayPuzzleButtonClick : MonoBehaviour
 {
     [Header("References")]
     [Tooltip("The XRRayInteractor on this hand (long-distance ray). Auto-finds if not assigned.")]
-    public XRRayInteractor rayInteractor;
+    [SerializeField] private XRRayInteractor rayInteractor;
 
     [Tooltip("Input action for the trigger press (e.g. RightHand/Activate or Select).")]
     [SerializeField] private InputActionReference triggerAction;
 
     [Header("Fallback Raycast Settings")]
     [Tooltip("Max distance for fallback button raycast.")]
-    public float maxDistance = 15f;
+    [SerializeField] private float maxDistance = 15f;
 
     [Tooltip("LayerMask for the button/collider.")]
     [SerializeField] private LayerMask buttonMask = ~0;

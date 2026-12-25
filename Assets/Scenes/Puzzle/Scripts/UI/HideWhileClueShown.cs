@@ -6,7 +6,7 @@ using UnityEngine;
 public class HideWhileClueShown : MonoBehaviour
 {
     [Tooltip("The object whose children are the clue panels (the same one ShowClueOnGrab hides and shows)")]
-    public Transform cluesParent;
+    [SerializeField] private Transform cluesParent;
     [Tooltip("The parts of the plaque to fade out (each needs a CanvasGroup)")]
     [SerializeField] private CanvasGroup[] plaqueParts;
     [Tooltip("How fast the plaque fades, in full fades per second")]
